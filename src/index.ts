@@ -18,6 +18,7 @@ import { decisionInputs, decisionHelp, decisionLimit } from './decision-limits.t
 import { buyingConstraint } from './text-signals.ts';
 import { readerLabel, readerIssue, claimRisk, outcomeReading, scopeDisposition } from './text-signals.ts';
 import { hasSignal, signal, timingFact, correlationFact } from './text-signals.ts';
+import { customerIndustriesIn } from './customer-industries.ts';
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -906,6 +907,8 @@ ${gaps.length ? gaps.join('\n') : 'None: every field this analysis reads was sup
       // If text description provided, extract patterns
       if (args.customer_descriptions) {
         const text = args.customer_descriptions;
+        const customerIndustries = customerIndustriesIn(text);
+        const sellingNotes = notes.replace(/^### Sector notes: (.*)/, '### Notes for selling a $1 product');
         const desc = text.toLowerCase();
         // Run 19 D80: sizes are the employee ranges typed; the size words are read only when no range is typed.
         const typedSizes = sizesIn(text);
@@ -935,15 +938,18 @@ ${ctx.line}
 **${size}**${!typedSizes.length && /\d/.test(size) ? ` ${EXAMPLE}` : ''}${typedSizes.length ? ' (as you typed it)' : ''}
 ${!typedSizes.length && sizeWord === 'Enterprise (1000+)' ? `- Expect 6-12 month sales cycles, multi-stakeholder buying ${EXAMPLE}` : ''}${!typedSizes.length && sizeWord === 'Mid-market (100-1000)' ? `- Expect 3-6 month sales cycles, departmental buying ${EXAMPLE}` : ''}${!typedSizes.length && sizeWord === 'SMB (10-100)' ? `- Expect 1-3 month sales cycles, founder/exec buying ${EXAMPLE}` : ''}
 
-### Likely Sector
-**${ctx.v ? ctx.v.name : 'not clear from your text'}**
-${ctx.v ? `- Buyer roles this sector usually involves: ${ctx.v.buyerRoles.join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
+### Likely Customer Sectors
+${customerIndustries.length ? `**${customerIndustries.join('; ')}** (named in your text)` : '**not named in your text**\n- Add the industries your best customers are in, for example manufacturing or retail.'}
+
+### What you sell
+**${ctx.v ? ctx.v.name : 'not clear from your text'}**${ctx.v ? ' (read from your product category)' : ''}
+${ctx.v ? `- Buyer roles this purchase usually involves: ${ctx.v.buyerRoles.join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
 - Metrics to ask about: ${ctx.v.metrics.slice(0, 4).join(', ')}` : '- Name the industry or what you sell, for sector notes'}
 
 ### Likely Stage
 **${stage}**
 
-${notes ? `${notes}\n\n` : ''}---
+${sellingNotes ? `${sellingNotes}\n\n` : ''}---
 
 ## Recommendations
 
