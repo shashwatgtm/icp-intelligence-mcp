@@ -35,7 +35,12 @@ check('C12',async()=>{
   // These published descriptions contain no JSON examples; use their own page example.
   const args=literal?JSON.parse(literal[1]):(await examples()).find(x=>x.name===tool.name)?.args;
   assert.ok(args,'MISSING example for '+tool.name);
-  assert.deepEqual(await call(tool.name,args),await call(tool.name,args,base),tool.name);
+  const before=await call(tool.name,args,base),after=await call(tool.name,args);
+  const fixed=['account_prioritization','buyer_group_analyzer','icp_evolution_tracker','icp_interview_synthesizer','icp_scoring_model','tam_sam_som_calculator'].includes(tool.name);
+  // PH-3b: only the seller-sector label may differ in these six tools.
+  const oldLine=text(before).split('\n').find(l=>l.startsWith('*Sector: read from your inputs as'));
+  const newLine=oldLine?.replace(/\*Sector: read from your inputs as ([^.\n*]+)\./,'*What you sell: $1 (read from your product category).');
+  assert.equal(JSON.stringify(after),fixed&&oldLine?JSON.stringify(before).replaceAll(JSON.stringify(oldLine).slice(1,-1),JSON.stringify(newLine).slice(1,-1)):JSON.stringify(before),tool.name);
  }
 });
 check('tools/list bytes',async()=>assert.equal((await rpc(root,'tools/list')).raw,(await rpc(base,'tools/list')).raw));
