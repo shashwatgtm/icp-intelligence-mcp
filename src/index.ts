@@ -415,6 +415,13 @@ function rankByUserWords<T>(items: T[], text: (x: T) => string, primary: string,
 function sectorLine(v: Vertical | null, via = ''): string {
   return v ? `*Sector: read from your inputs as ${v.name}${via}.*` : '*Sector: not clear from what you sell (describe your product, for example in product category, for sector notes).*';
 }
+// PH-3b: identify seller-derived sectors in customer and market templates.
+// Keep fallback provenance (deal details or buyer roles) and all following notes.
+function sellerSectorLine(line: string, via: string, product: unknown): string {
+  if (via) return line;
+  const source = typeof product === 'string' && product.trim() ? 'product category' : 'company description';
+  return line.replace(/\*Sector: read from your inputs as ([^.\n*]+)(\.|$)/g, `*What you sell: $1 (read from your ${source})$2`);
+}
 // Sector notes: the buying committee, what the sector measures, its usual objections and a proof point (no figures, rule B82).
 function sectorNotes(v: Vertical | null, what: Array<'committee' | 'roles' | 'metrics' | 'objections' | 'vocabulary' | 'proof'> = ['committee', 'metrics', 'proof'], label = ''): string {
   if (!v) return '';
@@ -1197,7 +1204,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
 
       // the sector line: said plainly when the product text you gave names no sector this server has notes for
       const productGiven = !!(args.product_category && args.product_category.trim());
-      const sectorText = vv ? sectorLine(vv, ctx.via) : productGiven
+      const sectorText = vv ? sellerSectorLine(sectorLine(vv, ctx.via), ctx.via, args.product_category) : productGiven
         ? '*Sector: the product text you gave names none of the sectors this server has notes for, so there are no sector notes, fit signals or objections below. The points, weights and tiers do not depend on it.*'
         : sectorLine(null).replace(/ \(describe your product, for example in product category, for sector notes\)/, '');
       return `# ICP Scoring Model
@@ -1542,7 +1549,7 @@ ${placed.unknown.length ? `**Authority unconfirmed:** ${placed.unknown.join('; '
 - **Known Stakeholders**: ${stakeholders.length ? escapePiece(stakeholders.join(', ')) : 'Not specified'}
 - **Champion candidate you supplied**: ${typedChampion || 'not given (add typical champion)'}
 
-${ctx.line}
+${sellerSectorLine(ctx.line, ctx.via, args.product_category)}
 
 The deal size and company size are shown for context: the roles below come from your champion, your stakeholders${v ? ' and the sector' : ''}, not from the deal size.${championDefault ? ` You did not name a champion, so the champion below is the usual one for ${v!.name}; replace it with the person you are working with.` : ''}
 
@@ -1726,7 +1733,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
+${args.product_category ? sellerSectorLine(ctx.line, ctx.via, args.product_category) : ctx.v ? sellerSectorLine(`*Sector: read from your inputs as ${ctx.v.name}.*`, args.company && !args.data_sources ? '' : ctx.via, args.product_category) : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
 
 ---
 
@@ -2186,7 +2193,7 @@ ${SUGGESTED}
           const { intervals, next } = model;
           return `# Account prioritization: confirm missing signals
 
-${args.product_category ? ctx.line : ''}
+${args.product_category ? sellerSectorLine(ctx.line, ctx.via, args.product_category) : ''}
 
 ${noWeights ? 'No weights supplied. These are illustrative defaults.' : 'Supplied weights are preserved. Any omitted weight uses the labelled default.'}
 | Factor | Weight | Source |
@@ -2212,7 +2219,7 @@ No strict rank or outreach tier is assigned where intervals overlap. Confirm the
         return `# Account Prioritization Results
 
 - ${companyLine(args.company)}
-${args.product_category ? `\n${ctx.line}\n` : ''}
+${args.product_category ? `\n${sellerSectorLine(ctx.line, ctx.via, args.product_category)}\n` : ''}
 ## Scoring Weights
 ${noWeights ? `${EXAMPLES} You supplied no weights, so these are the default weights.\n` : ''}| Factor | Weight | Rationale |
 |--------|--------|-----------|
@@ -2679,7 +2686,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 
 This review reads your notes against your current ICP and states candidate changes. Each candidate is a hypothesis: check it against your CRM before you change the ICP.
 
@@ -2869,7 +2876,7 @@ For ${segs.length ? andList(segs.slice(0, 6)) : 'each part of your ICP'}: the de
 **Count**: ${plural(n, 'interview')}
 **Roles Represented**: ${[...new Set(roles)].join(', ') || 'Not specified'}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 ${readFirst.length ? `\n**Read this first**:\n${readFirst.map(x => `- ${x}`).join('\n')}\n` : ''}
 ---
 
@@ -2950,7 +2957,7 @@ Based on gaps in this analysis, ask about:
 
 - ${companyLine(args.company)}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 
 ## Your Notes
 > ${escapePiece(shortText(args.raw_transcripts, 500))}
