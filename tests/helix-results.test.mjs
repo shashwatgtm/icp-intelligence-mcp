@@ -3,7 +3,6 @@ import { expectedToolInventory } from './fixtures/expected-tool-inventory.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
 
