@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { missingInput, requiredInputMessages, isMissing } from './missing-input.ts';
-import { formatMarketCurrency } from './tam-summary.ts';
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
 import {applyEcho} from './echo-layer.ts';
@@ -1615,7 +1614,7 @@ ${SUGGESTED}
   // Tool 4: TAM/SAM/SOM Calculator - Bottom-Up Market Sizing
   // ---------------------------------------------------------------------------
   tam_sam_som_calculator: {
-    description: "Helps you decide how big your market is, counted bottom up. You give how many companies could buy and your annual contract value in dollars, plus your ICP match rate and year 1 share if you have them. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. It is a calculator, not a data source: a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
+    description: "Helps you decide how big your market is, counted bottom up. You give how many companies could buy and your annual contract value in dollars. Give your ICP match rate to calculate SAM and your year 1 share target to calculate SOM. The calculator shows the figures supported by those inputs and asks for each missing rate. Sector notes are included when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -1633,13 +1632,13 @@ ${SUGGESTED}
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: "Percentage of those companies that match your ICP, from 0 to 100. Left out, 30 is used and marked as an example. Format is a JSON number."
+          description: "Percentage of those companies that match your ICP, from 0 to 100. Supply your observed or estimated match rate to calculate SAM. If you leave it out, the calculator asks for it and withholds SAM and SOM. Format is a JSON number."
         },
         year1_market_share_target: {
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: "Assumed Year 1 share percentage, from 0 to 100. This is a planning assumption, not evidence of attainable share. Left out, 3 is used and marked as an example. Format is a JSON number."
+          description: "Your Year 1 share target as a percentage of SAM, from 0 to 100. Use your own planning assumption and validate whether it is attainable. If you leave it out, the calculator asks for it and withholds SOM. Format is a JSON number."
         },
         data_sources: {
           type: 'string',
@@ -1673,28 +1672,17 @@ ${SUGGESTED}
       const acv = args.average_contract_value;
       const icp = args.icp_percentage;
       const share = args.year1_market_share_target;
-      if (icp == null || share == null) {
-        const tam = totalCompanies * acv;
-        const lines = ['# TAM/SAM/SOM Analysis', `TAM = ${formatMarketCurrency(tam)}`];
-        if (icp == null) lines.push(missingInput('icp_percentage', 'the percentage of potential companies that fit your ideal customer profile'));
-        else lines.push(`SAM = ${formatMarketCurrency(tam * icp / 100)}`);
-        if (share == null) lines.push(missingInput('year1_market_share_target', 'the percentage of the serviceable market you plan to win in year one'));
-        lines.push('Calculate SOM and its sales targets after both percentages are supplied.');
-        return lines.join('\n\n');
-      }
-      const icpPercent = icp / 100;
-      const marketSharePercent = share / 100;
       const segment = args.segment_name || 'Target Market';
       const sources = args.data_sources || 'Your input';
-      
-      // Calculate TAM/SAM/SOM
       const tam = totalCompanies * acv;
-      const sam = tam * icpPercent;
-      const som = sam * marketSharePercent;
-      
-      // Calculate deal targets
-      const targetDeals = Math.round(som / acv);
-      
+      const marketHeader = `# TAM/SAM/SOM Analysis
+
+## Market: ${segment}
+
+- ${companyLine(args.company)}
+
+${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}`;
+
       // Format numbers
       const formatCurrency = (num: number) => {
         // Run 15 R15-32 (D38): separators, and never an exponent however large the figure
@@ -1714,6 +1702,26 @@ ${SUGGESTED}
         if (/e/i.test(text) || !Number.isInteger(num)) return `$${num.toFixed(2)}`;
         return `$${num}`;
       };
+
+      if (icp == null || share == null) {
+        const lines = [
+          marketHeader,
+          '## Market Sizing Results',
+          `${totalCompanies.toLocaleString('en-US')} potential companies × $${acv.toLocaleString('en-US')} ${acvNoun(ctx.model)}`,
+          `### **TAM = ${formatCurrency(tam)}**`,
+        ];
+        if (icp == null) lines.push(missingInput('icp_percentage', 'the percentage of potential companies that fit your ideal customer profile'));
+        else lines.push(`### **SAM = ${formatCurrency(tam * (icp / 100))}**`);
+        if (share == null) lines.push(missingInput('year1_market_share_target', 'the percentage of the serviceable market you plan to win in year one'));
+        if (args.data_sources) lines.push(`Data sources you named: ${sources}`);
+        return lines.join('\n\n');
+      }
+      const icpPercent = icp / 100;
+      const marketSharePercent = share / 100;
+      const sam = tam * icpPercent;
+      const som = sam * marketSharePercent;
+      const targetDeals = Math.round(som / acv);
+
       // D38 (run 15): a count that rounds to 0 from a positive value says so. The count itself is unchanged.
       const countText = (n: number, raw: number, prefix = '') => (n === 0 && raw > 0 ? 'fewer than 1 (rounds to 0)' : `${prefix}${n.toLocaleString('en-US')}`);
       const growthShare = (share: number) => `${sharePct(share)}${share > 1 ? ' (exceeds SAM)' : ''}`;
@@ -1726,13 +1734,7 @@ ${SUGGESTED}
       const shareEx = shareGiven ? '' : ` ${EXAMPLE}`;
       const somEx = icpGiven && shareGiven ? '' : ` ${EXAMPLE}`;
 
-      return `# TAM/SAM/SOM Analysis
-
-## Market: ${segment}
-
-- ${companyLine(args.company)}
-
-${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
+      return `${marketHeader}
 
 ---
 
@@ -3197,7 +3199,9 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
   }
   if (name === 'icp_scoring_model' && !decisionLimit(name, args ?? {}).stop) {
     const criteria = args?.scoring_criteria as Record<string, unknown>[] | undefined;
-    if (!Array.isArray(criteria) || !criteria.length) return missingInput('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
+    if (!Array.isArray(criteria) || !criteria.length) {
+      return missingInput('scoring_criteria', 'the criteria you use to qualify a lead, the importance of each criterion and the values it scores');
+    }
     const gaps = criteria.flatMap((criterion, index) => [
       isMissing(criterion?.criterion) && missingInput(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
       isMissing(criterion?.importance) && missingInput(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
@@ -3209,7 +3213,8 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
     const gaps = ['fit', 'intent', 'relationship', 'timing'].filter(field => isMissing(weights[field]));
     if (gaps.length) return gaps.map(field => missingInput('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
   }
-  if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
+  if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)
+    && (typeof args?.raw_transcripts !== 'string' || !args.raw_transcripts.trim())) {
     return missingInput('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
   }
   return null;

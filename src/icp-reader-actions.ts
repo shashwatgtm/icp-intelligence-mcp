@@ -45,6 +45,20 @@ export function icpReading(name: string, a: Input, result: string = ''): Reading
  if(name==='tam_sam_som_calculator'){
   const shown=(field:string,fallback:string)=>result.match(new RegExp('^\\| '+field+' \\| ([^|]+)\\|','m'))?.[1]?.trim()||fallback;
   const count=number(a.total_potential_companies,'the unstated account count'), price=shown('Average Contract Value',number(a.average_contract_value,'the unstated annual price')).replace(/^\$/,''), fit=typeof a.icp_percentage==='number'?shown('ICP Match Rate',number(a.icp_percentage,''))+' fit':'the displayed fit assumption', share=typeof a.year1_market_share_target==='number'?shown('Year 1 Market Share Target',number(a.year1_market_share_target,''))+' share':'the displayed share assumption', segment=label(a.segment_name,'the supplied segment');
+  if (typeof a.icp_percentage !== 'number' || typeof a.year1_market_share_target !== 'number') {
+   const nextFigure = typeof a.icp_percentage === 'number' ? 'The supplied fit rate also supports SAM.' : 'A checked fit rate is needed to calculate SAM.';
+   return {
+    meaning: `TAM for ${segment} uses ${count} companies and an annual contract value of USD ${price}. ${nextFigure} SOM needs both rates.`,
+    evidence: 'a dated list of eligible companies, checked annual contract values, customer fit evidence and a share target the team can support',
+    roles: [
+     'Founder: confirm the account count and the source date.',
+     'CEO: check sales and delivery capacity before adopting a share target.',
+     'CMO: keep the source and assumptions with each published figure.',
+     'CRO: check annual contract value against recent deals in this segment.',
+     'Demand generation head: check fit with a sample of companies from the list.',
+    ],
+   };
+  }
   return {meaning:`The revenue scenario for ${segment} uses ${count} accounts and an annual price of USD ${price}, then applies the displayed fit and share assumptions. It is not evidence that those accounts will buy.`,evidence:`a dated and deduplicated account count, observed annual prices, a checked fit sample and capacity to win and serve the assumed share`,roles:[
    `Founder: verify the source and date behind the ${count} accounts in ${segment} before accepting the market boundary; remove duplicate or ineligible accounts.`,
    `CEO: ask sales and delivery to compare the customer requirement at ${share} with their actual capacity before funding the scenario; record the shortfall or support.`,

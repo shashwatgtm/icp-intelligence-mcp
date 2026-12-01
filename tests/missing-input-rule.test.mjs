@@ -33,11 +33,23 @@ before(() => mock.timers.enable({ apis: ['Date'], now }));
 after(() => mock.timers.reset());
 
 const baseline = read('./fixtures/missing-input-baseline.json');
-test('the live tool inventory and schema bytes match the base', async () => {
+test('only the market-sizing descriptions differ from the live definitions', async () => {
   const { tools } = await rpc('tools/list');
   const expected = live.result.tools.map(tool => tool.name).sort();
   assert.deepEqual(tools.map(tool => tool.name).sort(), expected);
   assert.deepEqual(cases.map(testCase => testCase.tool).sort(), expected);
+  const market = tools.find(tool => tool.name === 'tam_sam_som_calculator');
+  const liveMarket = live.result.tools.find(tool => tool.name === market.name);
+  assert.match(market.description, /asks for each missing rate/);
+  market.description = liveMarket.description;
+  for (const [field, expected] of [
+    ['icp_percentage', /withholds SAM and SOM/],
+    ['year1_market_share_target', /withholds SOM/],
+  ]) {
+    const property = market.inputSchema.properties[field];
+    assert.match(property.description, expected);
+    property.description = liveMarket.inputSchema.properties[field].description;
+  }
   assert.equal(digest(definitions(tools)), baseline.definitions);
   const initialize = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'regression', version: '1' } });
   assert.deepEqual(initialize.serverInfo, baseline.serverInfo);
@@ -78,6 +90,7 @@ test('market sizing stops at the last supported calculation', async () => {
   const text = answer(await call('tam_sam_som_calculator', noFit));
   assert.match(text, /^MISSING: icp percentage$/m);
   assert.match(text, /TAM = \$50\.4M/);
+  assert.match(text, /annual contract value/i);
   assert.doesNotMatch(text, /(?:SAM|SOM) = \$|\b30%\b|\bDeals needed\b/i);
   const { year1_market_share_target, ...noShare } = original;
   const partial = answer(await call('tam_sam_som_calculator', noShare));
