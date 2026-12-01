@@ -9,5 +9,7 @@ export function expectedToolInventory() {
   market.description = approved.description;
   market.inputSchema.properties.icp_percentage.description = approved.icp_percentage;
   market.inputSchema.properties.year1_market_share_target.description = approved.year1_market_share_target;
+  const scoring = result.tools.find(tool => tool.name === 'icp_scoring_model');
+  scoring.description = read('./scoring-description.json');
   return result;
 }

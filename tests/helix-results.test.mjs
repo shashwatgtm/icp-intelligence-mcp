@@ -21,7 +21,7 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('the tool inventory preserves the live definitions with the approved market sizing descriptions', async () => {
+test('the tool inventory preserves the live definitions with the approved market sizing and scoring descriptions', async () => {
   const { tools } = await rpc('tools/list');
   assert.deepEqual(tools, expectedTools);
   assert.deepEqual(

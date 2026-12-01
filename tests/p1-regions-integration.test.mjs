@@ -14,7 +14,7 @@ const stripSuffix=v=>typeof v==='string'?(v.endsWith(NO_REGION_SUFFIX)?v.slice(0
 const removeQuestion=r=>stripSuffix({...r,content:r.content});
 const suffix=t=>t.includes('## Region and industry context')?t.slice(t.indexOf('## Region and industry context')):'';
 const expectedInventory = expectedToolInventory();
-test('Region wiring preserves the live inventory with the approved market sizing descriptions',async()=>assert.deepEqual(await rpc(handler,'tools/list'),expectedInventory));
+test('Region wiring preserves the live inventory with the approved market sizing and scoring descriptions',async()=>assert.deepEqual(await rpc(handler,'tools/list'),expectedInventory));
 for(const row of baseline.rows)test('No region byte parity and three runs: '+row.tool+' '+row.vertical,async()=>{
  for(let i=0;i<3;i++){const result=await rpc(handler,'tools/call',{name:row.tool,arguments:row.args});assert.ok(text(result).endsWith(NO_REGION_SUFFIX));assert.equal(hash(removeQuestion(result)),row.sha256);}
 });

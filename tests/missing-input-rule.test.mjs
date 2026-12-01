@@ -33,7 +33,7 @@ before(() => mock.timers.enable({ apis: ['Date'], now }));
 after(() => mock.timers.reset());
 
 const baseline = read('./fixtures/missing-input-baseline.json');
-test('only the market-sizing descriptions differ from the live definitions', async () => {
+test('only the market sizing and scoring descriptions differ from the live definitions', async () => {
   const { tools } = await rpc('tools/list');
   const expected = live.result.tools.map(tool => tool.name).sort();
   assert.deepEqual(tools.map(tool => tool.name).sort(), expected);
@@ -50,6 +50,10 @@ test('only the market-sizing descriptions differ from the live definitions', asy
     assert.match(property.description, expected);
     property.description = liveMarket.inputSchema.properties[field].description;
   }
+  const scoring = tools.find(tool => tool.name === 'icp_scoring_model');
+  assert.match(scoring.description, /asks for your criteria and their importance/);
+  assert.doesNotMatch(scoring.description, /returns a labelled example model/);
+  scoring.description = live.result.tools.find(tool => tool.name === scoring.name).description;
   assert.equal(digest(definitions(tools)), baseline.definitions);
   const initialize = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'regression', version: '1' } });
   assert.deepEqual(initialize.serverInfo, baseline.serverInfo);
@@ -107,3 +111,75 @@ test('a custom weighting rule cannot borrow an omitted percentage', async () => 
   assert.match(answer(result), /^MISSING: prioritization weights intent$/m);
   assert.equal(result.structuredContent, undefined);
 });
+
+const marketRateCases = [
+  {
+    // 1,400 × $36,000 = $50,400,000. Neither downstream figure is supported without the two rates.
+    name: 'both rates omitted',
+    args: { total_potential_companies: 1400, average_contract_value: 36000 },
+    tam: '$50.4M',
+    missing: ['icp percentage', 'year1 market share target'],
+  },
+  {
+    // 80 × $12,000 = $960,000. A 4% share of an unknown SAM cannot produce either downstream figure.
+    name: 'only the Year 1 share supplied',
+    args: { total_potential_companies: 80, average_contract_value: 12000, year1_market_share_target: 4 },
+    tam: '$960K',
+    missing: ['icp percentage'],
+  },
+  {
+    // 20 × $5,000 = $100,000. 0% × $100,000 = $0 SAM. The seller still has to supply a share.
+    name: 'zero match rate and omitted share',
+    args: { total_potential_companies: 20, average_contract_value: 5000, icp_percentage: 0 },
+    tam: '$100K',
+    sam: '$0',
+    missing: ['year1 market share target'],
+  },
+];
+
+for (const { name, args, tam, sam, missing } of marketRateCases) {
+  test('published market sizing contract handles ' + name, async () => {
+    const result = await call('tam_sam_som_calculator', args);
+    const text = answer(result);
+    assert.equal(result.isError, undefined);
+    assert.ok(text.includes('TAM = ' + tam));
+    if (sam === undefined) assert.doesNotMatch(text, /SAM = \$/);
+    else assert.ok(text.includes('SAM = ' + sam + '**'));
+    assert.deepEqual(Array.from(text.matchAll(/^MISSING: (.*)$/gm), match => match[1]), missing);
+    assert.doesNotMatch(text, /SOM = \$|\bDeals needed\b|\bExample figure\b/i);
+  });
+}
+
+const scoringCriteriaCases = [
+  {
+    // There are no named criteria in an omitted field, so there is nothing to weigh or score.
+    name: 'omitted criteria',
+    args: {},
+    missing: ['scoring criteria'],
+  },
+  {
+    // An empty list contains zero criteria and calls for the same input as an omitted list.
+    name: 'empty criteria list',
+    args: { scoring_criteria: [] },
+    missing: ['scoring criteria'],
+  },
+  {
+    // The first criterion is usable. The second supplies a level but leaves its name blank.
+    name: 'partially named criteria',
+    args: { scoring_criteria: [
+      { criterion: 'Approval ownership', importance: 'critical', values: ['Named owner'] },
+      { criterion: ' ', importance: 'important' },
+    ] },
+    missing: ['scoring criteria entry 2 criterion'],
+  },
+];
+
+for (const { name, args, missing } of scoringCriteriaCases) {
+  test('published scoring contract handles ' + name, async () => {
+    const result = await call('icp_scoring_model', args);
+    const text = answer(result);
+    assert.equal(result.isError, true);
+    assert.deepEqual(Array.from(text.matchAll(/^MISSING: (.*)$/gm), match => match[1]), missing);
+    assert.doesNotMatch(text, /\bexample model\b|\bScorecard\b/i);
+  });
+}
