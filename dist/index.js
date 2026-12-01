@@ -2322,7 +2322,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-Provide your accounts to get prioritized ranking.
+${(0, missing_input_ts_1.missingInput)('accounts', 'the accounts to compare and their fit, intent, relationship and timing evidence')}
 
 ## Scoring Model
 
@@ -3118,35 +3118,6 @@ function checkRequiredInputs(name, args) {
     const missing = (0, missing_input_ts_1.requiredInputMessages)(args, tool.inputSchema);
     if (missing.length)
         return missing.join('\n\n');
-    const noList = (value) => !Array.isArray(value) || !value.length;
-    if (name === 'icp_deep_dive' && noList(args?.customers) && (0, missing_input_ts_1.isMissing)(args?.customer_descriptions)) {
-        return (0, missing_input_ts_1.missingInput)('customers', 'at least one successful customer or describe your best customers in your own words');
-    }
-    if (name === 'icp_scoring_model') {
-        const criteria = args?.scoring_criteria;
-        if (!criteria?.length)
-            return (0, missing_input_ts_1.missingInput)('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
-        const gaps = criteria.flatMap((criterion, index) => [
-            (0, missing_input_ts_1.isMissing)(criterion?.criterion) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
-            (0, missing_input_ts_1.isMissing)(criterion?.importance) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
-        ].filter(Boolean));
-        if (gaps.length)
-            return gaps.join('\n\n');
-    }
-    if (name === 'account_prioritization') {
-        if (noList(args?.accounts))
-            return (0, missing_input_ts_1.missingInput)('accounts', 'the accounts to compare and their fit, intent, relationship and timing evidence');
-        const weights = args?.prioritization_weights;
-        const fields = ['fit', 'intent', 'relationship', 'timing'];
-        if (weights == null)
-            return (0, missing_input_ts_1.missingInput)('prioritization_weights', 'the percentages to use for fit, intent, relationship and timing');
-        const gaps = fields.filter(field => (0, missing_input_ts_1.isMissing)(weights[field]));
-        if (gaps.length)
-            return gaps.map(field => (0, missing_input_ts_1.missingInput)('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
-    }
-    if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
-        return (0, missing_input_ts_1.missingInput)('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
-    }
     // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
     const problems = [];
     if (args) {
@@ -3195,6 +3166,30 @@ function checkRequiredInputs(name, args) {
     }
     if (problems.length > 0) {
         return `Invalid input for ${(0, text_signals_ts_3.readerLabel)(name)}: ${problems.map(text_signals_ts_3.readerIssue).join("; ")}.`;
+    }
+    const noList = (value) => !Array.isArray(value) || !value.length;
+    if (name === 'icp_deep_dive' && noList(args?.customers) && (0, missing_input_ts_1.isMissing)(args?.customer_descriptions)) {
+        return (0, missing_input_ts_1.missingInput)('customers', 'at least one successful customer or describe your best customers in your own words');
+    }
+    if (name === 'icp_scoring_model' && !(0, decision_limits_ts_1.decisionLimit)(name, args ?? {}).stop) {
+        const criteria = args?.scoring_criteria;
+        if (!Array.isArray(criteria) || !criteria.length)
+            return (0, missing_input_ts_1.missingInput)('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
+        const gaps = criteria.flatMap((criterion, index) => [
+            (0, missing_input_ts_1.isMissing)(criterion?.criterion) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
+            (0, missing_input_ts_1.isMissing)(criterion?.importance) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
+        ].filter(Boolean));
+        if (gaps.length)
+            return gaps.join('\n\n');
+    }
+    if (name === 'account_prioritization' && !noList(args?.accounts) && args?.prioritization_weights != null) {
+        const weights = args.prioritization_weights;
+        const gaps = ['fit', 'intent', 'relationship', 'timing'].filter(field => (0, missing_input_ts_1.isMissing)(weights[field]));
+        if (gaps.length)
+            return gaps.map(field => (0, missing_input_ts_1.missingInput)('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
+    }
+    if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
+        return (0, missing_input_ts_1.missingInput)('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
     }
     return null;
 }

@@ -57,8 +57,13 @@ for (const { tool, args, field, label, blank } of cases) {
     if (blank) holder[path.at(-1)] = '';
     else delete holder[path.at(-1)];
     const result = await call(tool, incomplete);
-    assert.equal(result.isError, true, answer(result));
-    assert.equal(result.structuredContent, undefined);
+    if (tool === 'account_prioritization') {
+      assert.equal(result.isError, undefined);
+      assert.deepEqual(result.structuredContent.result.accounts, []);
+    } else {
+      assert.equal(result.isError, true, answer(result));
+      assert.equal(result.structuredContent, undefined);
+    }
     const lines = answer(result).split('\n');
     const marker = lines.indexOf('MISSING: ' + label);
     assert.ok(marker !== -1, answer(result));
@@ -79,4 +84,13 @@ test('market sizing stops at the last supported calculation', async () => {
   assert.match(partial, /^MISSING: year1 market share target$/m);
   assert.match(partial, /SAM = \$20\.2M/);
   assert.doesNotMatch(partial, /SOM = \$|\bDeals needed\b/i);
+});
+
+test('a custom weighting rule cannot borrow an omitted percentage', async () => {
+  const args = structuredClone(cases.find(entry => entry.tool === 'account_prioritization').args);
+  delete args.prioritization_weights.intent;
+  const result = await call('account_prioritization', args);
+  assert.equal(result.isError, true);
+  assert.match(answer(result), /^MISSING: prioritization weights intent$/m);
+  assert.equal(result.structuredContent, undefined);
 });

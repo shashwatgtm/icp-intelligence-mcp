@@ -2295,7 +2295,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-Provide your accounts to get prioritized ranking.
+${missingInput('accounts', 'the accounts to compare and their fit, intent, relationship and timing evidence')}
 
 ## Scoring Model
 
@@ -3149,30 +3149,6 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
   }
   const missing = requiredInputMessages(args, tool.inputSchema);
   if (missing.length) return missing.join('\n\n');
-  const noList = (value: unknown) => !Array.isArray(value) || !value.length;
-  if (name === 'icp_deep_dive' && noList(args?.customers) && isMissing(args?.customer_descriptions)) {
-    return missingInput('customers', 'at least one successful customer or describe your best customers in your own words');
-  }
-  if (name === 'icp_scoring_model') {
-    const criteria = args?.scoring_criteria as Record<string, unknown>[] | undefined;
-    if (!criteria?.length) return missingInput('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
-    const gaps = criteria.flatMap((criterion, index) => [
-      isMissing(criterion?.criterion) && missingInput(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
-      isMissing(criterion?.importance) && missingInput(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
-    ].filter(Boolean));
-    if (gaps.length) return gaps.join('\n\n');
-  }
-  if (name === 'account_prioritization') {
-    if (noList(args?.accounts)) return missingInput('accounts', 'the accounts to compare and their fit, intent, relationship and timing evidence');
-    const weights = args?.prioritization_weights as Record<string, unknown> | undefined;
-    const fields = ['fit', 'intent', 'relationship', 'timing'];
-    if (weights == null) return missingInput('prioritization_weights', 'the percentages to use for fit, intent, relationship and timing');
-    const gaps = fields.filter(field => isMissing(weights[field]));
-    if (gaps.length) return gaps.map(field => missingInput('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
-  }
-  if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
-    return missingInput('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
-  }
   // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
   const problems: string[] = [];
   if (args) {
@@ -3210,6 +3186,27 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
   }
   if (problems.length > 0) {
     return `Invalid input for ${readerLabel(name)}: ${problems.map(readerIssue).join("; ")}.`;
+  }
+  const noList = (value: unknown) => !Array.isArray(value) || !value.length;
+  if (name === 'icp_deep_dive' && noList(args?.customers) && isMissing(args?.customer_descriptions)) {
+    return missingInput('customers', 'at least one successful customer or describe your best customers in your own words');
+  }
+  if (name === 'icp_scoring_model' && !decisionLimit(name, args ?? {}).stop) {
+    const criteria = args?.scoring_criteria as Record<string, unknown>[] | undefined;
+    if (!Array.isArray(criteria) || !criteria.length) return missingInput('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
+    const gaps = criteria.flatMap((criterion, index) => [
+      isMissing(criterion?.criterion) && missingInput(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
+      isMissing(criterion?.importance) && missingInput(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
+    ].filter(Boolean));
+    if (gaps.length) return gaps.join('\n\n');
+  }
+  if (name === 'account_prioritization' && !noList(args?.accounts) && args?.prioritization_weights != null) {
+    const weights = args.prioritization_weights as Record<string, unknown>;
+    const gaps = ['fit', 'intent', 'relationship', 'timing'].filter(field => isMissing(weights[field]));
+    if (gaps.length) return gaps.map(field => missingInput('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
+  }
+  if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
+    return missingInput('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
   }
   return null;
 }
