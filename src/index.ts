@@ -3240,7 +3240,7 @@ export function createServer(): Server {
     }
   });
 
-  // Result widget for Account Prioritization: last, after every safety, reader and widget wrapper (adds _meta only).
+  // Add shared result widgets after every safety, reader and profile-specific widget wrapper.
   // The widget domain follows the same build switch as the market sizing widget.
   attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
   return server;

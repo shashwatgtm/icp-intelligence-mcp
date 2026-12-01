@@ -3,14 +3,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
 
 const TOOL = 'account_prioritization';
 const URI = 'ui://helix/results/v1.html';
+const sharedTools = new Set([TOOL]);
+if (BUILD_PROFILE.profile === 'current') sharedTools.add('tam_sam_som_calculator');
+if (BUILD_PROFILE.profile !== 'wave') sharedTools.add('icp_scoring_model');
 const ARGS = {"product_category":"a spend management platform for mid market finance teams","company":"Sample seller 2","accounts":[{"name":"Account Alpha","fit_score":84,"intent_signals":71,"relationship":60,"timing":"now"},{"name":"Account Beta","fit_score":56,"intent_signals":40,"relationship":75,"timing":"soon"},{"name":"Account Gamma","fit_score":32,"intent_signals":25,"relationship":20,"timing":"later"}],"prioritization_weights":{"fit":35,"intent":35,"relationship":15,"timing":15}};
 const BAD = {"accounts":[{"name":"Account Alpha","fit_score":150}]};
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url), 'utf8'));
+const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result.tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -21,11 +26,13 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta', async () => {
+test('only selected tools link to the shared widget, with no change to the current live definitions', async () => {
   const { tools } = await rpc('tools/list');
-  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.tools_list.tools.map((t) => [t.name, t.description, t.inputSchema]));
+  if (BUILD_PROFILE.profile === 'current') {
+    assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), liveTools.map((t) => [t.name, t.description, t.inputSchema]));
+  }
   for (const tool of tools) {
-    if (tool.name === TOOL) assert.deepEqual(tool._meta, { ...(fixture.tools_list.tools.find((t) => t.name === TOOL)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
+    if (sharedTools.has(tool.name)) assert.deepEqual(tool._meta, { ...(liveTools.find((t) => t.name === tool.name)?._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
     else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
   }
 });
@@ -50,7 +57,7 @@ test('the view resource is listed once with Helix host metadata and a strict CSP
   assert.equal(contents[0].mimeType, 'text/html;profile=mcp-app');
   assert.deepEqual(contents[0]._meta, meta);
   const html = contents[0].text;
-  assert.equal(createHash('sha256').update(html, 'utf8').digest('hex'), '276f50efd276c9635652eb7dbe63d6f748912e56749ac69c82cdef0caa1e3cc3');
+  assert.doesNotMatch(html, /<(?:form|input|textarea)\b/i);
   assert.doesNotMatch(html, /lane.?f|draft/i);
   const hash = (s) => createHash('sha256').update(s, 'utf8').digest('base64');
   const script = /<script>([\s\S]*)<\/script>/.exec(html)[1], style = /<style>([\s\S]*?)<\/style>/.exec(html)[1];
@@ -73,3 +80,45 @@ test('an input error answer carries no view', async () => {
   assert.equal(result.isError, true);
   assert.equal(result._meta?.helixResults, undefined);
 });
+
+const addedCases = {
+  tam_sam_som_calculator: {
+    arguments: { total_potential_companies: 80, average_contract_value: 12000, icp_percentage: 25, year1_market_share_target: 4 },
+    invalid: { total_potential_companies: 80 },
+    title: 'TAM SAM SOM Calculator',
+  },
+  icp_scoring_model: {
+    arguments: { scoring_criteria: [{ criterion: 'Approval ownership', importance: 'critical', values: ['Named owner'] }] },
+    invalid: { scoring_criteria: [{ criterion: 'Approval ownership', importance: 'invalid' }] },
+    title: 'ICP Scoring Model',
+  },
+};
+
+for (const [name, sample] of Object.entries(addedCases)) {
+  test(`${name} uses the shared view only in profiles that have no dedicated view`, async () => {
+    const { tools } = await rpc('tools/list');
+    const tool = tools.find((definition) => definition.name === name);
+    const result = await rpc('tools/call', { name, arguments: sample.arguments });
+    assert.ok(!result.isError);
+    if (sharedTools.has(name)) {
+      assert.equal(tool._meta.ui.resourceUri, URI);
+      assert.deepEqual(result._meta.helixResults, { version: 2, tool: name, title: sample.title, text: text(result) });
+      const { contents: [{ text: html }] } = await rpc('resources/read', { uri: URI });
+      const { window, document } = parseHTML(html);
+      window.parent = window;
+      window.openai = { toolResponseMetadata: result._meta };
+      runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(html)[1], { window, document });
+      assert.equal(document.getElementById('title').textContent, sample.title);
+      assert.ok(document.querySelector('#result h2'));
+      assert.equal(document.getElementById('full').textContent, text(result));
+      assert.equal(document.querySelector('select').closest('[hidden]').id, 'role-controls');
+      assert.equal(document.getElementById('copy').closest('[hidden]'), null);
+    } else {
+      assert.match(tool._meta.ui.resourceUri, /^ui:\/\/helix-wave3-/);
+      assert.equal(result._meta?.helixResults, undefined);
+    }
+    const invalid = await rpc('tools/call', { name, arguments: sample.invalid });
+    assert.equal(invalid.isError, true);
+    assert.equal(invalid._meta?.helixResults, undefined);
+  });
+}

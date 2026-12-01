@@ -3,21 +3,29 @@
 // lane-f/widgets/src/projection.mjs (git blob 365d5186976b0e61793efb5d72fb0579a694135d). names, URI, RESOURCE_NAME, MIME,
 // project, attachWidget, resourceMetadata and toolMetadata keep that file's logic; only TypeScript types were added.
 // registerResource(server, html, domain) is replaced by attachHelixResults(server, domain) below, because this server uses
-// the low level Server, not McpServer. It is additive: tool names, descriptions and input schemas are untouched, the one
-// widget tool gains _meta (the link to the view), and its successful answer gains _meta.helixResults. Text is never changed.
+// the low level Server, not McpServer. Selected tools gain _meta linking to the view, and successful answers gain
+// _meta.helixResults. Tool definitions and answer text are otherwise unchanged.
 // Presentation only. Original server text and calculations remain authoritative.
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.ts";
+import { BUILD_PROFILE } from "./build-profile.ts";
 
 type Response = { content?: Array<{ type: string; text?: string }>; structuredContent?: any; isError?: boolean; _meta?: Record<string, unknown>; [key: string]: unknown };
 
-export const names: Record<string, string> = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names: Record<string, string> = {
+ account_prioritization: 'Account Prioritization',
+ pmf_scorecard: 'Product Market Fit Scorecard',
+ content_repurposer: 'Content Repurposer',
+ // Slice and wave already provide the market sizing view. Wave also provides the scoring view.
+ ...(BUILD_PROFILE.profile === 'current' ? { tam_sam_som_calculator: 'TAM SAM SOM Calculator' } : {}),
+ ...(BUILD_PROFILE.profile !== 'wave' ? { icp_scoring_model: 'ICP Scoring Model' } : {}),
+};
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';
 export function project(name: string, response: Response | undefined) {
- if (!names[name] || response?.isError) return null;
+ if (!Object.prototype.hasOwnProperty.call(names, name) || response?.isError) return null;
  const text = response?.content?.filter(x => x.type === 'text').map(x => x.text).join('\n');
  if (typeof text !== 'string' || !text.trim()) return null;
  const s = response!.structuredContent;

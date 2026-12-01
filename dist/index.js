@@ -3214,7 +3214,7 @@ function createServer() {
             };
         }
     });
-    // Result widget for Account Prioritization: last, after every safety, reader and widget wrapper (adds _meta only).
+    // Add shared result widgets after every safety, reader and profile-specific widget wrapper.
     // The widget domain follows the same build switch as the market sizing widget.
     (0, helix_results_ts_1.attachHelixResults)(server, build_profile_ts_1.BUILD_PROFILE.domainEnabled && widget_origin_ts_1.WIDGET_ORIGIN ? widget_origin_ts_1.WIDGET_ORIGIN : undefined);
     return server;
