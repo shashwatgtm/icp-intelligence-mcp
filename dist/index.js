@@ -3,6 +3,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SERVER_VERSION = exports.SERVER_NAME = void 0;
 exports.createServer = createServer;
+const missing_input_ts_1 = require("./missing-input.js");
+const tam_summary_ts_1 = require("./tam-summary.js");
 const input_evidence_ts_1 = require("./input-evidence.js");
 const region_reader_ts_1 = require("./region-reader.js");
 const echo_layer_ts_1 = require("./echo-layer.js");
@@ -1706,9 +1708,22 @@ ${SUGGESTED}
             const sideM = buyerSide(ctx.v, args.product_category, args.segment_name).bv?.metrics || ctx.v?.metrics || [];
             const totalCompanies = args.total_potential_companies;
             const acv = args.average_contract_value;
-            // Run 16 D45: a typed 0 is used as 0; only an omitted or null value takes the preset.
-            const icpPercent = (args.icp_percentage ?? 30) / 100;
-            const marketSharePercent = (args.year1_market_share_target ?? 3) / 100;
+            const icp = args.icp_percentage;
+            const share = args.year1_market_share_target;
+            if (icp == null || share == null) {
+                const tam = totalCompanies * acv;
+                const lines = ['# TAM/SAM/SOM Analysis', `TAM = ${(0, tam_summary_ts_1.formatMarketCurrency)(tam)}`];
+                if (icp == null)
+                    lines.push((0, missing_input_ts_1.missingInput)('icp_percentage', 'the percentage of potential companies that fit your ideal customer profile'));
+                else
+                    lines.push(`SAM = ${(0, tam_summary_ts_1.formatMarketCurrency)(tam * icp / 100)}`);
+                if (share == null)
+                    lines.push((0, missing_input_ts_1.missingInput)('year1_market_share_target', 'the percentage of the serviceable market you plan to win in year one'));
+                lines.push('Calculate SOM and its sales targets after both percentages are supplied.');
+                return lines.join('\n\n');
+            }
+            const icpPercent = icp / 100;
+            const marketSharePercent = share / 100;
             const segment = args.segment_name || 'Target Market';
             const sources = args.data_sources || 'Your input';
             // Calculate TAM/SAM/SOM
@@ -2208,9 +2223,12 @@ ${SUGGESTED}
                 const { W, tierA, tierB, tierC } = model;
                 if (model.mode === 'intervals') {
                     const { intervals, next } = model;
+                    const measure = { fit: 'fit_score', intent: 'intent_signals', relationship: 'relationship', timing: 'timing' };
+                    const missingSignals = intervals.flatMap(({ inputIndex, unknown }) => unknown.filter(key => weights[key] > 0).map(key => (0, missing_input_ts_1.missingInput)(`accounts.${inputIndex}.${measure[key]}`, `the observed ${(0, text_signals_ts_3.readerLabel)(measure[key])} for account ${inputIndex + 1}`)));
+                    const missingNotice = missingSignals.length ? missingSignals.join('\n\n') + '\n\n' : '';
                     return `# Account prioritization: confirm missing signals
 
-${args.product_category ? ctx.line : ''}
+${missingNotice}${args.product_category ? ctx.line : ''}
 
 ${noWeights ? 'No weights supplied. These are illustrative defaults.' : 'Supplied weights are preserved. Any omitted weight uses the labelled default.'}
 | Factor | Weight | Source |
@@ -3097,13 +3115,37 @@ function checkRequiredInputs(name, args) {
     if (!tool) {
         return `Unknown tool: ${(0, escape_inputs_ts_1.escapeText)(String(name))}. Available tools: ${Object.keys(tools).map(text_signals_ts_3.readerLabel).join(', ')}.`;
     }
-    const required = tool.inputSchema.required ?? [];
-    // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
-    const props = (tool.inputSchema.properties ?? {});
-    const blankText = (key) => typeof args?.[key] === "string" && args[key].trim() === "" && props[key]?.type === "string" && !Array.isArray(props[key]?.enum);
-    const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
-    if (missing.length > 0) {
-        return `Missing required input for ${(0, text_signals_ts_3.readerLabel)(name)}: ${missing.map(text_signals_ts_3.readerLabel).join(', ')}. Provide ${missing.length === 1 ? 'it' : 'them'} and try again.${name === 'tam_sam_som_calculator' && missing.includes('average_contract_value') ? ' This calculator takes US dollars (USD) only. Supply the annual contract value in USD using a conversion you choose; no exchange rate is assumed.' : ''}`;
+    const missing = (0, missing_input_ts_1.requiredInputMessages)(args, tool.inputSchema);
+    if (missing.length)
+        return missing.join('\n\n');
+    const noList = (value) => !Array.isArray(value) || !value.length;
+    if (name === 'icp_deep_dive' && noList(args?.customers) && (0, missing_input_ts_1.isMissing)(args?.customer_descriptions)) {
+        return (0, missing_input_ts_1.missingInput)('customers', 'at least one successful customer or describe your best customers in your own words');
+    }
+    if (name === 'icp_scoring_model') {
+        const criteria = args?.scoring_criteria;
+        if (!criteria?.length)
+            return (0, missing_input_ts_1.missingInput)('scoring_criteria', 'the criteria you use to qualify a lead and how important each is');
+        const gaps = criteria.flatMap((criterion, index) => [
+            (0, missing_input_ts_1.isMissing)(criterion?.criterion) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.criterion`, `the name of criterion ${index + 1}`),
+            (0, missing_input_ts_1.isMissing)(criterion?.importance) && (0, missing_input_ts_1.missingInput)(`scoring_criteria.${index}.importance`, `the importance of criterion ${index + 1}`),
+        ].filter(Boolean));
+        if (gaps.length)
+            return gaps.join('\n\n');
+    }
+    if (name === 'account_prioritization') {
+        if (noList(args?.accounts))
+            return (0, missing_input_ts_1.missingInput)('accounts', 'the accounts to compare and their fit, intent, relationship and timing evidence');
+        const weights = args?.prioritization_weights;
+        const fields = ['fit', 'intent', 'relationship', 'timing'];
+        if (weights == null)
+            return (0, missing_input_ts_1.missingInput)('prioritization_weights', 'the percentages to use for fit, intent, relationship and timing');
+        const gaps = fields.filter(field => (0, missing_input_ts_1.isMissing)(weights[field]));
+        if (gaps.length)
+            return gaps.map(field => (0, missing_input_ts_1.missingInput)('prioritization_weights.' + field, 'your percentage for ' + field)).join('\n\n');
+    }
+    if (name === 'icp_interview_synthesizer' && noList(args?.interview_notes)) {
+        return (0, missing_input_ts_1.missingInput)('interview_notes', 'at least one customer interview with the role, observations and any direct quotes');
     }
     // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
     const problems = [];
