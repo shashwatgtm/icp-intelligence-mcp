@@ -1637,7 +1637,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "Logistics dispatch planning software"
       },
-      "sha256": "4a94b799e34bb264ea7a15cebc3596b1e963f58bcb3a74ab00afcab4c815ae8b"
+      "sha256": "a1091eedf9bb04d9c0c30da927c44d45fe63bebcee971a0172b19364b98c12f4"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1651,7 +1651,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "Fintech payment reconciliation"
       },
-      "sha256": "403d580cc4886c8b8267c4cc432290959bedf1a677ee16948ff0a22118e487e1"
+      "sha256": "ec9487083fff280d5251bf3f75be8887d755fc13273362bce779b73646f3ed7e"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1665,7 +1665,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "SaaS subscription management platform"
       },
-      "sha256": "d3dbc6baccb14399e8a98f5d40c24540bfe2072fc96c6bfc4ebd210820b878ea"
+      "sha256": "d436337ca4fb2bdaa5e1e012d8c81a1b39bb07a86a256a6ffbfc32d56416a793"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1679,7 +1679,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "Vertical SaaS retail execution software"
       },
-      "sha256": "ca2882c8c006c56c64233c5d8c5590e72b2b1779ba8372377da7ccbb5d2f55db"
+      "sha256": "ef5a87154695f508a17c7107b92221ee760b60d55ad2848f344f632c3b80d7e9"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1693,7 +1693,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "AI native document review agents"
       },
-      "sha256": "f79addc3d05cbffefedc89be5ed488791b216f0e2d9a8b8b649c6ed7b52007ff"
+      "sha256": "cbc4b82ac1b0f7e9ec2ca00589ba10836260b1bcd93bd0371b60dffc38ca1d21"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1707,7 +1707,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "ITeS business process outsourcing services"
       },
-      "sha256": "6c1a373f3c4e393568514dea33474729503515c1e273f10d0083f2878d721e1d"
+      "sha256": "2ee0d512be084bf92e1d713692db5d0baa36631e25c9e04cabf9ba94518a157a"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1721,7 +1721,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "Telecom network connectivity services"
       },
-      "sha256": "e30086ac6511b4b165a41dec117e6c038c88b374c7564abcaf9af12a669bbae3"
+      "sha256": "e963bf76fb47986f25c1866acaa22926b7961183a24a8a2360ba17b696fdab26"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1735,7 +1735,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "API testing and monitoring tool for backend developers"
       },
-      "sha256": "5037fe8198998b3c3deab62b509bd5ec5032047b8312ffc2458eb8f05c76622d"
+      "sha256": "e4df738b7c51a752a91f1d3e8db5b468458c31080f883e5d1671c1bddc054618"
     },
     {
       "tool": "tam_sam_som_calculator",
@@ -1749,7 +1749,7 @@
         "segment_name": "Regional logistics fleets with 50 to 250 vehicles",
         "product_category": "Cybersecurity threat detection software"
       },
-      "sha256": "73225c22a7160fe5b60b61757e2fedd7453ade8c44b6589646d98cb73d7e3606"
+      "sha256": "6b3723ecd916fd4051e048207977debf4c945acd8b32391407a9520485c85875"
     },
     {
       "tool": "lookalike_signal_generator",

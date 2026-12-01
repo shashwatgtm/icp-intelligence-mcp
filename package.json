@@ -11,7 +11,7 @@
     "build": "node scripts/build-profile.mjs",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "test": "node --test",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "check:current-dist": "node scripts/check-current-dist.mjs"
   },
   "keywords": [
