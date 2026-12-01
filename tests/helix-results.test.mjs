@@ -7,6 +7,7 @@ import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
+import { withMarketSizingDescriptions } from './fixtures/expected-market-tool-inventory.mjs';
 
 const TOOL = 'account_prioritization';
 const URI = 'ui://helix/results/v1.html';
@@ -15,7 +16,8 @@ if (BUILD_PROFILE.profile === 'current') sharedTools.add('tam_sam_som_calculator
 if (BUILD_PROFILE.profile !== 'wave') sharedTools.add('icp_scoring_model');
 const ARGS = {"product_category":"a spend management platform for mid market finance teams","company":"Sample seller 2","accounts":[{"name":"Account Alpha","fit_score":84,"intent_signals":71,"relationship":60,"timing":"now"},{"name":"Account Beta","fit_score":56,"intent_signals":40,"relationship":75,"timing":"soon"},{"name":"Account Gamma","fit_score":32,"intent_signals":25,"relationship":20,"timing":"later"}],"prioritization_weights":{"fit":35,"intent":35,"relationship":15,"timing":15}};
 const BAD = {"accounts":[{"name":"Account Alpha","fit_score":150}]};
-const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result.tools;
+const liveInventory = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result;
+const expectedTools = withMarketSizingDescriptions(liveInventory).tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -26,13 +28,13 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('only selected tools link to the shared widget, with no change to the current live definitions', async () => {
+test('only selected tools link to the shared widget and the current tool contract retains the market sizing descriptions', async () => {
   const { tools } = await rpc('tools/list');
   if (BUILD_PROFILE.profile === 'current') {
-    assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), liveTools.map((t) => [t.name, t.description, t.inputSchema]));
+    assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), expectedTools.map((t) => [t.name, t.description, t.inputSchema]));
   }
   for (const tool of tools) {
-    if (sharedTools.has(tool.name)) assert.deepEqual(tool._meta, { ...(liveTools.find((t) => t.name === tool.name)?._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
+    if (sharedTools.has(tool.name)) assert.deepEqual(tool._meta, { ...(expectedTools.find((t) => t.name === tool.name)?._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
     else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
   }
 });
@@ -81,6 +83,21 @@ test('an input error answer carries no view', async () => {
   assert.equal(result._meta?.helixResults, undefined);
 });
 
+async function renderSharedResult(result) {
+  const { contents: [{ text: html }] } = await rpc('resources/read', { uri: URI });
+  const { window, document } = parseHTML(html);
+  window.parent = window;
+  window.openai = { toolResponseMetadata: result._meta };
+  runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(html)[1], { window, document });
+  return document;
+}
+
+test('static results are discoverable and the server has no resource templates', async () => {
+  assert.deepEqual(await rpc('resources/templates/list'), { resourceTemplates: [] });
+  const { resources } = await rpc('resources/list');
+  assert.equal(resources.filter(resource => resource.uri === URI).length, 1);
+});
+
 const addedCases = {
   tam_sam_som_calculator: {
     arguments: { total_potential_companies: 80, average_contract_value: 12000, icp_percentage: 25, year1_market_share_target: 4 },
@@ -103,11 +120,7 @@ for (const [name, sample] of Object.entries(addedCases)) {
     if (sharedTools.has(name)) {
       assert.equal(tool._meta.ui.resourceUri, URI);
       assert.deepEqual(result._meta.helixResults, { version: 2, tool: name, title: sample.title, text: text(result) });
-      const { contents: [{ text: html }] } = await rpc('resources/read', { uri: URI });
-      const { window, document } = parseHTML(html);
-      window.parent = window;
-      window.openai = { toolResponseMetadata: result._meta };
-      runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(html)[1], { window, document });
+      const document = await renderSharedResult(result);
       assert.equal(document.getElementById('title').textContent, sample.title);
       assert.ok(document.querySelector('#result h2'));
       assert.equal(document.getElementById('full').textContent, text(result));
@@ -120,5 +133,55 @@ for (const [name, sample] of Object.entries(addedCases)) {
     const invalid = await rpc('tools/call', { name, arguments: sample.invalid });
     assert.equal(invalid.isError, true);
     assert.equal(invalid._meta?.helixResults, undefined);
+  });
+}
+
+const partialMarketCases = [
+  {
+    // 1,400 × $36,000 = $50,400,000. Neither SAM nor SOM can be calculated without the rates.
+    name: 'both rates omitted',
+    args: { total_potential_companies: 1400, average_contract_value: 36000 },
+    tam: '$50.4M',
+    missing: ['icp percentage', 'year1 market share target'],
+  },
+  {
+    // 90 × $10,000 = $900,000. 40% of that is $360,000 SAM. With no share there is no SOM.
+    name: 'Year 1 share omitted',
+    args: { total_potential_companies: 90, average_contract_value: 10000, icp_percentage: 40 },
+    tam: '$900K',
+    sam: '$360K',
+    missing: ['year1 market share target'],
+  },
+  {
+    // 75 × $20,000 = $1,500,000. 0% of an unknown SAM does not supply the missing ICP fit.
+    name: 'match rate omitted and share explicitly zero',
+    args: { total_potential_companies: 75, average_contract_value: 20000, year1_market_share_target: 0 },
+    tam: '$1.5M',
+    missing: ['icp percentage'],
+  },
+  {
+    // 20 × $5,000 = $100,000. A zero match rate yields $0 SAM and a missing share yields no SOM.
+    name: 'zero match rate and share omitted',
+    args: { total_potential_companies: 20, average_contract_value: 5000, icp_percentage: 0 },
+    tam: '$100K',
+    sam: '$0',
+    missing: ['year1 market share target'],
+  },
+];
+
+for (const { name, args, tam, sam, missing } of partialMarketCases) {
+  test('the rendered market widget handles ' + name, { skip: BUILD_PROFILE.profile !== 'current' }, async () => {
+    const result = await rpc('tools/call', { name: 'tam_sam_som_calculator', arguments: args });
+    assert.ok(!result.isError);
+    const document = await renderSharedResult(result);
+    const rendered = document.getElementById('result').textContent;
+    const source = document.getElementById('full').textContent;
+    assert.equal(source, text(result));
+    assert.ok(rendered.includes('TAM = ' + tam));
+    if (sam === undefined) assert.doesNotMatch(rendered, /SAM = \$/);
+    else assert.ok(rendered.includes('SAM = ' + sam));
+    assert.deepEqual(Array.from(source.matchAll(/^MISSING: (.*)$/gm), match => match[1]), missing);
+    for (const field of missing) assert.ok(rendered.includes('MISSING: ' + field));
+    assert.doesNotMatch(rendered, /SOM = \$|\bDeals needed\b|\bExample figure\b/i);
   });
 }

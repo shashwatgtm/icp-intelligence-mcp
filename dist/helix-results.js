@@ -66,6 +66,9 @@ function attachHelixResults(server, domain) {
         throw new Error("Register tools before the results view.");
     const listResources = handlers.get("resources/list"), readResource = handlers.get("resources/read");
     server.registerCapabilities({ resources: {} });
+    if (!handlers.has("resources/templates/list")) {
+        server.setRequestHandler(types_js_1.ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+    }
     handlers.set("tools/list", async (request, extra) => {
         const result = await listTools(request, extra);
         return { ...result, tools: result.tools.map((tool) => Object.prototype.hasOwnProperty.call(exports.names, tool.name) ? { ...tool, _meta: toolMetadata(tool._meta) } : tool) };

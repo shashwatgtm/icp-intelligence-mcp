@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
+import { withMarketSizingDescriptions } from './fixtures/expected-market-tool-inventory.mjs';
 const current = BUILD_PROFILE.profile === 'current';
 const fixturePath = current ? '../docs/live-tools-list-20261201.json' : './fixtures/release-production-tools.json';
 const fixture = JSON.parse(readFileSync(new URL(fixturePath, import.meta.url), 'utf8'));
-const baseline = current ? fixture.result : fixture.tools_list;
+const baseline = withMarketSizingDescriptions(current ? fixture.result : fixture.tools_list);
 const alpha=existsSync(new URL('../netlify/functions/mcp-sse.js',import.meta.url));
 // Result widget links are the only expected additions to the profile's pinned contract.
 const widgetTools = new Set(['account_prioritization']);
@@ -29,5 +30,6 @@ test('complete tools/list bytes equal the pinned reviewed production contract ov
  try{
   await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'release-contract',version:'1.0'}});child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
   for(let i=0;i<3;i++)assert.equal(JSON.stringify(await rpc('tools/list')),expected,fixture.production_commit ?? fixturePath);
+  assert.deepEqual(await rpc('resources/templates/list'), { resourceTemplates: [] });
  }finally{child.kill();}
 });
