@@ -1,0 +1,18 @@
+{
+  "definitions": "4b6d4c010b534771ca8b82754dd33a69896d689304eda59f7fba818da78cbe3b",
+  "serverInfo": {
+    "name": "icp-intelligence-mcp",
+    "version": "1.2.28"
+  },
+  "answers": {
+    "icp_deep_dive": "4c7c13e5de508f63576f95ef8d318bb2902eafc9f9184045ffae38717dc0b284",
+    "icp_scoring_model": "072a583097aa20ce761c3954135b4c215c84ed8daf131150e63e37bd26f08ebe",
+    "buyer_group_analyzer": "79ecd4337cf825bfc919825f87bbf5824155210cf701ecbe1d14800c111a1bca",
+    "tam_sam_som_calculator": "73238111b2b15be350ae440edf39ace502513e47054f78859c4d605d963b96a7",
+    "lookalike_signal_generator": "7a5ba255b19e546a36f0427e31cbaf8c8e26ba2c2a32941439969d67160eeaf4",
+    "account_prioritization": "2f4f560b1182981e78a7d598f1ed5afe12302c36d54c89eb6f377cac6bc7d107",
+    "icp_gap_analysis": "8a70b4ff2cb667ab64b1a5907c72443c26483e6617083631a31e6132d313d544",
+    "icp_evolution_tracker": "829ce5840cd72fdc341050d741ebbd860b04a005b1c7a5e6973f050503d307e4",
+    "icp_interview_synthesizer": "6acaead9ac4600255b0b14cfcc96d05ed51bbda052dda1fcccae5f8ef820c909"
+  }
+}
