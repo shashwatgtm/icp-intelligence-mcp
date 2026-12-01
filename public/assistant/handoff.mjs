@@ -15,7 +15,7 @@ export const getRole=()=>selectedRole;
 export function setRole(value){selectedRole=acceptedRoles.includes(value)?value:'';return selectedRole;}
 export const roleLine=role=>acceptedRoles.includes(role)?`I am a ${role}.`:'My role is not stated. Ask me for my role first.';
 const wellFormed=value=>Array.from(String(value??'')).map(c=>c.length===1&&/[\uD800-\uDFFF]/.test(c)?'\uFFFD':c).join('');
-function pageAddress(value){try{const u=new URL(value);if(u.protocol==='https:'&&/^(?:gtmhelix\.com|(?:tools|craft-gtm|craft-content|impact|icp-intelligence|revenue-enablement|gtmalpha)\.gtmhelix\.com)$/.test(u.hostname)){u.search='';u.hash='';return u.href.slice(0,180);}}catch{}return '';}
+function pageAddress(value){try{const u=new URL(value);if(u.protocol==='https:'&&((u.origin==="https://gtmhelix.com"&&u.pathname.startsWith('/tools/icp-intelligence/'))||/^(?:gtmhelix\.com|(?:tools|craft-gtm|craft-content|impact|icp-intelligence|revenue-enablement|gtmalpha)\.gtmhelix\.com)$/.test(u.hostname))){u.search='';u.hash='';return u.href.slice(0,180);}}catch{}return '';}
 export function buildHandoff(question,_unused={},context={}){
  const linkBase=context.host==='gemini'?GEMINI_URL:context.host==='claude'?CLAUDE_BASE:CHATGPT_BASE;
  const role=roleLine(context.role??getRole()),page=pageAddress(context.page),tool=wellFormed(context.tool||'').slice(0,100),q=wellFormed(question).trim()||DEFAULT_QUESTION;

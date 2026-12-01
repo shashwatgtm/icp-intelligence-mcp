@@ -4,7 +4,7 @@ const excluded = path => /^\/(?:assistant|ai-trendwatch|lets-get-started|contact
 const reportInputs = document.getElementById('helix-result-inputs');
 const alphaPage = Boolean(reportInputs) || /^https:\/\/gtmalpha\.gtmhelix\.com(?:\/|$)/.test(document.querySelector('link[rel="canonical"]')?.href || location.href);
 const path = location.pathname.replace(/\/index\.html$/, '/').replace(alphaPage ? /^\/(consultation|integration)(?:\.html|\/)?$/ : /$^/, '/$1');
-const toolPath = /^\/tools\/[^/]+\/?$/.test(path) || (alphaPage && (path === '/consultation' || Boolean(reportInputs)));
+const toolPath = /^\/tools\/icp-intelligence\/(?!docs\/?$)[^/]+\/?$/.test(path) || (alphaPage && (path === '/consultation' || Boolean(reportInputs)));
 if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (toolPath || !document.querySelector('main form:not([role="search"])'))) {
  const node=(tag,text='',attrs={})=>{const el=document.createElement(tag);el.textContent=text;for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;};
  const host=node('div','',{id:'helix-assistant-launcher'});host.hidden=true;
@@ -22,16 +22,17 @@ if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (
  const privacy=node('details','',{class:'privacy'});privacy.append(node('summary','Privacy and prompt'),node('p','Your role and question stay only in this page’s memory. Opening ChatGPT sends the prompt in the link URL to OpenAI; Send starts the conversation. You can copy it instead.',{class:'note'}));
  const prompt=node('textarea','',{id:'helix-prompt',readonly:'',rows:'5','aria-label':'Prepared prompt'});const manualOpen=node('a','',{class:'text-link',target:'_blank',rel:'noopener noreferrer'});manualOpen.hidden=true;privacy.append(prompt,manualOpen);const privacyText=privacy.querySelector('p');
  const status=node('p','',{role:'status','aria-live':'polite',class:'status'}),shortened=node('p','Your question was shortened for the link. Add remaining detail in ChatGPT.',{class:'note'});shortened.hidden=true;
- const usp=node('p','',{class:'note usp'}),findTool=node('a','Find the right tool',{href:'https://tools.gtmhelix.com/tools/',class:'primary find-tool'});
+ const usp=node('p','',{class:'note usp'}),findTool=node('a','Find the right tool',{href:'https://gtmhelix.com/tools/all/',class:'primary find-tool'});
  const extras=node('div','',{class:'extras'});extras.append(copy,privacy);footer.append(usp,findTool,link,consult,listing,next,node('p','In ChatGPT, check the assumptions before acting on the recommendation.',{class:'note answer-note'}),gemini,extras,status,shortened);consult.hidden=true;
  panel.append(header,body,footer);
  const launcher=node('button','Ask Helix',{type:'button',class:'launcher','aria-controls':'helix-panel','aria-expanded':'false','aria-haspopup':'dialog'}),row=node('div','',{class:'launcher-row'});row.append(launcher);root.append(panel,row);
- const general=[['Size a market','https://icp-intelligence.gtmhelix.com/tools/tam-sam-som-calculator/'],['Sharpen positioning','https://impact.gtmhelix.com/tools/impact-full-audit/'],['Check product-market fit','https://craft-gtm.gtmhelix.com/tools/pmf-scorecard/'],['Plan a renewal','https://craft-gtm.gtmhelix.com/tools/retention-playbook/']];
+ const general=[['Size a market','https://gtmhelix.com/tools/icp-intelligence/tam-sam-som-calculator/'],['Sharpen positioning','https://gtmhelix.com/tools/impact/impact-full-audit/'],['Check product-market fit','https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/'],['Plan a renewal','https://gtmhelix.com/tools/craft-gtm/retention-playbook/']];
  const questionsByMode={};
  let mode='A',tool=null,sites={},selectedSite=null,app='Claude',sectionVisible=false,current,ready=false;
  let origin=location.origin;
  try{const canonical=new URL(document.querySelector('link[rel="canonical"]')?.href);if(/(^|\.)gtmhelix\.com$/.test(canonical.hostname))origin=canonical.origin;}catch{}
  if(reportInputs)origin='https://gtmalpha.gtmhelix.com';
+ const siteKey=path.startsWith('/tools/icp-intelligence/')?'icp-intelligence.gtmhelix.com':new URL(origin).hostname;
  const pageURL=reportInputs?origin+'/consultation':origin+path;
  const form=document.querySelector('form.hx-form,form#gtmForm');
  let result=form?.helixResult||null;
@@ -39,7 +40,7 @@ if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (
  const hasResult=()=>Boolean(result?.text?.trim());
  const briefInputs=inputs=>Object.entries(inputs||{}).map(([key,value])=>{const text=typeof value==='string'?value:JSON.stringify(value);return key+': '+(text.length>240?text.slice(0,240)+'… [input shortened]':text);}).join('\n');
  const pluginPage=/^\/plugins(?:\/|$)/.test(path);
- const answerHosts=()=>pluginPage?['claude','gemini']:(sites[new URL(origin).hostname]?.hosts||(/^(?:icp-intelligence|gtmalpha)\./.test(new URL(origin).hostname)?['claude','gemini']:['chatgpt']));
+ const answerHosts=()=>pluginPage?['claude','gemini']:(sites[siteKey]?.hosts||(/^(?:icp-intelligence|gtmalpha)\./.test(siteKey)?['claude','gemini']:['chatgpt']));
  let lastAnswerApp='';
  function routeCopy(chosen){
   const dual=answerHosts()[0]==='claude',name=chosen||(dual?'Claude':'ChatGPT');lastAnswerApp=name;
@@ -51,7 +52,7 @@ if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (
   footer.querySelector('.answer-note').textContent='Review the explanation against the supplied result before acting.';
   privacyText.textContent='Your role, question, inputs and result stay only in this page’s memory. Choosing '+name+' sends the prepared prompt in its link URL. Long prompts are copied in full first; paste and send them in your own account. We do not send them to another Helix server.';
   shortened.textContent='The full prompt exceeds the link limit. It will be copied first; the short prefill asks you to paste it.';
-  const value=sites[new URL(origin).hostname]?.listing||'';
+  const value=sites[siteKey]?.listing||'';
   listing.hidden=mode!=='E'||!/^https:\/\/chatgpt\.com\/plugins\/[A-Za-z0-9_-]+\/?$/.test(value);if(!listing.hidden)listing.href=value;
  }
 
@@ -95,7 +96,7 @@ if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (
  const siteSelect=node('select','',{id:'helix-connector','aria-label':'Choose a connector'}),steps=node('p','',{class:'steps'}),address=node('code','',{class:'address'}),command=node('pre','',{class:'command'}),copyAddress=node('button','Copy MCP address',{type:'button',class:'secondary'}),setup=node('p','',{class:'setup note'}),skillsNote=node('p','',{class:'note'});
  connect.append(appSelect,siteSelect,steps,command,copyCommand,setup,address,copyAddress,skillsNote);
  function connection(){
-  app=appSelect.value;const packageRoute=pluginPage||app==='Gemini CLI'||app==='Antigravity';if(packageRoute){selectedSite=null;siteSelect.value='';}else if(!selectedSite){selectedSite=sites[new URL(origin).hostname]?.mcp?sites[new URL(origin).hostname]:(sites[siteSelect.value]||null);}siteSelect.hidden=Boolean(sites[new URL(origin).hostname]?.mcp)||packageRoute;const mcp=selectedSite?.mcp;address.hidden=packageRoute;address.textContent=mcp||'Choose a connector to see its MCP address.';copyAddress.hidden=packageRoute||!mcp;command.hidden=true;command.textContent='';setup.textContent='';
+  app=appSelect.value;const packageRoute=pluginPage||app==='Gemini CLI'||app==='Antigravity';if(packageRoute){selectedSite=null;siteSelect.value='';}else if(!selectedSite){selectedSite=sites[siteKey]?.mcp?sites[siteKey]:(sites[siteSelect.value]||null);}siteSelect.hidden=Boolean(sites[siteKey]?.mcp)||packageRoute;const mcp=selectedSite?.mcp;address.hidden=packageRoute;address.textContent=mcp||'Choose a connector to see its MCP address.';copyAddress.hidden=packageRoute||!mcp;command.hidden=true;command.textContent='';setup.textContent='';
   const key=selectedSite?.repository?.replace(/-mcp$/,'')||'helix';
   if(packageRoute){
    steps.textContent='Install the Helix GTM Suite skills package with this command:';
@@ -154,11 +155,11 @@ if (!document.getElementById('helix-assistant-launcher') && !excluded(path) && (
  style.addEventListener('load',()=>{host.hidden=false;position();},{once:true});style.addEventListener('error',()=>host.remove(),{once:true});
  document.body.append(host);render();chooseRole(getRole());position();
  Promise.all([fetch(new URL('./tool-next.json',import.meta.url),{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Tool map unavailable');return r.json();}),fetch(new URL('./sites.json',import.meta.url),{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Setup map unavailable');return r.json();})]).then(([map,config])=>{
-  tool=map.tools.find(t=>t.url.replace(/\/$/,'')===pageURL.replace(/\/$/,''));sites=config.sites;selectedSite=sites[new URL(origin).hostname]?.mcp?sites[new URL(origin).hostname]:null;siteSelect.append(node('option','Choose a connector',{value:''}));for(const [key,site]of Object.entries(sites))if(site.mcp)siteSelect.append(node('option',site.name,{value:key}));siteSelect.value=selectedSite?new URL(origin).hostname:'';siteSelect.hidden=Boolean(selectedSite);ready=true;host.dataset.ready='true';render();
+  tool=map.tools.find(t=>t.url.replace(/\/$/,'')===pageURL.replace(/\/$/,''));sites=config.sites;selectedSite=sites[siteKey]?.mcp?sites[siteKey]:null;siteSelect.append(node('option','Choose a connector',{value:''}));for(const [key,site]of Object.entries(sites))if(site.mcp)siteSelect.append(node('option',site.name,{value:key}));siteSelect.value=selectedSite?siteKey:'';siteSelect.hidden=Boolean(selectedSite);ready=true;host.dataset.ready='true';render();
  }).catch(()=>{host.dataset.ready='unavailable';status.textContent='Page details are unavailable. Ask about the current page.';});
  if(path==='/'&&/(?:^https:\/\/gtmhelix\.com$|tools\.gtmhelix\.com)/.test(origin)){
   const visible=new Set(),observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);}const nextVisible=visible.size>0;if(nextVisible!==sectionVisible){sectionVisible=nextVisible;render();}}, {threshold:0.1});
-  for(const section of document.querySelectorAll(origin==='https://gtmhelix.com'?'#tools':'#where,#connectors,#plugins'))observer.observe(section);
+  for(const section of document.querySelectorAll(origin==='https://gtmhelix.com'&&!path.startsWith('/tools/icp-intelligence/')?'#tools':'#where,#connectors,#plugins'))observer.observe(section);
  }
  updatePagePrompts();
 }

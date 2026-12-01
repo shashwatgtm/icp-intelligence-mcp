@@ -12,13 +12,13 @@
       "slug": "pmf-scorecard",
       "title": "PMF Scorecard",
       "job": "Score your product-market fit",
-      "url": "https://craft-gtm.gtmhelix.com/tools/pmf-scorecard/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/pmf-scorecard/",
       "source_page": "public/tools/pmf-scorecard/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "customer_interview_kit",
         "title": "Customer Interview Kit",
-        "url": "https://craft-gtm.gtmhelix.com/tools/customer-interview-kit/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/"
       }
     },
     {
@@ -33,13 +33,13 @@
       "slug": "launch-commander",
       "title": "Launch Commander",
       "job": "Build a launch plan with a timeline",
-      "url": "https://craft-gtm.gtmhelix.com/tools/launch-commander/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/launch-commander/",
       "source_page": "public/tools/launch-commander/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -54,13 +54,13 @@
       "slug": "customer-interview-kit",
       "title": "Customer Interview Kit",
       "job": "Prepare a guide for your customer interviews",
-      "url": "https://craft-gtm.gtmhelix.com/tools/customer-interview-kit/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/",
       "source_page": "public/tools/customer-interview-kit/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "icp_interview_synthesizer",
         "title": "ICP Interview Synthesizer",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/icp-interview-synthesizer/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/icp-interview-synthesizer/"
       }
     },
     {
@@ -75,13 +75,13 @@
       "slug": "retention-playbook",
       "title": "Retention Playbook",
       "job": "Get retention strategies for each churn reason",
-      "url": "https://craft-gtm.gtmhelix.com/tools/retention-playbook/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/retention-playbook/",
       "source_page": "public/tools/retention-playbook/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "customer_interview_kit",
         "title": "Customer Interview Kit",
-        "url": "https://craft-gtm.gtmhelix.com/tools/customer-interview-kit/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/customer-interview-kit/"
       }
     },
     {
@@ -96,13 +96,13 @@
       "slug": "partner-architect",
       "title": "Partner Architect",
       "job": "Design your partner program",
-      "url": "https://craft-gtm.gtmhelix.com/tools/partner-architect/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/partner-architect/",
       "source_page": "public/tools/partner-architect/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "launch_commander",
         "title": "Launch Commander",
-        "url": "https://craft-gtm.gtmhelix.com/tools/launch-commander/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/launch-commander/"
       }
     },
     {
@@ -117,13 +117,13 @@
       "slug": "crisis-planner",
       "title": "Crisis Planner",
       "job": "Write a playbook for each crisis",
-      "url": "https://craft-gtm.gtmhelix.com/tools/crisis-planner/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/crisis-planner/",
       "source_page": "public/tools/crisis-planner/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -138,13 +138,13 @@
       "slug": "competitive-intel",
       "title": "Competitive Intel",
       "job": "Build a battle card for each competitor",
-      "url": "https://craft-gtm.gtmhelix.com/tools/competitive-intel/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/competitive-intel/",
       "source_page": "public/tools/competitive-intel/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "competitive_trap_setter",
         "title": "Competitive Trap Setter",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/competitive-trap-setter/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/competitive-trap-setter/"
       }
     },
     {
@@ -159,13 +159,13 @@
       "slug": "craft-gtm-analyzer",
       "title": "Craft GTM Analyzer",
       "job": "Score your GTM document against CRAFT",
-      "url": "https://craft-gtm.gtmhelix.com/tools/craft-gtm-analyzer/",
+      "url": "https://gtmhelix.com/tools/craft-gtm/craft-gtm-analyzer/",
       "source_page": "public/tools/craft-gtm-analyzer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-gtm",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-gtm",
       "next": {
         "tool": "launch_commander",
         "title": "Launch Commander",
-        "url": "https://craft-gtm.gtmhelix.com/tools/launch-commander/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/launch-commander/"
       }
     },
     {
@@ -180,13 +180,13 @@
       "slug": "case-study-generator",
       "title": "Case Study Generator",
       "job": "Turn a customer story into a case study",
-      "url": "https://craft-content.gtmhelix.com/tools/case-study-generator/",
+      "url": "https://gtmhelix.com/tools/craft-content/case-study-generator/",
       "source_page": "public/tools/case-study-generator/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "content_repurposer",
         "title": "Content Repurposer",
-        "url": "https://craft-content.gtmhelix.com/tools/content-repurposer/"
+        "url": "https://gtmhelix.com/tools/craft-content/content-repurposer/"
       }
     },
     {
@@ -201,13 +201,13 @@
       "slug": "newsletter-builder",
       "title": "Newsletter Builder",
       "job": "Build a newsletter with subject lines to test",
-      "url": "https://craft-content.gtmhelix.com/tools/newsletter-builder/",
+      "url": "https://gtmhelix.com/tools/craft-content/newsletter-builder/",
       "source_page": "public/tools/newsletter-builder/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -222,13 +222,13 @@
       "slug": "webinar-script",
       "title": "Webinar Script",
       "job": "Script your webinar with timings",
-      "url": "https://craft-content.gtmhelix.com/tools/webinar-script/",
+      "url": "https://gtmhelix.com/tools/craft-content/webinar-script/",
       "source_page": "public/tools/webinar-script/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "content_repurposer",
         "title": "Content Repurposer",
-        "url": "https://craft-content.gtmhelix.com/tools/content-repurposer/"
+        "url": "https://gtmhelix.com/tools/craft-content/content-repurposer/"
       }
     },
     {
@@ -243,13 +243,13 @@
       "slug": "content-repurposer",
       "title": "Content Repurposer",
       "job": "Turn source content into multiple formats",
-      "url": "https://craft-content.gtmhelix.com/tools/content-repurposer/",
+      "url": "https://gtmhelix.com/tools/craft-content/content-repurposer/",
       "source_page": "public/tools/content-repurposer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -264,13 +264,13 @@
       "slug": "thought-leadership-series",
       "title": "Thought Leadership Series",
       "job": "Draft a thought leadership article series",
-      "url": "https://craft-content.gtmhelix.com/tools/thought-leadership-series/",
+      "url": "https://gtmhelix.com/tools/craft-content/thought-leadership-series/",
       "source_page": "public/tools/thought-leadership-series/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "content_repurposer",
         "title": "Content Repurposer",
-        "url": "https://craft-content.gtmhelix.com/tools/content-repurposer/"
+        "url": "https://gtmhelix.com/tools/craft-content/content-repurposer/"
       }
     },
     {
@@ -285,13 +285,13 @@
       "slug": "testimonial-capture",
       "title": "Testimonial Capture",
       "job": "Write testimonial requests and interview questions",
-      "url": "https://craft-content.gtmhelix.com/tools/testimonial-capture/",
+      "url": "https://gtmhelix.com/tools/craft-content/testimonial-capture/",
       "source_page": "public/tools/testimonial-capture/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "case_study_generator",
         "title": "Case Study Generator",
-        "url": "https://craft-content.gtmhelix.com/tools/case-study-generator/"
+        "url": "https://gtmhelix.com/tools/craft-content/case-study-generator/"
       }
     },
     {
@@ -306,13 +306,13 @@
       "slug": "sales-enablement-content",
       "title": "Sales Enablement Content",
       "job": "Write value propositions and a pitch script",
-      "url": "https://craft-content.gtmhelix.com/tools/sales-enablement-content/",
+      "url": "https://gtmhelix.com/tools/craft-content/sales-enablement-content/",
       "source_page": "public/tools/sales-enablement-content/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "demo_script_builder",
         "title": "Demo Script Builder",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/demo-script-builder/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/demo-script-builder/"
       }
     },
     {
@@ -327,13 +327,13 @@
       "slug": "craft-content-improver",
       "title": "Craft Content Improver",
       "job": "Score and improve your content draft",
-      "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/",
+      "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/",
       "source_page": "public/tools/craft-content-improver/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#craft-content",
+      "job_table": "https://gtmhelix.com/tools/all/#craft-content",
       "next": {
         "tool": "content_repurposer",
         "title": "Content Repurposer",
-        "url": "https://craft-content.gtmhelix.com/tools/content-repurposer/"
+        "url": "https://gtmhelix.com/tools/craft-content/content-repurposer/"
       }
     },
     {
@@ -348,13 +348,13 @@
       "slug": "impact-get-framework",
       "title": "IMPACT Get Framework",
       "job": "Get the IMPACT method, phase by phase",
-      "url": "https://impact.gtmhelix.com/tools/impact-get-framework/",
+      "url": "https://gtmhelix.com/tools/impact/impact-get-framework/",
       "source_page": "public/tools/impact-get-framework/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "impact_full_audit",
         "title": "IMPACT Full Audit",
-        "url": "https://impact.gtmhelix.com/tools/impact-full-audit/"
+        "url": "https://gtmhelix.com/tools/impact/impact-full-audit/"
       }
     },
     {
@@ -369,13 +369,13 @@
       "slug": "impact-identify-champions",
       "title": "IMPACT Identify Champions",
       "job": "Find your likely champion and economic buyer",
-      "url": "https://impact.gtmhelix.com/tools/impact-identify-champions/",
+      "url": "https://gtmhelix.com/tools/impact/impact-identify-champions/",
       "source_page": "public/tools/impact-identify-champions/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "buyer_group_analyzer",
         "title": "Buyer Group Analyzer",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/buyer-group-analyzer/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/buyer-group-analyzer/"
       }
     },
     {
@@ -390,13 +390,13 @@
       "slug": "impact-map-alternatives",
       "title": "IMPACT Map Alternatives",
       "job": "Map your alternatives and find positioning whitespace",
-      "url": "https://impact.gtmhelix.com/tools/impact-map-alternatives/",
+      "url": "https://gtmhelix.com/tools/impact/impact-map-alternatives/",
       "source_page": "public/tools/impact-map-alternatives/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "impact_pinpoint_value",
         "title": "IMPACT Pinpoint Value",
-        "url": "https://impact.gtmhelix.com/tools/impact-pinpoint-value/"
+        "url": "https://gtmhelix.com/tools/impact/impact-pinpoint-value/"
       }
     },
     {
@@ -411,13 +411,13 @@
       "slug": "impact-pinpoint-value",
       "title": "IMPACT Pinpoint Value",
       "job": "Pinpoint your value proposition and proof points",
-      "url": "https://impact.gtmhelix.com/tools/impact-pinpoint-value/",
+      "url": "https://gtmhelix.com/tools/impact/impact-pinpoint-value/",
       "source_page": "public/tools/impact-pinpoint-value/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "impact_craft_message",
         "title": "IMPACT Craft Message",
-        "url": "https://impact.gtmhelix.com/tools/impact-craft-message/"
+        "url": "https://gtmhelix.com/tools/impact/impact-craft-message/"
       }
     },
     {
@@ -432,13 +432,13 @@
       "slug": "impact-anchor-market",
       "title": "IMPACT Anchor Market",
       "job": "Select your beachhead market",
-      "url": "https://impact.gtmhelix.com/tools/impact-anchor-market/",
+      "url": "https://gtmhelix.com/tools/impact/impact-anchor-market/",
       "source_page": "public/tools/impact-anchor-market/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "tam_sam_som_calculator",
         "title": "TAM SAM SOM Calculator",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/tam-sam-som-calculator/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/tam-sam-som-calculator/"
       }
     },
     {
@@ -453,13 +453,13 @@
       "slug": "impact-craft-message",
       "title": "IMPACT Craft Message",
       "job": "Build your positioning statement and message hierarchy",
-      "url": "https://impact.gtmhelix.com/tools/impact-craft-message/",
+      "url": "https://gtmhelix.com/tools/impact/impact-craft-message/",
       "source_page": "public/tools/impact-craft-message/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "impact_translate_execution",
         "title": "IMPACT Translate Execution",
-        "url": "https://impact.gtmhelix.com/tools/impact-translate-execution/"
+        "url": "https://gtmhelix.com/tools/impact/impact-translate-execution/"
       }
     },
     {
@@ -474,13 +474,13 @@
       "slug": "impact-translate-execution",
       "title": "IMPACT Translate Execution",
       "job": "Adapt your positioning for each channel",
-      "url": "https://impact.gtmhelix.com/tools/impact-translate-execution/",
+      "url": "https://gtmhelix.com/tools/impact/impact-translate-execution/",
       "source_page": "public/tools/impact-translate-execution/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -495,13 +495,13 @@
       "slug": "impact-full-audit",
       "title": "IMPACT Full Audit",
       "job": "Score how complete your positioning inputs are",
-      "url": "https://impact.gtmhelix.com/tools/impact-full-audit/",
+      "url": "https://gtmhelix.com/tools/impact/impact-full-audit/",
       "source_page": "public/tools/impact-full-audit/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#impact",
+      "job_table": "https://gtmhelix.com/tools/all/#impact",
       "next": {
         "tool": "impact_pinpoint_value",
         "title": "IMPACT Pinpoint Value",
-        "url": "https://impact.gtmhelix.com/tools/impact-pinpoint-value/"
+        "url": "https://gtmhelix.com/tools/impact/impact-pinpoint-value/"
       }
     },
     {
@@ -516,13 +516,13 @@
       "slug": "icp-deep-dive",
       "title": "ICP Deep Dive",
       "job": "Find the patterns your best customers share",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/icp-deep-dive/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/icp-deep-dive/",
       "source_page": "public/tools/icp-deep-dive/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "icp_scoring_model",
         "title": "ICP Scoring Model",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/icp-scoring-model/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/"
       }
     },
     {
@@ -537,13 +537,13 @@
       "slug": "icp-scoring-model",
       "title": "ICP Scoring Model",
       "job": "Create a lead qualification scoring template",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/icp-scoring-model/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/",
       "source_page": "public/tools/icp-scoring-model/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "account_prioritization",
         "title": "Account Prioritization",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/account-prioritization/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/account-prioritization/"
       }
     },
     {
@@ -558,13 +558,13 @@
       "slug": "buyer-group-analyzer",
       "title": "Buyer Group Analyzer",
       "job": "Map your buying group and its influence",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/buyer-group-analyzer/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/buyer-group-analyzer/",
       "source_page": "public/tools/buyer-group-analyzer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "discovery_question_bank",
         "title": "Discovery Question Bank",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/discovery-question-bank/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/discovery-question-bank/"
       }
     },
     {
@@ -579,13 +579,13 @@
       "slug": "tam-sam-som-calculator",
       "title": "TAM SAM SOM Calculator",
       "job": "Calculate TAM, SAM and SOM bottom-up",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/tam-sam-som-calculator/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/tam-sam-som-calculator/",
       "source_page": "public/tools/tam-sam-som-calculator/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "account_prioritization",
         "title": "Account Prioritization",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/account-prioritization/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/account-prioritization/"
       }
     },
     {
@@ -600,13 +600,13 @@
       "slug": "lookalike-signal-generator",
       "title": "Lookalike Signal Generator",
       "job": "Generate targeting criteria for each platform",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/lookalike-signal-generator/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/lookalike-signal-generator/",
       "source_page": "public/tools/lookalike-signal-generator/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "account_prioritization",
         "title": "Account Prioritization",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/account-prioritization/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/account-prioritization/"
       }
     },
     {
@@ -621,13 +621,13 @@
       "slug": "account-prioritization",
       "title": "Account Prioritization",
       "job": "Rank and prioritize your accounts",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/account-prioritization/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/account-prioritization/",
       "source_page": "public/tools/account-prioritization/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "account_plan_builder",
         "title": "Account Plan Builder",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/account-plan-builder/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/account-plan-builder/"
       }
     },
     {
@@ -642,13 +642,13 @@
       "slug": "icp-gap-analysis",
       "title": "ICP Gap Analysis",
       "job": "Find gaps between your customers and ICP",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/icp-gap-analysis/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/icp-gap-analysis/",
       "source_page": "public/tools/icp-gap-analysis/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "icp_evolution_tracker",
         "title": "ICP Evolution Tracker",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/icp-evolution-tracker/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/icp-evolution-tracker/"
       }
     },
     {
@@ -663,13 +663,13 @@
       "slug": "icp-evolution-tracker",
       "title": "ICP Evolution Tracker",
       "job": "Review how your ICP should evolve",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/icp-evolution-tracker/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/icp-evolution-tracker/",
       "source_page": "public/tools/icp-evolution-tracker/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "icp_scoring_model",
         "title": "ICP Scoring Model",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/icp-scoring-model/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/"
       }
     },
     {
@@ -684,13 +684,13 @@
       "slug": "icp-interview-synthesizer",
       "title": "ICP Interview Synthesizer",
       "job": "Extract ICP patterns from customer interviews",
-      "url": "https://icp-intelligence.gtmhelix.com/tools/icp-interview-synthesizer/",
+      "url": "https://gtmhelix.com/tools/icp-intelligence/icp-interview-synthesizer/",
       "source_page": "public/tools/icp-interview-synthesizer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#icp",
+      "job_table": "https://gtmhelix.com/tools/all/#icp",
       "next": {
         "tool": "icp_evolution_tracker",
         "title": "ICP Evolution Tracker",
-        "url": "https://icp-intelligence.gtmhelix.com/tools/icp-evolution-tracker/"
+        "url": "https://gtmhelix.com/tools/icp-intelligence/icp-evolution-tracker/"
       }
     },
     {
@@ -705,13 +705,13 @@
       "slug": "account-plan-builder",
       "title": "Account Plan Builder",
       "job": "Build a strategic account plan",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/account-plan-builder/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/account-plan-builder/",
       "source_page": "public/tools/account-plan-builder/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "discovery_question_bank",
         "title": "Discovery Question Bank",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/discovery-question-bank/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/discovery-question-bank/"
       }
     },
     {
@@ -726,13 +726,13 @@
       "slug": "deal-strategy-coach",
       "title": "Deal Strategy Coach",
       "job": "Get a strategy for your deal's stage",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/deal-strategy-coach/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/deal-strategy-coach/",
       "source_page": "public/tools/deal-strategy-coach/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "mutual_action_plan_generator",
         "title": "Mutual Action Plan Generator",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/mutual-action-plan-generator/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/mutual-action-plan-generator/"
       }
     },
     {
@@ -747,13 +747,13 @@
       "slug": "discovery-question-bank",
       "title": "Discovery Question Bank",
       "job": "Get discovery questions for your framework",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/discovery-question-bank/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/discovery-question-bank/",
       "source_page": "public/tools/discovery-question-bank/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "deal_strategy_coach",
         "title": "Deal Strategy Coach",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/deal-strategy-coach/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/deal-strategy-coach/"
       }
     },
     {
@@ -768,13 +768,13 @@
       "slug": "roi-business-case-builder",
       "title": "ROI Business Case Builder",
       "job": "Build an ROI business case template",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/roi-business-case-builder/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/roi-business-case-builder/",
       "source_page": "public/tools/roi-business-case-builder/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "champion_enablement_kit",
         "title": "Champion Enablement Kit",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/champion-enablement-kit/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/champion-enablement-kit/"
       }
     },
     {
@@ -789,13 +789,13 @@
       "slug": "mutual-action-plan-generator",
       "title": "Mutual Action Plan Generator",
       "job": "Build a close plan with milestones and owners",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/mutual-action-plan-generator/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/mutual-action-plan-generator/",
       "source_page": "public/tools/mutual-action-plan-generator/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "deal_strategy_coach",
         "title": "Deal Strategy Coach",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/deal-strategy-coach/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/deal-strategy-coach/"
       }
     },
     {
@@ -810,13 +810,13 @@
       "slug": "win-loss-analyzer",
       "title": "Win Loss Analyzer",
       "job": "Structure a win/loss review of your deals",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/win-loss-analyzer/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/win-loss-analyzer/",
       "source_page": "public/tools/win-loss-analyzer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "competitive_intel",
         "title": "Competitive Intel",
-        "url": "https://craft-gtm.gtmhelix.com/tools/competitive-intel/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/competitive-intel/"
       }
     },
     {
@@ -831,13 +831,13 @@
       "slug": "proposal-section-writer",
       "title": "Proposal Section Writer",
       "job": "Write a proposal section for your buyer",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/proposal-section-writer/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/proposal-section-writer/",
       "source_page": "public/tools/proposal-section-writer/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "champion_enablement_kit",
         "title": "Champion Enablement Kit",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/champion-enablement-kit/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/champion-enablement-kit/"
       }
     },
     {
@@ -852,13 +852,13 @@
       "slug": "email-sequence-generator",
       "title": "Email Sequence Generator",
       "job": "Generate a multi-touch email sequence",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/email-sequence-generator/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/email-sequence-generator/",
       "source_page": "public/tools/email-sequence-generator/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "craft_content_improver",
         "title": "Craft Content Improver",
-        "url": "https://craft-content.gtmhelix.com/tools/craft-content-improver/"
+        "url": "https://gtmhelix.com/tools/craft-content/craft-content-improver/"
       }
     },
     {
@@ -873,13 +873,13 @@
       "slug": "demo-script-builder",
       "title": "Demo Script Builder",
       "job": "Create an outcome-focused demo script",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/demo-script-builder/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/demo-script-builder/",
       "source_page": "public/tools/demo-script-builder/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "mutual_action_plan_generator",
         "title": "Mutual Action Plan Generator",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/mutual-action-plan-generator/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/mutual-action-plan-generator/"
       }
     },
     {
@@ -894,13 +894,13 @@
       "slug": "pricing-negotiation-guide",
       "title": "Pricing Negotiation Guide",
       "job": "Defend your pricing in a negotiation",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/pricing-negotiation-guide/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/pricing-negotiation-guide/",
       "source_page": "public/tools/pricing-negotiation-guide/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "roi_business_case_builder",
         "title": "ROI Business Case Builder",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/roi-business-case-builder/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/roi-business-case-builder/"
       }
     },
     {
@@ -915,13 +915,13 @@
       "slug": "champion-enablement-kit",
       "title": "Champion Enablement Kit",
       "job": "Create internal selling tools for your champion",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/champion-enablement-kit/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/champion-enablement-kit/",
       "source_page": "public/tools/champion-enablement-kit/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "mutual_action_plan_generator",
         "title": "Mutual Action Plan Generator",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/mutual-action-plan-generator/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/mutual-action-plan-generator/"
       }
     },
     {
@@ -936,13 +936,13 @@
       "slug": "competitive-trap-setter",
       "title": "Competitive Trap Setter",
       "job": "Plan landmine questions for your main competitor",
-      "url": "https://revenue-enablement.gtmhelix.com/tools/competitive-trap-setter/",
+      "url": "https://gtmhelix.com/tools/revenue-enablement/competitive-trap-setter/",
       "source_page": "public/tools/competitive-trap-setter/index.html",
-      "job_table": "https://tools.gtmhelix.com/tools/#revenue",
+      "job_table": "https://gtmhelix.com/tools/all/#revenue",
       "next": {
         "tool": "discovery_question_bank",
         "title": "Discovery Question Bank",
-        "url": "https://revenue-enablement.gtmhelix.com/tools/discovery-question-bank/"
+        "url": "https://gtmhelix.com/tools/revenue-enablement/discovery-question-bank/"
       }
     },
     {
@@ -957,9 +957,9 @@
       "slug": "gtm-consultation",
       "title": "Free EPIC audit",
       "job": "Free EPIC audit",
-      "url": "https://gtmalpha.gtmhelix.com/consultation",
+      "url": "https://gtmhelix.com/tools/gtm-alpha/consultation/",
       "source_page": "tools hub GTM Alpha job table and existing MCP definitions",
-      "job_table": "https://tools.gtmhelix.com/tools/#gtm-alpha",
+      "job_table": "https://gtmhelix.com/tools/all/#gtm-alpha",
       "next": {
         "tool": "generate_roadmap",
         "title": "GTM Roadmap",
@@ -980,7 +980,7 @@
       "job": "EPIC scores",
       "url": "https://gtmalpha.gtmhelix.com/integration",
       "source_page": "tools hub GTM Alpha job table and existing MCP definitions",
-      "job_table": "https://tools.gtmhelix.com/tools/#gtm-alpha",
+      "job_table": "https://gtmhelix.com/tools/all/#gtm-alpha",
       "next": {
         "tool": "generate_roadmap",
         "title": "GTM Roadmap",
@@ -1001,11 +1001,11 @@
       "job": "GTM Roadmap",
       "url": "https://gtmalpha.gtmhelix.com/integration",
       "source_page": "tools hub GTM Alpha job table and existing MCP definitions",
-      "job_table": "https://tools.gtmhelix.com/tools/#gtm-alpha",
+      "job_table": "https://gtmhelix.com/tools/all/#gtm-alpha",
       "next": {
         "tool": "launch_commander",
         "title": "Launch Commander",
-        "url": "https://craft-gtm.gtmhelix.com/tools/launch-commander/"
+        "url": "https://gtmhelix.com/tools/craft-gtm/launch-commander/"
       }
     }
   ],

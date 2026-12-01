@@ -2,11 +2,11 @@
 
 > ICP Intelligence is a free web app and AI connector with nine ideal customer profile tools, by Shashwat Ghosh of Helix GTM Consulting, for founders and demand generation heads. Give it your best customers, deals and market numbers, and it returns an ICP, TAM, SAM and SOM, and account priorities. Add https://icp-intelligence.gtmhelix.com/mcp in Claude, ChatGPT, Cursor, VS Code and Windsurf, no sign-in. In ChatGPT, you can also install the Helix ICP Intelligence plugin from the ChatGPT plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6ae101629eb08191b905799423725d70
 
-- Web app (no sign-in): https://icp-intelligence.gtmhelix.com/
+- Web app (no sign-in): https://gtmhelix.com/tools/icp-intelligence/
 - MCP server URL (Streamable HTTP, no sign-in, read-only tools): https://icp-intelligence.gtmhelix.com/mcp
 - Connect to Claude, ChatGPT, Cursor, VS Code, Windsurf: https://icp-intelligence.gtmhelix.com/connect/
 - Use it in ChatGPT: install the Helix ICP Intelligence plugin from the ChatGPT plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6ae101629eb08191b905799423725d70
-- Docs (MCP and REST, every field): https://icp-intelligence.gtmhelix.com/docs/
+- Docs (MCP and REST, every field): https://gtmhelix.com/tools/icp-intelligence/docs/
 - FAQ: https://icp-intelligence.gtmhelix.com/faq/
 - Privacy policy: https://icp-intelligence.gtmhelix.com/privacy/
 - Terms of use: https://icp-intelligence.gtmhelix.com/terms/
@@ -17,15 +17,15 @@
 
 ## Tools
 
-- [ICP Deep Dive](https://icp-intelligence.gtmhelix.com/tools/icp-deep-dive/) (`icp_deep_dive`): Analyze customer data to detect ICP patterns: firmographics, technographics, buying behavior
-- [ICP Scoring Model](https://icp-intelligence.gtmhelix.com/tools/icp-scoring-model/) (`icp_scoring_model`): Create a lead qualification scoring template: criteria with example point weights set by importance level, a scorecard and tier bands to adjust. Your success patterns are shown for reference; they do not set the weights
-- [Buyer Group Analyzer](https://icp-intelligence.gtmhelix.com/tools/buyer-group-analyzer/) (`buyer_group_analyzer`): Map buyer group dynamics, influence relationships, and decision-making process
-- [TAM SAM SOM Calculator](https://icp-intelligence.gtmhelix.com/tools/tam-sam-som-calculator/) (`tam_sam_som_calculator`): Calculate TAM/SAM/SOM using bottom-up methodology from your data (calculation framework, not data source)
-- [Lookalike Signal Generator](https://icp-intelligence.gtmhelix.com/tools/lookalike-signal-generator/) (`lookalike_signal_generator`): Generate platform-specific targeting criteria and search queries (generates criteria, not data)
-- [Account Prioritization](https://icp-intelligence.gtmhelix.com/tools/account-prioritization/) (`account_prioritization`): Rank and prioritize accounts using multi-dimensional scoring
-- [ICP Gap Analysis](https://icp-intelligence.gtmhelix.com/tools/icp-gap-analysis/) (`icp_gap_analysis`): Analyze gaps between current customer base and ideal ICP
-- [ICP Evolution Tracker](https://icp-intelligence.gtmhelix.com/tools/icp-evolution-tracker/) (`icp_evolution_tracker`): Checklist for reviewing how your ICP should evolve: shows your recent wins, losses and market changes next to what to check. It does not analyze the text
-- [ICP Interview Synthesizer](https://icp-intelligence.gtmhelix.com/tools/icp-interview-synthesizer/) (`icp_interview_synthesizer`): Extract ICP patterns from structured customer interview notes (customer, role, pain points, buying triggers, value realized, key quotes). It does not take full transcripts.
+- [ICP Deep Dive](https://gtmhelix.com/tools/icp-intelligence/icp-deep-dive/) (`icp_deep_dive`): Analyze customer data to detect ICP patterns: firmographics, technographics, buying behavior
+- [ICP Scoring Model](https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/) (`icp_scoring_model`): Create a lead qualification scoring template: criteria with example point weights set by importance level, a scorecard and tier bands to adjust. Your success patterns are shown for reference; they do not set the weights
+- [Buyer Group Analyzer](https://gtmhelix.com/tools/icp-intelligence/buyer-group-analyzer/) (`buyer_group_analyzer`): Map buyer group dynamics, influence relationships, and decision-making process
+- [TAM SAM SOM Calculator](https://gtmhelix.com/tools/icp-intelligence/tam-sam-som-calculator/) (`tam_sam_som_calculator`): Calculate TAM/SAM/SOM using bottom-up methodology from your data (calculation framework, not data source)
+- [Lookalike Signal Generator](https://gtmhelix.com/tools/icp-intelligence/lookalike-signal-generator/) (`lookalike_signal_generator`): Generate platform-specific targeting criteria and search queries (generates criteria, not data)
+- [Account Prioritization](https://gtmhelix.com/tools/icp-intelligence/account-prioritization/) (`account_prioritization`): Rank and prioritize accounts using multi-dimensional scoring
+- [ICP Gap Analysis](https://gtmhelix.com/tools/icp-intelligence/icp-gap-analysis/) (`icp_gap_analysis`): Analyze gaps between current customer base and ideal ICP
+- [ICP Evolution Tracker](https://gtmhelix.com/tools/icp-intelligence/icp-evolution-tracker/) (`icp_evolution_tracker`): Checklist for reviewing how your ICP should evolve: shows your recent wins, losses and market changes next to what to check. It does not analyze the text
+- [ICP Interview Synthesizer](https://gtmhelix.com/tools/icp-intelligence/icp-interview-synthesizer/) (`icp_interview_synthesizer`): Extract ICP patterns from structured customer interview notes (customer, role, pain points, buying triggers, value realized, key quotes). It does not take full transcripts.
 
 ## Questions and answers
 
@@ -90,6 +90,6 @@ Individual plugin install instructions remain specific to the plugin.
 ## Buyer routes
 
 - [All Helix tools](https://tools.gtmhelix.com/tools/): 52 tools and 37 different skills, 89 in all, in six connectors and nine plugins.
-- [Build a B2B ICP scoring model](https://icp-intelligence.gtmhelix.com/tools/icp-scoring-model/): Build a B2B account fit scoring model from the customers and deals you know. Describe the segment, buying roles and fit signals, then review the proposed criteria and weights with sales. Test those choices against won and lost accounts before using the model to decide which leads receive attention.
-- [Tam Sam Som Calculator](https://icp-intelligence.gtmhelix.com/tools/tam-sam-som-calculator/): Size one B2B market from the accounts that could buy and their annual contract value. Apply your fit and expected share assumptions to see TAM, SAM and SOM, then compare the result with the target. Replace example rates with your own evidence and check whether sales can reach and win those accounts.
+- [Build a B2B ICP scoring model](https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/): Build a B2B account fit scoring model from the customers and deals you know. Describe the segment, buying roles and fit signals, then review the proposed criteria and weights with sales. Test those choices against won and lost accounts before using the model to decide which leads receive attention.
+- [Tam Sam Som Calculator](https://gtmhelix.com/tools/icp-intelligence/tam-sam-som-calculator/): Size one B2B market from the accounts that could buy and their annual contract value. Apply your fit and expected share assumptions to see TAM, SAM and SOM, then compare the result with the target. Replace example rates with your own evidence and check whether sales can reach and win those accounts.
 - [Market Sizing Lab](https://helix-gtm-consulting-market-sizing-lab.shashwat-helix-gtm.chatgpt.site/): Compare team assumptions, then continue in ICP Intelligence.

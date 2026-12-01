@@ -6,11 +6,17 @@
    lead_form, lead_calendly or lead_email in Ahrefs, for the form (on its thank-you page), a Calendly click
    and an email click. No form field or address is sent; only the kind of lead and the page it came from.
    Connector sites add method "connect": a click on a link to a Use it in Claude or ChatGPT page (/connect/ or /integration). */
+/* 25 Nov 2026 (owner: "Yes, fix tracking"): (1) loads the first-party counter /assets/hx-count.js, which needs no cookie
+   choice (see that file); (2) the form lead fires only on a real arrival from the form after Netlify accepted it, not on a
+   reload or a typed visit; (3) an Offbeat AI Watch sign-up Kit accepted is a lead too (method "newsletter"); (4) draft and
+   local copies of the site send Google Analytics events in debug mode only, so tests stay out of the reports. */
 (function (w, d) {
-  var KEY = "helix-consent", PRIVACY = (d.currentScript && d.currentScript.getAttribute("data-privacy")) || "/privacy/", done = false, evs = ["pointerdown", "keydown", "touchstart", "scroll"];
+  var KEY = "helix-consent", PRIVACY = (d.currentScript && d.currentScript.getAttribute("data-privacy")) || "https://icp-intelligence.gtmhelix.com/privacy/", done = false, evs = ["pointerdown", "keydown", "touchstart", "scroll"];
   function get() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { w.localStorage.setItem(KEY, v); } catch (e) {} }
   function add(src, attrs) { var s = d.createElement("script"); s.async = true; s.src = src; for (var k in attrs) s.setAttribute(k, attrs[k]); d.head.appendChild(s); }
+  var DRAFT = /--[^.]+\.netlify\.app$|^localhost$|^127\.0\.0\.1$/.test(w.location.hostname);
+  add("/assets/hx-count.js?v=1", {});
   w.dataLayer = w.dataLayer || [];
   w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
   var c = get() === "granted" ? "granted" : "denied";
@@ -22,7 +28,7 @@
   }
   function banner() {
     if (d.getElementById("hx-consent")) return;
-    if (!d.getElementById("hx-consent-css")) { var st = d.createElement("link"); st.id = "hx-consent-css"; st.rel = "stylesheet"; st.href = "/assets/consent.css?v=c1"; d.head.appendChild(st); }
+    if (!d.getElementById("hx-consent-css")) { var st = d.createElement("link"); st.id = "hx-consent-css"; st.rel = "stylesheet"; st.href = "/tools/icp-intelligence/assets/consent.css?v=c1"; d.head.appendChild(st); }
     var b = d.createElement("div"); b.id = "hx-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie choice");
     var p = d.createElement("p");
     p.appendChild(d.createTextNode("We use Google Analytics cookies to count visits, only if you accept. "));
@@ -38,8 +44,8 @@
     if (done) return; done = true;
     evs.forEach(function (x) { w.removeEventListener(x, load, { passive: true }); });
     w.gtag("js", new Date());
-    w.gtag("config", "G-21KXKCFV9Z");
-    add("/assets/ga/gtag.js?v=c1", {});
+    if (DRAFT) w.gtag("config", "G-21KXKCFV9Z", { debug_mode: true }); else w.gtag("config", "G-21KXKCFV9Z");
+    add("/tools/icp-intelligence/assets/ga/gtag.js?v=c1", {});
     add("https://analytics.ahrefs.com/analytics.js", { "data-key": "cUBwDdFGLepiLvlTQLPTBg" });
   }
   // Ahrefs sets window.AhrefsAnalytics once its script has run; a lead sent earlier waits for it (up to 5 seconds).
@@ -56,7 +62,17 @@
     if (done) setTimeout(finish, 600);
   }
   w.helixLead = lead;
-  if (/^\/lets-get-started\/thank-you\/?$/.test(w.location.pathname)) lead("form");
+  // A lead only after the server accepted the form: the page must be reached from the form on this site (Netlify shows the
+  // thank-you page, and Kit's hand-off redirects to the subscribed page, only after a successful send), not by reload,
+  // back/forward or a typed address.
+  function arrivedFrom(re) {
+    var t = "navigate";
+    try { var n = performance.getEntriesByType("navigation")[0]; if (n && n.type) t = n.type; } catch (e) {}
+    if (t === "reload" || t === "back_forward") return false;
+    try { var r = new URL(d.referrer); return r.hostname === w.location.hostname && re.test(r.pathname) && r.pathname !== w.location.pathname; } catch (e) { return false; }
+  }
+  if (/^\/lets-get-started\/thank-you\/?$/.test(w.location.pathname) && arrivedFrom(/^\/lets-get-started\/?$/)) lead("form");
+  if (/^\/writing\/subscribed\/?$/.test(w.location.pathname) && arrivedFrom(/^\//)) lead("newsletter");
   d.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
