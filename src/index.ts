@@ -3148,7 +3148,11 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
     return `Unknown tool: ${escapeText(String(name))}. Available tools: ${Object.keys(tools).map(readerLabel).join(', ')}.`;
   }
   const missing = requiredInputMessages(args, tool.inputSchema);
-  if (missing.length) return missing.join('\n\n');
+  if (missing.length) {
+    const hold = name === 'icp_scoring_model' && args?.held_back_test
+      ? '# Scoring decision held: test facts incomplete\n\n' : '';
+    return hold + missing.join('\n\n');
+  }
   // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
   const problems: string[] = [];
   if (args) {

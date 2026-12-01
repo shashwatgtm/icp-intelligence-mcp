@@ -36,39 +36,41 @@ test("N2: a positive amount that rounds to $0.00 prints under $0.01", async () =
 });
 
 test("N2: the run 15 D38 fixture keeps $0.03 and whole-dollar figures stay as they are", async () => {
-  const r = await call("tam_sam_som_calculator", { total_potential_companies: 1, average_contract_value: 1 });
+  const r = await call("tam_sam_som_calculator", { total_potential_companies: 1, average_contract_value: 1, icp_percentage: 30, year1_market_share_target: 3 });
   assert.match(r.text, /Pipeline Required\*\*: \$0\.03 /);
   assert.match(r.text, /### \*\*TAM = \$1\*\*/);
 });
 
 test("D47: a figure in thousands shows one decimal when it is not a whole thousand", async () => {
-  const a = await call("tam_sam_som_calculator", { total_potential_companies: 10, average_contract_value: 240 });
+  const a = await call("tam_sam_som_calculator", { total_potential_companies: 10, average_contract_value: 240, icp_percentage: 30, year1_market_share_target: 3 });
   assert.match(a.text, /### \*\*TAM = \$2\.4K\*\*/);
-  const b = await call("tam_sam_som_calculator", { total_potential_companies: 10, average_contract_value: 200 });
+  const b = await call("tam_sam_som_calculator", { total_potential_companies: 10, average_contract_value: 200, icp_percentage: 30, year1_market_share_target: 3 });
   assert.match(b.text, /### \*\*TAM = \$2K\*\*/);
 });
 
-test("D45: icp_percentage 0 is used as 0 (SAM $0), omitted and null keep the 30% preset", async () => {
+test("D45: icp_percentage 0 is used as 0 (SAM $0), omitted and null withhold SAM", async () => {
   const z = await call("tam_sam_som_calculator", { total_potential_companies: 5000, average_contract_value: 24000, icp_percentage: 0, year1_market_share_target: 3 });
   assert.match(z.text, /\| ICP Match Rate \| 0% \| Your input \|/);
   assert.match(z.text, /### \*\*SAM = \$0\*\*/);
   assert.match(z.text, /### \*\*SOM = \$0\*\*/);
   for (const v of [undefined, null]) {
     const r = await call("tam_sam_som_calculator", { total_potential_companies: 5000, average_contract_value: 24000, icp_percentage: v, year1_market_share_target: 3 });
-    assert.ok(r.text.includes(`| ICP Match Rate | 30% ${EX} | Not supplied |`), String(v));
+    assert.match(r.text, /^MISSING: icp percentage$/m);
+    assert.doesNotMatch(r.text, /SAM = \$/);
   }
   const o = await call("tam_sam_som_calculator", { total_potential_companies: 5000, average_contract_value: 24000, icp_percentage: 25, year1_market_share_target: 3 });
   assert.match(o.text, /\| ICP Match Rate \| 25% \| Your input \|/);
 });
 
-test("D45: year1_market_share_target 0 is used as 0 (SOM $0, 0 customers), omitted and null keep the 3% preset", async () => {
+test("D45: year1_market_share_target 0 is used as 0 (SOM $0, 0 customers), omitted and null withhold SOM", async () => {
   const z = await call("tam_sam_som_calculator", { total_potential_companies: 5000, average_contract_value: 24000, icp_percentage: 30, year1_market_share_target: 0 });
   assert.match(z.text, /\| Year 1 Market Share Target \| 0\.0% \| Your input \|/);
   assert.match(z.text, /### \*\*SOM = \$0\*\*/);
   assert.match(z.text, /Deals Needed\*\*: ~0 closed customers/);
   for (const v of [undefined, null]) {
     const r = await call("tam_sam_som_calculator", { total_potential_companies: 5000, average_contract_value: 24000, icp_percentage: 30, year1_market_share_target: v });
-    assert.ok(r.text.includes(`| Year 1 Market Share Target | 3.0% ${EX} | Not supplied |`), String(v));
+    assert.match(r.text, /^MISSING: year1 market share target$/m);
+    assert.doesNotMatch(r.text, /SOM = \$/);
   }
 });
 
@@ -92,8 +94,8 @@ test("D45: a weight given as 0 is used as 0 and the D41 tiers follow the new sum
   assert.match(r.text, /### Tier A \(Score 48\+\)/);
   for (const v of [undefined, null]) {
     const d = await call("account_prioritization", { accounts: [ACC({})], prioritization_weights: { fit: v, intent: 30, relationship: 15, timing: 15 } });
-    assert.ok(d.text.includes(`| **Fit** | 40% ${EX} |`), String(v));
-    assert.match(d.text, /highest possible score, 100 points/);
+    assert.match(d.text, /^MISSING: prioritization weights fit$/m);
+    assert.doesNotMatch(d.text, /highest possible score/);
   }
 });
 

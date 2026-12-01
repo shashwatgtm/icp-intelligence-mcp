@@ -10,13 +10,16 @@ const supply = {
     as_of: 'the date of the assessment with year, month and day',
     target_close_date: 'the agreed close date with year, month and day',
     focus_phase: 'the step you want to see, or choose all for the full framework',
+    cta_goal: 'the action you want readers to take',
+    proof_points: 'verified results or examples that support the sales claim',
 };
 function isMissing(value) {
     return value == null || (typeof value === 'string' && value.trim() === '');
 }
 function missingInput(path, instruction) {
     const label = path.split('.').map(part => /^\d+$/.test(part) ? `entry ${Number(part) + 1}` : (0, text_signals_ts_1.readerLabel)(part)).join(' ');
-    return `MISSING: ${label}\nSupply ${instruction ?? supply[path] ?? `the ${label}`}.`;
+    const defaultInstruction = /^(?:your|how) /.test(label) ? label : `the ${label}`;
+    return `MISSING: ${label}\nSupply ${instruction ?? supply[path] ?? defaultInstruction}.`;
 }
 function requiredInputMessages(value, schema, path = '') {
     if (Array.isArray(value)) {

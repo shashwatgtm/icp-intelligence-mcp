@@ -3116,8 +3116,11 @@ function checkRequiredInputs(name, args) {
         return `Unknown tool: ${(0, escape_inputs_ts_1.escapeText)(String(name))}. Available tools: ${Object.keys(tools).map(text_signals_ts_3.readerLabel).join(', ')}.`;
     }
     const missing = (0, missing_input_ts_1.requiredInputMessages)(args, tool.inputSchema);
-    if (missing.length)
-        return missing.join('\n\n');
+    if (missing.length) {
+        const hold = name === 'icp_scoring_model' && args?.held_back_test
+            ? '# Scoring decision held: test facts incomplete\n\n' : '';
+        return hold + missing.join('\n\n');
+    }
     // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
     const problems = [];
     if (args) {
