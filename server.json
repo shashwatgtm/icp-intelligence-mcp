@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shashwatgtm/icp-intelligence-mcp",
   "description": "ICP profiling, scoring, buying groups, account prioritization and market sizing.",
-  "websiteUrl": "https://tools.gtmhelix.com/connectors/",
+  "websiteUrl": "https://gtmhelix.com/tools/icp-intelligence/",
   "repository": {
     "url": "https://github.com/shashwatgtm/icp-intelligence-mcp.git",
     "source": "github"
