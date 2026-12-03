@@ -3301,8 +3301,8 @@ export function createServer(): Server {
       if (look) console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
       const answer = {
         ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
-        // With facts found, the looked up section leads and the typed answer is cut to its core; otherwise the typed answer is unchanged.
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + (look && look.companies && look.found ? trimToCore(String(toolName), holdBuyerCopy(toolName, safeArgs, result)) : withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed))) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
+        // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.
+        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + (look && look.companies ? trimToCore(String(toolName), holdBuyerCopy(toolName, safeArgs, result)) : withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed))) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;
