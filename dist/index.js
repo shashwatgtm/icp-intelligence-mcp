@@ -22,12 +22,14 @@ const decision_limits_ts_1 = require("./decision-limits.js");
 const text_signals_ts_2 = require("./text-signals.js");
 const text_signals_ts_3 = require("./text-signals.js");
 const text_signals_ts_4 = require("./text-signals.js");
+const customer_industries_ts_1 = require("./customer-industries.js");
 const index_js_1 = require("@modelcontextprotocol/sdk/server/index.js");
 const stdio_js_1 = require("@modelcontextprotocol/sdk/server/stdio.js");
 const types_js_1 = require("@modelcontextprotocol/sdk/types.js");
 const rw_icp_ts_1 = require("./rw-icp.js");
 const verticals_ts_2 = require("./verticals.js");
 const escape_inputs_ts_1 = require("./escape-inputs.js");
+const pricing_lines_ts_1 = require("./pricing-lines.js");
 // =============================================================================
 // ICP INTELLIGENCE MCP v1.0.0 - Deep ICP Analysis with Pattern Detection
 // =============================================================================
@@ -49,6 +51,46 @@ function sharePct(fraction) {
 // cleanNum1 and cleanPct live in account-prioritization.ts (imported above), so the account text and its widget share them.
 // The result widget reads the model the Account Prioritization text was printed from, keyed by the argument object.
 const accountModels = new WeakMap();
+// Buyer fault fix (25 Nov 2026): plain words in the account table where a score or rank is not known.
+const ACCOUNT_FACTOR_WORDS = { fit: 'fit', intent: 'intent', relationship: 'relationship', timing: 'timing' };
+function timingCell(a) {
+    const given = typeof a.account.timing === 'string' ? a.account.timing.trim() : '';
+    if (a.values.timing != null)
+        return `${given} (${a.values.timing} pts)`;
+    if (!given)
+        return 'Not given (left open)';
+    if (given.toLowerCase() === 'unknown')
+        return 'unknown (left open)';
+    if (LISTED_TIMING.test(given))
+        return `${given} (read as unknown; left open)`;
+    return `${given} (not read as now, soon or later; left open)`;
+}
+function rankCell(a, all) {
+    if (!a.overlap && a.rank != null)
+        return String(a.rank);
+    if (a.unknown.length)
+        return `Not ranked yet: add ${a.unknown.map((k) => ACCOUNT_FACTOR_WORDS[k] || k).join(', ').replace(/, ([^,]*)$/, ' and $1')}`;
+    const others = all.filter((b) => b !== a && a.low <= b.high && b.low <= a.high);
+    return others.some((b) => b.unknown.length) ? 'Not ranked yet: depends on the scores missing for the other accounts' : 'Not ranked yet: same total as another account';
+}
+const LISTED_TIMING = /^\s*(?:unknown|not known|not sure|unsure|no idea|tbd|to be decided|don'?t know|do not know|n\/?a)\s*$/i;
+function keepListedTimings(args) {
+    const accounts = args && Array.isArray(args.accounts) ? args.accounts : [];
+    return accounts.map((a, i) => (a && typeof a === 'object' && typeof a.timing === 'string' && LISTED_TIMING.test(a.timing) ? i : -1)).filter((i) => i >= 0);
+}
+function withoutTimings(args, keep) {
+    if (!args)
+        return args;
+    const accounts = args.accounts.map((a, i) => { if (!keep.includes(i))
+        return a; const { timing, ...rest } = a; return rest; });
+    return { ...args, accounts };
+}
+function restoreTimings(args, keep, original) {
+    if (!args || !Array.isArray(args.accounts))
+        return args;
+    const given = original && Array.isArray(original.accounts) ? original.accounts : [];
+    return { ...args, accounts: args.accounts.map((a, i) => (keep.includes(i) && a && typeof a === 'object' ? { ...a, timing: String(given[i]?.timing ?? 'unknown').trim() } : a)) };
+}
 // A plain number printed back (a sum of weights): float noise removed, two decimals at most.
 function cleanNum(n) {
     return (Math.round(n * 100) / 100 + 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -404,8 +446,8 @@ function buyerSide(v, ...texts) {
     return fv ? { bv: fv, name: functionName(fv) } : { bv: null, name: '' };
 }
 // Sector notes for the read sector and, for a horizontal product, the buyer's function (finance, security) with its roles and measures.
-function sideNotes(v, what, ...texts) {
-    const base = sectorNotes(v, what);
+function sideNotes(v, what, sellerSide, ...texts) {
+    const base = sectorNotes(v, what, '', sellerSide);
     if (!isHorizontal(v))
         return base;
     const { bv, name } = buyerSide(v, ...texts);
@@ -426,11 +468,25 @@ function rankByUserWords(items, text, primary, secondary) {
 function sectorLine(v, via = '') {
     return v ? `*Sector: read from your inputs as ${v.name}${via}.*` : '*Sector: not clear from what you sell (describe your product, for example in product category, for sector notes).*';
 }
+// PH-3b: identify seller-derived sectors in customer and market templates.
+// Keep fallback provenance (deal details or buyer roles) and all following notes.
+function sellerSectorLine(line, via, product) {
+    if (via)
+        return line;
+    const source = typeof product === 'string' && product.trim() ? 'product category' : 'company description';
+    return line.replace(/\*Sector: read from your inputs as ([^.\n*]+)(\.|$)/g, `*What you sell: $1 (read from your ${source})$2`);
+}
+// Heading provenance only: a company description can supply the existing context-sector read.
+// Buyer-role and other deal-context headings retain their wording.
+function sellerNotesHeading(ctx, company) {
+    return !ctx.via || (ctx.via.startsWith(' (from the deal details:') && !!ctx.v
+        && (0, verticals_ts_2.explainSector)({ context: [company] }).vertical?.id === ctx.v.id);
+}
 // Sector notes: the buying committee, what the sector measures, its usual objections and a proof point (no figures, rule B82).
-function sectorNotes(v, what = ['committee', 'metrics', 'proof'], label = '') {
+function sectorNotes(v, what = ['committee', 'metrics', 'proof'], label = '', sellerSide = false) {
     if (!v)
         return '';
-    const out = [`### Sector notes: ${label || v.name}`];
+    const out = [sellerSide ? `### Notes for selling a ${label || v.name} product` : `### Sector notes: ${label || v.name}`];
     // AI native is a way of building, not a trade: the sector file's yardsticks and words (resolution rate, evaluation set) come from
     // support automation and are not assumed for an AI product sold to another function (an investment desk, for example).
     const generic = isHorizontal(v) && !label;
@@ -954,6 +1010,8 @@ ${gaps.length ? gaps.join('\n') : 'None: every field this analysis reads was sup
             // If text description provided, extract patterns
             if (args.customer_descriptions) {
                 const text = args.customer_descriptions;
+                const customerIndustries = (0, customer_industries_ts_1.customerIndustriesIn)(text);
+                const sellingNotes = notes.replace(/^### Sector notes: (.*)/, '### Notes for selling a $1 product');
                 const desc = text.toLowerCase();
                 // Run 19 D80: sizes are the employee ranges typed; the size words are read only when no range is typed.
                 const typedSizes = sizesIn(text);
@@ -983,15 +1041,18 @@ ${ctx.line}
 **${size}**${!typedSizes.length && /\d/.test(size) ? ` ${EXAMPLE}` : ''}${typedSizes.length ? ' (as you typed it)' : ''}
 ${!typedSizes.length && sizeWord === 'Enterprise (1000+)' ? `- Expect 6-12 month sales cycles, multi-stakeholder buying ${EXAMPLE}` : ''}${!typedSizes.length && sizeWord === 'Mid-market (100-1000)' ? `- Expect 3-6 month sales cycles, departmental buying ${EXAMPLE}` : ''}${!typedSizes.length && sizeWord === 'SMB (10-100)' ? `- Expect 1-3 month sales cycles, founder/exec buying ${EXAMPLE}` : ''}
 
-### Likely Sector
-**${ctx.v ? ctx.v.name : 'not clear from your text'}**
-${ctx.v ? `- Buyer roles this sector usually involves: ${ctx.v.buyerRoles.join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
+### Likely Customer Sectors
+${customerIndustries.length ? `**${customerIndustries.join('; ')}** (named in your text)` : '**not named in your text**\n- Add the industries your best customers are in, for example manufacturing or retail.'}
+
+### What you sell
+**${ctx.v ? ctx.v.name : 'not clear from your text'}**${ctx.v ? ' (read from your product category)' : ''}
+${ctx.v ? `- Buyer roles this purchase usually involves: ${ctx.v.buyerRoles.join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
 - Metrics to ask about: ${ctx.v.metrics.slice(0, 4).join(', ')}` : '- Name the industry or what you sell, for sector notes'}
 
 ### Likely Stage
 **${stage}**
 
-${notes ? `${notes}\n\n` : ''}---
+${sellingNotes ? `${sellingNotes}\n\n` : ''}---
 
 ## Recommendations
 
@@ -1170,7 +1231,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
             };
             // the notes follow the user's own product words: a training product is not given the email gateway notes of the sub-type it also matches
             const vv = (0, rw_icp_ts_1.clearVertical)(ctx.v, productWords(args.product_category, args.company));
-            const notes = sideNotes(vv, ['committee', 'roles', 'metrics', 'vocabulary', 'objections'], args.product_category, args.scoring_criteria?.flatMap(c => [c.criterion, ...(c.values || [])]));
+            const notes = sideNotes(vv, ['committee', 'roles', 'metrics', 'vocabulary', 'objections'], sellerNotesHeading(ctx, args.company), args.product_category, args.scoring_criteria?.flatMap(c => [c.criterion, ...(c.values || [])]));
             // Run 22: fit signals come only from the sector read from what the seller sells; a sector guessed from a buyer word (a bank as customer) is not applied
             const fitSide = vv && !isHorizontal(vv) ? { bv: vv, name: vv.name } : { bv: null, name: '' };
             // Run 20 round 1: the tier actions and answer times follow the business model (a services or connectivity sale does not run on
@@ -1238,7 +1299,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
                 askFor.push('company (it would put your company name on the model)');
             // the sector line: said plainly when the product text you gave names no sector this server has notes for
             const productGiven = !!(args.product_category && args.product_category.trim());
-            const sectorText = vv ? sectorLine(vv, ctx.via) : productGiven
+            const sectorText = vv ? sellerSectorLine(sectorLine(vv, ctx.via), ctx.via, args.product_category) : productGiven
                 ? '*Sector: the product text you gave names none of the sectors this server has notes for, so there are no sector notes, fit signals or objections below. The points, weights and tiers do not depend on it.*'
                 : sectorLine(null).replace(/ \(describe your product, for example in product category, for sector notes\)/, '');
             return `# ICP Scoring Model
@@ -1583,7 +1644,7 @@ ${placed.unknown.length ? `**Authority unconfirmed:** ${placed.unknown.join('; '
 - **Known Stakeholders**: ${stakeholders.length ? (0, escape_inputs_ts_1.escapePiece)(stakeholders.join(', ')) : 'Not specified'}
 - **Champion candidate you supplied**: ${typedChampion || 'not given (add typical champion)'}
 
-${ctx.line}
+${sellerSectorLine(ctx.line, ctx.via, args.product_category)}
 
 The deal size and company size are shown for context: the roles below come from your champion, your stakeholders${v ? ' and the sector' : ''}, not from the deal size.${championDefault ? ` You did not name a champion, so the champion below is the usual one for ${v.name}; replace it with the person you are working with.` : ''}
 
@@ -1604,7 +1665,7 @@ ${seatBlock('Potential Blocker (Reviewer)', 'blocker', ['Engage early, not late'
 ${influenceMap(mapGroup)}
 \`\`\`
 ${extra.length ? `\n**Also in the group (your input)**: ${extra.join('; ')}.\n` : ''}${sectorDefaults.length ? `\n**Usual in ${v.name}, not in your list**: ${sectorDefaults.join('; ')}. Ask your champion whether they are involved.\n` : ''}
-${v ? `${sideNotes(v, ['committee', 'objections', 'vocabulary', 'proof', 'metrics'], typedChampion, stakeholders, args.product_category)}\n` : ''}
+${v ? `${sideNotes(v, ['committee', 'objections', 'vocabulary', 'proof', 'metrics'], sellerNotesHeading(ctx, args.company), typedChampion, stakeholders, args.product_category)}\n` : ''}
 ---
 
 ## Multi-Threading Checklist
@@ -1757,7 +1818,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
+${args.product_category ? sellerSectorLine(ctx.line, ctx.via, args.product_category) : ctx.v ? sellerSectorLine(`*Sector: read from your inputs as ${ctx.v.name}.*`, args.company && !args.data_sources ? '' : ctx.via, args.product_category) : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
 
 ---
 
@@ -1873,7 +1934,7 @@ Later years assume your market share doubles each year.${marketSharePercent * 4 
 > 
 > *This scenario does not establish attainable market share. Figures calculated from your inputs${somEx ? ', plus the preset rates marked as examples above' : ''}${args.data_sources ? `. Data sources you named: ${args.data_sources}` : ''}.*
 
-${ctx.v ? `${sideNotes(ctx.v, ['committee', 'roles', 'metrics', 'vocabulary', 'proof'], args.product_category, args.segment_name)}\n- **Counting companies in this sector:** count only companies where the roles above exist and the problem is measured (${andList(sideM.slice(0, 2))}).\n\n` : ''}**Next Step**: Use \`Lookalike Signal Generator\` to create targeting criteria
+${ctx.v ? `${sideNotes(ctx.v, ['committee', 'roles', 'metrics', 'vocabulary', 'proof'], sellerNotesHeading(ctx, args.company), args.product_category, args.segment_name)}\n- **Counting companies in this sector:** count only companies where the roles above exist and the problem is measured (${andList(sideM.slice(0, 2))}).\n\n` : ''}**Next Step**: Use \`Lookalike Signal Generator\` to create targeting criteria
 `;
         }
     },
@@ -2131,7 +2192,7 @@ ${triggers ? triggers.map(t => {
 **How to track**: ${how}`;
             }).join('\n\n') : `No buying triggers were given, so no trigger-specific signals are written: this tool does not assume them. One signal that fits any B2B purchase (general, not from your input): a new ${titles[0] || 'leader'} or a related leader in the last 90 days, tracked with the buyer’s own announcements and sources you already have permission to use. Add buying triggers for signals that fit your buyers.${v ? ` In ${v.name}, deals usually run like this, which tells you when to search: ${v.salesMotion}` : ''}`}
 
-${v ? `${sectorNotes(v, ['metrics', 'vocabulary', 'proof'])}\n\n` : ''}---
+${v ? `${sectorNotes(v, ['metrics', 'vocabulary', 'proof'], '', sellerNotesHeading(ctx, args.company))}\n\n` : ''}---
 
 ${checklist.length ? `## Implementation Checklist
 
@@ -2208,9 +2269,9 @@ ${SUGGESTED}
                 const { W, tierA, tierB, tierC } = model;
                 if (model.mode === 'intervals') {
                     const { intervals, next } = model;
-                    return `# Account prioritization: confirm missing signals
+                    return `# Account prioritization: some scores are missing, so no order yet
 
-${args.product_category ? ctx.line : ''}
+${args.product_category ? sellerSectorLine(ctx.line, ctx.via, args.product_category) : ''}
 
 ${noWeights ? 'No weights supplied. These are illustrative defaults.' : 'Supplied weights are preserved. Any omitted weight uses the labelled default.'}
 | Factor | Weight | Source |
@@ -2218,16 +2279,16 @@ ${noWeights ? 'No weights supplied. These are illustrative defaults.' : 'Supplie
 ${Object.keys(weights).map(k => `| ${k} | ${weights[k]} | ${givenWeights[k] == null ? 'Default' : 'Supplied'} |`).join('\n')}
 
 ## Possible scores
-Missing dimensions remain unknown and range from 0 to 100 before weighting. Timing points for known timing are default model choices: now 100, soon 70, later 40. Ranges use the same rounded weighted sum as complete scores. Input order below does not imply rank. Relationship is a supplied 0 to 100 score. Timing options are now, soon, later or unknown; unknown does not earn default points.
+A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
 
 | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
 | --- | --- | --- | --- | --- | --- | --- |
-${intervals.map(a => `| ${a.account.name || 'Unknown'} | ${a.values.fit ?? 'Unknown'} | ${a.values.intent ?? 'Unknown'} | ${a.values.relationship ?? 'Unknown'} | ${a.values.timing == null ? (a.account.timing || 'Not supplied') + ' (Unknown)' : a.account.timing + ' (' + a.values.timing + ' pts)'} | ${a.low} to ${a.high} of ${W} | ${a.overlap ? 'Unresolved: overlapping intervals' : a.rank} |`).join('\n')}
+${intervals.map(a => `| ${a.account.name || 'Unknown'} | ${a.values.fit ?? 'Not given'} | ${a.values.intent ?? 'Not given'} | ${a.values.relationship ?? 'Not given'} | ${timingCell(a)} | ${a.low === a.high ? a.low : a.low + ' to ' + a.high} of ${cleanNum(W)} | ${rankCell(a, intervals)} |`).join('\n')}
 
 ## Next evidence to collect
-${next ? `Confirm ${next.key} for ${next.account || 'the unnamed account'} first. It has the largest missing weighted contribution among overlapping accounts: up to ${next.swing} points, so it is most able to reverse the order. Keep the source and date with the answer.` : 'No weighted signal is missing. Equal scores do not establish a strict order; agree a buyer relevant tie breaker.'}
+${next ? `Get ${next.key} for ${next.account || 'the unnamed account'} first: it is worth up to ${cleanNum(next.swing)} points, the most of any missing score, so it can change the order the most. Keep its source and date.` : 'No score is missing, but some accounts have the same total. Agree a tie breaker that matters to your buyer, such as the nearer renewal date or the warmer contact.'}
 
-No strict rank or outreach tier is assigned where intervals overlap. Confirm the missing evidence before allocating sales effort. Default tier boundaries remain ${tierA}, ${tierB} and ${tierC} of ${W}; these are model choices, not observed purchase likelihood.
+Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at ${tierA}, ${tierB} and ${tierC} of ${cleanNum(W)} (model choices, not measured buying likelihood).
 `;
                 }
                 const { scoredAccounts } = model;
@@ -2235,7 +2296,7 @@ No strict rank or outreach tier is assigned where intervals overlap. Confirm the
                 return `# Account Prioritization Results
 
 - ${companyLine(args.company)}
-${args.product_category ? `\n${ctx.line}\n` : ''}
+${args.product_category ? `\n${sellerSectorLine(ctx.line, ctx.via, args.product_category)}\n` : ''}
 ## Scoring Weights
 ${noWeights ? `${EXAMPLES} You supplied no weights, so these are the default weights.\n` : ''}| Factor | Weight | Rationale |
 |--------|--------|-----------|
@@ -2490,7 +2551,7 @@ ${SUGGESTED}
             const contextLine0 = ctx.line.replace(ctx.v ? ctx.v.name : '\u0000', vv ? vv.name : '\u0000').replace(/ \(describe your product, for example in product category, for sector notes\)/, '').replace(/; set business_model \([^)]*\) for advice that fits it/, '').replace(/; set business_model to change it/g, '').replace(/, so describe what you sell for notes that fit it/, '');
             const contextLine = !ctx.v && productGivenText ? contextLine0.replace('Sector: not clear from what you sell.', 'Sector: the product text you gave names none of the sectors this server has notes for, so there are no sector notes or role checks below.') : contextLine0;
             const targetAcv = pairs.acv[1];
-            const sectorNotesText = vv ? sideNotes(vv, ['committee', 'metrics', 'vocabulary', 'proof'], ctx0.idl.roles, ctx0.cur.roles, args.product_category) : '';
+            const sectorNotesText = vv ? sideNotes(vv, ['committee', 'metrics', 'vocabulary', 'proof'], sellerNotesHeading(ctx, args.company), ctx0.idl.roles, ctx0.cur.roles, args.product_category) : '';
             return (0, rw_icp_ts_1.gapAnalysis)(args.current_customers, args.ideal_icp, {
                 company: typeof args.company === 'string' ? args.company.trim() : '',
                 companyLine: typeof args.company === 'string' && args.company.trim() ? `**Company**: ${args.company.trim()}` : '**Company**: not given',
@@ -2670,7 +2731,7 @@ ${SUGGESTED}
 
 - ${companyLine(args.company)}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 
 This review reads your notes against your current ICP and states candidate changes. Each candidate is a hypothesis: check it against your CRM before you change the ICP.
 
@@ -2700,7 +2761,7 @@ ${changes.length ? changeLines.join('\n') : '- No market changes provided: add m
 ${noDataPlan}## Your Current ICP, Part by Part
 
 ${partLines.length ? `${partLines.join('\n')}\n` : 'Your current ICP text did not split into segments, size, buyer role or problem. Write it in those parts (for example "mid-size banks, 500 to 2,000 employees, CFO as buyer, who face manual reconciliation") to get a test for each part.\n'}${roleAdds.length ? `\n**Roles usual in ${sideName} that your ICP does not name**: ${andList(roleAdds)}. Check whether they sign or evaluate in the deals you won or lost; if they do, the ICP should name them.\n` : ''}${vRanked ? `\n**Loss reasons to tag in your CRM** (the objections ${vRanked.name} buyers raise): ${vRanked.objections.map(o => lowerCommonWords(o.objection)).join('; ')}. Count each over the period you are reviewing; a reason that rises is a change to your ICP or your qualification.\n` : ''}
-${vRanked ? `${sideNotes(vRanked, ['committee', 'metrics', 'vocabulary'], prof.roles, args.current_icp, args.product_category)}\n\n` : ''}---
+${vRanked ? `${sideNotes(vRanked, ['committee', 'metrics', 'vocabulary'], sellerNotesHeading(ctx, args.company), prof.roles, args.current_icp, args.product_category)}\n\n` : ''}---
 
 ## Draft ICP for ${period}
 
@@ -2847,7 +2908,7 @@ For ${segs.length ? andList(segs.slice(0, 6)) : 'each part of your ICP'}: the de
 **Count**: ${plural(n, 'interview')}
 **Roles Represented**: ${[...new Set(roles)].join(', ') || 'Not specified'}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 ${readFirst.length ? `\n**Read this first**:\n${readFirst.map(x => `- ${x}`).join('\n')}\n` : ''}
 ---
 
@@ -2917,7 +2978,7 @@ Based on gaps in this analysis, ask about:
 
 - ${companyLine(args.company)}
 
-${sectorLine(v, ctx.via)}
+${sellerSectorLine(sectorLine(v, ctx.via), ctx.via, args.product_category)}
 
 ## Your Notes
 > ${(0, escape_inputs_ts_1.escapePiece)(shortText(args.raw_transcripts, 500))}
@@ -3173,8 +3234,12 @@ function createServer() {
         // Run 20 round 1d (D086), the one choke point: every tools/call (stdio, hosted /mcp and /api/tools all come through here)
         // reaches a tool here. Run 40S (D6, safe by design): the input checks read the text as typed (hidden characters removed); then every text is escaped once, so nothing the caller typed can form markup in any answer. The words stay (src/escape-inputs.ts).
         let typed = (0, escape_inputs_ts_1.cleanDeep)(request.params.arguments);
-        const inputEvidence = (0, input_evidence_ts_1.guardInputs)(typed, tools[request.params.name]?.inputSchema);
-        typed = inputEvidence.args;
+        // Buyer fault fix (25 Nov 2026): "unknown" is one of the four listed timings of account_prioritization, so it is kept as
+        // given and never reported as "not supplied". The shared input guard (byte identical in six repositories) is unchanged:
+        // it reads the arguments without those timings, and they are put back afterwards.
+        const keptTimings = request.params.name === 'account_prioritization' ? keepListedTimings(typed) : [];
+        const inputEvidence = (0, input_evidence_ts_1.guardInputs)(keptTimings.length ? withoutTimings(typed, keptTimings) : typed, tools[request.params.name]?.inputSchema);
+        typed = (keptTimings.length ? restoreTimings(inputEvidence.args, keptTimings, typed) : inputEvidence.args);
         const problem = checkRequiredInputs(request.params.name, typed);
         const safeArgs = (0, escape_inputs_ts_1.escapeDeep)(typed);
         if (problem || inputEvidence.stop) {
@@ -3196,7 +3261,8 @@ function createServer() {
             return { content: [{ type: 'text', text: advice }] };
         try {
             const limit = (0, decision_limits_ts_1.decisionLimit)(String(toolName), safeArgs);
-            const result = limit.stop ? limit.text : limit.text + (0, echo_layer_ts_1.applyEcho)(String(toolName), safeArgs, tool.execute(safeArgs));
+            // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
+            const result = (0, pricing_lines_ts_1.pricingLines)(String(toolName), limit.stop ? limit.text : limit.text + (0, echo_layer_ts_1.applyEcho)(String(toolName), safeArgs, tool.execute(safeArgs)));
             const answer = {
                 content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (0, reader_actions_ts_1.withReadingGuide)(toolName, (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result), safeArgs) + (limit.stop ? '' : (0, region_reader_ts_1.regionNotes)(typed)) }]
             };

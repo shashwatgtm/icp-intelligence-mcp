@@ -64,12 +64,22 @@ export function icpReading(name: string, a: Input, result: string = ''): Reading
   ]};
  }
  if(name==='account_prioritization'){
-  const accounts=records(a.accounts), accountNames=names(accounts.map(x=>x.name),'the supplied accounts'), first=accounts[0]||{}, account=label(first.name,'the first supplied account'), timing=label(first.timing,'unstated timing');
+  const accounts=records(a.accounts), accountNames=names(accounts.map(x=>x.name),'the supplied accounts'), first=accounts[0]||{}, account=label(first.name,'the first supplied account'), timingGiven=label(first.timing,'');
+  // Buyer fault fix (25 Nov 2026): when scores are missing the answer gives no order, so the guide does not speak of one.
+  const unranked=/^# Account prioritization: some scores are missing/m.test(result);
+  const timingAsk=timingGiven&&timingGiven.toLowerCase()!=='unknown'?`check the timing you gave for ${account} ("${timingGiven}") and the buyer action behind it`:`find out when ${account} plans to buy and what buyer action shows it`;
+  if(unranked) return {meaning:`No order is given yet for these ${accounts.length} accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known.`,evidence:`the missing scores named in the table, each with its source and date`,roles:[
+   `Founder: decide which missing score you can get fastest for ${accountNames}, and get it before anyone is asked to choose between these accounts.`,
+   `CEO: hold sales time on ${accountNames} until the missing scores are in; the possible totals alone do not show which account pays back first.`,
+   `CMO: check whether intent signals exist for ${accountNames} before campaign spend is split between them.`,
+   `CRO: ${timingAsk}, then run the ranking again.`,
+   `Demand generation head: fill the missing fit, intent, relationship or timing fields for ${accountNames}, and flag any score whose source cannot be traced.`,
+  ]};
   return {meaning:`The ranking orders ${accounts.length} supplied accounts using the stated scores and timing rules. It does not confirm purchase intent or the evidence behind a score.`,evidence:`dated source records for fit, intent, relationships and timing, plus a comparison with the cost of pursuing each account`,roles:[
    `Founder: challenge the strongest unsupported assumption in the scores for ${accountNames} before endorsing the ranking; retain the source for each contested score.`,
    `CEO: compare expected pursuit effort and delivery constraints for ${accountNames} before allocating staff; the numeric rank alone does not establish return.`,
    `CMO: verify the source and age of intent signals for ${accountNames} before using the ranking to allocate campaign spend.`,
-   `CRO: ask the owner of ${account} to verify its supplied timing of ${timing} and the buyer action behind it before moving it into the next sales priority list.`,
+   `CRO: ${timingAsk} before moving it into the next sales priority list.`,
    `Demand generation head: check duplicates, missing scores and the fit evidence for ${accountNames} before exporting the ordered list; flag records whose scores cannot be traced.`,
   ]};
  }

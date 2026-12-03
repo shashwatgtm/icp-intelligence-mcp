@@ -1,0 +1,122 @@
+# gtmhelix.com (run 7, run 8, run 10). Order matters: the first matching rule wins.
+
+# Run 10 R10-03: the Netlify address is not a second copy of the site
+https://gtmhelix-main.netlify.app/*  https://gtmhelix.com/:splat  301!
+
+# Run 10 R10-02: the old WordPress (Yoast) sitemaps point search engines at the new sitemap
+/sitemap_index.xml  /sitemap.xml  301!
+/wp-sitemap.xml  /sitemap.xml  301!
+/page-sitemap.xml  /sitemap.xml  301!
+/post-sitemap.xml  /sitemap.xml  301!
+/uicore-tb-sitemap.xml  /sitemap.xml  301!
+/category-sitemap.xml  /sitemap.xml  301!
+/author-sitemap.xml  /sitemap.xml  301!
+
+# WordPress leftovers (the duplicates of the home page hold nothing the home page lacks; see gtmhelix-inventory.md)
+/home/  /  301
+/home  /  301
+/home-page/  /  301
+/home-page  /  301
+/elementor-607/  /  301
+/elementor-607  /  301
+/marketing-automation/  /  301
+/marketing-automation  /  301
+/contact/  /lets-get-started/  301
+/contact  /lets-get-started/  301
+/hello-world/  /writing/  301
+/hello-world  /writing/  301
+/sample-page/  /  301
+/sample-page  /  301
+/page/*  /writing/  301
+/author/*  /about/  301
+/feed/  /ai-trendwatch/feed.xml  301
+/feed  /ai-trendwatch/feed.xml  301
+/comments/feed/  /writing/  301
+/category/*  /writing/  301
+/tag/*  /writing/  301
+/blog-post-title/  /writing/  301
+/wp-login.php  /  301
+/wp-admin/*  /  301
+/xmlrpc.php  /  301
+
+# Run 8 (C4): the blog is not live, so /blog/ goes to the Writing links
+/blog/*  /writing/  301
+/blog  /writing/  301
+
+# Old Offbeat AI Watch addresses at the root (addendum 4, R3); never /, /robots.txt or /sitemap.xml
+/issues/*  /ai-trendwatch/issues/:splat  301
+/india-ai-4-platform-method.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#method  301
+/india-ai-coding-dominance.html  /ai-trendwatch/india-ai-concentration-vectors#coding  301
+/india-ai-concentration-vectors.html  /ai-trendwatch/india-ai-concentration-vectors.html  301
+/india-ai-country-comparison.html  /ai-trendwatch/india-ai-myth-busted#compare  301
+/india-ai-gtm-dual-strategy.html  /ai-trendwatch/india-ai-gtm-playbook#dual-strategy  301
+/india-ai-gtm-playbook.html  /ai-trendwatch/india-ai-gtm-playbook.html  301
+/india-ai-informed-optimism.html  /ai-trendwatch/india-ai-myth-busted#informed  301
+/india-ai-myth-busted.html  /ai-trendwatch/india-ai-myth-busted.html  301
+/india-ai-paradox-scale-vs-reach.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach.html  301
+/india-ai-per-capita-paradox.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#per-capita  301
+/india-ai-productivity-trust.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#productivity-trust  301
+/india-ai-sentiment-analysis.html  /ai-trendwatch/india-ai-myth-busted#sentiment  301
+/india-ai-trust-data.html  /ai-trendwatch/india-ai-myth-busted#trust  301
+/india-ai-workplace-impact.html  /ai-trendwatch/india-ai-myth-busted#workplace  301
+/india-ai-youth-engine.html  /ai-trendwatch/india-ai-concentration-vectors#youth  301
+/about.html  /about/  301
+/archive.html  /ai-trendwatch/archive.html  301
+/feed.xml  /ai-trendwatch/feed.xml  301
+/google87795e2cfa947d33.html  /ai-trendwatch/google87795e2cfa947d33.html  301
+/msft-azure-gb300-1280x680-1.jpg  /ai-trendwatch/msft-azure-gb300-1280x680-1.jpg  301
+/newsletter-signup.html  /ai-trendwatch/newsletter-signup.html  301
+/privacy-policy.html  /ai-trendwatch/privacy-policy.html  301
+/sitemap-index.xml  /ai-trendwatch/sitemap-index.xml  301
+/sitemap-news.xml  /ai-trendwatch/sitemap-news.xml  301
+/template.html  /ai-trendwatch/  301
+/terms-of-service.html  /ai-trendwatch/terms-of-service.html  301
+/images/aaif-mcp-foundation-1280x680.jpg  /ai-trendwatch/images/aaif-mcp-foundation-1280x680.jpg  301
+/images/aaif-mcp-foundation-1280x680.jpg.jpg  /ai-trendwatch/images/aaif-mcp-foundation-1280x680.jpg  301
+/images/anthropic-ai-cyber-espionage-1280x680.jpg  /ai-trendwatch/images/anthropic-ai-cyber-espionage-1280x680.jpg  301
+/images/google-core-update-eeat-1280x680.jpg  /ai-trendwatch/images/google-core-update-eeat-1280x680.jpg  301
+/images/msft-azure-gb300-1280x680-1.jpg  /ai-trendwatch/images/msft-azure-gb300-1280x680-1.jpg  301
+/images/offbeat-ai-watch-issue2-social.jpg  /ai-trendwatch/images/offbeat-ai-watch-issue2-social.jpg  301
+/images/offbeat-ai-watch-issue3-social.jpg  /ai-trendwatch/images/offbeat-ai-watch-issue3-social.jpg  301
+/images/offbeat-ai-watch-issue4-social.jpg  /ai-trendwatch/images/offbeat-ai-watch-issue4-social.jpg  301
+/images/offbeat-ai-watch-issue5-social.jpg  /ai-trendwatch/images/offbeat-ai-watch-issue5-social.jpg  301
+/images/offbeat-ai-watch-issue6-social.jpg  /ai-trendwatch/images/offbeat-ai-watch-issue6-social.jpg  301
+/images/openai-devday-agentkit-1280x680.jpg  /ai-trendwatch/images/openai-devday-agentkit-1280x680.jpg  301
+/images/shashwat-ghosh.jpg  /ai-trendwatch/images/shashwat-ghosh.jpg  301
+/ai-trendwatch/images/aaif-mcp-foundation-1280x680.jpg.jpg  /ai-trendwatch/images/aaif-mcp-foundation-1280x680.jpg  301
+# 19 Nov 2026 (LLM visibility, step 5 option A): the 15 India AI research pages are now 4. Each old page 301s to the
+# section that now holds all of its text, figures and sources. Both the extensionless and the .html address.
+/ai-trendwatch/india-ai-informed-optimism  /ai-trendwatch/india-ai-myth-busted#informed  301!
+/ai-trendwatch/india-ai-informed-optimism.html  /ai-trendwatch/india-ai-myth-busted#informed  301!
+/ai-trendwatch/india-ai-sentiment-analysis  /ai-trendwatch/india-ai-myth-busted#sentiment  301!
+/ai-trendwatch/india-ai-sentiment-analysis.html  /ai-trendwatch/india-ai-myth-busted#sentiment  301!
+/ai-trendwatch/india-ai-workplace-impact  /ai-trendwatch/india-ai-myth-busted#workplace  301!
+/ai-trendwatch/india-ai-workplace-impact.html  /ai-trendwatch/india-ai-myth-busted#workplace  301!
+/ai-trendwatch/india-ai-trust-data  /ai-trendwatch/india-ai-myth-busted#trust  301!
+/ai-trendwatch/india-ai-trust-data.html  /ai-trendwatch/india-ai-myth-busted#trust  301!
+/ai-trendwatch/india-ai-country-comparison  /ai-trendwatch/india-ai-myth-busted#compare  301!
+/ai-trendwatch/india-ai-country-comparison.html  /ai-trendwatch/india-ai-myth-busted#compare  301!
+/ai-trendwatch/india-ai-4-platform-method  /ai-trendwatch/india-ai-paradox-scale-vs-reach#method  301!
+/ai-trendwatch/india-ai-4-platform-method.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#method  301!
+/ai-trendwatch/india-ai-per-capita-paradox  /ai-trendwatch/india-ai-paradox-scale-vs-reach#per-capita  301!
+/ai-trendwatch/india-ai-per-capita-paradox.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#per-capita  301!
+/ai-trendwatch/india-ai-productivity-trust  /ai-trendwatch/india-ai-paradox-scale-vs-reach#productivity-trust  301!
+/ai-trendwatch/india-ai-productivity-trust.html  /ai-trendwatch/india-ai-paradox-scale-vs-reach#productivity-trust  301!
+/ai-trendwatch/india-ai-coding-dominance  /ai-trendwatch/india-ai-concentration-vectors#coding  301!
+/ai-trendwatch/india-ai-coding-dominance.html  /ai-trendwatch/india-ai-concentration-vectors#coding  301!
+/ai-trendwatch/india-ai-youth-engine  /ai-trendwatch/india-ai-concentration-vectors#youth  301!
+/ai-trendwatch/india-ai-youth-engine.html  /ai-trendwatch/india-ai-concentration-vectors#youth  301!
+/ai-trendwatch/india-ai-gtm-dual-strategy  /ai-trendwatch/india-ai-gtm-playbook#dual-strategy  301!
+/ai-trendwatch/india-ai-gtm-dual-strategy.html  /ai-trendwatch/india-ai-gtm-playbook#dual-strategy  301!
+/ai-trendwatch/index.html  /ai-trendwatch/  301!
+/ai-trendwatch/template.html  /ai-trendwatch/  301!
+
+# The newsletter itself: served from GitHub Pages under this address (addendum 1+3, O3)
+
+# 26 Oct 2026: the tool pages live on tools.gtmhelix.com; send guessed paths there
+/plugins/*  https://tools.gtmhelix.com/plugins/:splat  301!
+/plugins  https://tools.gtmhelix.com/plugins/  301!
+/connectors/*  https://tools.gtmhelix.com/connectors/:splat  301!
+/connectors  https://tools.gtmhelix.com/connectors/  301!
+/tools/*  https://tools.gtmhelix.com/tools/:splat  301!
+/tools  https://tools.gtmhelix.com/tools/  301!

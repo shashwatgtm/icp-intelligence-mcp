@@ -36,8 +36,10 @@ test('missing signals: possible score ranges and ranks equal the text, and no ra
   ]) {
     const r = await call(JSON.parse(JSON.stringify(args))), text = r.content[0].text, result = r.structuredContent.result;
     assert.equal(result.mode, 'intervals');
-    assert.deepEqual(rows(text, '| Account | Fit | Intent |').map((c) => [c[0], c[5], c[6]]), result.accounts.map((x) => [x.name, `${x.low} to ${x.high} of ${result.maximum}`, x.rank === null ? 'Unresolved: overlapping intervals' : String(x.rank)]));
-    if (result.nextEvidence) assert.ok(text.includes(`Confirm ${result.nextEvidence.factor} for ${result.nextEvidence.account || 'the unnamed account'} first.`));
+    // Buyer fault fix (25 Nov 2026): the rank cell is a number or plain words starting "Not ranked yet", never a machine label.
+    assert.deepEqual(rows(text, '| Account | Fit | Intent |').map((c) => [c[0], c[5], /^Not ranked yet: /.test(c[6]) ? 'not ranked' : c[6]]), result.accounts.map((x) => [x.name, `${x.low === x.high ? x.low : `${x.low} to ${x.high}`} of ${result.maximum}`, x.rank === null ? 'not ranked' : String(x.rank)]));
+    assert.doesNotMatch(text, /Unresolved|overlapping intervals/);
+    if (result.nextEvidence) assert.ok(text.includes(`Get ${result.nextEvidence.factor} for ${result.nextEvidence.account || 'the unnamed account'} first:`));
   }
 });
 

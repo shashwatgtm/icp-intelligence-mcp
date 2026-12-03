@@ -1,0 +1,21 @@
+{
+ "deploy": "6b111d8deaae61c6de38779c",
+ "code_files": 358,
+ "static_live": 100,
+ "copied": 94,
+ "downloaded": [
+  "public/terms/index.html",
+  "public/sitemap.xml",
+  "public/privacy/index.html",
+  "public/llms.txt",
+  "public/faq/index.html",
+  "public/connect/index.html"
+ ],
+ "config_from_tree": [
+  "public/_headers",
+  "public/_redirects"
+ ],
+ "repo_only_kept": [
+  "docs/live-tools-list-20261201.json"
+ ]
+}

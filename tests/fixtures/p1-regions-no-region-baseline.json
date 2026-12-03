@@ -1765,7 +1765,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "257cac5ec43e0a74f8b537da6bd981f47980e168c6ea16c7dcee19c7cce62f70"
+      "sha256": "1ddb6f67e706259229997d04a3952f710d021e700b29a977ce353679959a1474"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1781,7 +1781,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "05642c88d37d13a07827ab258164d45490f72028fc3aa155b116513fd3986697"
+      "sha256": "6faf5682baf5811e7e2dfe7d7eb42223c0e3ad350bd13c708469793b48a1fd7a"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1797,7 +1797,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "82c9fcad223a5189b13a24dfd0c8807e615a717c0d5292768a7e8e0ba56a5a69"
+      "sha256": "3971d182c61344e824a787fe12efc0c1e8e87c2e17a92ef17a5e488f6ae666fe"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1813,7 +1813,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "cd5eea36817c87192211d830379a64cbc57f30a70776f1033ff73031a78d5431"
+      "sha256": "cf7ef4c839251f7595e2c9a2328aba18df1e10d6d12aac16d449aaf00c285c23"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1829,7 +1829,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "a933e6b12da7dfb059635ecc0a1de5dc009f0bb3117f428ce2b7f4d6235e471a"
+      "sha256": "730a1bbb3a2fc1808668778576680ecc2aba481fbf23d338b516a2c92bec2da7"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1845,7 +1845,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "a1b60bd93f1dcad80c614ede67aa89d7f992552f3326a67abb98e1d5b3b533aa"
+      "sha256": "c4c8bb7dfa4ea7c2367e674044556ec3983fed2fac6dbda789934290cec4d239"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1861,7 +1861,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "d22a6f7e6a4ebc715b9b27155e853545657e66a86012d905879675ace7bee849"
+      "sha256": "8114a9d7a8c1fb8076fbc1b806f8be35e34c83a2b3d864cce1c594246fd2f79e"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1877,7 +1877,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "986509a61c742e787345f28545d9148c3805105d12351e52ab57bd8deb565772"
+      "sha256": "ea814e9eb04eb748aa02fd163a58036663cbbc4a294e238a0b644decac1855db"
     },
     {
       "tool": "lookalike_signal_generator",
@@ -1893,7 +1893,7 @@
           "Core banking migration"
         ]
       },
-      "sha256": "28fb4081bad4bf42881407e0107513427544125c0810984fcc565493ad51a74f"
+      "sha256": "201a804112c71ce6ede05a39bd749d742b58efb810059c53bfa8724e955d6811"
     },
     {
       "tool": "account_prioritization",
@@ -2244,7 +2244,7 @@
         },
         "product_category": "SaaS subscription management platform"
       },
-      "sha256": "1399d7a83882fd28a0aa8a9911fa48274bb2f31256315a4e665c2c5a74ae7d5f"
+      "sha256": "a4e985cf9273447cee48d3fda8e91bd4dbb3c245fdfe21a12113848db38c6b7e"
     },
     {
       "tool": "icp_gap_analysis",
@@ -2268,7 +2268,7 @@
         },
         "product_category": "Vertical SaaS retail execution software"
       },
-      "sha256": "cf179ad34b1a3f1eea2dd6693843fcefc08dbc23d9c69d59e54c32d75cccec73"
+      "sha256": "0436bb798a3ab3fb497ae8e420b3083e835a639fa3254d2a1bd800015483ce90"
     },
     {
       "tool": "icp_gap_analysis",

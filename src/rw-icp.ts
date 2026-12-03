@@ -313,7 +313,9 @@ function readTarget(clause: string, res: ProfileRead, listForm: boolean): void {
   c = c.replace(/\bfrom\s+(.+?)\s+to\s+(.+?)(?=,|$)/i, '$1, $2');
   // employee ranges and counts
   for (const m of c.matchAll(EMPLOYEE_RANGE)) res.sizes.push(squash(m[0]));
-  c = c.replace(EMPLOYEE_RANGE, ' ');
+  // Buyer fault fix (25 Nov 2026, C135): the joining word before a size goes with it, so "logistics companies with 50 to 200
+  // employees using spreadsheets" reads "logistics companies using spreadsheets", not "logistics companies with using spreadsheets".
+  c = c.replace(new RegExp('(?:\\b(?:with|of|having)\\s+)?(?:' + EMPLOYEE_RANGE.source + ')', 'gi'), ' ');
   c = c.replace(/(?:with|of|shipping|having)?\s*(?:an?\s+)?\b\d[\d,]*\s*(?:to|-|–)\s*\d[\d,]*\+?\s+[a-z]+(?:\s+a\s+(?:month|year|day))?(?:\s+(?:with|through|using)\s+[^,;]*)?/gi, ' ').replace(/\s+/g, ' ');
   // places
   for (const m of [...c.matchAll(PLACE_RE)]) res.places.push(m[1]);
@@ -543,11 +545,13 @@ export function gapAnalysis(curText: string, idlText: string, d: GapDeps): strin
   // ---------- bottom line ----------
   const behindRows = d.metricRows.filter((m) => m.both && m.behind);
   const bottom: string[] = [];
+  // Buyer fault fix (25 Nov 2026): the same kind of company at sizes that do not overlap is not "inside" the ideal profile.
+  const sizeGap = sizesApart(cur.sizes, idl.sizes) ? `, but at another size: ${listText(idl.sizes)} against ${listText(cur.sizes)} today` : '';
   if (curSeg.length && idealNamesIndustries) {
     const baseText = curSeg.length <= 3 ? `lists ${listText(curSeg.map(cleanSeg))}` : `lists ${curSeg.length} kinds of customer`;
     const newText = listText(groupSubs(idlNotInBase, idlSubsNotInBase));
     if (noSharedWording) bottom.push(`Your current base ${baseText}, and your ideal profile uses other words for the customers it wants, so the two lists may describe different things.`);
-    else bottom.push(`Your current base ${baseText}. Your ideal profile ${curNamed.length === curSeg.length ? (curSeg.length > 1 ? 'names all of them' : 'names it too') : curNamed.length ? (curNamed.length <= 2 ? `names ${listText(curNamed.map(cleanSeg))}` : `names ${curNamed.length} of them`) : curAliasCovered.length ? 'names none of them outright' : 'uses other words, so the two lists may describe different things'}${curAliasCovered.length ? `, and its words cover ${listText(curAliasCovered.map(cleanSeg))}` : ''}${newText ? `, and also names ${newText}, which your current base does not list` : ''}.`);
+    else bottom.push(`Your current base ${baseText}. Your ideal profile ${curNamed.length === curSeg.length ? (sizeGap ? `names the same kind of company${curSeg.length > 1 ? ' for all of them' : ''}${sizeGap}` : curSeg.length > 1 ? 'names all of them' : 'names it too') : curNamed.length ? (curNamed.length <= 2 ? `names ${listText(curNamed.map(cleanSeg))}` : `names ${curNamed.length} of them`) : curAliasCovered.length ? 'names none of them outright' : 'uses other words, so the two lists may describe different things'}${curAliasCovered.length ? `, and its words cover ${listText(curAliasCovered.map(cleanSeg))}` : ''}${newText ? `, and also names ${newText}, which your current base does not list` : ''}.`);
   } else if (curSeg.length) {
     const how = idl.descr.length ? `; it describes the customers by what they do or need (${listText(idl.descr.map(quote))})` : idl.teams.length ? `; it describes the people you sell to (${listText(idl.teams.map((x) => clip(x)))})` : '';
     bottom.push(`Your current base lists ${listText(curSeg.map(cleanSeg))}. Your ideal profile names no industry${how}, so it does not yet say which of these industries to put first.`);
@@ -567,7 +571,7 @@ export function gapAnalysis(curText: string, idlText: string, d: GapDeps): strin
   // ---------- who you sell to ----------
   push('## Who you sell to today and who you want', '');
   const seg: string[] = [];
-  if (curNamed.length) seg.push(`- **Named in both**: ${curNamed.length === curSeg.length && curSeg.length > 3 ? `all ${curSeg.length} kinds of customer in your current base` : listText(curNamed.map(cleanSeg))}. ${curNamed.length === 1 ? 'It is' : 'They are'} already inside your ideal profile and the place to look first for proof.`);
+  if (curNamed.length) seg.push(`- **Named in both**: ${curNamed.length === curSeg.length && curSeg.length > 3 ? `all ${curSeg.length} kinds of customer in your current base` : listText(curNamed.map(cleanSeg))}. ${sizeGap ? `The kind of company matches, but not the size (${listText(idl.sizes)} wanted, ${listText(cur.sizes)} today), so check in your CRM which of them reach the ideal size before you use them as proof.` : `${curNamed.length === 1 ? 'It is' : 'They are'} already inside your ideal profile and the place to look first for proof.`}`);
   if (curAliasCovered.length) seg.push(`- **Covered by your words, not named outright**: ${listText(curAliasCovered.map((x) => { const w = coverageInfo(x, idlWho).matched; return `${cleanSeg(x)}${w.length ? ` (covered by your words ${listText(w.map(quote))})` : ''}`; }))}. Your words are broader than ${curAliasCovered.length === 1 ? 'this kind of customer' : 'these kinds of customer'}, so confirm that you count ${curAliasCovered.length === 1 ? 'it' : 'them'} as inside your ideal profile.`);
   if (curPartly.length) seg.push(`- **Partly named in your ideal profile**: ${listText(curPartly.map((x) => { const w = coverageInfo(x, idlWho).matched; return `${cleanSeg(x)}${w.length ? ` (shares ${listText(w.map(quote))} with your words)` : ''}`; }))}. Only some of the words are in your ideal profile, so decide whether it covers ${curPartly.length === 1 ? 'it' : 'them'}.`);
   if (noSharedWording) seg.push(`- **No shared wording**: your current base lists ${listText(missingList.map(cleanSeg))}, and your ideal profile names ${segPhrase(idlSeg)}. The two lists may describe different things (for example kinds of project against kinds of company), so look up in your CRM which of your current customers are the kinds your ideal profile names before you compare them.`);
@@ -742,6 +746,16 @@ function segPhrase(segs: string[]): string {
 }
 const clip = (x: string) => (x.length > 120 ? `${x.slice(0, 120).replace(/\s+\S*$/, '')}` : x);
 
+// Two lists of employee ranges that never overlap ("50 to 200 employees" against "500 to 2,000 employees").
+function sizeRange(s: string): [number, number] | null {
+  const m = s.replace(/,/g, '').match(/(\d+)\s*(?:to|-|–)\s*(\d+)\s+(?:employees?|staff)/i);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+function sizesApart(cur: string[], idl: string[]): boolean {
+  const a = cur.map(sizeRange), b = idl.map(sizeRange);
+  if (!a.length || !b.length || a.some((x) => !x) || b.some((x) => !x)) return false;
+  return a.every((x) => b.every((y) => x![1] < y![0] || y![1] < x![0]));
+}
 function sizeText(cur: ProfileRead, idl: ProfileRead): string {
   const out: string[] = [];
   const sk = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/s$/, '').trim();
