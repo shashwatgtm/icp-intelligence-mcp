@@ -21,15 +21,17 @@ const isText = (p) => p && p.type === "string" && !Array.isArray(p.enum);
 // A present value for the other required fields, so the refusal names only the blank field.
 const present = (p) => (Array.isArray(p.enum) ? p.enum[0] : p.type === "string" ? "Example text" : p.type === "number" || p.type === "integer"
   ? Math.max(typeof p.minimum === "number" ? p.minimum : 1, 1) + 1 : p.type === "boolean" ? true : p.type === "array" ? [] : {});
-const withText = tools.filter((t) => (t.inputSchema.required || []).some((k) => isText(t.inputSchema.properties[k])));
+const requiredFields = (tool) => tool.inputSchema.required ??
+  (tool.name === 'icp_gap_analysis' ? tool.inputSchema.anyOf[0].required : []);
+const withText = tools.filter((t) => requiredFields(t).some((k) => isText(t.inputSchema.properties[k])));
 
 test("the tools with a required text field are counted for the built profile", () => {
-  assert.equal(withText.length, builtProfile === "wave" ? 4 : 3, withText.map((t) => t.name).join(", "));
+  assert.equal(withText.length, builtProfile === "wave" ? 5 : 4, withText.map((t) => t.name).join(", "));
 });
 
 for (const t of withText) {
   const props = t.inputSchema.properties;
-  const req = t.inputSchema.required || [];
+  const req = requiredFields(t);
   for (const field of req.filter((k) => isText(props[k]))) {
     const base = Object.fromEntries(req.filter((k) => k !== field).map((k) => [k, present(props[k])]));
     for (const [label, blank] of [["empty", ""], ["spaces", "   "], ["tab and new line", " \t\n "]]) {

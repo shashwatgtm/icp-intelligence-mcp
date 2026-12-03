@@ -1,0 +1,10 @@
+User-agent: *
+
+Allow: /rabbitmq/rabbitmq-server/install
+Disallow: /rabbitmq/rabbitmq-server/
+Disallow: /AtomEditor/atom/
+Disallow: /bunkerity/bunkerweb
+Disallow: /*download$
+Disallow: /*gpgkey$
+
+Sitemap: https://packagecloud.io/sitemaps/sitemap.xml.gz

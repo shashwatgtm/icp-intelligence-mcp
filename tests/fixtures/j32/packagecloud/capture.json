@@ -1,0 +1,34 @@
+{
+  "domain": "packagecloud.io",
+  "capturedAt": "2026-12-03T07:23:39.614Z",
+  "responses": [
+    {
+      "url": "https://packagecloud.io/robots.txt",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:24:24.721Z",
+      "filename": "packagecloud.io.robots.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "https://packagecloud.io/",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:23:39.614Z",
+      "filename": "home.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://packagecloud.io/pricing",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:24:25.036Z",
+      "filename": "pricing.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://packagecloud.io/about/",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:24:25.359Z",
+      "filename": "about_trailing.html",
+      "contentType": "text/html"
+    }
+  ]
+}

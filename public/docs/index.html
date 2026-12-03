@@ -276,7 +276,7 @@
     <div class="crop"><span class="cm tl" aria-hidden="true"></span><span class="cm tr" aria-hidden="true"></span><span class="cm bl" aria-hidden="true"></span><span class="cm br" aria-hidden="true"></span><h1 id="h1">ICP Intelligence docs</h1></div>
     <p class="hx-for"><b>For</b> developers and marketing operations teams. <b>The decision:</b> how to call ICP Intelligence from your own code or assistant.</p>
     <div class="hx-hero-text"><div class="hx10-split-text">
-      <p class="sub">This page covers the MCP address, the REST API behind the web forms and every input field of all 9 tools.</p>
+      <p class="sub">This page covers the MCP address, the REST API behind the web forms and the input fields for the MCP tools.</p>
       <div class="ctas"><a class="btn" href="/tools/icp-intelligence/#tools">Pick a tool</a></div>
       <p class="hx-byline">By <a href="https://gtmhelix.com/about/" rel="author">Shashwat Ghosh</a>, Co-Founder and Fractional CMO, Helix&nbsp;GTM&nbsp;Consulting · Last updated <time datetime="2026-11-23">23 November 2026</time></p>
     </div></div>
@@ -290,7 +290,7 @@
   <ul class="hx-prose">
     <li>Address: <code>https://icp-intelligence.gtmhelix.com/mcp</code> (Streamable HTTP, stateless, JSON responses). GET returns 405 by design.</li>
     <li>Authentication: none. Every tool is marked read only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>) and has a title.</li>
-    <li>Rate limit: 300 requests per minute per IP address. Server: <code>icp-intelligence-mcp</code> version 1.2.28.</li>
+    <li>Rate limit: 300 requests per minute per IP address. Server: <code>icp-intelligence-mcp</code> version 1.3.0.</li>
     <li>Limits: 262,144 bytes per call; text fields up to 4,000 characters, except the document field <code>customer_descriptions</code> (ICP Deep Dive), which takes up to 100,000; one call per request (no batches). A call over a limit is refused before the tool runs.</li>
     <li>Local use: <code>npx -y @shashwatgtmalpha/icp-intelligence-mcp</code> runs these tools over stdio (npm can lag behind this site until a new version is published).</li>
   </ul>
@@ -338,18 +338,21 @@
 <tr><td>1.2.24</td><td>16 October 2026</td><td>security update: text you type is shown with a small backslash before characters that could start a link, image, tag or code, so it can never become live markup; tool list unchanged</td></tr>
 <tr><td>1.2.25</td><td>17 October 2026</td><td>quality update: sector knowledge for the nine verticals and their sub industries on all nine tools; new optional inputs company, product_category and business_model; a usage count per tool (no text you type is kept)</td></tr>
 <tr><td>1.2.27</td><td>26 October 2026</td><td>fix: buyer_group_analyzer no longer lists a role you named (for example Head of IT) as not in your list; lookalike_signal_generator shows the checklist and subscriptions only for the platforms you ask for; tool list unchanged</td></tr>
-<tr><td>1.2.28 (this site)</td><td>17 November 2026</td><td>Tool and parameter descriptions clarify usage, inputs and returned sections.</td></tr>
+<tr><td>1.2.28</td><td>17 November 2026</td><td>Tool and parameter descriptions clarify usage, inputs and returned sections.</td></tr>
+<tr><td>1.3.0 (this site)</td><td>3 December 2026</td><td>Company Profile Lookup retrieves cited public website facts for ICP work.</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="hx-section hx-wash" aria-labelledby="ref-h">
   <h2 id="ref-h">Tool reference</h2>
-  <p class="hx-sub">Tool names and input formats for server version 1.2.28.</p>
+  <p class="hx-sub">Tool names and input formats for server version 1.3.0.</p>
+  <h3>Company Profile Lookup (<code>company_profile_lookup</code>)</h3>
+  <p class="hx-prose">Pass your public company <code>domain</code> and, if useful, <code>compare_domain</code>. The connector checks public pages for offerings, audiences, customers, partners, pricing and jobs. Results show a source URL and fetch time. ICP Deep Dive, ICP Scoring Model and ICP Gap Analysis accept an optional <code>company_domain</code> for cited research on your own website.</p>
 </section>
 <section class="hx-section" id="icp-deep-dive" aria-labelledby="d-icp-deep-dive">
   <h3 id="d-icp-deep-dive">ICP Deep Dive</h3>
   <p><code>icp_deep_dive</code></p>
-  <p class="hx-prose">Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up. <a href="/tools/icp-intelligence/icp-deep-dive/">See what it does</a>.</p>
+  <p class="hx-prose">Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Supply your own company domain to add cited public website evidence. <a href="/tools/icp-intelligence/icp-deep-dive/">See what it does</a>.</p>
   <div class="hx-table"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Allowed values</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>customers</code></td><td>list of objects</td><td>no</td><td></td><td>List of customer objects with available attributes</td></tr>
 <tr><td><code>customer_descriptions</code></td><td>string</td><td>no</td><td></td><td>Alternative: Describe your best customers in text format</td></tr>

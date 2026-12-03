@@ -14,7 +14,7 @@ const placeholders=[...new Set(plain.flatMap(v=>[v,v.toUpperCase(),` [${v}] `,`{
 const denials=['no champion','budget not confirmed','CFO unknown','[NO CHAMPION]!','(Budget not confirmed).','CFO: unknown','we have no champion yet',"budget isn't confirmed",'CFO remains unknown for now','no budget owner has been named','C.F.O. unknown','budget.not.confirmed'];
 const text=r=>r.result?.content?.filter(c=>c.type==='text').map(c=>c.text).join('\n')||JSON.stringify(r.error);
 const leaves=(schema,path=[])=>{
- if(schema?.type==='string'&&!schema.enum)return [path];
+ if(schema?.type==='string'&&!schema.enum&&schema.format!=='hostname')return [path];
  if(schema?.type==='array')return leaves(schema.items,[...path,0]);
  if(schema?.properties)return Object.entries(schema.properties).flatMap(([k,s])=>leaves(s,[...path,k]));
  return [];

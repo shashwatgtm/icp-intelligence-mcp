@@ -1,8 +1,8 @@
 {
   "name": "@shashwatgtmalpha/icp-intelligence-mcp",
   "mcpName": "io.github.shashwatgtm/icp-intelligence-mcp",
-  "version": "1.2.28",
-  "description": "ICP Intelligence MCP server: ICP deep dives, scoring models, buyer groups, TAM/SAM/SOM, lookalike signals, account prioritization, gap analysis and interview synthesis. Runs locally over stdio (npm) or hosted over Streamable HTTP.",
+  "version": "1.3.0",
+  "description": "ICP Intelligence MCP server: public company profiles with citations, ICP deep dives, scoring models, buying groups, market sizing, account prioritization, gap analysis and interview synthesis.",
   "main": "dist/index.js",
   "bin": {
     "icp-intelligence-mcp": "dist/index.js"
@@ -33,7 +33,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@netlify/blobs": "^10.7.13"
+    "@netlify/blobs": "^10.7.13",
+    "cheerio": "1.0.0-rc.12"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

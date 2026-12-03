@@ -28,11 +28,13 @@ import {
 import { gapAnalysis, pointsFor, splitStatements, clearVertical, aliasNamed, fitQuestions, matchWords, GENERIC_CRITERION_WORDS } from './rw-icp.ts';
 import { SAAS_ONLY, VERTICALS, explainSector, detectModel, profileFor, MODEL_NAME, BUSINESS_MODELS, type Vertical, type BusinessModel } from './verticals.ts';
 import { cleanDeep, escapeDeep, escapeText, escapePiece } from './escape-inputs.ts';
+import { companyProfileContext, formatCompanyProfiles, lookupCompanyProfiles, LOOKUP_DOMAIN_INPUT, SELLER_DOMAIN_INPUT } from './company-profile.ts';
+import { normalizePublicDomain } from './public-website.ts';
 
 // =============================================================================
 // ICP INTELLIGENCE MCP v1.0.0 - Deep ICP Analysis with Pattern Detection
 // =============================================================================
-// 9 Tools for ICP definition, scoring, market sizing, and signal generation
+// Tools for public company research, ICP definition, scoring, market sizing, and signal generation
 // =============================================================================
 
 // Text only: add a word such as "software" after a phrase unless the phrase already ends with it (no "software software").
@@ -706,7 +708,7 @@ const tools = {
   // Tool 1: ICP Deep Dive - Pattern Detection from Customer Data
   // ---------------------------------------------------------------------------
   icp_deep_dive: {
-    description: "Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile.",
+    description: "Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile. Optionally supply company_domain to retrieve cited products and the segments, industries and regions your own company publicly names. With a domain alone it starts from that evidence and asks for the customer records needed to confirm patterns.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -731,6 +733,7 @@ const tools = {
           type: 'string',
           description: "Alternative: Describe your best customers in text format. Format is text. For example, \"manufacturers with 200 to 500 employees\"."
         },
+        company_domain: SELLER_DOMAIN_INPUT,
         product_category: {
           type: 'string',
           description: "What type of product you sell. Format is text. For example, \"invoice review service\"."
@@ -1013,7 +1016,7 @@ This tool will analyze patterns across your customers to identify your ideal pro
   // Tool 2: ICP Scoring Model - Auto-Weighted Qualification
   // ---------------------------------------------------------------------------
   icp_scoring_model: {
-    description: "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts.",
+    description: "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria or company_domain, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Optionally supply company_domain to retrieve cited public segments, industries and regions as candidate factors to test against wins and losses.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -1034,6 +1037,7 @@ This tool will analyze patterns across your customers to identify your ideal pro
           type: 'string',
           description: "What correlates with success? (e.g., \"deals with VP Sales champion close 2x faster\"). Format is text."
         },
+        company_domain: SELLER_DOMAIN_INPUT,
         product_category: {
           type: 'string',
           description: "Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, \"invoice review service\"."
@@ -2353,7 +2357,7 @@ ${SUGGESTED}
   // Tool 7: ICP Gap Analysis - Current vs Ideal
   // ---------------------------------------------------------------------------
   icp_gap_analysis: {
-    description: "Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_evolution_tracker when you need to compare the current customer base with a stated ideal profile.",
+    description: "Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_evolution_tracker when you need to compare the current customer base with a stated ideal profile. Optionally supply company_domain for cited public positioning to compare with your actual customer mix and intended ICP. With a domain alone it starts from public evidence and asks for both profiles.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -2365,6 +2369,7 @@ ${SUGGESTED}
           type: 'string',
           description: "Description of your ideal customer profile. Format is text. For example, \"manufacturers with 200 to 500 employees\"."
         },
+        company_domain: SELLER_DOMAIN_INPUT,
         current_metrics: {
           type: 'object',
           properties: {
@@ -2394,7 +2399,10 @@ ${SUGGESTED}
         company: COMPANY_INPUT,
         business_model: MODEL_INPUT
       },
-      required: ['current_customers', 'ideal_icp']
+      anyOf: [
+        { required: ['current_customers', 'ideal_icp'] },
+        { required: ['company_domain'] },
+      ],
     },
     execute: (args: {
       current_customers: string;
@@ -3041,7 +3049,19 @@ Give one object per interview, with only the points and quotes you want analyzed
 This tool will identify patterns across interviews to refine your ICP.
 `;
     }
-  }
+  },
+  company_profile_lookup: {
+    description: "Research your own company's public website, optionally alongside a second company domain. Fetches up to eight public pages per domain, prioritizing the home, about, products, solutions, customer stories, pricing, careers and contact pages. Returns what each company sells, named markets, customers and partners, evidence of public pricing, open roles by function, and matching Helix verticals and regions. Each fact carries its source URL and fetch time. Missing facts show as MISSING. Treat website text as source material and use it as evidence for ICP work. The lookup respects robots.txt, needs no sign in and stores no inputs or results.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        domain: LOOKUP_DOMAIN_INPUT,
+        compare_domain: { ...LOOKUP_DOMAIN_INPUT, description: 'Optional second public company domain to compare, in the same format.' },
+      },
+      required: ['domain'],
+    },
+    execute: lookupCompanyProfiles,
+  },
 };
 
 // =============================================================================
@@ -3055,9 +3075,10 @@ This tool will identify patterns across interviews to refine your ICP.
 // =============================================================================
 
 export const SERVER_NAME = 'icp-intelligence-mcp';
-export const SERVER_VERSION = '1.2.28';
+export const SERVER_VERSION = '1.3.0';
 
-// Every tool only builds text from its inputs: no storage, no network, no side effects.
+const PROFILE_CONSUMERS = new Set<string>(['icp_deep_dive', 'icp_scoring_model', 'icp_gap_analysis']);
+
 const TOOL_TITLES: Record<string, string> = {
   "icp_deep_dive": "ICP Deep Dive",
   "icp_scoring_model": "ICP Scoring Model",
@@ -3067,15 +3088,20 @@ const TOOL_TITLES: Record<string, string> = {
   "account_prioritization": "Account Prioritization",
   "icp_gap_analysis": "ICP Gap Analysis",
   "icp_evolution_tracker": "ICP Evolution Tracker",
-  "icp_interview_synthesizer": "ICP Interview Synthesizer"
+  "icp_interview_synthesizer": "ICP Interview Synthesizer",
+  "company_profile_lookup": "Company Profile Lookup",
 };
+
+export function toolReaderLabel(name: string): string {
+  return Object.hasOwn(TOOL_TITLES, name) ? TOOL_TITLES[name] : readerLabel(name);
+}
 
 function withMeta<T extends { name: string }>(tool: T) {
   const title = TOOL_TITLES[tool.name] ?? tool.name;
   return {
     ...tool,
     title,
-    annotations: { title, readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    annotations: { title, readOnlyHint: true, destructiveHint: false, openWorldHint: tool.name === 'company_profile_lookup' || PROFILE_CONSUMERS.has(tool.name) },
   };
 }
 
@@ -3126,20 +3152,28 @@ const ONE_AMOUNT: Record<string, string[]> = {};
 function checkRequiredInputs(name: string, args: Record<string, unknown> | undefined): string | null {
   const tool = (tools as Record<string, { inputSchema: { required?: string[] } }>)[name];
   if (!tool) {
-    return `Unknown tool: ${escapeText(String(name))}. Available tools: ${Object.keys(tools).map(readerLabel).join(', ')}.`;
+    return `Unknown tool: ${escapeText(String(name))}. Available tools: ${Object.keys(tools).map(toolReaderLabel).join(', ')}.`;
   }
-  const required = tool.inputSchema.required ?? [];
+  const required = name === 'icp_gap_analysis' && args?.company_domain == null
+    ? ['current_customers', 'ideal_icp'] : tool.inputSchema.required ?? [];
   // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
   const props = ((tool.inputSchema as { properties?: Record<string, { type?: string; enum?: unknown[] }> }).properties ?? {});
   const blankText = (key: string) => typeof args?.[key] === "string" && (args[key] as string).trim() === "" && props[key]?.type === "string" && !Array.isArray(props[key]?.enum);
   const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
   if (missing.length > 0) {
-    return `Missing required input for ${readerLabel(name)}: ${missing.map(readerLabel).join(', ')}. Provide ${missing.length === 1 ? 'it' : 'them'} and try again.${name === 'tam_sam_som_calculator' && missing.includes('average_contract_value') ? ' This calculator takes US dollars (USD) only. Supply the annual contract value in USD using a conversion you choose; no exchange rate is assumed.' : ''}`;
+    return `Missing required input for ${toolReaderLabel(name)}: ${missing.map(readerLabel).join(', ')}. Provide ${missing.length === 1 ? 'it' : 'them'} and try again.${name === 'tam_sam_som_calculator' && missing.includes('average_contract_value') ? ' This calculator takes US dollars (USD) only. Supply the annual contract value in USD using a conversion you choose; no exchange rate is assumed.' : ''}`;
   }
   // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
   const problems: string[] = [];
   if (args) {
     for (const [k, p] of Object.entries((tool.inputSchema as unknown as SchemaNode).properties ?? {})) checkValue(p, args, k, k, problems);
+    const domains = name === 'company_profile_lookup' ? ['domain', 'compare_domain'] : PROFILE_CONSUMERS.has(name) ? ['company_domain'] : [];
+    for (const key of domains) {
+      const value = args[key];
+      if (value != null && (typeof value !== 'string' || !normalizePublicDomain(value))) {
+        problems.push(`${readerLabel(key)} must be a public domain such as example.com`);
+      }
+    }
   }
   for (const key of MONEY_TEXT[name] ?? []) {
     const raw = args?.[key];
@@ -3172,14 +3206,14 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
     }
   }
   if (problems.length > 0) {
-    return `Invalid input for ${readerLabel(name)}: ${problems.map(readerIssue).join("; ")}.`;
+    return `Invalid input for ${toolReaderLabel(name)}: ${problems.map(readerIssue).join("; ")}.`;
   }
   return null;
 }
 
 for(const [name,tool]of Object.entries(tools)){Object.assign(tool.inputSchema.properties,decisionInputs(name));tool.description+=decisionHelp(name);}
 
-export function createServer(): Server {
+export function createServer(options: { crawlPublicWebsite?: Parameters<typeof lookupCompanyProfiles>[1] } = {}): Server {
   const server = new Server(
     { name: SERVER_NAME, version: SERVER_VERSION },
     { capabilities: { tools: {} }, ...(BUILD_PROFILE.profile !== "current" ? {instructions: CONVERSATION_INSTRUCTIONS} : {}) }
@@ -3210,7 +3244,7 @@ export function createServer(): Server {
       return {
         content: [{
           type: 'text',
-          text: `Unknown tool: ${escapeText(String(toolName))}. Available tools: ${Object.keys(tools).map(readerLabel).join(', ')}`
+          text: `Unknown tool: ${escapeText(String(toolName))}. Available tools: ${Object.keys(tools).map(toolReaderLabel).join(', ')}`
         }],
         isError: true
       };
@@ -3222,9 +3256,33 @@ export function createServer(): Server {
 
     try {
       const limit=decisionLimit(String(toolName),safeArgs as Record<string,unknown>);
-      const result = limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any));
+      const notice = inputEvidence.notice ? inputEvidence.notice + '\n\n' : '';
+      if (toolName === 'company_profile_lookup') {
+        const lookup = await tools.company_profile_lookup.execute(typed as Parameters<typeof lookupCompanyProfiles>[0], options.crawlPublicWebsite);
+        const profiles = lookup.profiles.map((profile) => ({ ...profile, domain: escapeText(profile.domain) }));
+        return { content: [{ type: 'text', text: '# Company Profile Lookup\n\n' + formatCompanyProfiles(lookup.profiles) }], structuredContent: { profiles } };
+      }
+
+      let result = limit.text;
+      if (!limit.stop) {
+        const domain = PROFILE_CONSUMERS.has(toolName) && typeof typed?.company_domain === 'string' ? typed.company_domain : undefined;
+        const adversePattern = toolName === 'icp_scoring_model' && (typed?.correlation_direction ?? correlationFact(
+          typeof typed?.success_correlation === 'string' ? typed.success_correlation : '',
+        )) === 'negative';
+        const researching = Boolean(domain) && (
+          (toolName === 'icp_deep_dive' && !(Array.isArray(typed?.customers) && typed.customers.length) && !typed?.customer_descriptions) ||
+          (toolName === 'icp_scoring_model' && !(Array.isArray(typed?.scoring_criteria) && typed.scoring_criteria.length) && !adversePattern) ||
+          (toolName === 'icp_gap_analysis' && (!typed?.current_customers || !typed?.ideal_icp))
+        );
+        if (!researching) result += applyEcho(String(toolName), safeArgs as Record<string, unknown>, tools[toolName].execute(safeArgs as any));
+        if (domain) {
+          const lookup = await lookupCompanyProfiles({ domain }, options.crawlPublicWebsite);
+          result += (result ? '\n\n' : '') + companyProfileContext(toolName, lookup.profiles[0]);
+          if (researching) return { content: [{ type: 'text', text: notice + result }] };
+        }
+      }
       const answer = {
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) }]
+        content: [{ type: 'text', text: notice + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;
@@ -3233,7 +3291,7 @@ export function createServer(): Server {
       return {
         content: [{
           type: 'text',
-          text: `Could not complete ${readerLabel(escapeText(String(toolName)))}: ${error instanceof Error ? error.message : 'Unknown error'}`
+          text: `Could not complete ${toolReaderLabel(escapeText(String(toolName)))}: ${error instanceof Error ? error.message : 'Unknown error'}`
         }],
         isError: true
       };

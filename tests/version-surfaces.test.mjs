@@ -1,6 +1,6 @@
 // Run 15 R15-14 (Codex C-IMP-01, Claude chat M1): every version statement in this repo equals package.json.
 // Surfaces: package-lock.json, manifest.json and server.json (when present), SERVER_VERSION in src, the serverInfo that /mcp
-// initialize returns, README.md line 1 and its "newest version" sentence, the /docs/ "Server: ... version" line, and
+// initialize returns, README.md line 1 and its documented version, the /docs/ "Server: ... version" line, and
 // softwareVersion in the home page JSON-LD. Release-history rows are exempt (they list every version on purpose).
 // The same file is in all 5 connector repos. Run: node --test (npm test).
 import { test } from "node:test";
@@ -47,11 +47,11 @@ test("/mcp initialize returns serverInfo.version equal to package.json", async (
   assert.equal(j.result.serverInfo.version, V);
 });
 
-test("README.md line 1 and its newest-version sentence state the same version", () => {
+test("README.md line 1 and its documented version state the same version", () => {
   const lines = read("README.md").split(/\r?\n/);
   assert.match(lines[0], new RegExp(`v${V.replace(/\./g, "\\.")}$`));
-  const m = read("README.md").match(/always runs the newest version \(([^)]+)\)/);
-  assert.ok(m, "newest-version sentence present");
+  const m = read("README.md").match(/This README covers version (\d+\.\d+\.\d+)\./);
+  assert.ok(m, "documented version present");
   assert.equal(m[1], V);
   for (const t of read("README.md").matchAll(/against `tools\/list` of [a-z-]+ (\d+\.\d+\.\d+)/g)) assert.equal(t[1], V);
 });

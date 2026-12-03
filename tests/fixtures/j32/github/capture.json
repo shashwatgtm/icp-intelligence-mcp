@@ -1,0 +1,76 @@
+{
+  "domain": "github.com",
+  "capturedAt": "2026-12-03T07:21:12.395Z",
+  "responses": [
+    {
+      "url": "https://github.com/robots.txt",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:33:40.420Z",
+      "filename": "github.com.robots.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "https://github.com/",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:12.395Z",
+      "filename": "home.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/features/copilot",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:13.698Z",
+      "filename": "features_copilot.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/pricing",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:14.408Z",
+      "filename": "pricing.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/about",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:14.702Z",
+      "filename": "about.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/about/leadership",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:24:56.389Z",
+      "filename": "about_leadership.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/partners",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:24:56.843Z",
+      "filename": "partners.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/about/leadership?locale=en-US",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:26:01.492Z",
+      "filename": "about_leadership_locale_en_US.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/customer-stories",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:29:32.392Z",
+      "filename": "customer-stories.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://github.com/about/diversity",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:29:33.430Z",
+      "filename": "about_diversity.html",
+      "contentType": "text/html"
+    }
+  ]
+}

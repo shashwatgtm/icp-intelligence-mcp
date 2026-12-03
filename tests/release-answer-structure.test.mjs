@@ -6,13 +6,13 @@ const {default: handler} = await import(alpha ? '../netlify/functions/mcp-sse.js
 const cases = JSON.parse(readFileSync(new URL('./fixtures/round5-reader-cases.json', import.meta.url)));
 const frozen = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url))).tools_list;
 const names = entries => entries.map(c => c.tool || c.name).sort();
-test('structural fixtures cover the complete frozen and actual tools inventory exactly once', async () => {
+test('structural fixtures cover the frozen inventory and the tool list includes the company lookup', async () => {
   assert.equal(new Set(names(cases)).size, cases.length);
   assert.deepEqual(names(cases), names(frozen.tools));
   const response = await handler(new Request('https://local.invalid/mcp', {method:'POST', headers:{'content-type':'application/json', accept:'application/json, text/event-stream'}, body:JSON.stringify({jsonrpc:'2.0', id:1, method:'tools/list', params:{}})}));
   const message = await response.json();
   assert.ok(!message.error);
-  assert.deepEqual(names(cases), names(message.result.tools));
+  assert.deepEqual([...names(cases), 'company_profile_lookup'].sort(), names(message.result.tools));
 });
 for (const c of cases) test(`answer structure and promised role actions: ${c.tool}`, async () => {
   const response = await handler(new Request('https://local.invalid/mcp', {method:'POST', headers:{'content-type':'application/json', accept:'application/json, text/event-stream'}, body:JSON.stringify({jsonrpc:'2.0', id:1, method:'tools/call', params:{name:c.tool, arguments:c.args}})}));
