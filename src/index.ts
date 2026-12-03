@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { missingInput, missingScoringInputs } from './missing-input.ts';
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
 import {applyEcho} from './echo-layer.ts';
@@ -1013,7 +1014,7 @@ This tool will analyze patterns across your customers to identify your ideal pro
   // Tool 2: ICP Scoring Model - Auto-Weighted Qualification
   // ---------------------------------------------------------------------------
   icp_scoring_model: {
-    description: "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts.",
+    description: "Helps you decide which leads are worth a seller's time. You give each criterion, its importance and the values it scores. You can also supply a success pattern. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. If a criterion, its importance or its scoring values are missing, the tool asks for them before building a scoring model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -1043,10 +1044,10 @@ This tool will analyze patterns across your customers to identify your ideal pro
     },
     execute: (args: {
       company?: string;
-      scoring_criteria?: Array<{
-        criterion?: string;
-        importance?: string;
-        values?: string[];
+      scoring_criteria: Array<{
+        criterion: string;
+        importance: 'critical' | 'important' | 'nice_to_have';
+        values: string[];
       }>;
       success_correlation?: string;
       correlation_direction?: 'positive'|'negative'|'unknown';
@@ -1071,35 +1072,10 @@ Confirm which values predict worse outcomes, the comparison group and the observ
 
       const ctx = readContext(undefined, { seller: [productWords(args.product_category, args.company)], context: [args.company, correlations], buyer: (args.scoring_criteria || []).flatMap(c => [c.criterion, ...(c.values || [])]) });
       
-      // Default scoring model if no criteria provided
-      const defaultCriteria = [
-        { criterion: 'Company Size', importance: 'critical', weight: 25, 
-          values: ['1000+ employees (25pts)', '200-1000 (20pts)', '50-200 (15pts)', '<50 (5pts)'] },
-        { criterion: 'Industry Fit', importance: 'critical', weight: 25,
-          values: ['Target vertical (25pts)', 'Adjacent (15pts)', 'Other B2B (10pts)', 'B2C (0pts)'] },
-        { criterion: 'Budget Authority', importance: 'critical', weight: 20,
-          values: ['Confirmed budget (20pts)', 'Budget planned (15pts)', 'Exploring (10pts)', 'No budget (0pts)'] },
-        { criterion: 'Technology Fit', importance: 'important', weight: 15,
-          values: ['Uses key tech (15pts)', 'Compatible stack (10pts)', 'Unknown (5pts)', 'Incompatible (0pts)'] },
-        { criterion: 'Buying Timeline', importance: 'important', weight: 15,
-          values: ['Active project (15pts)', 'This quarter (12pts)', 'This year (8pts)', 'Exploring (5pts)'] }
-      ];
-      
-      const criteria = args.scoring_criteria && args.scoring_criteria.length > 0 
-        ? args.scoring_criteria.map((c, i) => ({
-            criterion: c.criterion || `Criterion ${i+1}`,
-            importance: c.importance || 'important',
-            weight: c.importance === 'critical' ? 25 : c.importance === 'important' ? 15 : 10,
-            values: c.values || ['High fit', 'Medium fit', 'Low fit']
-          }))
-        : defaultCriteria;
-      // Run 22 rewrite (clear error fixed, listed in the report): the example points no longer follow the order the user typed a list of NAMED
-      // targets in (that gave the last segment or role listed 0 points). Weights and tier bands are unchanged. A list that is ordered by nature
-      // (ranges, yes or no, timelines) keeps the preset steps: the first value scores the full weight, the last 0, even steps between. A list of
-      // named targets scores the full weight for each name, and a closing "none" or "other" scores 0. A single value scores the full weight, or 0
-      // when it does not apply. The default criteria already carry their own points.
-      const userGiven = !!(args.scoring_criteria && args.scoring_criteria.length > 0);
-      const kindOf = (c: { criterion: string; weight: number; values: string[] }) => pointsFor(c.criterion, c.values, c.weight, userGiven);
+      const weights = { critical: 25, important: 15, nice_to_have: 10 };
+      const criteria = args.scoring_criteria.map(c => ({...c, weight: weights[c.importance]}));
+      // Named targets get equal points. Ordered values keep the graded scale.
+      const kindOf = (c: { criterion: string; weight: number; values: string[] }) => pointsFor(c.criterion, c.values, c.weight, true);
       // a long value is not repeated in a table cell: the cell names it, and its full wording is printed once below
       const LONG_VALUE = 90;
       const valueLabel = (c: { criterion: string; values: string[] }, v2: string) => {
@@ -1109,7 +1085,6 @@ Confirm which values predict worse outcomes, the comparison group and the observ
       };
       const plainLabel = (c: { criterion: string; values: string[] }, v2: string) => valueLabel(c, v2).replace(/ \(full wording below\)$/, '');
       const withPoints = (c: { criterion: string; weight: number; values: string[] }) => {
-        if (!userGiven) return c.values;
         const pf = kindOf(c);
         const labels = c.values.map(v2 => valueLabel(c, v2));
         const inFull = (l: string) => l.endsWith('(full wording below)');
@@ -1173,18 +1148,15 @@ Confirm which values predict worse outcomes, the comparison group and the observ
       const tierDHi = tierCLo - 1;
 
       // Run 22 rewrite: how the example points were given, said once and only for the kinds of list that were given.
-      const gradedNames = userGiven ? criteria.filter(c => kindOf(c).kind === 'graded').map(c => c.criterion) : [];
-      const namedNames = userGiven ? criteria.filter(c => kindOf(c).kind === 'named').map(c => c.criterion) : [];
-      const singleNames = userGiven ? criteria.filter(c => kindOf(c).kind === 'single').map(c => c.criterion) : [];
-      const pointsExplained = userGiven ? [
+      const gradedNames = criteria.filter(c => kindOf(c).kind === 'graded').map(c => c.criterion);
+      const namedNames = criteria.filter(c => kindOf(c).kind === 'named').map(c => c.criterion);
+      const singleNames = criteria.filter(c => kindOf(c).kind === 'single').map(c => c.criterion);
+      const pointsExplained = [
         namedNames.length ? `For ${andList(namedNames)}, you listed the customers or roles you want, so every value you listed scores the full weight and a prospect that matches none of them scores 0. Every value in such a list scores the same, so the model does not rank your targets against each other yet: it tells a prospect inside your list from one outside it. If your closed deals show that one scores better, lower the others.` : '',
         gradedNames.length ? `For ${andList(gradedNames)}, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight, the last scores 0, and the values between score even steps; list each of these criteria's values from best fit to worst fit.` : '',
         singleNames.length ? `${andList(singleNames)} ${singleNames.length === 1 ? 'has' : 'have'} one value, which scores its full weight when it applies and 0 when it does not.` : '',
-      ].filter(Boolean).join(' ') : '';
-      const noValues = userGiven ? criteria.filter(c => !(args.scoring_criteria || []).find(x => (x.criterion || '') === c.criterion)?.values?.length).map(c => c.criterion) : [];
+      ].filter(Boolean).join(' ');
       const askFor: string[] = [];
-      if (!userGiven) askFor.push('scoring criteria, each with an importance and the values you score (it would change the whole model: the criteria, weights and points above are an example, not yours)');
-      if (noValues.length) askFor.push(`the values you score for ${andList(noValues)} (it would change the scorecard, which is empty for ${noValues.length === 1 ? 'it' : 'them'})`);
       if (!correlations.trim()) askFor.push('success correlation, what your best customers have in common (it would change which values the evidence says to score highest)');
       if (!(args.product_category && args.product_category.trim())) askFor.push('product category, what you sell (it would change the sector notes, the fit signals and the wording of the tier actions)');
       if (!(typeof args.company === 'string' && args.company.trim())) askFor.push('company (it would put your company name on the model)');
@@ -1207,9 +1179,7 @@ ${correlations ? `\n**Success Correlation Noted**: ${proofItems.length > 1 ? `${
 
 ## Scoring Criteria & Weights
 
-${args.scoring_criteria && args.scoring_criteria.length > 0
-  ? 'The weights below are preset by importance level (critical, important, nice to have); they are not calculated from your data.'
-  : 'You supplied no scoring criteria, so the criteria, points and bands below are an example model, not calculated from your data.'}
+The weights below are preset by importance level (critical, important, nice to have); they are not calculated from your data.
 
 ${EXAMPLES} Every point value and band below is an example.
 
@@ -1224,7 +1194,7 @@ ${EXAMPLES} Every point value and band below is an example.
 
 | Criterion | Weight | Scoring Values |
 |-----------|--------|----------------|
-${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${c.values.length ? escapePiece(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} |`).join('\n')}
+${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${escapePiece(withPoints(c).join(' / '))} |`).join('\n')}
 ${pointsExplained ? `\n${pointsExplained} All of these points are examples to adjust.\n` : ''}${longValues.length ? `\n**Full wording of the long values**:\n${longValues.map(x => `- ${x.criterion}: ${x.value}`).join('\n')}\n` : ''}
 **Maximum Score**: ${maxScore} points ${EXAMPLE}
 
@@ -1249,7 +1219,7 @@ No account has been supplied for scoring. The revenue operations owner should re
 
 ${criteria.map(c => `
 **${c.criterion}** (Max: ${c.weight} pts)
-${c.values.length ? withPoints(c).map((v) => `☐ ${v}`).join('\n') : '☐ no values supplied: add the values you score'}
+${withPoints(c).map((v) => `☐ ${v}`).join('\n')}
 Score not calculated for ${c.criterion}: confirm the account evidence before assigning up to ${c.weight} points.
 `).join('\n')}
 
@@ -1613,7 +1583,7 @@ ${SUGGESTED}
   // Tool 4: TAM/SAM/SOM Calculator - Bottom-Up Market Sizing
   // ---------------------------------------------------------------------------
   tam_sam_som_calculator: {
-    description: "Helps you decide how big your market is, counted bottom up. You give how many companies could buy and your annual contract value in dollars, plus your ICP match rate and year 1 share if you have them. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. It is a calculator, not a data source: a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
+    description: "Helps you decide how big your market is, counted bottom up. You give how many companies could buy and your annual contract value in dollars. Give your ICP match rate to calculate SAM and your year 1 share target to calculate SOM. The calculator shows the figures supported by those inputs and asks for each missing rate. Sector notes are included when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -1631,13 +1601,13 @@ ${SUGGESTED}
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: "Percentage of those companies that match your ICP, from 0 to 100. Left out, 30 is used and marked as an example. Format is a JSON number."
+          description: "Percentage of those companies that match your ICP, from 0 to 100. Supply your observed or estimated match rate to calculate SAM. If you leave it out, the calculator asks for it and withholds SAM and SOM. Format is a JSON number."
         },
         year1_market_share_target: {
           type: 'number',
           minimum: 0,
           maximum: 100,
-          description: "Assumed Year 1 share percentage, from 0 to 100. This is a planning assumption, not evidence of attainable share. Left out, 3 is used and marked as an example. Format is a JSON number."
+          description: "Your Year 1 share target as a percentage of SAM, from 0 to 100. Use your own planning assumption and validate whether it is attainable. If you leave it out, the calculator asks for it and withholds SOM. Format is a JSON number."
         },
         data_sources: {
           type: 'string',
@@ -1669,20 +1639,19 @@ ${SUGGESTED}
       const sideM = buyerSide(ctx.v, args.product_category, args.segment_name).bv?.metrics || ctx.v?.metrics || [];
       const totalCompanies = args.total_potential_companies;
       const acv = args.average_contract_value;
-      // Run 16 D45: a typed 0 is used as 0; only an omitted or null value takes the preset.
-      const icpPercent = (args.icp_percentage ?? 30) / 100;
-      const marketSharePercent = (args.year1_market_share_target ?? 3) / 100;
+      const icp = args.icp_percentage;
+      const share = args.year1_market_share_target;
       const segment = args.segment_name || 'Target Market';
       const sources = args.data_sources || 'Your input';
-      
-      // Calculate TAM/SAM/SOM
       const tam = totalCompanies * acv;
-      const sam = tam * icpPercent;
-      const som = sam * marketSharePercent;
-      
-      // Calculate deal targets
-      const targetDeals = Math.round(som / acv);
-      
+      const marketHeader = `# TAM/SAM/SOM Analysis
+
+## Market: ${segment}
+
+- ${companyLine(args.company)}
+
+${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}`;
+
       // Format numbers
       const formatCurrency = (num: number) => {
         // Run 15 R15-32 (D38): separators, and never an exponent however large the figure
@@ -1702,6 +1671,26 @@ ${SUGGESTED}
         if (/e/i.test(text) || !Number.isInteger(num)) return `$${num.toFixed(2)}`;
         return `$${num}`;
       };
+
+      if (icp == null || share == null) {
+        const lines = [
+          marketHeader,
+          '## Market Sizing Results',
+          `${totalCompanies.toLocaleString('en-US')} potential companies × $${acv.toLocaleString('en-US')} ${acvNoun(ctx.model)}`,
+          `### **TAM = ${formatCurrency(tam)}**`,
+        ];
+        if (icp == null) lines.push(missingInput('icp_percentage', 'the percentage of potential companies that fit your ideal customer profile'));
+        else lines.push(`### **SAM = ${formatCurrency(tam * (icp / 100))}**`);
+        if (share == null) lines.push(missingInput('year1_market_share_target', 'the percentage of the serviceable market you plan to win in year one'));
+        if (args.data_sources) lines.push(`Data sources you named: ${sources}`);
+        return lines.join('\n\n');
+      }
+      const icpPercent = icp / 100;
+      const marketSharePercent = share / 100;
+      const sam = tam * icpPercent;
+      const som = sam * marketSharePercent;
+      const targetDeals = Math.round(som / acv);
+
       // D38 (run 15): a count that rounds to 0 from a positive value says so. The count itself is unchanged.
       const countText = (n: number, raw: number, prefix = '') => (n === 0 && raw > 0 ? 'fewer than 1 (rounds to 0)' : `${prefix}${n.toLocaleString('en-US')}`);
       const growthShare = (share: number) => `${sharePct(share)}${share > 1 ? ' (exceeds SAM)' : ''}`;
@@ -1714,13 +1703,7 @@ ${SUGGESTED}
       const shareEx = shareGiven ? '' : ` ${EXAMPLE}`;
       const somEx = icpGiven && shareGiven ? '' : ` ${EXAMPLE}`;
 
-      return `# TAM/SAM/SOM Analysis
-
-## Market: ${segment}
-
-- ${companyLine(args.company)}
-
-${args.product_category ? ctx.line : ctx.v ? `*Sector: read from your inputs as ${ctx.v.name}.*` : '*Sector notes: none. This calculator takes a market segment, not a product; give product category to the other ICP tools for notes that fit what you sell.*'}
+      return `${marketHeader}
 
 ---
 
@@ -3102,6 +3085,7 @@ function checkValue(schema: SchemaNode, holder: Record<string, unknown> | unknow
     return;
   }
   if (Array.isArray(schema.enum) && typeof value === "string" && !schema.enum.includes(value)) {
+    if (path.startsWith("scoring_criteria[") && path.endsWith(".importance") && !value.trim()) return;
     problems.push(`${path} must be one of: ${schema.enum.join(", ")}`);
     return;
   }
@@ -3174,6 +3158,10 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
   if (problems.length > 0) {
     return `Invalid input for ${readerLabel(name)}: ${problems.map(readerIssue).join("; ")}.`;
   }
+  if (name === 'icp_scoring_model' && !decisionLimit(name, args ?? {}).stop) {
+    const gaps = missingScoringInputs(args?.scoring_criteria);
+    if (gaps.length) return gaps.join('\n\n');
+  }
   return null;
 }
 
@@ -3240,7 +3228,7 @@ export function createServer(): Server {
     }
   });
 
-  // Result widget for Account Prioritization: last, after every safety, reader and widget wrapper (adds _meta only).
+  // Add shared result widgets after every safety, reader and profile-specific widget wrapper.
   // The widget domain follows the same build switch as the market sizing widget.
   attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
   return server;

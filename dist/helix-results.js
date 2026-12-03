@@ -8,12 +8,20 @@ exports.toolMetadata = toolMetadata;
 exports.attachHelixResults = attachHelixResults;
 const types_js_1 = require("@modelcontextprotocol/sdk/types.js");
 const helix_results_html_ts_1 = require("./helix-results-html.js");
-exports.names = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+const build_profile_ts_1 = require("./build-profile.js");
+exports.names = {
+    account_prioritization: 'Account Prioritization',
+    pmf_scorecard: 'Product Market Fit Scorecard',
+    content_repurposer: 'Content Repurposer',
+    // Slice and wave already provide the market sizing view. Wave also provides the scoring view.
+    ...(build_profile_ts_1.BUILD_PROFILE.profile === 'current' ? { tam_sam_som_calculator: 'TAM SAM SOM Calculator' } : {}),
+    ...(build_profile_ts_1.BUILD_PROFILE.profile !== 'wave' ? { icp_scoring_model: 'ICP Scoring Model' } : {}),
+};
 exports.URI = 'ui://helix/results/v1.html';
 exports.RESOURCE_NAME = 'helix-results';
 exports.MIME = 'text/html;profile=mcp-app';
 function project(name, response) {
-    if (!exports.names[name] || response?.isError)
+    if (!Object.prototype.hasOwnProperty.call(exports.names, name) || response?.isError)
         return null;
     const text = response?.content?.filter(x => x.type === 'text').map(x => x.text).join('\n');
     if (typeof text !== 'string' || !text.trim())
@@ -58,6 +66,9 @@ function attachHelixResults(server, domain) {
         throw new Error("Register tools before the results view.");
     const listResources = handlers.get("resources/list"), readResource = handlers.get("resources/read");
     server.registerCapabilities({ resources: {} });
+    if (!handlers.has("resources/templates/list")) {
+        server.setRequestHandler(types_js_1.ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+    }
     handlers.set("tools/list", async (request, extra) => {
         const result = await listTools(request, extra);
         return { ...result, tools: result.tools.map((tool) => Object.prototype.hasOwnProperty.call(exports.names, tool.name) ? { ...tool, _meta: toolMetadata(tool._meta) } : tool) };

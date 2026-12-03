@@ -35,8 +35,11 @@ test('Interview actions retain differing reported problems and keep unmeasured o
  assert.match(lines[1],/mark any unmeasured claim/);assert.match(lines[2],/publication permission/);
  assert.match(lines[3],/purchase authority/);assert.match(lines[4],/outside Clinic A, Clinic B/);
 });
-test('Absent optional fit and share retain an explicit assumption label',async()=>{
- const text=await call('tam_sam_som_calculator',{total_potential_companies:500,average_contract_value:10000});
- const lines=roleLines(text).join('\n');assert.match(lines,/displayed fit assumption/);assert.match(lines,/displayed share assumption/);
- assert.doesNotMatch(lines,/undefined|NaN|assumption%/);
+test('the market reading guide asks for fit and share when neither was supplied', async () => {
+ const text = await call('tam_sam_som_calculator', { total_potential_companies: 500, average_contract_value: 10000 });
+ assert.match(text, /^MISSING: icp percentage$/m);
+ assert.match(text, /^MISSING: year1 market share target$/m);
+ assert.match(text, /SOM needs both rates/);
+ assert.doesNotMatch(text, /displayed (?:fit|share) assumption|(?:SAM|SOM) = \$|undefined|NaN/);
+ assert.equal(roleLines(text).length, 5);
 });

@@ -5,16 +5,37 @@ import {createHash} from 'node:crypto';
 import handler from '../netlify/functions/mcp.mjs';
 import {regionNotes,NO_REGION_SUFFIX} from '../src/region-reader.ts';
 import {explainSector} from '../src/verticals.ts';
+import { BUILD_PROFILE } from '../dist/build-profile.js';
+import { withInputDescriptions } from './fixtures/expected-tool-inventory.mjs';
 import {seedCases,verticalCases,regionCases,rpc} from './p1-regions-cases.mjs';
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/p1-regions-no-region-baseline.json',import.meta.url),'utf8'));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const text=r=>r.content.filter(x=>x.type==='text').map(x=>x.text).join('\n');
 const stripSuffix=v=>typeof v==='string'?(v.endsWith(NO_REGION_SUFFIX)?v.slice(0,-NO_REGION_SUFFIX.length):v):Array.isArray(v)?v.map(stripSuffix):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,stripSuffix(x)])):v;
-const removeQuestion=r=>stripSuffix({...r,content:r.content});
+const addedViews = new Set(['icp_scoring_model', 'tam_sam_som_calculator']);
+function historicalAnswer(name, result) {
+ if (!addedViews.has(name) || !result._meta?.helixResults) return stripSuffix(result);
+ const { _meta, ...answer } = result;
+ const { helixResults, ...otherMetadata } = _meta;
+ assert.equal(helixResults.tool, name);
+ assert.equal(helixResults.text, text(result));
+ if (Object.keys(otherMetadata).length) answer._meta = otherMetadata;
+ return stripSuffix(answer);
+}
 const suffix=t=>t.includes('## Region and industry context')?t.slice(t.indexOf('## Region and industry context')):'';
-test('All tool names descriptions schemas annotations and lists stay unchanged',async()=>assert.deepEqual(await rpc(handler,'tools/list'),baseline.tool_list));
+const liveInventory = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result;
+const expectedInventory = withInputDescriptions(BUILD_PROFILE.profile === 'current' ? liveInventory : baseline.tool_list);
+const sharedUri = 'ui://helix/results/v1.html';
+for (const tool of expectedInventory.tools) {
+ if (tool.name === 'icp_scoring_model' && BUILD_PROFILE.profile === 'wave') continue;
+ if (tool.name === 'tam_sam_som_calculator' && BUILD_PROFILE.profile !== 'current') continue;
+ if (addedViews.has(tool.name)) tool._meta = { ...tool._meta, ui: { ...tool._meta?.ui, resourceUri: sharedUri }, 'openai/outputTemplate': sharedUri };
+}
+test('Region wiring preserves the tool inventory with the two shared widget links', async () => {
+ assert.deepEqual(await rpc(handler, 'tools/list'), expectedInventory);
+});
 for(const row of baseline.rows)test('No region byte parity and three runs: '+row.tool+' '+row.vertical,async()=>{
- for(let i=0;i<3;i++){const result=await rpc(handler,'tools/call',{name:row.tool,arguments:row.args});assert.ok(text(result).endsWith(NO_REGION_SUFFIX));assert.equal(hash(removeQuestion(result)),row.sha256);}
+ for(let i=0;i<3;i++){const result=await rpc(handler,'tools/call',{name:row.tool,arguments:row.args});assert.ok(text(result).endsWith(NO_REGION_SUFFIX));assert.equal(hash(historicalAnswer(row.tool,result)),row.sha256);}
 });
 for(const [vertical,product]of verticalCases)for(const [region,alias]of regionCases)test('Regional exact same meaning opposite and three runs: '+vertical+' '+region,async()=>{
  assert.equal(explainSector({seller:[product]}).vertical?.id,vertical);
