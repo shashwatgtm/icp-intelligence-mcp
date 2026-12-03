@@ -22,8 +22,9 @@ const B75 = /\b(clinics?|patients?|hospitals?|healthcare|hipaa|ehr|appointments?
 // A bracket placeholder: a bracket with words in it (not a check box "[ ]" or "[x]")
 const BRACKET = /\[(?!\s*\]|x\])[A-Za-z][^\]\n]{2,}\]/;
 const GARBLE = /\?\?|undefined|NaN|\bnull\b/;
-const clean = (r, what = "") => {
-  assert.equal(r.isError, false, r.text.slice(0, 300));
+const clean = (r, what = "", missing) => {
+  assert.equal(r.isError, Boolean(missing), r.text.slice(0, 300));
+  if (missing) assert.ok(r.text.split("\n").includes("MISSING: " + missing));
   assert.doesNotMatch(r.text, B75, `${what}: a B75 word`);
   assert.doesNotMatch(r.text, BRACKET, `${what}: a bracket placeholder: ${(r.text.match(BRACKET) || [""])[0]}`);
   assert.doesNotMatch(r.text, GARBLE, `${what}: garbled text`);
@@ -58,16 +59,16 @@ test("B75: no tool prints no-shows or a bracket placeholder, with or without a s
     ["buyer_group_analyzer", { product_category: "something unclear" }],
     ["buyer_group_analyzer", { product_category: "managed SD-WAN for companies with many branches" }],
     ["buyer_group_analyzer", { product_category: "spend management software", known_stakeholders: ["CFO", "finance teams"] }],
-    ["icp_scoring_model", {}],
-    ["icp_scoring_model", { scoring_criteria: [{ criterion: "Budget", importance: "critical", values: [] }] }],
+    ["icp_scoring_model", {}, "scoring criteria"],
+    ["icp_scoring_model", { scoring_criteria: [{ criterion: "Budget", importance: "critical", values: [] }] }, "scoring criteria entry 1 values"],
     ["icp_interview_synthesizer", { interview_notes: [{ customer: "Lanehop", role: "COO", pain_points: ["late deliveries"] }] }],
     ["icp_interview_synthesizer", { raw_transcripts: "We talked to three customers." }],
-    ["icp_deep_dive", {}], ["icp_gap_analysis", { current_customers: "mid-size banks", ideal_icp: "large banks" }],
+    ["icp_deep_dive", {}, "customers"], ["icp_gap_analysis", { current_customers: "mid-size banks", ideal_icp: "large banks" }],
     ["icp_evolution_tracker", { current_icp: "mid-size banks" }], ["account_prioritization", {}],
     ["lookalike_signal_generator", { champion_titles: ["CFO"] }],
     ["tam_sam_som_calculator", { total_potential_companies: 1000, average_contract_value: 10000 }],
   ];
-  for (const [tool, args] of runs) clean(await call(tool, args), tool);
+  for (const [tool, args, missing] of runs) clean(await call(tool, args), tool, missing);
 });
 
 // ---- icp_deep_dive ----

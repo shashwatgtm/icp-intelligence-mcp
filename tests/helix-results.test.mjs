@@ -1,8 +1,8 @@
+import { expectedToolInventory } from './fixtures/expected-tool-inventory.mjs';
 // Helix results view: additive metadata only. The tool contract and the answer text stay as they were.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
 
@@ -10,7 +10,7 @@ const TOOL = 'account_prioritization';
 const URI = 'ui://helix/results/v1.html';
 const ARGS = {"product_category":"a spend management platform for mid market finance teams","company":"Sample seller 2","accounts":[{"name":"Account Alpha","fit_score":84,"intent_signals":71,"relationship":60,"timing":"now"},{"name":"Account Beta","fit_score":56,"intent_signals":40,"relationship":75,"timing":"soon"},{"name":"Account Gamma","fit_score":32,"intent_signals":25,"relationship":20,"timing":"later"}],"prioritization_weights":{"fit":35,"intent":35,"relationship":15,"timing":15}};
 const BAD = {"accounts":[{"name":"Account Alpha","fit_score":150}]};
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url), 'utf8'));
+const expectedTools = expectedToolInventory().tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -21,13 +21,13 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta', async () => {
+test('the tool inventory preserves the live definitions with the approved market sizing and scoring descriptions', async () => {
   const { tools } = await rpc('tools/list');
-  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.tools_list.tools.map((t) => [t.name, t.description, t.inputSchema]));
-  for (const tool of tools) {
-    if (tool.name === TOOL) assert.deepEqual(tool._meta, { ...(fixture.tools_list.tools.find((t) => t.name === TOOL)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
-    else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
-  }
+  assert.deepEqual(tools, expectedTools);
+  assert.deepEqual(
+    tools.filter(tool => tool._meta?.ui?.resourceUri === URI).map(tool => tool.name),
+    [TOOL],
+  );
 });
 
 test('the view resource is listed once with Helix host metadata and a strict CSP whose hashes match the inline code', async () => {

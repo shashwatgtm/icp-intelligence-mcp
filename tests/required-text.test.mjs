@@ -1,6 +1,6 @@
 // Run 16 R16-10 (rule B52; N1 in independent-audit/run16/run15-review.md): a required text field (a string without a fixed
-// list of choices) that is missing, null, empty or only whitespace counts as missing and gets the existing refusal
-// "Missing required input for <tool>: <field>. ...". A field with real text is never refused as missing. Every tool in
+// list of choices) that is missing, null, empty or only whitespace counts as missing and gets the refusal
+// "MISSING: <field>". A field with real text is never refused as missing. Every tool in
 // tools/list is covered, so a tool added later is covered too. Tested in-process (no network, no deploy). Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -37,7 +37,7 @@ for (const t of withText) {
         const r = await rpc("tools/call", { name: t.name, arguments: { ...base, [field]: blank } });
         const text = r.content.map((c) => c.text).join("\n");
         assert.equal(r.isError, true, text.slice(0, 200));
-        assert.ok(text.startsWith('Missing required input for '), text.slice(0,200));
+        assert.ok(text.split('\n').includes('MISSING: ' + field.replace(/_/g, ' ')), text.slice(0,200));
         assert.ok(text.includes(field.replace(/_/g, ' ')), text.slice(0,200));
         assert.ok(!text.includes(t.name), 'D2 tool identifier must not be the reader label');
         if(field.includes('_'))assert.ok(!text.includes(field), 'D2 field identifier must not be the reader label');
@@ -46,7 +46,7 @@ for (const t of withText) {
     test(`${t.name}: ${field} with real text inside spaces is not refused as missing`, async () => {
       const r = await rpc("tools/call", { name: t.name, arguments: { ...base, [field]: "  Example text  " } });
       const text = r.content.map((c) => c.text).join("\n");
-      assert.ok(!text.startsWith("Missing required input"), text.slice(0, 200));
+      assert.ok(!text.split('\n').includes('MISSING: ' + field.replace(/_/g, ' ')), text.slice(0, 200));
     });
   }
 }
@@ -64,6 +64,6 @@ test("the browser form refuses a blank required box with a readable page", async
   const html = await r.text();
   assert.equal(r.status, 400);
   assert.match(html, /<h1>Could not run the tool<\/h1>/);
-  assert.ok(html.includes(`<li>${field} is required.</li>`), html.slice(0, 400));
+  assert.ok(html.includes(`<li>MISSING: ${field.replace(/_/g, " ")}`), html.slice(0, 400));
   assert.ok(!html.includes("hx-result-text"));
 });

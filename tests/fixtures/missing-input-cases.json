@@ -1,0 +1,228 @@
+[
+  {
+    "tool": "icp_deep_dive",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "business_model": "saas",
+      "customers": [
+        {
+          "name": "Sample Alder Cooperative",
+          "industry": "B2B SaaS",
+          "size": "300 employees",
+          "acv": 36000,
+          "sales_cycle_days": 60,
+          "champion_title": "revenue operations lead",
+          "buying_trigger": "renewal dates sit in three spreadsheets",
+          "tech_stack": [
+            "Billing software",
+            "Spreadsheet"
+          ]
+        },
+        {
+          "name": "Sample Alder Cooperative East",
+          "industry": "B2B SaaS",
+          "size": "120 employees",
+          "acv": 18000,
+          "sales_cycle_days": 45,
+          "champion_title": "revenue operations lead",
+          "tech_stack": [
+            "Billing software",
+            "Spreadsheet"
+          ],
+          "buying_trigger": "Quarterly review"
+        }
+      ]
+    },
+    "field": "customers",
+    "label": "customers"
+  },
+  {
+    "tool": "icp_scoring_model",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "scoring_criteria": [
+        {
+          "criterion": "Named revenue operations lead",
+          "importance": "critical",
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "criterion": "Documented exception backlog",
+          "importance": "important",
+          "values": [
+            "open",
+            "cleared"
+          ]
+        }
+      ],
+      "held_back_test": {
+        "wins_tested": 10,
+        "wins_passing": 9,
+        "non_wins_tested": 10,
+        "non_wins_passing": 1,
+        "minimum_win_pass_percent": 80,
+        "maximum_non_win_pass_percent": 20
+      }
+    },
+    "field": "scoring_criteria",
+    "label": "scoring criteria"
+  },
+  {
+    "tool": "buyer_group_analyzer",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "typical_champion": "revenue operations lead",
+      "business_model": "saas",
+      "deal_size": "USD 36,000 per year",
+      "known_stakeholders": [
+        "revenue operations lead",
+        "finance director"
+      ],
+      "target_company_size": "100 to 499 employees",
+      "confirmed_budget_owner": "Finance director"
+    },
+    "field": "product_category",
+    "label": "product category"
+  },
+  {
+    "tool": "tam_sam_som_calculator",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "average_contract_value": 36000,
+      "total_potential_companies": 1400,
+      "icp_percentage": 40,
+      "year1_market_share_target": 5,
+      "segment_name": "subscription vendors",
+      "data_sources": "Fictional planning census of subscription vendors and signed annual price list."
+    },
+    "field": "average_contract_value",
+    "label": "annual contract value in US dollars"
+  },
+  {
+    "tool": "lookalike_signal_generator",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "champion_titles": [
+        "revenue operations lead"
+      ],
+      "buying_triggers": [
+        "renewal dates sit in three spreadsheets"
+      ],
+      "icp_firmographics": {
+        "industries": [
+          "B2B SaaS"
+        ],
+        "locations": [
+          "India"
+        ],
+        "company_sizes": [
+          "100 to 499 employees"
+        ]
+      },
+      "icp_technographics": [
+        "Billing software"
+      ]
+    },
+    "field": "champion_titles",
+    "label": "champion titles"
+  },
+  {
+    "tool": "account_prioritization",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "accounts": [
+        {
+          "name": "Sample Alder Cooperative",
+          "fit_score": 80,
+          "intent_signals": 0,
+          "relationship": 40,
+          "timing": "now"
+        },
+        {
+          "name": "Sample Alder Cooperative East",
+          "fit_score": 60,
+          "intent_signals": 80,
+          "relationship": 20,
+          "timing": "soon"
+        }
+      ],
+      "prioritization_weights": {
+        "fit": 40,
+        "intent": 30,
+        "relationship": 15,
+        "timing": 15
+      }
+    },
+    "field": "accounts",
+    "label": "accounts"
+  },
+  {
+    "tool": "icp_gap_analysis",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "business_model": "saas",
+      "current_metrics": {
+        "avg_acv": 36000,
+        "avg_sales_cycle": 60
+      },
+      "current_customers": "subscription vendors with 100 to 499 employees; 20 paying accounts",
+      "ideal_icp": "subscription vendors with 500 to 999 employees",
+      "target_metrics": {
+        "avg_acv": 72000,
+        "avg_sales_cycle": 50
+      }
+    },
+    "field": "ideal_icp",
+    "label": "ideal icp"
+  },
+  {
+    "tool": "icp_evolution_tracker",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "time_period": "July to October 2026",
+      "recent_losses": "Two buyers deferred pending budget approval.",
+      "recent_wins": "Three accounts signed after the revenue operations lead verified the handoff.",
+      "current_icp": "subscription vendors with 500 to 999 employees"
+    },
+    "field": "current_icp",
+    "label": "current icp"
+  },
+  {
+    "tool": "icp_interview_synthesizer",
+    "args": {
+      "company": "Beryl Folio",
+      "product_category": "contract renewal tracker",
+      "interview_notes": [
+        {
+          "customer": "Sample Alder Cooperative",
+          "role": "revenue operations lead",
+          "key_quotes": [
+            "renewal dates sit in three spreadsheets"
+          ],
+          "pain_points": [
+            "renewal dates sit in three spreadsheets"
+          ],
+          "buying_triggers": [
+            "quarterly review"
+          ],
+          "value_realized": [
+            "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings."
+          ]
+        }
+      ]
+    },
+    "field": "interview_notes",
+    "label": "interview notes"
+  }
+]

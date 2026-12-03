@@ -97,13 +97,11 @@ test("a services seller and a connectivity seller get their own tier wording, an
   for (const o of [sv, cn]) assert.doesNotMatch(o, /\b(?:free trial|per seat|seats?|licen[cs]es?|self-serve)\b/i);
 });
 
-test("missing inputs are named once at the end with what they would change; nothing missing means no such list", async () => {
+test("missing scoring criteria are requested once with the facts needed to build the model", async () => {
   const none = await call({});
-  assert.equal((none.match(/To sharpen this, give:/g) || []).length, 1);
-  const t = none.slice(none.lastIndexOf("To sharpen this, give:"));
-  assert.match(t, /scoring criteria/);
-  assert.match(t, /\(it would change/i);
-  assert.match(none, /example model, not calculated from your data/);
+  assert.equal((none.match(/^MISSING: scoring criteria$/gm) || []).length, 1);
+  assert.match(none, /Supply the criteria you use to qualify a lead, the importance of each criterion and the values it scores\./);
+  assert.doesNotMatch(none, /Maximum Score|Tier A/);
   noRepeats(none); noPlaceholders(none);
   const full = await call({ ...KESTREL, success_correlation: "Deals with a field sales team champion close faster (customer quote)" });
   assert.doesNotMatch(full, /To sharpen this, give:/);

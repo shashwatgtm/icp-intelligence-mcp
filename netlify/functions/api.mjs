@@ -1,3 +1,4 @@
+import { missingInput } from '../../dist/missing-input.js';
 // REST endpoint for the web app: POST /api/tools/<tool name>.
 // It runs the tool through the SAME createServer() that the MCP endpoint (mcp.mjs) and the npm package use,
 // by connecting an in-memory MCP client to it and calling tools/call. No tool logic is copied here, so a web
@@ -141,7 +142,7 @@ function validate(tool, input) {
   }
   for (const key of required) {
     // A value that was refused above already has its own message; do not add "is required" as well.
-    if (args[key] === undefined && !errors.some((m) => m.startsWith(`${key} `))) errors.push(`${key} is required.`);
+    if (args[key] === undefined && !errors.some((m) => m.startsWith(`${key} `))) errors.push(missingInput(key));
   }
   if (JSON.stringify(args).length > MAX_BODY_BYTES) errors.push("The input is too long.");
   return { args, errors, ignored };
