@@ -74,9 +74,9 @@ function readingGuide(name, result, args = {}) {
             }
         }
     if (!caseLabel) {
-        const match = /\*Sector: (?:read from your inputs as|from your choice:)\s*([^.\n*]+)/.exec(result);
+        const match = /\*(?:Sector: (?:read from your inputs as|from your choice:)\s*([^.\n*]+)|What you sell: ([^.\n*]+?) \(read from your (?:product category|company description)\))/.exec(result);
         if (match)
-            caseLabel = match[1].trim() + ' case';
+            caseLabel = (match[1] || match[2]).trim() + ' case';
     }
     const g = GUIDES[name];
     if (!g || !result || /^(?:Error|Invalid|Missing required|No contact|Contact declined)/i.test(result))

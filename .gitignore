@@ -10,3 +10,6 @@ deno.lock
 # Internal run receipts belong in the private hub.
 wave2/
 wave3-*/
+
+# Local pilot verification receipts
+.pilot/

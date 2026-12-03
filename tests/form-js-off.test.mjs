@@ -74,3 +74,15 @@ test("D39: the weight boxes fill prioritization_weights with JavaScript off, as 
   assert.equal(off.text, on.body.text);
   assert.match(off.text, /\| \*\*Fit\*\* \| 50% \|/);
 });
+
+for (const origin of ["https://gtmhelix.com", "https://subfolder-pilot--gtmhelix-main.netlify.app"]) {
+ test("pilot JS-off paths for " + origin, async () => {
+  const r = await api(new Request("https://icp-intelligence-mcp.netlify.app/api/tools/icp_scoring_model", {method:"POST",headers:{"content-type":"application/x-www-form-urlencoded",origin},body:new URLSearchParams({scoring_criteria: JSON.stringify([{criterion:"Size",importance:"critical",values:["10","20"]}])})}),ctx("icp_scoring_model"));
+  const html=await r.text(); assert.equal(r.status,200); assert.match(html,/href="\/tools\/icp-intelligence\/assets\/fonts.css/); assert.match(html,/https:\/\/gtmhelix.com\/tools\/icp-intelligence\/icp-scoring-model\//);
+ });
+}
+test("pilot missing Origin uses only an allowed Referer with the mirror path",async()=>{
+ for(const [headers,expected] of [[{referer:"https://gtmhelix.com/tools/icp-intelligence/icp-scoring-model/"},true],[{origin:"https://untrusted.example",referer:"https://gtmhelix.com/tools/icp-intelligence/"},false],[{},false],[{referer:"https://gtmhelix.com/other/"},false]]){
+  const r=await api(new Request("https://icp-intelligence-mcp.netlify.app/api/tools/icp_scoring_model",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded",...headers},body:"scoring_criteria=bad"}),ctx("icp_scoring_model"));const html=await r.text();assert.equal(html.includes('href="/tools/icp-intelligence/assets/'),expected);
+ }
+});

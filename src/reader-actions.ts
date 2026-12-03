@@ -56,7 +56,7 @@ export function readingGuide(name: string, result: string, args: Record<string,u
   let caseLabel='';
   for(const key of ['company_name','account_name','product_name','company']){const value=args[key];if(typeof value==='string'&&value.trim().length<=60&&!/^(?:unknown|not supplied|not given)$/i.test(value.trim())){caseLabel=value.trim();break;}}
   if(!caseLabel)for(const key of ['your_solution','your_product','product','product_feature','product_description']){const value=args[key];if(typeof value!=='string')continue;const match=/^([A-Z][A-Za-z0-9 &'’.-]{1,38})(?:,|:| is (?:a|an|the)\b)/.exec(value.trim());if(match){caseLabel=match[1];break;}}
-  if(!caseLabel){const match=/\*Sector: (?:read from your inputs as|from your choice:)\s*([^.\n*]+)/.exec(result);if(match)caseLabel=match[1].trim()+' case';}
+  if(!caseLabel){const match=/\*(?:Sector: (?:read from your inputs as|from your choice:)\s*([^.\n*]+)|What you sell: ([^.\n*]+?) \(read from your (?:product category|company description)\))/.exec(result);if(match)caseLabel=(match[1]||match[2]).trim()+' case';}
   const g = GUIDES[name];
   if (!g || !result || /^(?:Error|Invalid|Missing required|No contact|Contact declined)/i.test(result)) return '';
   const [kind, defaultMeaning, defaultEvidence, decision] = g;

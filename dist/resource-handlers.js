@@ -15,6 +15,9 @@ function composeResources(server, listWidgets, readWidget) {
     if (beforeRead)
         reads.push(beforeRead);
     const register = server.setRequestHandler.bind(server);
+    if (!handlers.has("resources/templates/list")) {
+        register(types_js_1.ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+    }
     register(types_js_1.ListResourcesRequestSchema, async (request, extra) => {
         const results = [];
         for (const handler of lists)

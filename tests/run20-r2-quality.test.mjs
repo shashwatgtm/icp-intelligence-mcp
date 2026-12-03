@@ -128,7 +128,9 @@ test("lookalike: the company name stripped from the product leaves no empty brac
   ok(q);
   assert.doesNotMatch(q.text, /from \)|\(\s*\)/);
   assert.match(q.text, /"AI platform and investment strategies"/);
-  assert.doesNotMatch(q.text, /Head of Customer Experience|a AI native/);
+  // PH-3c requires the literal 'a <sector> product' heading, including AI native.
+  assert.match(q.text, /^### Notes for selling a AI native, investment management product$/m);
+  assert.doesNotMatch(q.text, /Head of Customer Experience|(?<!### Notes for selling )a AI native/);
   const s = await call("lookalike_signal_generator", { company: "Pathwise", product_category: "managed service desk and IT services (Pathwise managed services from Pathwise)", champion_titles: ["Developer Advocate", "CIO"],
     icp_firmographics: { industries: ["Telecom, media and technology", "Banks"] } });
   ok(s);
@@ -140,7 +142,7 @@ test("lookalike: a billing seller gets the billing profile's words as keywords, 
   const r = await call("lookalike_signal_generator", { company: "Pathwise", product_category: "recurring billing and revenue infrastructure", champion_titles: ["CFO", "Revenue Operations Lead"] });
   ok(r);
   assert.match(r.text, /Sector: read from your inputs as SaaS, billing and revenue operations/);
-  assert.match(r.text, /### Sector notes: SaaS, billing and revenue operations/);
+  assert.match(r.text, /### Notes for selling a SaaS, billing and revenue operations product/);
   assert.doesNotMatch(r.text, /activation|time to value|net revenue retention|accounts payable|card spend|policy breach/i);
 });
 test("a billing platform sold to a CFO and a Head of Product gets billing roles, measures and questions in every tool", async () => {
@@ -255,7 +257,7 @@ test("tam_sam_som_calculator with product_category: sector notes from what you s
   const b = await call("tam_sam_som_calculator", { ...base, product_category: "managed SD-WAN and business internet for companies with many branches", company: "Branchwire" });
   ok(b);
   assert.match(b.text, /Sector: read from your inputs as telecom/);
-  assert.match(b.text, /### Sector notes: telecom/);
+  assert.match(b.text, /### Notes for selling a telecom, operators and enterprise connectivity product/);
   assert.match(b.text, /Chief Information Officer|Head of IT Infrastructure/);
   assert.match(b.text, /annual value per customer contract/);
   const nums = (t) => (t.match(/\$[\d.,]+[KMB]?|\b\d[\d,]*(?:\.\d+)?%?/g) || []).filter((x) => /[$%]/.test(x) || x.length > 3);

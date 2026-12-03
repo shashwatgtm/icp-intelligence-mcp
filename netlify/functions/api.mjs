@@ -1,3 +1,4 @@
+import { PILOT_MAIN_ORIGIN, PILOT_ALLOWED_ORIGINS, PILOT_PREFIX } from "../lib/pilot-hosts.mjs";
 // REST endpoint for the web app: POST /api/tools/<tool name>.
 // It runs the tool through the SAME createServer() that the MCP endpoint (mcp.mjs) and the npm package use,
 // by connecting an in-memory MCP client to it and calling tools/call. No tool logic is copied here, so a web
@@ -160,23 +161,30 @@ const JSON_CSP = "default-src 'none'; frame-ancestors 'none'";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function htmlPage(title, bodyHtml, status) {
+function htmlPage(title, bodyHtml, status, assetPrefix = "") {
   const page = `<!doctype html><html lang="en"><head><meta name="googlebot-news" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
-    `<meta name="robots" content="noindex"><title>${esc(title)}</title><link rel="stylesheet" href="/assets/fonts.css?v=a7f7495a4f"><link rel="stylesheet" href="/assets/helix.css?v=bb6dd8a7a6"><link rel="stylesheet" href="/assets/helix-report.css?v=f78ed582b4"></head>` +
+    `<meta name="robots" content="noindex"><title>${esc(title)}</title><link rel="stylesheet" href="${assetPrefix}/assets/fonts.css?v=a7f7495a4f"><link rel="stylesheet" href="${assetPrefix}/assets/helix.css?v=bb6dd8a7a6"><link rel="stylesheet" href="${assetPrefix}/assets/helix-report.css?v=f78ed582b4"></head>` +
     `<body><main class="hx-body hx-result-page" id="main">${bodyHtml}</main></body></html>`;
   return new Response(page, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...SECURITY, "Content-Security-Policy": PAGE_CSP } });
 }
 
 export default async (req, context) => {
   const toolName = context.params && context.params.tool;
+  const origin = req.headers.get("origin");
+  let mirror = origin !== null && PILOT_ALLOWED_ORIGINS.includes(origin);
+  if (origin === null) {
+    try { const ref = new URL(req.headers.get("referer")); mirror = PILOT_ALLOWED_ORIGINS.includes(ref.origin) && (ref.pathname === PILOT_PREFIX || ref.pathname.startsWith(PILOT_PREFIX + "/")); } catch {}
+  }
+  const toolPath = mirror ? PILOT_MAIN_ORIGIN + PILOT_PREFIX : "";
+  const assetPrefix = mirror ? PILOT_PREFIX : "";
   const wantsHtml = (req.headers.get("content-type") || "").includes("application/x-www-form-urlencoded");
   const reply = (status, payload) => {
     if (wantsHtml) {
-      const back = `<p><a href="/tools/${esc(String(toolName || "").replace(/_/g, "-"))}/">Back to the tool</a></p>`;
+      const back = `<p><a href="${toolPath || "/tools"}/${esc(String(toolName || "").replace(/_/g, "-"))}/">Back to the tool</a></p>`;
       let body;
       if (payload.ok) {
         // R13-11: the report frame, contract.md; JS-off page is its own h1 (the report is the page)
-        const pageAddr = new URL(req.url).origin + `/tools/${esc(String(toolName || "").replace(/_/g, "-"))}/`;
+        const pageAddr = (mirror ? toolPath : new URL(req.url).origin + "/tools") + `/${esc(String(toolName || "").replace(/_/g, "-"))}/`;
         const dateStr = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
         body = `<article class="hxr hxr-run" aria-labelledby="result-t"><header class="hxr-head">` +
           `<p class="hxr-tag">ICP Intelligence report</p>` +
@@ -187,7 +195,7 @@ export default async (req, context) => {
       } else {
         body = `<h1>Could not run the tool</h1><ul>${(payload.errors || [payload.error]).map((e) => `<li>${esc(e)}</li>`).join("")}</ul>${back}`;
       }
-      return htmlPage(payload.ok ? payload.title : "Could not run the tool", body, status);
+      return htmlPage(payload.ok ? payload.title : "Could not run the tool", body, status, assetPrefix);
     }
     // Run 40S: the escapes stay escapes when the JSON text itself is read (src/escape-inputs.ts jsonInert)
     return new Response(jsonInert(JSON.stringify(payload)), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...SECURITY, "Content-Security-Policy": JSON_CSP } });

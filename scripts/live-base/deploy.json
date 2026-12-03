@@ -1,0 +1,5 @@
+{
+  "id": "6b0122d00acbcbe4d7aff3ba",
+  "prior": "6afe99834f671a11a453e545",
+  "note": "Round 3 exact live delta plus pilot URL repoints. Provider snapshots retain exact live configuration; deploy paths stay local."
+}

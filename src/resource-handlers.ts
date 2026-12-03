@@ -1,6 +1,7 @@
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import {
   ListResourcesRequestSchema,
+  ListResourceTemplatesRequestSchema,
   ReadResourceRequestSchema,
   McpError,
   ErrorCode,
@@ -25,6 +26,9 @@ export function composeResources(
   if (beforeList) lists.push(beforeList);
   if (beforeRead) reads.push(beforeRead);
   const register = server.setRequestHandler.bind(server);
+  if (!handlers.has("resources/templates/list")) {
+    register(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+  }
   register(ListResourcesRequestSchema, async (request, extra) => {
     const results = [];
     for (const handler of lists) results.push(await handler(request, extra));
