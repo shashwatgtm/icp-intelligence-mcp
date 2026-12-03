@@ -1,12 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LOOKUP_DESCRIPTIONS = exports.CUSTOMER_DOMAIN = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = void 0;
+exports.LOOKUP_DESCRIPTIONS = exports.CUSTOMER_DOMAIN = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = void 0;
+exports.heartRead = heartRead;
 exports.lookupSection = lookupSection;
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): what each kept ICP tool looks up at call time, and the section it prints.
 // The section comes first in the answer, so the looked up facts visibly change what the seller reads. Typed input sections
 // follow unchanged. HEART (the owner's framework: Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) only
 // labels which public signal supports which letter; Relationship is never read from public data, it is asked from the seller.
 const lookup_ts_1 = require("./lookup.js");
+// The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.
+const lookupsEnabled = () => !globalThis.__HELIX_LOOKUP_OFF__;
+exports.lookupsEnabled = lookupsEnabled;
 exports.LOOKUP_TOOLS = ['buyer_group_analyzer', 'icp_deep_dive', 'icp_scoring_model', 'account_prioritization', 'lookalike_signal_generator', 'icp_gap_analysis'];
 const DOMAIN = (what) => ({ type: 'string', description: `Optional: the ${what}'s own website domain, for example "browserstack.com". Used to look up public company facts at call time (its own website pages, Wikidata, GLEIF). Company facts only. Format is text.` });
 const NAME = (what) => ({ type: 'string', description: `Optional: the ${what}'s company name as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time. Format is text.` });
@@ -23,7 +27,7 @@ exports.LOOKUP_INPUTS = {
 exports.ACCOUNT_DOMAIN = { type: 'string', description: "Optional: the account's own website domain, used to look up public signals at call time (its news pages, Wikidata, GLEIF, GDELT news). Format is text." };
 exports.CUSTOMER_DOMAIN = { type: 'string', description: "Optional: this customer's website domain, used to look up its public firmographics at call time (Wikidata, GLEIF). Format is text." };
 exports.LOOKUP_DESCRIPTIONS = {
-    buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier and news pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity record) and ties each buying role to a cited company fact with its link and fetch date; MISSING where a source has nothing. Role titles only, never personal data.',
+    buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier and news pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity record) and ties each buying role to a cited company fact with its link and fetch date, then reads that evidence per role with Helix\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for); MISSING where a source has nothing. Role titles only, never personal data.',
     icp_deep_dive: ' Looks up your own public customer evidence at call time (the customers, case study and industries pages of your website, plus Wikidata) and compares it with the customers you typed, each fact cited with its link and fetch date.',
     icp_scoring_model: ' Scores up to 5 real companies with your model using facts looked up at call time (Wikidata country, industry, employees and listing; GLEIF legal entity; technology seen on their homepage), each cited; a criterion with no public fact shows MISSING and is never scored as 0.',
     account_prioritization: ' For accounts given with a website domain, looks up public signals at call time (news pages, GDELT news from the last 90 days, Wikidata, GLEIF) and shows each dated trigger with its link next to your typed scores.',
@@ -48,9 +52,9 @@ async function buyerGroup(a) {
     const wd = c.sources.find(s => s.source === 'Wikidata' && s.status === 'found');
     const wdRef = wd ? { source: 'Wikidata', url: wd.url, fetched_at: wd.at } : undefined;
     if (w?.listed.length)
-        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(w.listed.join(', '))}**: a material vendor contract may need finance and risk sign off under board approved limits (an audit or risk committee view is likely); ask for the delegation of authority. HEART: Trust (T), for the economic buyer.`, wdRef));
+        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(w.listed.join(', '))}**: a material vendor contract may need finance and risk sign off under board approved limits (an audit or risk committee view is likely); ask for the delegation of authority. HEART: Expert Authority (E), for the economic buyer.`, wdRef));
     if (w?.parent.length)
-        out.push(line(`**Part of ${(0, lookup_ts_1.e)(w.parent.join(', '))}**: check whether group IT, security or procurement must approve, and which entity signs. HEART: Expert Authority (E), for the technical evaluator.`, wdRef));
+        out.push(line(`**Part of ${(0, lookup_ts_1.e)(w.parent.join(', '))}**: check whether group IT, security or procurement must approve, and which entity signs. HEART: Expert Authority (E), for the economic buyer.`, wdRef));
     if (w?.subsidiaries.length)
         out.push(line(`**${w.subsidiaries.length} subsidiaries listed** (for example ${(0, lookup_ts_1.e)(w.subsidiaries.slice(0, 4).join(', '))}): confirm the buying entity and whether one deal can cover the group.`, wdRef));
     const le = fact(c, 'legal entity');
@@ -61,7 +65,7 @@ async function buyerGroup(a) {
         out.push(line(`**Supplier or procurement page found** (${(0, lookup_ts_1.e)(sup.title || sup.url)}): a formal vendor onboarding step exists; plan the procurement owner into the buying group from the first call.`, { source: 'Company website', url: sup.url, fetched_at: sup.fetched_at }));
     const sec = has(c, 'security');
     if (sec)
-        out.push(line(`**Security or trust page found** (${(0, lookup_ts_1.e)(sec.title || sec.url)}): a security review owner is likely (the technical evaluator or a CISO office). HEART: Expert Authority (E) and Trust (T).`, { source: 'Company website', url: sec.url, fetched_at: sec.fetched_at }));
+        out.push(line(`**Security or trust page found** (${(0, lookup_ts_1.e)(sec.title || sec.url)}): a security review owner is likely (the technical evaluator or a CISO office). HEART: Trust (T), for the technical evaluator.`, { source: 'Company website', url: sec.url, fetched_at: sec.fetched_at }));
     const car = has(c, 'careers');
     if (car) {
         const roleWords = /(security|procurement|purchasing|finance|risk|compliance|legal|data|IT |information technology|engineering|operations|revenue|sales|marketing|customer success|quality)/i;
@@ -72,13 +76,66 @@ async function buyerGroup(a) {
     if (emp)
         out.push(line(`**Employees reported:** ${(0, lookup_ts_1.e)(emp.value)}. Compare with the company size you typed${str(a.target_company_size) ? ` (${(0, lookup_ts_1.e)(str(a.target_company_size))})` : ''}.`, emp));
     for (const n of c.news.slice(0, 4)) {
-        const lens = n.field === 'outage or breach' || n.field === 'regulation' || n.field === 'layoffs' ? 'Anxiety Reduction (A): lead with risk and proof for end users and the economic buyer' : n.field === 'funding' || n.field === 'expansion' || n.field === 'product launch' || n.field === 'acquisition' ? 'Hero Making (H): a growth moment your champion can own' : n.field === 'leadership change' ? 'Trust (T): re-confirm the economic buyer and the champion\'s standing' : 'context for discovery';
+        const lens = n.field === 'outage or breach' || n.field === 'regulation' || n.field === 'layoffs' ? 'Anxiety Reduction (A): lead with risk and proof for end users and the economic buyer' : n.field === 'funding' || n.field === 'expansion' || n.field === 'product launch' || n.field === 'acquisition' ? 'Hero Making (H): a growth moment your champion can own' : n.field === 'leadership change' ? 'Expert Authority (E): re-confirm the economic buyer and the champion\'s standing' : 'context for discovery';
         out.push(line(`**News, ${(0, lookup_ts_1.e)(n.field)}:** ${(0, lookup_ts_1.e)(n.value)}. HEART: ${lens}.`, n));
     }
     if (!out.length)
         out.push(MISSING_LINE('Company facts that change the buying group'));
-    const text = `${head(`Buying group signals at ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`, [c])}\n${out.join('\n')}\n\nHEART Relationship (R) is not read from public data: ask your champion who they already work with in each role.\n\n**Company facts used:**\n${(0, lookup_ts_1.factsTable)(c)}\n`;
+    const text = `${head(`Buying group signals at ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`, [c])}\n${out.join('\n')}\n\n${heartRead(c, str(a.product_category) || '')}\nHEART Relationship (R) is not read from public data: ask your champion who they already work with in each role.\n\n**Company facts used:**\n${(0, lookup_ts_1.factsTable)(c)}\n`;
     return { text, found: (0, lookup_ts_1.found)([c]), companies: 1 };
+}
+function heartRead(c, product) {
+    const sig = { H: [], E: [], T: [], A: [] };
+    const ref = (f) => ({ source: f.source, url: f.url, fetched_at: f.fetched_at });
+    for (const n of c.news) {
+        if (['funding', 'expansion', 'product launch', 'acquisition', 'partnership', 'results'].includes(n.field))
+            sig.H.push({ text: `${n.field} news`, ref: ref(n) });
+        if (['outage or breach', 'regulation', 'layoffs'].includes(n.field))
+            sig.A.push({ text: `${n.field} news`, ref: ref(n) });
+        if (n.field === 'leadership change')
+            sig.E.push({ text: 'leadership change news', ref: ref(n) });
+    }
+    for (const f of c.facts) {
+        if (f.field === 'stock exchange')
+            sig.E.push({ text: `listed (${f.value})`, ref: ref(f) });
+        if (f.field === 'latest annual report (10-K)' || f.field === 'fiscal year end')
+            sig.E.push({ text: `${f.field}: ${f.value}`, ref: ref(f) });
+        if (f.field === 'parent organisation')
+            sig.E.push({ text: `part of ${f.value}`, ref: ref(f) });
+        if (f.field === 'legal entity')
+            sig.E.push({ text: 'contracting entity on record', ref: ref(f) });
+        if (f.field === 'employees')
+            sig.H.push({ text: `employees reported ${f.value}`, ref: ref(f) });
+    }
+    const site = (p) => ({ source: 'Company website', url: p.url, fetched_at: p.fetched_at });
+    const sec = has(c, 'security');
+    if (sec)
+        sig.T.push({ text: 'security or trust page', ref: site(sec) });
+    const sup = has(c, 'suppliers');
+    if (sup)
+        sig.E.push({ text: 'supplier onboarding page', ref: site(sup) });
+    const car = has(c, 'careers');
+    if (car && car.blocks.some(b => /security|engineering|IT |information technology|data|platform|architect/i.test(b)))
+        sig.T.push({ text: 'careers page names technical functions', ref: site(car) });
+    if (car && car.blocks.some(b => /operations|support|service|analyst|associate|agent/i.test(b)))
+        sig.A.push({ text: 'careers page names front line functions', ref: site(car) });
+    if (c.tech.length)
+        sig.T.push({ text: `technology seen on homepage: ${c.tech.slice(0, 5).map(t => t.value).join(', ')}`, ref: ref(c.tech[0]) });
+    const what = product || 'what you sell';
+    const rows = [
+        ['Champion', 'H, Hero Making', `be seen to deliver a visible win with ${what} this year`, 'H'],
+        ['Economic buyer', 'E, Expert Authority', `approve spend on ${what} that holds up to finance, audit and group review`, 'E'],
+        ['Technical evaluator', 'T, Trust', `prove ${what} fits the current stack, security and data rules`, 'T'],
+        ['End user', 'A, Anxiety Reduction', 'get the daily work done without new risk or extra steps', 'A'],
+    ];
+    const body = rows.map(([role, letter, job, k]) => {
+        const l = sig[k];
+        const status = !l.length ? 'MISSING' : l.length >= 2 ? 'evidence found' : 'thin';
+        const ev = !l.length ? 'No public signal found: ask in discovery.' : l.slice(0, 3).map(x => { const u = (0, lookup_ts_1.safeUrl)(x.ref.url); return `${(0, lookup_ts_1.e)(x.text)} (${u ? `[${(0, lookup_ts_1.e)(x.ref.source)}](${u})` : (0, lookup_ts_1.e)(x.ref.source)}, ${x.ref.fetched_at.slice(0, 16).replace('T', ' ')} UTC)`; }).join('; ');
+        return `| ${role} | ${letter} | ${(0, lookup_ts_1.e)(job)} | ${status} | ${ev.replace(/\|/g, '/')} |`;
+    });
+    body.push('| Coach | R, Relationship | help the deal go the way the organisation needs | ask the seller | Never read from public data: ask your champion who they already work with. |');
+    return `**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n\n| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n|---|---|---|---|---|\n${body.join('\n')}\n`;
 }
 // ------------------------------------------------------------------------------- seller customer evidence (deep dive, gap)
 const VERTICALS = [

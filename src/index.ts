@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
-import { LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, ACCOUNT_DOMAIN, CUSTOMER_DOMAIN, lookupSection } from './lookup-tools.ts';
+import { lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, ACCOUNT_DOMAIN, CUSTOMER_DOMAIN, lookupSection } from './lookup-tools.ts';
 import {applyEcho} from './echo-layer.ts';
 import { withReadingGuide } from './reader-actions.ts';
 import { evolutionMatch } from './evolution-membership.ts';
@@ -868,10 +868,11 @@ const tools = {
           const champs = topChampions.map(r => r[0]);
           const out: string[] = [];
           for (const c of champs.slice(0, 3)) {
-            const m = bestRole(aliasRole(c, sector), sector.buyerRoles);
+            // Blind test bug fix (4 Dec 2026): a title typed exactly as a listed role ("Head of QA") is that role; it was reported as not listed.
+            const m = sector.buyerRoles.find(r => r.trim().toLowerCase() === String(c).trim().toLowerCase()) || bestRole(aliasRole(c, sector), sector.buyerRoles);
             out.push(m ? `- **Champion ${c}**: matches a role that ${sideName} deals usually involve (${m}).` : `- **Champion ${c}**: not among the roles listed for ${sideName} (${sector.buyerRoles.slice(0, 4).join(', ')}); check who signs the contract in your deals.`);
           }
-          const missing = sector.buyerRoles.filter(r => !champs.some(c => sameRole(aliasRole(c, sector), r))).slice(0, 4);
+          const missing = sector.buyerRoles.filter(r => !champs.some(c => String(c).trim().toLowerCase() === r.trim().toLowerCase() || sameRole(aliasRole(c, sector), r))).slice(0, 4);
           if (missing.length) out.push(`- **Roles your records do not name**: ${andList(missing)}. Add the people in these roles to the next records to see who signs and who evaluates.`);
           out.push(`- **What to compare across your customers**: ${andList(sector.metrics.slice(0, 3))}. Records that share an industry but differ on these show where the best fit is.`);
           return `### What ${sideName} add${/buyers$/.test(sideName) ? '' : 's'}\n${out.join('\n')}\n\n`;
@@ -3292,11 +3293,11 @@ export function createServer(): Server {
       // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
       const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));
       // Uniqueness rebuild (4 Dec 2026): the call time lookup section comes first; the typed input answer follows unchanged.
-      const look = !limit.stop && (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? await lookupSection(String(toolName), typed as Record<string, unknown>) : null;
+      const look = !limit.stop && lookupsEnabled() && (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? await lookupSection(String(toolName), typed as Record<string, unknown>) : null;
       if (look) console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
       const answer = {
         ...(look ? { _meta: { 'gtmhelix/lookup': { tool: String(toolName), companies: look.companies, facts_found: look.found } } } : {}),
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look ? look.text + '\n---\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) }]
+        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;
