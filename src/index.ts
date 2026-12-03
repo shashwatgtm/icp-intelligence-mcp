@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
+import { LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, ACCOUNT_DOMAIN, CUSTOMER_DOMAIN, lookupSection } from './lookup-tools.ts';
 import {applyEcho} from './echo-layer.ts';
 import { withReadingGuide } from './reader-actions.ts';
 import { evolutionMatch } from './evolution-membership.ts';
@@ -3230,6 +3231,16 @@ function checkRequiredInputs(name: string, args: Record<string, unknown> | undef
 }
 
 for(const [name,tool]of Object.entries(tools)){Object.assign(tool.inputSchema.properties,decisionInputs(name));tool.description+=decisionHelp(name);}
+// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): the kept tools take optional company names and domains for call time lookups,
+// and their descriptions say what is looked up and from where (the directory reviewer reads these).
+for(const [name,tool]of Object.entries(tools)){
+  const extra=LOOKUP_INPUTS[name]; if(!extra) continue;
+  Object.assign(tool.inputSchema.properties,extra);
+  tool.description+=LOOKUP_DESCRIPTIONS[name]||'';
+  const props=tool.inputSchema.properties as Record<string, any>;
+  if(name==='account_prioritization'&&props.accounts?.items?.properties) props.accounts.items.properties.domain=ACCOUNT_DOMAIN;
+  if(name==='icp_deep_dive'&&props.customers?.items?.properties) props.customers.items.properties.domain=CUSTOMER_DOMAIN;
+}
 
 export function createServer(): Server {
   const server = new Server(
@@ -3280,8 +3291,12 @@ export function createServer(): Server {
       const limit=decisionLimit(String(toolName),safeArgs as Record<string,unknown>);
       // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
       const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));
+      // Uniqueness rebuild (4 Dec 2026): the call time lookup section comes first; the typed input answer follows unchanged.
+      const look = !limit.stop && (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? await lookupSection(String(toolName), typed as Record<string, unknown>) : null;
+      if (look) console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
       const answer = {
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) }]
+        ...(look ? { _meta: { 'gtmhelix/lookup': { tool: String(toolName), companies: look.companies, facts_found: look.found } } } : {}),
+        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look ? look.text + '\n---\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;

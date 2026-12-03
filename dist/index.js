@@ -5,6 +5,7 @@ exports.SERVER_VERSION = exports.SERVER_NAME = void 0;
 exports.createServer = createServer;
 const input_evidence_ts_1 = require("./input-evidence.js");
 const region_reader_ts_1 = require("./region-reader.js");
+const lookup_tools_ts_1 = require("./lookup-tools.js");
 const echo_layer_ts_1 = require("./echo-layer.js");
 const reader_actions_ts_1 = require("./reader-actions.js");
 const evolution_membership_ts_1 = require("./evolution-membership.js");
@@ -3221,6 +3222,20 @@ for (const [name, tool] of Object.entries(tools)) {
     Object.assign(tool.inputSchema.properties, (0, decision_limits_ts_1.decisionInputs)(name));
     tool.description += (0, decision_limits_ts_1.decisionHelp)(name);
 }
+// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): the kept tools take optional company names and domains for call time lookups,
+// and their descriptions say what is looked up and from where (the directory reviewer reads these).
+for (const [name, tool] of Object.entries(tools)) {
+    const extra = lookup_tools_ts_1.LOOKUP_INPUTS[name];
+    if (!extra)
+        continue;
+    Object.assign(tool.inputSchema.properties, extra);
+    tool.description += lookup_tools_ts_1.LOOKUP_DESCRIPTIONS[name] || '';
+    const props = tool.inputSchema.properties;
+    if (name === 'account_prioritization' && props.accounts?.items?.properties)
+        props.accounts.items.properties.domain = lookup_tools_ts_1.ACCOUNT_DOMAIN;
+    if (name === 'icp_deep_dive' && props.customers?.items?.properties)
+        props.customers.items.properties.domain = lookup_tools_ts_1.CUSTOMER_DOMAIN;
+}
 function createServer() {
     const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...(build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
     if (build_profile_ts_1.BUILD_PROFILE.profile !== "current")
@@ -3263,8 +3278,13 @@ function createServer() {
             const limit = (0, decision_limits_ts_1.decisionLimit)(String(toolName), safeArgs);
             // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
             const result = (0, pricing_lines_ts_1.pricingLines)(String(toolName), limit.stop ? limit.text : limit.text + (0, echo_layer_ts_1.applyEcho)(String(toolName), safeArgs, tool.execute(safeArgs)));
+            // Uniqueness rebuild (4 Dec 2026): the call time lookup section comes first; the typed input answer follows unchanged.
+            const look = !limit.stop && lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(toolName)) ? await (0, lookup_tools_ts_1.lookupSection)(String(toolName), typed) : null;
+            if (look)
+                console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
             const answer = {
-                content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (0, reader_actions_ts_1.withReadingGuide)(toolName, (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result), safeArgs) + (limit.stop ? '' : (0, region_reader_ts_1.regionNotes)(typed)) }]
+                ...(look ? { _meta: { 'gtmhelix/lookup': { tool: String(toolName), companies: look.companies, facts_found: look.found } } } : {}),
+                content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look ? look.text + '\n---\n\n' : '') + (0, reader_actions_ts_1.withReadingGuide)(toolName, (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result), safeArgs) + (limit.stop ? '' : (0, region_reader_ts_1.regionNotes)(typed)) }]
             };
             // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
             const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs) : undefined;
