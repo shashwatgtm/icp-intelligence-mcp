@@ -94,13 +94,39 @@ test('buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched 
     assert.match(r.text, /Listed on New York Stock Exchange \(IBN\)/);
     assert.match(r.text, /\[Wikidata\]\(https:\/\/www\.wikidata\.org\/wiki\/Q1653258\), fetched /);
     assert.match(r.text, /Company website unavailable \(HTTP 503\)/);
-    assert.match(r.text, /GLEIF not found \(no active record with exactly this legal name in IN\)/);
+    assert.match(r.text, /GLEIF not found \(no active record tied by a legal name on its homepage or an exact legal name in IN\)/);
     assert.doesNotMatch(r.text, /5299000TEST0000000X1/);
     assert.doesNotMatch(r.text, /not an SEC registrant/i);
     assert.match(r.text, /Never read from public data/);
     assert.equal(r.meta.companies[0].ties.wikidata, 'Q1653258');
     assert.ok(Array.isArray(r.meta.companies[0].sources) && r.meta.as_of);
   } finally { globalThis.fetch = realFetch; }
+});
+
+// Frozen regression (ICP red team round 1, critical): Vanta with vanta.com must never print the Berlin holding company found by
+// name. A record whose exact legal name the company's own homepage shows is tied through the domain (merged when duplicated).
+test('Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record', async () => {
+  const realFetch = globalThis.fetch;
+  const gmbh = { attributes: { lei: '894500JYWIFBIU5AJ084', entity: { legalName: { name: 'Vanta Holding GmbH' }, status: 'ACTIVE', jurisdiction: 'DE', legalAddress: { country: 'DE' } }, registration: { status: 'ISSUED' } } };
+  const inc = { attributes: { lei: '5493TESTVANTAINC0001', entity: { legalName: { name: 'VANTA INC.' }, status: 'ACTIVE', jurisdiction: 'US-DE', legalAddress: { country: 'US' }, headquartersAddress: { city: 'San Francisco', country: 'US' } }, registration: { status: 'ISSUED' } } };
+  const run = async (records, home) => {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes('wbsearchentities')) return json({ search: [] });
+      if (u.includes('api.gleif.org')) return json({ data: records });
+      if (u.includes('sec.gov')) return json({});
+      if (u.endsWith('/robots.txt')) return new Response('', { status: 404 });
+      if (u.startsWith('https://vanta.com/')) return new Response(home, { status: 200, headers: { 'content-type': 'text/html' } });
+      return new Response('unavailable', { status: 503 });
+    };
+    try { return await T.lookupSection('buyer_group_analyzer', { target_company: 'Vanta', target_domain: 'vanta.com', product_category: 'x' }); } finally { globalThis.fetch = realFetch; }
+  };
+  const a = await run([gmbh], '<html><title>Vanta</title><footer>Trust management platform</footer></html>');
+  assert.doesNotMatch(a.text, /GmbH|894500JYWIFBIU5AJ084/);
+  const b = await run([gmbh, inc, inc], '<html><title>Vanta</title><footer>&copy; 2026 Vanta Inc. All rights reserved.</footer></html>');
+  assert.doesNotMatch(b.text, /GmbH|894500JYWIFBIU5AJ084/);
+  assert.match(b.text, /VANTA INC\., LEI 5493TESTVANTAINC0001/);
+  assert.match(b.text, /tied by its legal name, VANTA INC\., shown on its own homepage \(vanta\.com\)/);
 });
 
 test('a bare name shared by several companies lists the candidates and prints no facts', async () => {
@@ -125,12 +151,55 @@ test('a bare name shared by several companies lists the candidates and prints no
 test('with no company to look up, the section says so and looks nothing up', async () => {
   const r = await T.lookupSection('account_prioritization', { accounts: [{ name: 'a regional bank', fit_score: 50 }] });
   assert.equal(r.companies, 0);
-  assert.match(r.text, /No account was given with a website domain/);
+  assert.match(r.text, /Which accounts\?/);
+});
+
+test('round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read', () => {
+  assert.equal(L.filingTrigger({ form: 'NT 20-F', date: '2026-11-03', items: '' }).field, 'late filing notice');
+  assert.match(L.filingTrigger({ form: 'NT 20-F', date: '2026-11-03', items: '' }).value, /NT 20-F filed 2026-11-03 \(notification of late filing\)$/);
+  // An 8-K is described by its item numbers and the SEC's item titles only.
+  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02,9.01' }).value, 'SEC 8-K filed 2026-11-19: Item 5.02 (departure or election of directors or certain officers), Item 9.01 (financial statements and exhibits)');
+  assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '', desc: '6-K' }).value, 'SEC 6-K filed 2026-11-19');
+  assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '' }).field, 'foreign issuer report');
+  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02' }).field, 'leadership change');
+  assert.equal(L.filingTrigger({ form: '15-12G', date: '2022-12-02', items: '' }).field, 'deregistration');
+  assert.equal(L.filingTrigger({ form: '4', date: '2026-11-19', items: '' }), null);
+});
+
+test('round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; a competitor product scores 0', () => {
+  const at = '2026-12-04T00:00:00.000Z';
+  const c = { query: 'x.com', domain: 'x.com', name: 'X', pages: [], news: [], sources: [], ties: { how: [] }, tech: [{ field: 'technology', value: 'HubSpot', source: 'Company website', url: 'https://x.com/', fetched_at: at }],
+    facts: [{ field: 'country', value: 'India', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at }, { field: 'industry', value: 'logistics', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at }],
+    wikidata: { id: 'Q1', industries: ['logistics'], industryIds: [], countries: ['India'], countryIds: [], listed: [], parent: [], subsidiaries: [], employeesDated: false } };
+  assert.equal(T.scoreCriterion(c, { criterion: 'region', importance: 'important', values: ['India', 'Middle East'] }).points, 15);
+  assert.equal(T.scoreCriterion(c, { criterion: 'industry', importance: 'critical', values: ['logistics'] }).points, 25);
+  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no free public source/);
+  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no employee count/);
+  assert.equal(T.scoreCriterion(c, { criterion: 'uses HubSpot', importance: 'nice_to_have', values: ['HubSpot'] }).points, 10);
+  assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /no public source/);
+  const P = require('../dist/rw-icp.js');
+  const stage = P.pointsFor('funding stage', ['Series A', 'Series B', 'Series C'], 15, true).points;
+  assert.ok(stage[2] > 0, 'the last listed stage still scores');
+  assert.equal(P.pointsFor('own product exists', ['yes'], 15, true).points[0], 0);
+});
+
+test('round 3: the lookalike query has no company type filter and can run worldwide', () => {
+  const q = T.lookQuery(['Q16319025'], 'Q1');
+  assert.match(q, /VALUES \?ind \{ wd:Q16319025 \}/);
+  assert.doesNotMatch(q, /wdt:P31/);
+  assert.doesNotMatch(q, /wdt:P17/);
+  assert.match(T.lookQuery(['Q16319025'], 'Q1', 'Q668'), /wdt:P17 wd:Q668/);
 });
 
 test('trimToCore keeps the core typed sections and drops sector notes and the reading guide', () => {
   const t = '# Account Prioritization Results\n\n## Scoring Weights\nfit 40\n\n## Prioritized Account List\n| a |\n\n### Sector notes: banking\nnoise\n\n## Tier Breakdown\nnoise\n\n## Reading the answer\nnoise\n';
-  const out = T.trimToCore('account_prioritization', t);
-  assert.match(out, /From your typed inputs/); assert.match(out, /Prioritized Account List/);
+  // Accounts looked up: the ranking above is the one answer, so no typed section is kept.
+  assert.equal(T.trimToCore('account_prioritization', t), '');
+  const sm = '# ICP Scoring Model\n\n## Scoring Criteria & Weights\n\nThe weights below are preset.\n\n### Weight Distribution\n| a |\n\n### Scoring Matrix\n\n| Criterion | Weight |\n|---|---|\n| **region** | 15 pts |\n\nFor region, you listed the customers you want.\n\n## Qualification Tiers\nnoise\n';
+  const out = T.trimToCore('icp_scoring_model', sm);
+  assert.match(out, /From your typed inputs/); assert.match(out, /\| \*\*region\*\* \| 15 pts \|/);
+  assert.doesNotMatch(out, /noise|you listed the customers|Weight Distribution|preset/);
+  // Filler lines for fields the caller did not give are dropped.
+  assert.doesNotMatch(T.trimToCore('buyer_group_analyzer', '## First unconfirmed decision role\nBudget authority\n- **Target Company**: not given (add target company size)\n'), /not given/);
   assert.doesNotMatch(out, /noise/);
 });

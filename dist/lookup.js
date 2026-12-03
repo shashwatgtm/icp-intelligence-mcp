@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.cite = exports.e = exports.windowStart = exports.DAY = exports.triggerOf = exports.namesPerson = void 0;
+exports.cite = exports.e = exports.windowStart = exports.DAY = exports.triggerOf = exports.flat = exports.TECH_NAMES = exports.namesPerson = void 0;
 exports.privateAddress = privateAddress;
 exports.getText = getText;
 exports.cleanDomain = cleanDomain;
@@ -9,8 +9,10 @@ exports.readPage = readPage;
 exports.techHints = techHints;
 exports.website = website;
 exports.wikidata = wikidata;
+exports.nameOnSite = nameOnSite;
 exports.gleif = gleif;
 exports.gdelt = gdelt;
+exports.filingTrigger = filingTrigger;
 exports.edgar = edgar;
 exports.companyLookup = companyLookup;
 exports.safeUrl = safeUrl;
@@ -299,6 +301,7 @@ const TECH = [
     [/sanity\.io/, 'Sanity'], [/vercel/, 'Vercel'], [/netlify/, 'Netlify'], [/akamai/, 'Akamai'], [/fastly/, 'Fastly'], [/shopify/, 'Shopify'], [/sentry(-cdn)?\.io/, 'Sentry'],
     [/datadoghq\.com|datadog-rum/, 'Datadog'], [/newrelic\.com|nr-data\.net/, 'New Relic'], [/recaptcha|gstatic\.com\/recaptcha/, 'Google reCAPTCHA'],
 ];
+exports.TECH_NAMES = TECH.map(t => t[1]);
 function techHints(html) {
     const hosts = [...html.matchAll(/<(?:script|link|iframe|img)\b[^>]*(?:src|href)=["']([^"']+)["']/gi)].map(m => m[1]);
     const found = new Set();
@@ -343,6 +346,8 @@ async function website(domain, want, c, maxPages = 3) {
         return '';
     }
     const p = readPage(home.text);
+    // Plain homepage text, kept only to confirm a registry legal name through the domain (never printed).
+    c.homeText = (0, exports.flat)(decode(home.text.slice(0, 600_000).replace(/<(script|style)[^>]*>[^]*?<\/(script|style)>/gi, ' ').replace(/<[^>]+>/g, ' ')));
     c.pages.push({ url: home.url, kind: 'home', title: p.title, description: p.description, blocks: p.blocks.slice(0, 8), dates: p.dates, fetched_at: at });
     for (const t of techHints(home.text))
         c.tech.push({ field: 'technology seen on homepage', value: t, source: 'Company website', url: home.url, fetched_at: at });
@@ -508,7 +513,7 @@ const ISO2 = { 'India': 'IN', 'United States': 'US', 'United States of America':
     'Australia': 'AU', 'Canada': 'CA', 'Japan': 'JP', 'Spain': 'ES', 'Italy': 'IT', 'Sweden': 'SE', 'Switzerland': 'CH', 'Israel': 'IL', 'Brazil': 'BR', "People's Republic of China": 'CN',
     'Hong Kong': 'HK', 'Malaysia': 'MY', 'Philippines': 'PH', 'Vietnam': 'VN', 'Thailand': 'TH', 'South Africa': 'ZA', 'Nigeria': 'NG', 'Kenya': 'KE', 'Mexico': 'MX', 'Belgium': 'BE',
     'Denmark': 'DK', 'Norway': 'NO', 'Finland': 'FI', 'Poland': 'PL', 'Austria': 'AT', 'Portugal': 'PT', 'New Zealand': 'NZ', 'Qatar': 'QA', 'Bahrain': 'BH', 'Oman': 'OM',
-    'Turkey': 'TR', 'South Korea': 'KR', 'Luxembourg': 'LU', 'Estonia': 'EE', 'Czech Republic': 'CZ', 'Greece': 'GR', 'Pakistan': 'PK', 'Bangladesh': 'BD', 'Sri Lanka': 'LK' };
+    'Turkey': 'TR', 'South Korea': 'KR', 'Luxembourg': 'LU', 'Estonia': 'EE', 'Czech Republic': 'CZ', 'Greece': 'GR', 'Pakistan': 'PK', 'Bangladesh': 'BD', 'Sri Lanka': 'LK', 'Argentina': 'AR', 'Chile': 'CL', 'Colombia': 'CO', 'Peru': 'PE', 'Uruguay': 'UY', 'Romania': 'RO', 'Ukraine': 'UA', 'Hungary': 'HU', 'Taiwan': 'TW', 'Cayman Islands': 'KY', 'Bermuda': 'BM', 'Ghana': 'GH', 'Rwanda': 'RW', 'Morocco': 'MA', 'Iceland': 'IS', 'Lithuania': 'LT', 'Latvia': 'LV', 'Croatia': 'HR', 'Slovakia': 'SK', 'Slovenia': 'SI', 'Bulgaria': 'BG', 'Serbia': 'RS', 'Cyprus': 'CY', 'Malta': 'MT' };
 function gleifFacts(c, rec, at, how) {
     const e = rec.attributes.entity, lei = rec.attributes.lei, url = `https://search.gleif.org/#/record/${lei}`;
     c.facts.push({ field: 'legal entity', value: `${e.legalName.name}, LEI ${lei}, registered in ${e.jurisdiction || e.legalAddress?.country || 'MISSING'}, status ${e.status}`, source: 'GLEIF', url, fetched_at: at });
@@ -518,8 +523,18 @@ function gleifFacts(c, rec, at, how) {
     c.ties.how.push(how);
     c.sources.push({ source: 'GLEIF', status: 'found', detail: how, url, at });
 }
-// A legal entity record is printed only when it is tied to this company: the LEI on its Wikidata entity, or one active record
-// with exactly the company's legal name in the same country as its Wikidata entity. A name alone is never enough.
+// A legal name as it reads in plain text: lower case, punctuation as spaces (so "Tredence Inc." and "TREDENCE INC" compare equal).
+const flat = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+exports.flat = flat;
+// True when the company's own homepage shows this exact legal name (a copyright line or footer): the domain confirms the record.
+function nameOnSite(c, legal) {
+    const l = (0, exports.flat)(legal);
+    return !!c.homeText && l.split(' ').length >= 2 && l.length >= 6 && (' ' + c.homeText + ' ').includes(' ' + l + ' ');
+}
+// A legal entity record is printed only when it is tied to this company: the LEI on its Wikidata entity; or one active record
+// whose exact legal name is shown on the company's own homepage (the domain confirms it); or one active record with exactly the
+// company's legal name in the same country as its Wikidata entity or SEC address. Duplicate records of one entity (the same LEI
+// returned twice, or a record GLEIF marks as a duplicate, retired or annulled) are merged first. A name alone is never enough.
 async function gleif(c, name) {
     const at = now();
     const lei = c.wikidata?.lei;
@@ -530,26 +545,44 @@ async function gleif(c, name) {
         c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at });
         return;
     }
-    if (!c.wikidata) {
-        c.sources.push({ source: 'GLEIF', status: 'skipped', detail: 'no Wikidata entity to tie a legal record to (a name alone is not enough)', at });
+    const iso = [...new Set([...(c.wikidata?.countries || []), c.secCountry || ''].map(x => ISO2[x]).filter(Boolean))];
+    if (!name) {
+        c.sources.push({ source: 'GLEIF', status: 'skipped', detail: 'no company name to search', at });
         return;
     }
-    const iso = (c.wikidata.countries || []).map(x => ISO2[x]).filter(Boolean);
-    if (!name || !iso.length) {
-        c.sources.push({ source: 'GLEIF', status: 'skipped', detail: 'no country on Wikidata to tie a legal record to', at });
+    if (!iso.length && !c.homeText) {
+        c.sources.push({ source: 'GLEIF', status: 'skipped', detail: c.wikidata ? 'no country on Wikidata and no homepage text to tie a legal record to' : 'no Wikidata entity or company homepage to tie a legal record to (a name alone is not enough)', at });
         return;
     }
-    const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}&page[size]=15`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
+    const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}&page[size]=20`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
     if (!r.data) {
         c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at });
         return;
     }
     const want = norm(name);
     const ctry = (x) => { const e = x?.attributes?.entity || {}; return [String(e.jurisdiction || '').slice(0, 2), e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean).map(String); };
-    const recs = (r.data.data || []).filter((x) => norm(x?.attributes?.entity?.legalName?.name || '') === want && x?.attributes?.entity?.status === 'ACTIVE' && ctry(x).some(k => iso.includes(k)));
+    const seen = new Set();
+    const live = (r.data.data || []).filter((x) => {
+        const a = x?.attributes;
+        if (!a || seen.has(a.lei))
+            return false;
+        seen.add(a.lei);
+        return a.entity?.status === 'ACTIVE' && !/DUPLICATE|ANNULLED|RETIRED|MERGED/.test(String(a.registration?.status || ''));
+    });
+    const legal = (x) => String(x?.attributes?.entity?.legalName?.name || '');
+    const brand = (x) => { const n = norm(legal(x)); return n === want || n.startsWith(want + ' '); };
+    // Records that share one exact legal name are one candidate when only one of them sits in the company's country.
+    const merge = (xs) => { const byName = new Map(); for (const x of xs) {
+        const k = (0, exports.flat)(legal(x));
+        byName.set(k, [...(byName.get(k) || []), x]);
+    } return [...byName.values()].map(g => g.length === 1 ? g[0] : (g.filter(x => ctry(x).some(k => iso.includes(k))).length === 1 ? g.find(x => ctry(x).some(k => iso.includes(k))) : null)).filter(Boolean); };
+    const onSite = merge(live.filter(x => brand(x) && nameOnSite(c, legal(x))));
+    if (onSite.length === 1)
+        return gleifFacts(c, onSite[0], at, `tied by its legal name, ${legal(onSite[0])}, shown on its own homepage (${c.domain})`);
+    const recs = merge(live.filter(x => norm(legal(x)) === want && iso.length && ctry(x).some(k => iso.includes(k))));
     if (recs.length === 1)
-        return gleifFacts(c, recs[0], at, `tied by exact legal name and country (${iso.join(', ')}, from Wikidata)`);
-    c.sources.push({ source: 'GLEIF', status: 'not found', detail: recs.length ? `${recs.length} active records with that name in ${iso.join(', ')}: cannot tell which one signs` : `no active record with exactly this legal name in ${iso.join(', ')}`, at });
+        return gleifFacts(c, recs[0], at, `tied by exact legal name and country (${iso.join(', ')}, from ${c.wikidata?.countries.length ? 'Wikidata' : 'its SEC address'})`);
+    c.sources.push({ source: 'GLEIF', status: 'not found', detail: onSite.length > 1 || recs.length > 1 ? 'several active records match: cannot tell which one signs' : `no active record tied by a legal name on its homepage${iso.length ? ` or an exact legal name in ${iso.join(', ')}` : ''}`, at });
 }
 // --------------------------------------------------------------------------------------------------------------- GDELT
 const TRIGGERS = [
@@ -587,56 +620,114 @@ async function secTickers() {
     return cached('sec:tickers', async () => (await getJson('https://www.sec.gov/files/company_tickers.json', { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
 }
 const US_STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' '));
-const ITEM = { '1.01': 'material agreement', '1.02': 'agreement ended', '2.01': 'acquisition or disposal completed', '2.02': 'results', '2.05': 'restructuring costs', '2.06': 'impairment', '5.02': 'leadership change', '5.07': 'shareholder vote', '7.01': 'investor disclosure', '8.01': 'other event' };
+// EDGAR's country codes for business addresses outside the US (the ones this lookup can compare with Wikidata's country).
+const SEC_COUNTRY = { X0: 'United Kingdom', K3: 'Hong Kong', U0: 'Singapore', L2: 'Ireland', P7: 'Netherlands', '2M': 'Germany', I0: 'France', L3: 'Israel', F4: "People's Republic of China", K7: 'India', M0: 'Japan', E9: 'Cayman Islands', D0: 'Bermuda' };
+const secCountry = (st) => US_STATES.has(st) ? 'United States' : SEC_COUNTRY[st];
+// The SEC's own 8-K item titles, shortened.
+const ITEM = { '1.01': 'entry into a material definitive agreement', '1.02': 'termination of a material definitive agreement', '2.01': 'completion of acquisition or disposition of assets', '2.02': 'results of operations and financial condition', '2.03': 'creation of a direct financial obligation', '2.05': 'costs associated with exit or disposal activities', '2.06': 'material impairments', '3.01': 'notice of delisting or failure to satisfy a listing rule', '4.01': 'change in certifying accountant', '5.02': 'departure or election of directors or certain officers', '5.03': 'amendments to articles or bylaws', '5.07': 'submission of matters to a vote of security holders', '7.01': 'Regulation FD disclosure', '8.01': 'other events', '9.01': 'financial statements and exhibits' };
 exports.DAY = 86_400_000;
 const windowStart = () => new Date(Date.now() - 90 * exports.DAY).toISOString().slice(0, 10);
 exports.windowStart = windowStart;
 async function submissions(cik) {
     return cached('sec:sub:' + cik, async () => (await getJson(`https://data.sec.gov/submissions/CIK${cik.padStart(10, '0')}.json`, { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
 }
-const reports = (s) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form, i) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i] })); };
-// An SEC record is printed only when tied: the CIK on its Wikidata entity, its US ticker on Wikidata, or (no id on Wikidata) one
-// registrant whose name is the company's name, with a US address, that files annual or quarterly reports. A miss is never
-// written as "not an SEC registrant".
+const reports = (s) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form, i) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i], desc: String(f.primaryDocDescription?.[i] || '') })); };
+const PERIODIC = /^(10-K|10-Q|20-F|40-F|6-K)(\/A)?$/;
+const DEREG = /^(15-12G|15-12B|15-15D|25-NSE|25)$/;
+// A dated SEC filing as a trigger. The line says only what the filing states: its form, its date, the 8-K item numbers with the
+// SEC's own item titles, and the document description the filer gave (for a 6-K). The field is a category used to place the
+// filing in the HEART read, never printed as a claim. Insider and holder forms (3, 4, 144, 13G) are about people or funds, not
+// the company, and are not read.
+function filingTrigger(x) {
+    const f = x.form.replace(/\/A$/, '');
+    if (f === '8-K') {
+        const items = x.items.split(',').map(i => i.trim()).filter(Boolean);
+        const has = (i) => items.includes(i);
+        const field = has('5.02') ? 'leadership change' : has('2.01') ? 'acquisition' : has('2.02') ? 'results' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
+        return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}` };
+    }
+    const desc = x.desc && !/^(form )?6-K$/i.test(x.desc.trim()) ? `: "${x.desc.trim().slice(0, 80)}" (the filer's own description)` : '';
+    if (f === '6-K')
+        return { field: 'foreign issuer report', value: `SEC 6-K filed ${x.date}${desc}` };
+    if (/^NT /.test(f))
+        return { field: 'late filing notice', value: `SEC ${f} filed ${x.date} (notification of late filing)` };
+    if (/^(10-K|20-F|40-F)$/.test(f))
+        return { field: 'results', value: `SEC ${f} annual report filed ${x.date}` };
+    if (f === '10-Q')
+        return { field: 'results', value: `SEC 10-Q quarterly report filed ${x.date}` };
+    if (/^15-/.test(f))
+        return { field: 'deregistration', value: `SEC ${f} filed ${x.date} (certification of termination of registration)` };
+    if (/^25/.test(f))
+        return { field: 'deregistration', value: `SEC ${f} filed ${x.date} (notification of removal from listing)` };
+    if (/^(S-1|F-1)$/.test(f))
+        return { field: 'securities offering', value: `SEC ${f} filed ${x.date} (registration statement)` };
+    if (/^424B[1-5]$/.test(f))
+        return { field: 'securities offering', value: `SEC ${f} filed ${x.date} (prospectus)` };
+    if (f === 'DEFM14A' || f === 'PREM14A')
+        return { field: 'acquisition', value: `SEC ${f} filed ${x.date} (merger proxy statement)` };
+    if (f === 'SC TO-T')
+        return { field: 'acquisition', value: `SEC ${f} filed ${x.date} (third party tender offer statement)` };
+    if (f === 'SC 14D9')
+        return { field: 'acquisition', value: `SEC ${f} filed ${x.date} (solicitation or recommendation statement)` };
+    return null;
+}
+// An SEC record is printed only when tied to this company: the CIK on its Wikidata entity, its US ticker on Wikidata, or one
+// registrant on the SEC ticker list whose name is the company's name (or starts with it) and whose business address is in the
+// company's country, for a company whose Wikidata entity was found through the website domain given. EDGAR runs for every
+// company, US or not (foreign issuers file 20-F and 6-K). A miss is never written as "not an SEC registrant".
 async function edgar(c, name) {
     const at = now();
     const w = c.wikidata;
-    const us = !!w && (w.countries.some(x => /^United States/.test(x)) || !!w.usTicker || !!w.cik);
-    if (!us) {
-        c.sources.push({ source: 'SEC EDGAR', status: 'skipped', detail: w ? 'not a US company or US listing on Wikidata' : 'no Wikidata entity to tie an SEC record to', at });
-        return;
-    }
-    let cik = w.cik ? String(Number(w.cik)) : '', how = cik ? 'tied by the CIK on its Wikidata entity' : '';
+    let cik = w?.cik ? String(Number(w.cik)) : '', how = cik ? 'tied by the CIK on its Wikidata entity' : '';
     let sub;
     if (!cik) {
         const t = await secTickers();
         if (!t) {
-            c.sources.push({ source: 'SEC EDGAR', status: 'unavailable', detail: 'ticker list did not load', at });
+            c.sources.push({ source: 'SEC EDGAR', status: 'unavailable', detail: 'the SEC ticker list did not load', at });
             return;
         }
         const rows = Object.values(t);
-        const byTicker = w.usTicker ? rows.find(r => r.ticker.toUpperCase() === w.usTicker) : undefined;
+        const byTicker = w?.usTicker ? rows.find(r => r.ticker.toUpperCase() === w.usTicker) : undefined;
         if (byTicker) {
             cik = String(byTicker.cik_str);
             how = `tied by its US ticker ${w.usTicker} on Wikidata`;
         }
         else {
-            const want = norm(name || c.name || '');
-            const cands = [...new Map(rows.filter(r => { const n = norm(r.title); return want.length >= 3 && (n === want || n.startsWith(want + ' ')); }).map(r => [r.cik_str, r])).values()].slice(0, 3);
-            const ok = [];
-            for (const r of cands) {
-                const sb = await submissions(String(r.cik_str));
-                const st = String(sb?.addresses?.business?.stateOrCountry || '');
-                if (US_STATES.has(st) && reports(sb).some((x) => /^10-[KQ]$/.test(x.form)))
-                    ok.push({ cik: String(r.cik_str), sub: sb });
+            const names = [...new Set([name, c.name].filter(Boolean).map(s => norm(String(s))))].filter(n => n.length >= 3);
+            const uniq = (rs) => [...new Map(rs.map(r => [r.cik_str, r])).values()];
+            const exact = uniq(rows.filter(r => names.includes(norm(r.title))));
+            const prefix = uniq(rows.filter(r => !exact.includes(r) && names.some(n => norm(r.title).startsWith(n + ' '))));
+            const cands = exact.length ? exact : prefix;
+            const viaDomain = !!w && c.ties.how.some(h => h.startsWith('Wikidata official website'));
+            // The registrant's exact name shown on the company's own homepage (a copyright line or footer) confirms it through the domain.
+            const onSite = uniq(rows.filter(r => names.some(n => norm(r.title) === n || norm(r.title).startsWith(n + ' ')) && nameOnSite(c, r.title)));
+            if (onSite.length === 1) {
+                const sb = await submissions(String(onSite[0].cik_str));
+                if (sb && reports(sb).some((x) => PERIODIC.test(x.form) || DEREG.test(x.form))) {
+                    cik = String(onSite[0].cik_str);
+                    sub = sb;
+                    how = `tied by its registrant name, ${sb.name}, shown on its own homepage (${c.domain})`;
+                }
             }
-            if (ok.length === 1) {
-                cik = ok[0].cik;
-                sub = ok[0].sub;
-                how = 'tied by registrant name, a US business address and annual or quarterly reports (no CIK on Wikidata: confirm)';
+            if (!cik && cands.length === 1 && w) {
+                const sb = await submissions(String(cands[0].cik_str));
+                const country = secCountry(String(sb?.addresses?.business?.stateOrCountry || ''));
+                const sameCountry = !!country && w.countries.some(x => x === country || (country === 'United States' && /^United States/.test(x)));
+                const files = reports(sb).some((x) => PERIODIC.test(x.form) || DEREG.test(x.form));
+                // With no country on Wikidata, only an exact registrant name for the company found through its website counts (marked confirm).
+                const noCountry = !w.countries.length && exact.length === 1 && viaDomain;
+                if (sb && files && (sameCountry || noCountry) && (viaDomain || exact.length === 1)) {
+                    cik = String(cands[0].cik_str);
+                    sub = sb;
+                    how = `tied by registrant name (${sb.name})${sameCountry ? `, its business address in ${country} as on Wikidata` : ', an exact name match (Wikidata gives no country)'}${viaDomain ? `, and the Wikidata entity whose official website is ${c.domain}` : ''}; no CIK on Wikidata, so confirm`;
+                }
             }
-            else {
-                c.sources.push({ source: 'SEC EDGAR', status: 'not found', detail: ok.length ? `${ok.length} US registrants match the name: cannot tell which` : 'no SEC record tied to this company', at });
+            if (!cik) {
+                const detail = !w ? 'no Wikidata entity to tie an SEC record to (a name alone is not enough)'
+                    : cands.length > 1 ? `${cands.length} SEC registrants match the name: cannot tell which`
+                        : cands.length === 1 ? `an SEC registrant named ${cands[0].title} exists, but its address or filings do not tie it to this company: not used`
+                            : 'no SEC record tied to this company';
+                c.sources.push({ source: 'SEC EDGAR', status: 'not found', detail, at });
                 return;
             }
         }
@@ -648,32 +739,58 @@ async function edgar(c, name) {
     }
     const url = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik.padStart(10, '0')}`;
     const rs = reports(sub);
-    const periodic = rs.find((x) => /^10-[KQ]$|^20-F$|^40-F$/.test(x.form));
-    const k10 = rs.find((x) => /^10-K$|^20-F$|^40-F$/.test(x.form));
+    const periodic = rs.find((x) => PERIODIC.test(x.form));
+    const annual = rs.find((x) => /^(10-K|20-F|40-F)$/.test(x.form));
+    const dereg = rs.find((x) => DEREG.test(x.form));
     const fy = String(sub.fiscalYearEnd || '');
     c.ties.cik = cik;
     c.ties.how.push(how);
+    c.secCountry = secCountry(String(sub.addresses?.business?.stateOrCountry || ''));
     const add = (field, value) => c.facts.push({ field, value, source: 'SEC EDGAR', url, fetched_at: at });
     add('SEC registrant', `${sub.name} (CIK ${cik}; ${how})`);
+    const tickers = (sub.tickers || []).map((tk, i) => `${sub.exchanges?.[i] || 'exchange not given'}: ${tk}`);
+    // Listing status comes from EDGAR, not Wikidata: current tickers on the filer record, or a deregistration filing.
+    const goneSince = dereg && (!periodic || periodic.date <= dereg.date) ? dereg : undefined;
+    if (goneSince) {
+        add('listing status', `no longer listed: SEC ${goneSince.form} filed ${goneSince.date}, and no periodic report since`);
+        c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
+        if (w)
+            w.listed = [];
+    }
+    else if (tickers.length) {
+        add('listing (SEC EDGAR)', `${tickers.join(', ')}${periodic ? `; latest report ${periodic.form} filed ${periodic.date}` : ''}`);
+        if (w)
+            w.listed = (sub.tickers || []).map((tk, i) => `${sub.exchanges?.[i] || 'US exchange'} (${tk})`);
+        c.secListed = true;
+    }
+    else if (w?.usTicker && (!periodic || Date.now() - Date.parse(periodic.date) > 548 * exports.DAY)) {
+        add('listing status', `Wikidata lists a US listing (${w.usTicker}), but EDGAR shows no current ticker and the last periodic report was ${periodic ? `filed ${periodic.date}` : 'not found'}: likely no longer listed`);
+        c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
+        w.listed = [];
+    }
+    if (annual?.form === '20-F' || annual?.form === '40-F')
+        add('filer type', `foreign issuer (files ${annual.form} annual reports and 6-K current reports)`);
     if (fy)
         add('fiscal year end', `${fy.slice(2, 4)}/${fy.slice(0, 2)} (day/month), as filed`);
     if (sub.sicDescription)
         add('SEC industry code', `${sub.sic} ${sub.sicDescription}`);
-    if (k10)
-        add('latest annual report', `${k10.form} filed ${k10.date}`);
-    // Freshness: a US listing on Wikidata with no periodic report in 18 months is shown as likely out of date, not as current.
-    const stale = !periodic || Date.now() - Date.parse(periodic.date) > 548 * exports.DAY;
-    if (w.usTicker && stale) {
-        add('listing status', `Wikidata lists a US listing (${w.usTicker}), but the last periodic SEC report was ${periodic ? `filed ${periodic.date}` : 'not found'}: likely no longer listed`);
-        c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
-        w.listed = [];
-    }
+    if (annual)
+        add('latest annual report', `${annual.form} filed ${annual.date}`);
     const from = (0, exports.windowStart)();
-    for (const x of rs.filter((x) => x.form === '8-K' && x.date >= from).slice(0, 5)) {
-        const items = x.items.split(',').map((i) => i.trim()).filter(Boolean);
-        const kinds = items.map((i) => ITEM[i]).filter(Boolean);
-        c.news.push({ field: kinds.includes('leadership change') ? 'leadership change' : kinds.includes('acquisition or disposal completed') ? 'acquisition' : kinds.includes('results') ? 'results' : kinds.includes('restructuring costs') ? 'layoffs' : kinds[0] || 'filing',
-            value: `SEC 8-K filed ${x.date} (items ${items.join(', ') || 'not listed'}${kinds.length ? `: ${kinds.join(', ')}` : ''})`, source: 'SEC EDGAR', url, fetched_at: at });
+    for (const x of rs.filter((x) => x.date >= from)) {
+        const tr = filingTrigger(x);
+        if (!tr)
+            continue;
+        c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url, fetched_at: at });
+        if (c.news.filter(n => n.source === 'SEC EDGAR').length >= 6)
+            break;
+    }
+    // Several 6-K reports with no description from the filer are one line with their dates.
+    const sixK = c.news.filter(n => n.source === 'SEC EDGAR' && n.value.startsWith('SEC 6-K filed ') && !n.value.includes('"'));
+    if (sixK.length > 1) {
+        const dates = sixK.map(n => n.value.slice(14, 24));
+        c.news = c.news.filter(n => !sixK.includes(n));
+        c.news.push({ ...sixK[0], value: `SEC 6-K filed ${dates.join(', ')} (${dates.length} reports)` });
     }
     c.sources.push({ source: 'SEC EDGAR', status: 'found', detail: `${sub.name} (CIK ${cik}); ${how}`, url, at });
 }
@@ -694,6 +811,7 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
     const work = (async () => {
         // With a domain, the website is read at the same time as Wikidata; without one, Wikidata first finds the official website.
         const siteEarly = domain ? site(domain) : null;
+        const waitHome = (ms) => new Promise(res => { const t0 = Date.now(); const tick = () => (c.homeText !== undefined || Date.now() - t0 > ms ? res() : void setTimeout(tick, 100)); tick(); });
         if (plan.wikidata !== false)
             await wikidata(c, name, domain);
         if (!domain && c.wikidata?.website) {
@@ -702,10 +820,14 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
         }
         const nm = c.name || name;
         // SEC first, then GLEIF: a tied SEC registrant gives the exact legal name to look for (Chime is "Chime Financial, Inc.").
+        const siteP = siteEarly ?? site(domain);
         await Promise.all([
-            siteEarly ?? site(domain),
+            siteP,
             (async () => {
-                if (plan.edgar)
+                // Up to 2.5 seconds for the homepage text, which can confirm a registry legal name through the domain.
+                if (domain)
+                    await Promise.race([siteP, waitHome(2500)]);
+                if (plan.edgar !== false)
                     await edgar(c, nm);
                 const legal = c.facts.find(f => f.field === 'SEC registrant')?.value.replace(/\s*\(CIK[\s\S]*$/, '');
                 if (plan.gleif !== false)
@@ -715,7 +837,7 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
     })();
     await Promise.race([work, budget]);
     // A source still running when the 6 second budget ends says so, rather than leaving no status at all.
-    const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar ? 'SEC EDGAR' : ''].filter(Boolean);
+    const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : ''].filter(Boolean);
     for (const src of planned)
         if (!c.sources.some(s => s.source === src))
             c.sources.push({ source: src, status: 'unavailable', detail: 'no answer within the 6 second lookup budget', at: now() });
@@ -756,11 +878,12 @@ function sourcesBlock(cs) {
     }
     return lines.join('\n');
 }
+// Facts as a numbered list, each with its source link and fetch time (the evidence the answer is built from).
 function factsTable(c, fields) {
     const rows = c.facts.filter(f => !fields || fields.includes(f.field));
     if (!rows.length)
         return '_No company facts found in Wikidata, GLEIF or SEC EDGAR: MISSING._';
-    return ['| Fact | Value | Source |', '|---|---|---|', ...rows.map(f => `| ${(0, exports.e)(f.field)} | ${(0, exports.e)(f.value).replace(/\|/g, '/')} | ${(0, exports.cite)(f)} |`)].join('\n');
+    return rows.map((f, i) => `${i + 1}. **${(0, exports.e)(f.field)}:** ${(0, exports.e)(f.value)} (${(0, exports.cite)(f)})`).join('\n');
 }
 function found(cs) { return cs.reduce((n, c) => n + c.facts.length + c.tech.length + c.news.length + c.pages.length, 0); }
 //# sourceMappingURL=lookup.js.map

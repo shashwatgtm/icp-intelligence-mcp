@@ -1016,6 +1016,7 @@ const GRADED_NUMBER = /(?<![A-Za-z0-9])\d[\d,.]*\+?(?![A-Za-z])/;
 const GRADED_WORD = /^(?:yes|no|partly|partial|none|high|medium|low|large|small|mid|midsize|mid-size|active|active project|planned|planning|exploring|confirmed|unknown|this (?:quarter|year|month)|next (?:quarter|year)|immediate|urgent|soon|later|always|sometimes|never|strong|weak|good|poor|full|some|high fit|medium fit|low fit|budget planned|no budget|confirmed budget)$/i;
 const NONE_VALUE = /^(?:none|no|other|others|none of (?:these|the above)|not applicable|n\/a|unknown|not (?:sure|known|listed))\b/i;
 // Host review 30 Oct 2026: a value that says the thing is missing ("Not documented", "Absent", "Without a sponsor") never scores points.
+const DISQUALIFIER = /\b(?:competitor|competing|rival|in-house|homegrown|own (?:product|tool|platform|solution)|built (?:its|their) own)\b/i;
 const NEGATIVE_VALUE = /^(?:not|no|non|without|absent|missing|lacking|never|none|undocumented|unconfirmed|unqualified|unknown)\b/i;
 // The example points for the values of one criterion. A list that is ordered by nature keeps the preset steps (first value full weight, last 0,
 // even steps between). A yes-or-no pair ("Present" and "Absent", "Documented" and "Not documented") is graded too: the value that says the
@@ -1024,14 +1025,17 @@ const NEGATIVE_VALUE = /^(?:not|no|non|without|absent|missing|lacking|never|none
 function pointsFor(criterion, values, weight, userGiven) {
     if (!userGiven)
         return { kind: 'graded', points: [], closing: false };
+    // Uniqueness round 3: a value or criterion that reads as a competing or in-house product is a disqualifier and scores 0.
     if (values.length === 1)
-        return { kind: 'single', points: [weight], closing: false };
-    const negative = values.map((v) => NEGATIVE_VALUE.test(v.trim()));
+        return { kind: 'single', points: [DISQUALIFIER.test(values[0]) || DISQUALIFIER.test(criterion) ? 0 : weight], closing: false };
+    const negative = values.map((v) => NEGATIVE_VALUE.test(v.trim()) || DISQUALIFIER.test(v));
     if (values.length === 2 && negative.filter(Boolean).length === 1)
         return { kind: 'graded', points: negative.map((n) => (n ? 0 : weight)), closing: false };
     const graded = GRADED_NAME.test(criterion) || values.filter((v) => GRADED_NUMBER.test(v) || GRADED_WORD.test(v.trim())).length * 2 >= values.length;
+    // Uniqueness round 3 (ICP red team: Series C scored 0 when the seller said Series A to C all fit): every listed value scores, best
+    // first in even steps, so the last listed value keeps one step above 0; a negative or closing none value scores 0.
     if (graded)
-        return { kind: 'graded', points: values.map((_v, i) => Math.round(weight * (values.length - 1 - i) / (values.length - 1))), closing: false };
+        return { kind: 'graded', points: values.map((v, i) => (negative[i] || NONE_VALUE.test(v.trim()) ? 0 : Math.round(weight * (values.length - i) / values.length))), closing: false };
     const last = values.length - 1;
     const closing = NONE_VALUE.test(values[last].trim());
     return { kind: 'named', points: values.map((_v, i) => ((closing && i === last) || negative[i] ? 0 : weight)), closing };

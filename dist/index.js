@@ -1213,6 +1213,8 @@ Confirm which values predict worse outcomes, the comparison group and the observ
                 const pf = kindOf(c);
                 const labels = c.values.map(v2 => valueLabel(c, v2));
                 const inFull = (l) => l.endsWith('(full wording below)');
+                if (pf.kind === 'single' && pf.points[0] === 0)
+                    return [`${labels[0]} (0 pts: reads as a disqualifier, such as a competing or in-house product; screen these out)`];
                 if (pf.kind === 'single')
                     return [inFull(labels[0]) ? `${labels[0]}: ${c.weight} pts if it applies, 0 if not` : `${labels[0]} (${c.weight} pts; 0 if not)`];
                 const out = labels.map((l, i) => (inFull(l) ? `${l}: ${pf.points[i]} pts` : `${l} (${pf.points[i]} pts)`));
@@ -1284,7 +1286,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
             const singleNames = userGiven ? criteria.filter(c => kindOf(c).kind === 'single').map(c => c.criterion) : [];
             const pointsExplained = userGiven ? [
                 namedNames.length ? `For ${andList(namedNames)}, you listed the customers or roles you want, so every value you listed scores the full weight and a prospect that matches none of them scores 0. Every value in such a list scores the same, so the model does not rank your targets against each other yet: it tells a prospect inside your list from one outside it. If your closed deals show that one scores better, lower the others.` : '',
-                gradedNames.length ? `For ${andList(gradedNames)}, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight, the last scores 0, and the values between score even steps; list each of these criteria's values from best fit to worst fit.` : '',
+                gradedNames.length ? `For ${andList(gradedNames)}, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight and each later value one even step less; the last value you listed still scores one step above 0, because you listed it as a fit, and a value you did not list scores 0. List each of these criteria's values from best fit to worst fit.` : '',
                 singleNames.length ? `${andList(singleNames)} ${singleNames.length === 1 ? 'has' : 'have'} one value, which scores its full weight when it applies and 0 when it does not.` : '',
             ].filter(Boolean).join(' ') : '';
             const noValues = userGiven ? criteria.filter(c => !(args.scoring_criteria || []).find(x => (x.criterion || '') === c.criterion)?.values?.length).map(c => c.criterion) : [];
@@ -3238,17 +3240,20 @@ for (const [name, tool] of Object.entries(tools)) {
         props.accounts.items.properties.domain = lookup_tools_ts_1.ACCOUNT_DOMAIN;
 }
 function createServer() {
-    const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...(build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
+    const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...((0, lookup_tools_ts_1.lookupsEnabled)() ? { instructions: lookup_tools_ts_1.LOOKUP_INSTRUCTIONS } : build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
     if (build_profile_ts_1.BUILD_PROFILE.profile !== "current")
         (0, widget_layer_ts_1.attachWidgets)(server);
     server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => ({
-        tools: [...Object.entries(tools).map(([name, config]) => withMeta((0, conversation_guidance_ts_1.conversationDefinition)({ name, description: config.description, inputSchema: config.inputSchema }))), ...(build_profile_ts_1.BUILD_PROFILE.profile === "wave" ? (0, reserve_tools_ts_1.reserveTools)() : [])],
+        // Uniqueness round 3: the directory build lists only the six tools that look up public facts (the offline suite, with lookups off, still lists all nine).
+        tools: [...Object.entries(tools).filter(([name]) => !(0, lookup_tools_ts_1.lookupsEnabled)() || lookup_tools_ts_1.LOOKUP_TOOLS.includes(name)).map(([name, config]) => withMeta((0, conversation_guidance_ts_1.conversationDefinition)({ name, description: config.description, inputSchema: config.inputSchema }))), ...(build_profile_ts_1.BUILD_PROFILE.profile === "wave" ? (0, reserve_tools_ts_1.reserveTools)() : [])],
     }));
     server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
         if (build_profile_ts_1.BUILD_PROFILE.profile === "wave" && (0, reserve_tools_ts_1.isReserveTool)(request.params.name))
             return (0, reserve_tools_ts_1.callReserveTool)(request.params.name, request.params.arguments);
         // Run 20 round 1d (D086), the one choke point: every tools/call (stdio, hosted /mcp and /api/tools all come through here)
         // reaches a tool here. Run 40S (D6, safe by design): the input checks read the text as typed (hidden characters removed); then every text is escaped once, so nothing the caller typed can form markup in any answer. The words stay (src/escape-inputs.ts).
+        if ((0, lookup_tools_ts_1.lookupsEnabled)() && !lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(request.params.name)))
+            return { content: [{ type: 'text', text: `Unknown tool: ${(0, escape_inputs_ts_1.escapeText)(String(request.params.name))}. Available tools: ${lookup_tools_ts_1.LOOKUP_TOOLS.map(text_signals_ts_3.readerLabel).join(', ')}` }], isError: true };
         let typed = (0, escape_inputs_ts_1.cleanDeep)(request.params.arguments);
         // Buyer fault fix (25 Nov 2026): "unknown" is one of the four listed timings of account_prioritization, so it is kept as
         // given and never reported as "not supplied". The shared input guard (byte identical in six repositories) is unchanged:
@@ -3287,6 +3292,9 @@ function createServer() {
             const look = !limit.stop && (0, lookup_tools_ts_1.lookupsEnabled)() && lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(toolName)) ? await (0, lookup_tools_ts_1.lookupSection)(String(toolName), typed) : null;
             if (look)
                 console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
+            // Uniqueness round 3: a kept tool called without a company or domain asks for one, instead of returning the old template.
+            if (look && !look.companies)
+                return { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } }, content: [{ type: 'text', text: (inputEvidence.notice ? inputEvidence.notice + '\n\n' : '') + look.text }] };
             const answer = {
                 ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
                 // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.

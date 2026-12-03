@@ -43,6 +43,9 @@ export type Company = {
         cik?: string;
         how: string[];
     };
+    secListed?: boolean;
+    secCountry?: string;
+    homeText?: string;
     ambiguous?: Candidate[];
     refused?: string;
     wikidata?: {
@@ -89,14 +92,26 @@ export declare function readPage(html: string): {
     dates: string[];
     links: string[];
 };
+export declare const TECH_NAMES: string[];
 export declare function techHints(html: string): string[];
 export declare function website(domain: string, want: string[], c: Company, maxPages?: number): Promise<string>;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void>;
+export declare const flat: (s: string) => string;
+export declare function nameOnSite(c: Company, legal: string): boolean;
 export declare function gleif(c: Company, name: string | undefined): Promise<void>;
 export declare const triggerOf: (t: string) => string;
 export declare function gdelt(c: Company, name: string | undefined): Promise<void>;
 export declare const DAY = 86400000;
 export declare const windowStart: () => string;
+export declare function filingTrigger(x: {
+    form: string;
+    date: string;
+    items: string;
+    desc?: string;
+}): {
+    field: string;
+    value: string;
+} | null;
 export declare function edgar(c: Company, name: string | undefined): Promise<void>;
 export type LookupPlan = {
     pages?: string[];
