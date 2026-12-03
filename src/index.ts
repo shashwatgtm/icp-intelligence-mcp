@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
-import { lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, ACCOUNT_DOMAIN, CUSTOMER_DOMAIN, lookupSection } from './lookup-tools.ts';
+import { lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, lookupSection, trimToCore, overLongField } from './lookup-tools.ts';
 import {applyEcho} from './echo-layer.ts';
 import { withReadingGuide } from './reader-actions.ts';
 import { evolutionMatch } from './evolution-membership.ts';
@@ -3237,10 +3237,10 @@ for(const [name,tool]of Object.entries(tools)){Object.assign(tool.inputSchema.pr
 for(const [name,tool]of Object.entries(tools)){
   const extra=LOOKUP_INPUTS[name]; if(!extra) continue;
   Object.assign(tool.inputSchema.properties,extra);
+  for(const [from,to] of DESCRIPTION_FIXES[name]||[]) tool.description=tool.description.replace(from,to);
   tool.description+=LOOKUP_DESCRIPTIONS[name]||'';
   const props=tool.inputSchema.properties as Record<string, any>;
   if(name==='account_prioritization'&&props.accounts?.items?.properties) props.accounts.items.properties.domain=ACCOUNT_DOMAIN;
-  if(name==='icp_deep_dive'&&props.customers?.items?.properties) props.customers.items.properties.domain=CUSTOMER_DOMAIN;
 }
 
 export function createServer(): Server {
@@ -3284,6 +3284,10 @@ export function createServer(): Server {
       };
     }
   
+    // Uniqueness rebuild round 2: the kept tools refuse an over long text field (naming the field, never echoing the text).
+    const long = (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? overLongField(typed) : null;
+    if (long) return { content: [{ type: 'text', text: `Invalid input for ${readerLabel(String(toolName))}: ${long} Shorten it and call again.` }], isError: true };
+
     const advice = softwareAdvice(typed);
     if (advice) return { content: [{ type: 'text', text: advice }] };
 
@@ -3296,8 +3300,9 @@ export function createServer(): Server {
       const look = !limit.stop && lookupsEnabled() && (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? await lookupSection(String(toolName), typed as Record<string, unknown>) : null;
       if (look) console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
       const answer = {
-        ...(look ? { _meta: { 'gtmhelix/lookup': { tool: String(toolName), companies: look.companies, facts_found: look.found } } } : {}),
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed)) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
+        ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
+        // With facts found, the looked up section leads and the typed answer is cut to its core; otherwise the typed answer is unchanged.
+        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + (look && look.companies && look.found ? trimToCore(String(toolName), holdBuyerCopy(toolName, safeArgs, result)) : withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed))) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;

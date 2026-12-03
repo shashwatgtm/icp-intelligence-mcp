@@ -21,6 +21,13 @@ export type Page = {
     dates: string[];
     fetched_at: string;
 };
+export type Candidate = {
+    label: string;
+    description: string;
+    source: string;
+    url: string;
+    website?: string;
+};
 export type Company = {
     query: string;
     domain?: string;
@@ -30,6 +37,14 @@ export type Company = {
     pages: Page[];
     tech: Fact[];
     news: Fact[];
+    ties: {
+        wikidata?: string;
+        lei?: string;
+        cik?: string;
+        how: string[];
+    };
+    ambiguous?: Candidate[];
+    refused?: string;
     wikidata?: {
         id: string;
         industries: string[];
@@ -37,9 +52,13 @@ export type Company = {
         countries: string[];
         countryIds: string[];
         listed: string[];
+        usTicker?: string;
+        lei?: string;
+        cik?: string;
         parent: string[];
         subsidiaries: string[];
         employees?: string;
+        employeesDated: boolean;
         inception?: string;
         website?: string;
     };
@@ -51,12 +70,18 @@ type Got = {
     text: string;
     error?: string;
 };
+export declare function privateAddress(ip: string): boolean;
 export declare function getText(url: string, opts?: {
     timeoutMs?: number;
     maxBytes?: number;
     headers?: Record<string, string>;
 }): Promise<Got>;
 export declare function cleanDomain(input: unknown): string | undefined;
+export declare function cleanName(input: unknown): {
+    name?: string;
+    refused?: string;
+};
+export declare const namesPerson: (t: string) => boolean;
 export declare function readPage(html: string): {
     title: string;
     description: string;
@@ -70,13 +95,14 @@ export declare function wikidata(c: Company, name: string | undefined, domain: s
 export declare function gleif(c: Company, name: string | undefined): Promise<void>;
 export declare const triggerOf: (t: string) => string;
 export declare function gdelt(c: Company, name: string | undefined): Promise<void>;
+export declare const DAY = 86400000;
+export declare const windowStart: () => string;
 export declare function edgar(c: Company, name: string | undefined): Promise<void>;
 export type LookupPlan = {
     pages?: string[];
     maxPages?: number;
     wikidata?: boolean;
     gleif?: boolean;
-    news?: boolean;
     edgar?: boolean;
     site?: boolean;
 };

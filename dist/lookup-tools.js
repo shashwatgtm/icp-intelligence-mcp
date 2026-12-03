@@ -1,124 +1,195 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LOOKUP_DESCRIPTIONS = exports.CUSTOMER_DOMAIN = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = void 0;
+exports.LOOKUP_DESCRIPTIONS = exports.DESCRIPTION_FIXES = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = void 0;
 exports.heartRead = heartRead;
 exports.lookupSection = lookupSection;
-// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): what each kept ICP tool looks up at call time, and the section it prints.
-// The section comes first in the answer, so the looked up facts visibly change what the seller reads. Typed input sections
-// follow unchanged. HEART (the owner's framework: Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) only
-// labels which public signal supports which letter; Relationship is never read from public data, it is asked from the seller.
+exports.overLongField = overLongField;
+exports.trimToCore = trimToCore;
+// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
+// call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not
+// printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
+// Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;
+// Relationship is never read from public data, it is asked from the seller.
 const lookup_ts_1 = require("./lookup.js");
 // The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.
 const lookupsEnabled = () => !globalThis.__HELIX_LOOKUP_OFF__;
 exports.lookupsEnabled = lookupsEnabled;
 exports.LOOKUP_TOOLS = ['buyer_group_analyzer', 'icp_deep_dive', 'icp_scoring_model', 'account_prioritization', 'lookalike_signal_generator', 'icp_gap_analysis'];
-const DOMAIN = (what) => ({ type: 'string', description: `Optional: the ${what}'s own website domain, for example "browserstack.com". Used to look up public company facts at call time (its own website pages, Wikidata, GLEIF). Company facts only. Format is text.` });
-const NAME = (what) => ({ type: 'string', description: `Optional: the ${what}'s company name as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time. Format is text.` });
+const DOMAIN = (what) => ({ type: 'string', maxLength: 300, description: `Optional: the ${what}'s own website domain, for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.` });
+const NAME = (what) => ({ type: 'string', maxLength: 200, description: `Optional: the ${what}'s company name as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.` });
 // New optional inputs per tool (added to the input schema before the input guard reads it).
 exports.LOOKUP_INPUTS = {
     buyer_group_analyzer: { target_company: NAME('target account'), target_domain: DOMAIN('target account') },
     icp_deep_dive: { seller_domain: DOMAIN('seller (your company)') },
-    icp_scoring_model: { seller_domain: DOMAIN('seller (your company)'), test_accounts: { type: 'array', maxItems: 5, items: { type: 'string', description: 'A real company website domain. Format is text.' }, description: 'Optional: up to 5 real company website domains to score with this model using facts looked up at call time (Wikidata, GLEIF, homepage technology). Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].' } },
+    icp_scoring_model: { seller_domain: DOMAIN('seller (your company)'), test_accounts: { type: 'array', maxItems: 5, items: { type: 'string', maxLength: 300, description: 'A real company website domain. Format is text.' }, description: 'Optional: up to 5 real company website domains. Each criterion of your model is filled from a dated public fact about that company, looked up at call time. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].' } },
     account_prioritization: {},
     lookalike_signal_generator: { best_customer_domain: DOMAIN('best customer'), best_customer_name: NAME('best customer') },
     icp_gap_analysis: { seller_domain: DOMAIN('seller (your company)') },
 };
 // The account list items take an optional domain too.
-exports.ACCOUNT_DOMAIN = { type: 'string', description: "Optional: the account's own website domain, used to look up public signals at call time (its news pages, Wikidata, GLEIF, GDELT news). Format is text." };
-exports.CUSTOMER_DOMAIN = { type: 'string', description: "Optional: this customer's website domain, used to look up its public firmographics at call time (Wikidata, GLEIF). Format is text." };
+exports.ACCOUNT_DOMAIN = { type: 'string', maxLength: 300, description: "Optional: the account's own website domain, used to look up dated public signals at call time (its newsroom page dates, SEC 8-K filings in the last 90 days for US registrants, Wikidata, GLEIF). Format is text." };
+// Sentences in the existing descriptions that a lookup would contradict, replaced for the kept tools.
+exports.DESCRIPTION_FIXES = {
+    icp_deep_dive: [['It works only from what you give and looks nothing up.', 'Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below.']],
+    lookalike_signal_generator: [['It writes criteria, not data: it finds no companies or contacts.', 'It finds no contacts; given a best customer, it lists real lookalike companies from Wikidata, as below.']],
+    account_prioritization: [['Missing account scores default to 50.', 'A missing score is left open and shown as a possible range, never filled in.']],
+};
+const SOURCES_NOTE = ' Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its exact legal name in the same country; a name alone is never enough, and a miss shows MISSING. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';
 exports.LOOKUP_DESCRIPTIONS = {
-    buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier and news pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity record) and ties each buying role to a cited company fact with its link and fetch date, then reads that evidence per role with Helix\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for); MISSING where a source has nothing. Role titles only, never personal data.',
-    icp_deep_dive: ' Looks up your own public customer evidence at call time (the customers, case study and industries pages of your website, plus Wikidata) and compares it with the customers you typed, each fact cited with its link and fetch date.',
-    icp_scoring_model: ' Scores up to 5 real companies with your model using facts looked up at call time (Wikidata country, industry, employees and listing; GLEIF legal entity; technology seen on their homepage), each cited; a criterion with no public fact shows MISSING and is never scored as 0.',
-    account_prioritization: ' For accounts given with a website domain, looks up public signals at call time (news pages, GDELT news from the last 90 days, Wikidata, GLEIF) and shows each dated trigger with its link next to your typed scores.',
-    lookalike_signal_generator: ' Looks up your best customer at call time (Wikidata industry, country, size and parent; technology seen on its homepage) and lists real lookalike companies from Wikidata with the same industry and country, each with its link.',
-    icp_gap_analysis: ' Looks up your public customer evidence at call time (your website customers, case study and industries pages) and shows where it differs from the ICP you wrote, cited with links and fetch dates.',
+    buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR fiscal year and 8-K filings for US registrants) and ties each buying role to a cited fact, then reads that evidence per role with Helix\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for).' + SOURCES_NOTE,
+    icp_deep_dive: ' Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed.' + SOURCES_NOTE,
+    icp_scoring_model: ' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (Wikidata country, industry, dated employee count and listing; GLEIF legal entity; technology seen on their homepage); a criterion with no fact shows MISSING and is never scored as 0.' + SOURCES_NOTE,
+    account_prioritization: ' For accounts given with a website domain, looks up dated public signals at call time (newsroom page dates, SEC 8-K filings in the last 90 days for US registrants, Wikidata, GLEIF) and shows each dated trigger with its link next to your typed scores.' + SOURCES_NOTE,
+    lookalike_signal_generator: ' Looks up your best customer at call time (Wikidata industry, country and dated size; technology seen on its homepage) and lists real lookalike companies from Wikidata with the same industry and country, each with its link.' + SOURCES_NOTE,
+    icp_gap_analysis: ' Looks up your public customer evidence at call time (your website customers, case study, industries and solutions pages) and shows where the industries it names differ from the ICP you wrote.' + SOURCES_NOTE,
 };
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
-const head = (title, cs) => `## ${title}\n\n**What we looked up** (at call time, public company facts only):\n${(0, lookup_ts_1.sourcesBlock)(cs)}\n`;
-const quote = (c, kinds, max = 4) => c.pages.filter(p => kinds.includes(p.kind)).flatMap(p => p.blocks.slice(0, max).map(b => `> ${(0, lookup_ts_1.e)(b)}\n> ${(0, lookup_ts_1.cite)({ source: `${c.name || c.domain} ${p.kind} page`, url: p.url, fetched_at: p.fetched_at })}`)).join('\n\n');
+const head = (title, cs) => `## ${title}\n\n**Looked up at call time** (public company facts only):\n${(0, lookup_ts_1.sourcesBlock)(cs)}\n`;
 const has = (c, kind) => c.pages.find(p => p.kind === kind);
-const fact = (c, field) => c.facts.find(f => f.field === field);
+const fact = (c, field) => c.facts.find(f => f.field === field || f.field.startsWith(field + ' ('));
 const line = (text, f) => `- ${text}${f ? ` (${(0, lookup_ts_1.cite)(f)})` : ''}`;
 const MISSING_LINE = (what) => `- ${what}: MISSING (no public source found at call time).`;
+const pageRef = (p) => ({ source: 'Company website', url: p.url, fetched_at: p.fetched_at });
+const pageName = (p) => (0, lookup_ts_1.e)(p.title && !(0, lookup_ts_1.namesPerson)(p.title) ? p.title : p.url);
+const today = () => new Date().toISOString().slice(0, 10);
+const inWindow = (d) => /^\d{4}-\d{2}-\d{2}/.test(d) && d.slice(0, 10) >= (0, lookup_ts_1.windowStart)() && d.slice(0, 10) <= today();
+const metaOf = (tool, cs) => ({
+    tool, as_of: new Date().toISOString(), facts_found: (0, lookup_ts_1.found)(cs),
+    companies: cs.map(c => ({ query: c.query, domain: c.domain, status: c.refused && !c.facts.length ? 'refused' : c.ambiguous?.length ? 'ambiguous' : (0, lookup_ts_1.found)([c]) ? 'resolved' : 'not found', ties: c.ties,
+        candidates: c.ambiguous?.map(a => ({ label: a.label, source: a.source, url: a.url })), sources: c.sources.map(s => ({ source: s.source, status: s.status, detail: s.detail, fetched_at: s.at, url: s.url })), facts: (0, lookup_ts_1.found)([c]) })),
+});
+const result = (tool, text, cs, extra = 0) => ({ text, found: (0, lookup_ts_1.found)(cs) + extra, companies: cs.length, meta: { ...metaOf(tool, cs), facts_found: (0, lookup_ts_1.found)(cs) + extra } });
+// A refused input or an ambiguous name stops the lookup: the seller is told why, or asked which company they mean.
+function stopped(tool, title, c) {
+    // The refused value itself is never echoed back.
+    if (c.refused && !c.facts.length && !c.pages.length)
+        return result(tool, `## Company lookup\n\nNot looked up: ${(0, lookup_ts_1.e)(c.refused)}.\n`, [c]);
+    if (c.ambiguous?.length) {
+        const list = c.ambiguous.map(a => `- ${(0, lookup_ts_1.e)(a.label)}${a.description ? `: ${(0, lookup_ts_1.e)(a.description)}` : ''}${a.website ? ` (${(0, lookup_ts_1.e)(a.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''} ([${(0, lookup_ts_1.e)(a.source)}](${(0, lookup_ts_1.safeUrl)(a.url)}))`).join('\n');
+        return result(tool, `## ${title}\n\n**Which company do you mean?** Several companies answer to "${(0, lookup_ts_1.e)(c.query)}", so no facts were printed for any of them:\n${list}\n\nCall again with the company's website domain to look up the right one.\n`, [c]);
+    }
+    return null;
+}
 // --------------------------------------------------------------------------------------------- buyer_group_analyzer
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// The next fiscal year end after today, from the "DD/MM" an SEC filer reports (never guessed for anyone else).
+function nextYearEnd(v) {
+    const m = v.match(/^(\d{2})\/(\d{2})/);
+    if (!m)
+        return undefined;
+    const d = Number(m[1]), mo = Number(m[2]) - 1, now = new Date();
+    let y = now.getUTCFullYear();
+    if (Date.UTC(y, mo, d) < now.getTime())
+        y++;
+    const s = new Date(Date.UTC(y, mo, d + 1));
+    return { end: `${d} ${MONTHS[mo]} ${y}`, start: `${s.getUTCDate()} ${MONTHS[s.getUTCMonth()]} ${s.getUTCFullYear()}` };
+}
 async function buyerGroup(a) {
+    const T = 'buyer_group_analyzer';
     const name = str(a.target_company), domain = str(a.target_domain);
     if (!name && !domain)
-        return { text: '## Target company lookup\n\nNo target company or domain given, so nothing was looked up. Add target_company or target_domain to tie each buying role to cited facts about that company.\n', found: 0, companies: 0 };
-    const c = await (0, lookup_ts_1.companyLookup)(name, domain, { pages: ['careers', 'security', 'suppliers', 'news', 'investors', 'about'], maxPages: 4, news: true, edgar: true });
+        return { text: '## Target company lookup\n\nNo target company or domain given, so nothing was looked up. Add target_company and target_domain to tie each buying role to cited facts about that company.\n', found: 0, companies: 0 };
+    const c = await (0, lookup_ts_1.companyLookup)(name, domain, { pages: ['careers', 'security', 'suppliers', 'news', 'investors'], maxPages: 4, edgar: true });
+    const title = `Buying group signals at ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`;
+    const stop = stopped(T, title, c);
+    if (stop)
+        return stop;
     const w = c.wikidata;
-    const out = [];
+    const out = [], first = [];
     const wd = c.sources.find(s => s.source === 'Wikidata' && s.status === 'found');
     const wdRef = wd ? { source: 'Wikidata', url: wd.url, fetched_at: wd.at } : undefined;
+    const deal = str(a.deal_size);
     if (w?.listed.length)
-        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(w.listed.join(', '))}**: a material vendor contract may need finance and risk sign off under board approved limits (an audit or risk committee view is likely); ask for the delegation of authority. HEART: Expert Authority (E), for the economic buyer.`, wdRef));
+        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(w.listed.join(', '))}**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority${deal ? ` for a ${(0, lookup_ts_1.e)(deal)} contract` : ''}. HEART E, economic buyer.`, fact(c, 'stock exchange') || wdRef));
+    const ls = fact(c, 'listing status');
+    if (ls)
+        out.push(line(`**Listing:** ${(0, lookup_ts_1.e)(ls.value)}. Treat it as privately held when you map approvals.`, ls));
     if (w?.parent.length)
-        out.push(line(`**Part of ${(0, lookup_ts_1.e)(w.parent.join(', '))}**: check whether group IT, security or procurement must approve, and which entity signs. HEART: Expert Authority (E), for the economic buyer.`, wdRef));
+        out.push(line(`**Part of ${(0, lookup_ts_1.e)(w.parent.join(', '))}**: ask whether group IT, security or procurement must approve, and which entity signs. HEART E, economic buyer.`, fact(c, 'parent organisation') || wdRef));
     if (w?.subsidiaries.length)
-        out.push(line(`**${w.subsidiaries.length} subsidiaries listed** (for example ${(0, lookup_ts_1.e)(w.subsidiaries.slice(0, 4).join(', '))}): confirm the buying entity and whether one deal can cover the group.`, wdRef));
+        out.push(line(`**${w.subsidiaries.length} subsidiaries on Wikidata** (for example ${(0, lookup_ts_1.e)(w.subsidiaries.slice(0, 3).join(', '))}): confirm which entity buys and whether one contract can cover the group.`, fact(c, 'subsidiaries') || wdRef));
     const le = fact(c, 'legal entity');
     if (le)
-        out.push(line(`**Contracting entity on record:** ${(0, lookup_ts_1.e)(le.value)}.`, le));
+        out.push(line(`**Contracting entity on record:** ${(0, lookup_ts_1.e)(le.value)}. Put this name on the order form and the security questionnaire.`, le));
+    const fy = fact(c, 'fiscal year end');
+    const ny = fy ? nextYearEnd(fy.value) : undefined;
+    if (fy && ny) {
+        out.push(line(`**Fiscal year ends ${(0, lookup_ts_1.e)(ny.end)}** (as filed with the SEC): a purchase outside this year's budget waits for the budget of the year starting ${(0, lookup_ts_1.e)(ny.start)}. HEART E, economic buyer.`, fy));
+        first.push(`Ask the economic buyer when the budget for the year starting ${(0, lookup_ts_1.e)(ny.start)} is approved, and get the deal into it.`);
+    }
+    for (const n of c.news.slice(0, 3)) {
+        const lens = n.field === 'leadership change' ? 'a new officer can reset priorities: re-confirm the economic buyer and your champion\'s standing (HEART E)' : n.field === 'acquisition' ? 'an integration is under way: systems and vendors are being reviewed (HEART A for end users, E for the buyer)' : n.field === 'layoffs' ? 'costs are under review: lead with savings and low risk (HEART A)' : n.field === 'results' ? 'fresh results: quote the figures the company itself reported (HEART H for the champion)' : n.field === 'material agreement' ? 'a new material contract: ask what it changes for the team you sell to' : 'read the filing before the first call';
+        out.push(line(`**${(0, lookup_ts_1.e)(n.value)}**: ${lens}.`, n));
+        if (n.field === 'leadership change')
+            first.push('Re-confirm who holds budget authority since the officer change filed with the SEC.');
+    }
     const sup = has(c, 'suppliers');
-    if (sup)
-        out.push(line(`**Supplier or procurement page found** (${(0, lookup_ts_1.e)(sup.title || sup.url)}): a formal vendor onboarding step exists; plan the procurement owner into the buying group from the first call.`, { source: 'Company website', url: sup.url, fetched_at: sup.fetched_at }));
+    if (sup) {
+        out.push(line(`**Supplier or procurement page** (${pageName(sup)}): vendor onboarding is a formal step; bring procurement in from the first call.`, pageRef(sup)));
+        first.push(`Start vendor onboarding early: ${(0, lookup_ts_1.safeUrl)(sup.url)}.`);
+    }
     const sec = has(c, 'security');
-    if (sec)
-        out.push(line(`**Security or trust page found** (${(0, lookup_ts_1.e)(sec.title || sec.url)}): a security review owner is likely (the technical evaluator or a CISO office). HEART: Trust (T), for the technical evaluator.`, { source: 'Company website', url: sec.url, fetched_at: sec.fetched_at }));
+    if (sec) {
+        out.push(line(`**Security or trust page** (${pageName(sec)}): a security review owner exists; plan the technical evaluator's review. HEART T.`, pageRef(sec)));
+        first.push('Send your security pack before the technical evaluator asks for it.');
+    }
     const car = has(c, 'careers');
     if (car) {
-        const roleWords = /(security|procurement|purchasing|finance|risk|compliance|legal|data|IT |information technology|engineering|operations|revenue|sales|marketing|customer success|quality)/i;
-        const hits = car.blocks.filter(b => roleWords.test(b)).slice(0, 3);
-        out.push(line(hits.length ? `**Careers page** mentions functions that may sit in the buying group: ${hits.map(h => `"${(0, lookup_ts_1.e)(h.slice(0, 120))}"`).join('; ')}.` : `**Careers page found** but no function names in the text read; check open roles by hand.`, { source: 'Company website', url: car.url, fetched_at: car.fetched_at }));
+        // Only short lines that read as job titles count (a function word and a role word), never product copy.
+        const hits = car.blocks.filter(b => b.length <= 90 && /(security|procurement|purchasing|finance|risk|compliance|legal|data|information technology|engineering|operations|quality)/i.test(b) && /\b(engineer|manager|analyst|specialist|director|lead|architect|officer|counsel|accountant|administrator|consultant|head)\b/i.test(b)).slice(0, 2);
+        if (hits.length)
+            out.push(line(`**Careers page** names functions that may sit in the buying group: ${hits.map(h => `"${(0, lookup_ts_1.e)(h.slice(0, 110))}"`).join('; ')}.`, pageRef(car)));
     }
+    const news = has(c, 'news');
+    const recent = news ? news.dates.filter(inWindow) : [];
+    if (news && recent.length)
+        out.push(line(`**Newsroom:** ${recent.length} dated item${recent.length > 1 ? 's' : ''} in the 90 days from ${(0, lookup_ts_1.windowStart)()} (latest ${(0, lookup_ts_1.e)(recent.sort().reverse()[0])}): read them before the first call.`, pageRef(news)));
     const emp = fact(c, 'employees');
-    if (emp)
-        out.push(line(`**Employees reported:** ${(0, lookup_ts_1.e)(emp.value)}. Compare with the company size you typed${str(a.target_company_size) ? ` (${(0, lookup_ts_1.e)(str(a.target_company_size))})` : ''}.`, emp));
-    for (const n of c.news.slice(0, 4)) {
-        const lens = n.field === 'outage or breach' || n.field === 'regulation' || n.field === 'layoffs' ? 'Anxiety Reduction (A): lead with risk and proof for end users and the economic buyer' : n.field === 'funding' || n.field === 'expansion' || n.field === 'product launch' || n.field === 'acquisition' ? 'Hero Making (H): a growth moment your champion can own' : n.field === 'leadership change' ? 'Expert Authority (E): re-confirm the economic buyer and the champion\'s standing' : 'context for discovery';
-        out.push(line(`**News, ${(0, lookup_ts_1.e)(n.field)}:** ${(0, lookup_ts_1.e)(n.value)}. HEART: ${lens}.`, n));
-    }
+    if (emp && w?.employeesDated)
+        out.push(line(`**Employees:** ${(0, lookup_ts_1.e)(emp.value)}${str(a.target_company_size) ? `; you typed ${(0, lookup_ts_1.e)(str(a.target_company_size))}` : ''}.`, emp));
     if (!out.length)
         out.push(MISSING_LINE('Company facts that change the buying group'));
-    const text = `${head(`Buying group signals at ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`, [c])}\n${out.join('\n')}\n\n${heartRead(c, str(a.product_category) || '')}\nHEART Relationship (R) is not read from public data: ask your champion who they already work with in each role.\n\n**Company facts used:**\n${(0, lookup_ts_1.factsTable)(c)}\n`;
-    return { text, found: (0, lookup_ts_1.found)([c]), companies: 1 };
+    const facts = (0, lookup_ts_1.factsTable)(c, ['legal entity', 'country', 'headquarters', 'employees', 'stock exchange (as listed on Wikidata)', 'listing status', 'parent organisation', 'subsidiaries', 'SEC registrant', 'fiscal year end', 'latest annual report']);
+    const text = `${head(title, [c])}\n${out.join('\n')}\n${first.length ? `\n**Do first:**\n${first.slice(0, 3).map(x => `- ${x}`).join('\n')}\n` : ''}\n${heartRead(c, str(a.product_category) || '')}\n**Company facts used:**\n${facts}\n`;
+    return result(T, text, [c]);
 }
 function heartRead(c, product) {
     const sig = { H: [], E: [], T: [], A: [] };
     const ref = (f) => ({ source: f.source, url: f.url, fetched_at: f.fetched_at });
     for (const n of c.news) {
-        if (['funding', 'expansion', 'product launch', 'acquisition', 'partnership', 'results'].includes(n.field))
-            sig.H.push({ text: `${n.field} news`, ref: ref(n) });
-        if (['outage or breach', 'regulation', 'layoffs'].includes(n.field))
-            sig.A.push({ text: `${n.field} news`, ref: ref(n) });
+        if (['acquisition', 'results'].includes(n.field))
+            sig.H.push({ text: n.value, ref: ref(n) });
+        if (['acquisition', 'layoffs'].includes(n.field))
+            sig.A.push({ text: n.value, ref: ref(n) });
         if (n.field === 'leadership change')
-            sig.E.push({ text: 'leadership change news', ref: ref(n) });
+            sig.E.push({ text: n.value, ref: ref(n) });
     }
     for (const f of c.facts) {
-        if (f.field === 'stock exchange')
+        if (f.field.startsWith('stock exchange'))
             sig.E.push({ text: `listed (${f.value})`, ref: ref(f) });
-        if (f.field === 'latest annual report (10-K)' || f.field === 'fiscal year end')
+        if (f.field === 'latest annual report' || f.field === 'fiscal year end')
             sig.E.push({ text: `${f.field}: ${f.value}`, ref: ref(f) });
         if (f.field === 'parent organisation')
             sig.E.push({ text: `part of ${f.value}`, ref: ref(f) });
         if (f.field === 'legal entity')
             sig.E.push({ text: 'contracting entity on record', ref: ref(f) });
-        if (f.field === 'employees')
-            sig.H.push({ text: `employees reported ${f.value}`, ref: ref(f) });
+        if (f.field === 'employees' && c.wikidata?.employeesDated)
+            sig.H.push({ text: `employees ${f.value}`, ref: ref(f) });
     }
-    const site = (p) => ({ source: 'Company website', url: p.url, fetched_at: p.fetched_at });
     const sec = has(c, 'security');
     if (sec)
-        sig.T.push({ text: 'security or trust page', ref: site(sec) });
+        sig.T.push({ text: 'security or trust page', ref: pageRef(sec) });
     const sup = has(c, 'suppliers');
     if (sup)
-        sig.E.push({ text: 'supplier onboarding page', ref: site(sup) });
+        sig.E.push({ text: 'supplier onboarding page', ref: pageRef(sup) });
     const car = has(c, 'careers');
-    if (car && car.blocks.some(b => /security|engineering|IT |information technology|data|platform|architect/i.test(b)))
-        sig.T.push({ text: 'careers page names technical functions', ref: site(car) });
+    if (car && car.blocks.some(b => /security|engineering|information technology|data|architect/i.test(b)))
+        sig.T.push({ text: 'careers page names technical functions', ref: pageRef(car) });
     if (car && car.blocks.some(b => /operations|support|service|analyst|associate|agent/i.test(b)))
-        sig.A.push({ text: 'careers page names front line functions', ref: site(car) });
+        sig.A.push({ text: 'careers page names front line functions', ref: pageRef(car) });
+    const news = has(c, 'news');
+    if (news && news.dates.some(inWindow))
+        sig.H.push({ text: 'newsroom items in the last 90 days', ref: pageRef(news) });
     if (c.tech.length)
         sig.T.push({ text: `technology seen on homepage: ${c.tech.slice(0, 5).map(t => t.value).join(', ')}`, ref: ref(c.tech[0]) });
     const what = product || 'what you sell';
@@ -138,6 +209,8 @@ function heartRead(c, product) {
     return `**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n\n| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n|---|---|---|---|---|\n${body.join('\n')}\n`;
 }
 // ------------------------------------------------------------------------------- seller customer evidence (deep dive, gap)
+// Typed ICP text is read with the broad word lists; the seller's own pages only with specific industry words (a generic word
+// such as "platform", "delivery" or "security" on a software vendor's page says nothing about who it sells to).
 const VERTICALS = [
     ['logistics tech', /logistic|supply chain|shipping|freight|transport|delivery|warehous|courier|3pl/i], ['fintech', /fintech|bank|payment|lending|insur|financial services|wealth|credit/i],
     ['SaaS', /\bsaas\b|software as a service|cloud software/i], ['vertical SaaS', /construction|real estate|healthcare software|hospitality|restaurant|legal tech|edtech|education/i],
@@ -146,60 +219,83 @@ const VERTICALS = [
     ['retail and ecommerce', /retail|e-?commerce|consumer|marketplace|d2c|cpg|fmcg/i], ['manufacturing', /manufactur|industrial|automotive|factory/i], ['travel', /travel|airline|aviation|hotel|mobility/i],
     ['media', /media|publishing|entertainment|gaming/i], ['public sector', /government|public sector|municipal/i], ['energy', /energy|utilit|oil|gas|renewable/i],
 ];
+const PAGE_VERTICALS = [
+    ['logistics tech', /\b(logistics|supply chain|freight|3PL|warehousing|courier|shipping (?:company|companies|lines?))\b/i],
+    ['fintech', /\b(fintech|banks?|banking|insurers?|insurance|payments? (?:company|companies|providers?)|lending|financial services|wealth management|asset management)\b/i],
+    ['SaaS', /\b(SaaS|software companies)\b/], ['retail and ecommerce', /\b(retail(?:ers)?|e-?commerce|marketplaces?|D2C|CPG|FMCG|consumer brands?)\b/i],
+    ['healthcare', /\b(healthcare|hospitals?|pharma(?:ceuticals?)?|life sciences|medtech)\b/i], ['telecom', /\b(telecoms?|telcos?|mobile operators?)\b/i],
+    ['manufacturing', /\b(manufactur(?:ing|ers?)|industrial|automotive)\b/i], ['travel', /\b(travel|airlines?|aviation|hospitality|hotels?)\b/i],
+    ['media', /\b(media (?:companies|company)|publishers?|publishing|broadcast(?:ers|ing)?|gaming studios?)\b/i], ['public sector', /\b(government|public sector|municipal(?:ities)?)\b/i],
+    ['energy', /\b(energy companies|utilities|oil and gas|renewables?)\b/i], ['education', /\b(universit(?:y|ies)|schools|edtech|higher education)\b/i],
+    ['cybersecurity', /\b(cybersecurity companies|security operations centres?|SOC teams)\b/i], ['ITeS', /\b(BPO|IT services companies|outsourcing providers?)\b/i],
+];
 function customerEvidence(c) {
     const industries = new Map();
     for (const p of c.pages.filter(p => ['customers', 'industries', 'solutions', 'home'].includes(p.kind))) {
         // The homepage counts only for its title and description; customer, industry and solution pages count in full.
         for (const b of [p.title, p.description, ...(p.kind === 'home' ? [] : p.blocks)])
-            for (const [v, re] of VERTICALS) {
+            for (const [v, re] of PAGE_VERTICALS) {
                 const m = b.match(re);
                 if (!m)
                     continue;
-                const l = industries.get(v) || [];
-                if (!l.some(x => x.url === p.url))
-                    l.push({ url: p.url, word: m[0] });
-                industries.set(v, l);
+                const x = industries.get(v);
+                if (x)
+                    x.n++;
+                else
+                    industries.set(v, { url: p.url, word: m[0], n: 1 });
             }
     }
-    return { industries, quotes: quote(c, ['customers', 'industries'], 5) };
+    const qs = c.pages.filter(p => ['customers', 'industries'].includes(p.kind)).flatMap(p => p.blocks.slice(0, 2).map(b => `> ${(0, lookup_ts_1.e)(b)}\n> ${(0, lookup_ts_1.cite)({ source: `${c.name || c.domain} ${p.kind} page`, url: p.url, fetched_at: p.fetched_at })}`)).slice(0, 2);
+    return { industries, quotes: qs.join('\n\n') };
 }
-async function sellerEvidence(a, title, compare, compareLabel) {
+async function sellerEvidence(tool, a, title, compare, compareLabel) {
     const name = str(a.company), domain = str(a.seller_domain);
     if (!name && !domain)
         return { text: `## ${title}\n\nNo company name or seller_domain given, so your public customer evidence was not looked up. Add seller_domain to compare your ICP with the customers your own website shows.\n`, found: 0, companies: 0 };
     const c = await (0, lookup_ts_1.companyLookup)(name, domain, { pages: ['customers', 'industries', 'solutions'], maxPages: 3 });
+    const stop = stopped(tool, title, c);
+    if (stop)
+        return stop;
     const ev = customerEvidence(c);
     const shown = [...ev.industries.keys()];
-    const typed = compare.map(x => x.toLowerCase());
-    const matchTyped = (v) => typed.some(t => t && (t.includes(v.toLowerCase()) || v.toLowerCase().includes(t) || (VERTICALS.find(([n]) => n === v)?.[1].test(t) ?? false)));
+    const typed = compare.map(x => x.toLowerCase()).filter(Boolean);
+    const matchTyped = (v) => typed.some(t => t.includes(v.toLowerCase()) || v.toLowerCase().includes(t) || (VERTICALS.find(([n]) => n === v)?.[1].test(t) ?? false) || (PAGE_VERTICALS.find(([n]) => n === v)?.[1].test(t) ?? false));
     const lines = [];
-    if (!c.pages.length)
-        lines.push(MISSING_LINE('Customer and industry pages on your website'));
+    const read = c.pages.filter(p => p.kind !== 'home');
+    if (!read.length)
+        lines.push(MISSING_LINE('Customer, industry and solution pages linked from your homepage'));
     else {
-        lines.push(`- **Industry words found on your own pages** (word matched, then the page; check each before you rely on it): ${shown.length ? shown.map(v => { const x = ev.industries.get(v)[0]; return `${(0, lookup_ts_1.e)(v)} ("${(0, lookup_ts_1.e)(x.word)}" on [this page](${(0, lookup_ts_1.safeUrl)(x.url)}))`; }).join(', ') : 'none matched in the pages read'}.`);
+        lines.push(`- **Industries your own pages name** (word, times seen, first page): ${shown.length ? shown.map(v => { const x = ev.industries.get(v); return `${(0, lookup_ts_1.e)(v)} ("${(0, lookup_ts_1.e)(x.word)}", ${x.n}x, [page](${(0, lookup_ts_1.safeUrl)(x.url)}))`; }).join('; ') : 'none named in the pages read'}.`);
         if (typed.length) {
             const both = shown.filter(matchTyped), siteOnly = shown.filter(v => !matchTyped(v));
-            const typedOnly = compare.filter(t => !shown.some(v => (VERTICALS.find(([n]) => n === v)?.[1].test(t)) || t.toLowerCase().includes(v.toLowerCase())));
-            lines.push(`- **In both your ${(0, lookup_ts_1.e)(compareLabel)} and your website:** ${both.length ? (0, lookup_ts_1.e)(both.join(', ')) : 'none'}.`);
-            lines.push(`- **On your website but not in your ${(0, lookup_ts_1.e)(compareLabel)}:** ${siteOnly.length ? (0, lookup_ts_1.e)(siteOnly.join(', ')) + ' (either a segment your ICP leaves out, or website copy that attracts the wrong buyers)' : 'none'}.`);
-            lines.push(`- **In your ${(0, lookup_ts_1.e)(compareLabel)} but not on your website:** ${typedOnly.length ? (0, lookup_ts_1.e)(typedOnly.join(', ')) + ' (buyers here find no proof on your site: add a case study or industry page)' : 'none'}.`);
+            const typedOnly = compare.filter(t => t && !shown.some(v => matchTyped(v) && (t.toLowerCase().includes(v.toLowerCase()) || (PAGE_VERTICALS.find(([n]) => n === v)?.[1].test(t) ?? false) || (VERTICALS.find(([n]) => n === v)?.[1].test(t) ?? false))));
+            if (both.length)
+                lines.push(`- **Named both in your ${(0, lookup_ts_1.e)(compareLabel)} and on your pages:** ${(0, lookup_ts_1.e)(both.join(', '))}: your proof matches who you sell to here.`);
+            if (siteOnly.length)
+                lines.push(`- **On your pages, not in your ${(0, lookup_ts_1.e)(compareLabel)}:** ${(0, lookup_ts_1.e)(siteOnly.join(', '))}: either a segment your ICP leaves out, or copy that draws buyers you do not want.`);
+            if (typedOnly.length)
+                lines.push(`- **In your ${(0, lookup_ts_1.e)(compareLabel)}, not on your pages:** ${(0, lookup_ts_1.e)([...new Set(typedOnly)].join(', '))}: buyers here find no proof on your site; add a case study or an industry page.`);
         }
-        const tl = c.pages.map(p => `${p.kind}: ${p.title || p.url}`).slice(0, 4);
-        lines.push(`- **Pages read:** ${(0, lookup_ts_1.e)(tl.join('; '))}.`);
+        lines.push(`- **Pages read:** ${read.map(p => `${(0, lookup_ts_1.e)(p.kind)} ([${pageName(p)}](${(0, lookup_ts_1.safeUrl)(p.url)}), ${p.fetched_at.slice(0, 16).replace('T', ' ')} UTC)`).join('; ')}.`);
     }
-    const text = `${head(title, [c])}\n${lines.join('\n')}\n\n${ev.quotes ? `**What your pages say** (verbatim):\n\n${ev.quotes}\n\n` : ''}**Company facts:**\n${(0, lookup_ts_1.factsTable)(c)}\n`;
-    return { text, found: (0, lookup_ts_1.found)([c]), companies: 1 };
+    const text = `${head(title, [c])}\n${lines.join('\n')}\n${ev.quotes ? `\n**What your pages say** (verbatim, person names removed):\n\n${ev.quotes}\n` : ''}${c.facts.length ? `\n**Company facts:**\n${(0, lookup_ts_1.factsTable)(c, ['legal entity', 'country', 'industry', 'employees', 'founded'])}\n` : ''}`;
+    return result(tool, text, [c]);
 }
 // ------------------------------------------------------------------------------------------------ icp_scoring_model
 async function scoring(a) {
+    const T = 'icp_scoring_model';
     const doms = (Array.isArray(a.test_accounts) ? a.test_accounts : []).map(str).filter(Boolean).slice(0, 5);
     if (!doms.length)
-        return sellerEvidence(a, 'Your public customer evidence (to test the model on)', [], 'criteria');
+        return sellerEvidence(T, a, 'Your public customer evidence (to test the model on)', [], 'criteria');
     const crit = (Array.isArray(a.scoring_criteria) ? a.scoring_criteria : []);
     const cs = await Promise.all(doms.map(d => (0, lookup_ts_1.companyLookup)(undefined, d, { pages: [], maxPages: 0 })));
     const rows = [];
     for (const c of cs) {
-        const w = c.wikidata;
+        if (c.refused) {
+            rows.push(`| ${(0, lookup_ts_1.e)(c.query || 'account')} | not looked up: ${(0, lookup_ts_1.e)(c.refused)} | MISSING |`);
+            continue;
+        }
+        let filled = 0;
         const cells = crit.map(k => {
             const n = String(k.criterion || '').toLowerCase();
             const vals = (k.values || []).map(String);
@@ -209,8 +305,10 @@ async function scoring(a) {
                 shown = fv?.value || '';
             }
             else if (/size|employee|headcount|staff/.test(n)) {
-                fv = fact(c, 'employees');
+                fv = c.wikidata?.employeesDated ? fact(c, 'employees') : undefined;
                 shown = fv?.value || '';
+                if (!fv && fact(c, 'employees'))
+                    return `${(0, lookup_ts_1.e)(k.criterion)}: MISSING (only an undated or old count: ${(0, lookup_ts_1.e)(fact(c, 'employees').value)})`;
             }
             else if (/industr|vertical|sector|segment/.test(n)) {
                 fv = fact(c, 'industry');
@@ -218,76 +316,93 @@ async function scoring(a) {
             }
             else if (/listed|public|ipo/.test(n)) {
                 fv = fact(c, 'stock exchange');
-                shown = fv?.value || 'not listed on Wikidata';
+                shown = fv?.value || '';
             }
             else if (/tech|stack|uses|crm|tool|platform|tms|erp/.test(n)) {
                 const t = c.tech.map(x => x.value);
                 fv = c.tech[0];
-                shown = t.length ? t.join(', ') : '';
+                shown = t.length ? `${t.join(', ')} (seen on homepage)` : '';
             }
             if (!shown)
                 return `${(0, lookup_ts_1.e)(k.criterion)}: MISSING`;
+            filled++;
             const hit = vals.find(v => { const vl = v.toLowerCase(); const sl = shown.toLowerCase(); return vl.length > 2 && (sl.includes(vl) || vl.split(/[ ,]+/).some(wd => wd.length > 3 && sl.includes(wd))); });
-            return `${(0, lookup_ts_1.e)(k.criterion)}: ${(0, lookup_ts_1.e)(shown)}${hit ? ` (matches "${(0, lookup_ts_1.e)(hit)}")` : ' (no listed value matched: score by hand)'}${fv && (0, lookup_ts_1.safeUrl)(fv.url) ? ` [source](${(0, lookup_ts_1.safeUrl)(fv.url)})` : ''}`;
+            return `${(0, lookup_ts_1.e)(k.criterion)}: ${(0, lookup_ts_1.e)(shown)}${hit ? ` (matches "${(0, lookup_ts_1.e)(hit)}")` : ' (no value you listed matched: score by hand)'}${fv && (0, lookup_ts_1.safeUrl)(fv.url) ? ` [source](${(0, lookup_ts_1.safeUrl)(fv.url)})` : ''}`;
         });
-        const missing = cells.filter(x => x.endsWith('MISSING')).length;
-        rows.push(`| ${(0, lookup_ts_1.e)(c.name || c.domain)} | ${cells.join('<br>') || 'no criteria given'} | ${missing ? `${missing} of ${crit.length} MISSING: incomplete, not low` : 'all criteria have a public fact'} |`);
-        void w;
+        rows.push(`| ${(0, lookup_ts_1.e)(c.name || c.domain)} | ${cells.join('<br>') || 'no criteria given'} | ${crit.length ? `${filled} of ${crit.length} filled from public facts${filled < crit.length ? '; the rest MISSING, so incomplete, not low' : ''}` : 'no criteria'} |`);
     }
-    const text = `${head('Your model applied to real companies (facts looked up at call time)', cs)}\n| Company | Criterion: looked up fact | Completeness |\n|---|---|---|\n${rows.join('\n')}\n\nA criterion with no public fact is MISSING and is never scored as 0. Confirm matches before you rely on them.\n\n${cs.map(c => `**${(0, lookup_ts_1.e)(c.name || c.domain)}:**\n${(0, lookup_ts_1.factsTable)(c)}`).join('\n\n')}\n`;
-    return { text, found: (0, lookup_ts_1.found)(cs), companies: cs.length };
+    const at = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const text = `${head('Your model applied to real companies', cs)}\n| Company | Criterion: public fact (fetched ${at} UTC) | Completeness |\n|---|---|---|\n${rows.join('\n')}\n\nA criterion with no public fact is MISSING and is never scored as 0.\n`;
+    return result(T, text, cs);
 }
 // ---------------------------------------------------------------------------------------------- account_prioritization
 async function accounts(a) {
+    const T = 'account_prioritization';
     const list = (Array.isArray(a.accounts) ? a.accounts : []);
     const withDomain = list.filter(x => str(x?.domain)).slice(0, 8);
     if (!withDomain.length)
-        return { text: '## Public signals per account\n\nNo account was given with a website domain, so no public signals were looked up. Add a domain to each account to see dated triggers (news, filings) next to your typed scores.\n', found: 0, companies: 0 };
-    const cs = await Promise.all(withDomain.map(x => (0, lookup_ts_1.companyLookup)(str(x.name), x.domain, { pages: ['news'], maxPages: 1, news: true, edgar: true })));
+        return { text: '## Public signals per account\n\nNo account was given with a website domain, so no public signals were looked up. Add a domain to each account to see dated triggers (newsroom dates, SEC filings) next to your typed scores.\n', found: 0, companies: 0 };
+    const cs = await Promise.all(withDomain.map(x => (0, lookup_ts_1.companyLookup)(str(x.name), x.domain, { pages: ['news'], maxPages: 1, edgar: true })));
+    const from = (0, lookup_ts_1.windowStart)(), to = today();
+    const fresh = [];
     const rows = cs.map((c, i) => {
-        const triggers = [...c.news.slice(0, 3).map(n => `${(0, lookup_ts_1.e)(n.field)}: ${(0, lookup_ts_1.e)(n.value)} [link](${(0, lookup_ts_1.safeUrl)(n.url)})`),
-            ...c.pages.filter(p => p.kind === 'news').flatMap(p => (p.dates.length ? [`newsroom dates seen: ${(0, lookup_ts_1.e)(p.dates.slice(0, 3).join(', '))} [page](${(0, lookup_ts_1.safeUrl)(p.url)})`] : p.blocks.slice(0, 1).map(b => `newsroom: "${(0, lookup_ts_1.e)(b.slice(0, 120))}" [page](${(0, lookup_ts_1.safeUrl)(p.url)})`))),
-            ...c.facts.filter(f => f.field === 'latest filing').map(f => `${(0, lookup_ts_1.e)(f.field)}: ${(0, lookup_ts_1.e)(f.value)} [EDGAR](${(0, lookup_ts_1.safeUrl)(f.url)})`)];
-        return `| ${(0, lookup_ts_1.e)(withDomain[i].name || c.name || c.domain)} | ${triggers.length ? triggers.join('<br>') : 'MISSING: no dated public signal found'} | ${c.news.length ? 'yes' : 'no'} |`;
+        const label = (0, lookup_ts_1.e)(withDomain[i].name || c.name || c.domain);
+        if (c.refused && !c.facts.length)
+            return `| ${label} | not looked up: ${(0, lookup_ts_1.e)(c.refused)} | MISSING |`;
+        const news = c.pages.find(p => p.kind === 'news');
+        const recent = news ? news.dates.filter(inWindow).sort().reverse() : [];
+        const triggers = [...c.news.slice(0, 3).map(n => `${(0, lookup_ts_1.e)(n.value)} [EDGAR](${(0, lookup_ts_1.safeUrl)(n.url)})`),
+            ...(news && recent.length ? [`newsroom: ${recent.length} dated item${recent.length > 1 ? 's' : ''}, latest ${(0, lookup_ts_1.e)(recent[0])} [page](${(0, lookup_ts_1.safeUrl)(news.url)})`] : [])];
+        const older = [...(news && news.dates.length && !recent.length ? [`newsroom: latest dated item ${(0, lookup_ts_1.e)(news.dates.sort().reverse()[0])}, outside the window [page](${(0, lookup_ts_1.safeUrl)(news.url)})`] : []),
+            ...c.facts.filter(f => f.field === 'latest annual report').map(f => `${(0, lookup_ts_1.e)(f.field)}: ${(0, lookup_ts_1.e)(f.value)} [EDGAR](${(0, lookup_ts_1.safeUrl)(f.url)})`)];
+        if (triggers.length)
+            fresh.push(label);
+        return `| ${label} | ${triggers.length ? triggers.join('<br>') : 'none found'} | ${older.length ? older.join('<br>') : 'MISSING'} |`;
     });
-    const text = `${head('Public signals per account (looked up at call time)', cs)}\n| Account | Dated public signals | News trigger in the last 90 days |\n|---|---|---|\n${rows.join('\n')}\n\nThese signals are shown next to your typed intent score, not mixed into it. Where an account has a fresh trigger and a low typed intent, check the intent score first.\n`;
-    return { text, found: (0, lookup_ts_1.found)(cs), companies: cs.length };
+    const text = `${head('Public signals per account', cs)}\n| Account | Dated triggers from ${from} to ${to} (90 days) | Older dated facts |\n|---|---|---|\n${rows.join('\n')}\n${fresh.length ? `\n**Check first:** ${fresh.join(', ')} ${fresh.length > 1 ? 'have' : 'has'} a dated trigger in the window; if your typed intent score for ${fresh.length > 1 ? 'them' : 'it'} is low, re-check it.\n` : ''}`;
+    return result(T, text, cs);
 }
 // ------------------------------------------------------------------------------------------ lookalike_signal_generator
 async function lookalike(a) {
+    const T = 'lookalike_signal_generator';
     const name = str(a.best_customer_name), domain = str(a.best_customer_domain);
     if (!name && !domain)
         return { text: '## Best customer lookup\n\nNo best_customer_domain or best_customer_name given, so nothing was looked up. Add your best customer\'s website domain to build signals from its public facts and get a list of real lookalike companies.\n', found: 0, companies: 0 };
     const c = await (0, lookup_ts_1.companyLookup)(name, domain, { pages: [], maxPages: 0 });
+    const title = `Lookalike signals from ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`;
+    const stop = stopped(T, title, c);
+    if (stop)
+        return stop;
     const lines = [];
     const w = c.wikidata;
     if (w?.industries.length)
-        lines.push(line(`Industry signal: **${(0, lookup_ts_1.e)(w.industries.join(', '))}**`, fact(c, 'industry')));
+        lines.push(line(`Industry: **${(0, lookup_ts_1.e)(w.industries.join(', '))}**`, fact(c, 'industry')));
     if (w?.countries.length)
-        lines.push(line(`Country signal: **${(0, lookup_ts_1.e)(w.countries.join(', '))}**`, fact(c, 'country')));
+        lines.push(line(`Country: **${(0, lookup_ts_1.e)(w.countries.join(', '))}**`, fact(c, 'country')));
     if (w?.employees)
-        lines.push(line(`Size signal: **${(0, lookup_ts_1.e)(w.employees)} employees**; look for companies of a similar size band`, fact(c, 'employees')));
+        lines.push(w.employeesDated ? line(`Size: **${(0, lookup_ts_1.e)(w.employees)}** employees; look for a similar size band`, fact(c, 'employees')) : line(`Size: MISSING (Wikidata has only ${(0, lookup_ts_1.e)(w.employees)}; not used)`, fact(c, 'employees')));
     if (c.tech.length)
-        lines.push(line(`Technology signal (seen on its homepage): **${(0, lookup_ts_1.e)(c.tech.map(t => t.value).join(', '))}**; companies running the same tools are a technographic lookalike`, c.tech[0]));
+        lines.push(line(`Technology seen on its homepage: **${(0, lookup_ts_1.e)(c.tech.map(t => t.value).join(', '))}**; companies running the same tools are technographic lookalikes`, c.tech[0]));
     if (!lines.length)
         lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
-    let looks = '';
+    let looks = '', extra = 0;
     if (w?.industryIds.length && w.countryIds.length) {
         const q = `SELECT ?item ?itemLabel ?site WHERE { ?item wdt:P452 wd:${w.industryIds[0]}; wdt:P17 wd:${w.countryIds[0]}; wdt:P856 ?site; wdt:P31 ?t. VALUES ?t { wd:Q4830453 wd:Q783794 wd:Q6881511 wd:Q891723 wd:Q1058914 wd:Q18388277 wd:Q167037 wd:Q1589009 } FILTER(?item != wd:${w.id}) SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 25`;
         const at = new Date().toISOString();
         const got = await (0, lookup_ts_1.getText)(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 5000, headers: { Accept: 'application/sparql-results+json' } });
         let rows = [];
         try {
-            rows = (JSON.parse(got.text).results.bindings || []).map((b) => ({ label: b.itemLabel?.value, site: b.site?.value, id: String(b.item?.value || '').split('/').pop() })).filter((r) => r.label && !/^Q\d+$/.test(r.label));
+            rows = (JSON.parse(got.text).results.bindings || []).map((b) => ({ label: b.itemLabel?.value, site: b.site?.value, id: String(b.item?.value || '').split('/').pop() })).filter((r) => r.label && !/^Q\d+$/.test(r.label) && !(0, lookup_ts_1.namesPerson)(r.label));
         }
         catch { /* MISSING below */ }
         const seen = new Set();
         rows = rows.filter(r => !seen.has(r.label) && seen.add(r.label)).slice(0, 10);
-        c.sources.push({ source: 'Wikidata lookalike query', status: got.ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: got.ok ? `${rows.length} companies with the same industry and country` : (got.error || `HTTP ${got.status}`), at });
-        looks = rows.length ? `\n**Real lookalike companies** (same industry and country on Wikidata, queried ${at.slice(0, 16).replace('T', ' ')} UTC; check fit before outreach):\n${rows.map(r => `- ${(0, lookup_ts_1.e)(r.label)}: ${(0, lookup_ts_1.e)(r.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ([Wikidata](https://www.wikidata.org/wiki/${r.id}))`).join('\n')}\n` : '\n**Real lookalike companies:** MISSING (the Wikidata query returned none or did not answer in time).\n';
+        c.sources.push({ source: 'Wikidata lookalike query', status: got.ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: got.ok ? `${rows.length} companies with the same industry (${w.industries[0] || w.industryIds[0]}) and country` : (got.error || `HTTP ${got.status}`), at });
+        extra = rows.length;
+        looks = rows.length ? `\n**Real lookalike companies** (same industry, ${(0, lookup_ts_1.e)(w.industries[0] || '')}, and country on Wikidata, queried ${at.slice(0, 16).replace('T', ' ')} UTC; check fit before outreach):\n${rows.map(r => `- ${(0, lookup_ts_1.e)(r.label)}: ${(0, lookup_ts_1.e)(r.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ([Wikidata](https://www.wikidata.org/wiki/${r.id}))`).join('\n')}\n` : '\n**Real lookalike companies:** MISSING (the Wikidata query returned none or did not answer in time).\n';
     }
-    const text = `${head(`Lookalike signals from ${(0, lookup_ts_1.e)(c.name || name || c.domain)}`, [c])}\n${lines.join('\n')}\n${looks}\n**Company facts:**\n${(0, lookup_ts_1.factsTable)(c)}\n`;
-    return { text, found: (0, lookup_ts_1.found)([c]) + (looks.includes('Wikidata](') ? 1 : 0), companies: 1 };
+    const text = `${head(title, [c])}\n${lines.join('\n')}\n${looks}`;
+    return result(T, text, [c], extra);
 }
 async function lookupSection(tool, args) {
     const a = args || {};
@@ -296,12 +411,12 @@ async function lookupSection(tool, args) {
             case 'buyer_group_analyzer': return await buyerGroup(a);
             case 'icp_deep_dive': {
                 const custs = (Array.isArray(a.customers) ? a.customers : []);
-                return await sellerEvidence(a, 'Your public customer evidence (looked up at call time)', custs.map(x => String(x?.industry || '')).filter(Boolean), 'best customers');
+                return await sellerEvidence(tool, a, 'Your public customer evidence', custs.map(x => String(x?.industry || '')).filter(Boolean), 'best customers');
             }
             case 'icp_gap_analysis': {
                 const icpText = String(a.ideal_icp || '');
                 const inds = VERTICALS.filter(([, re]) => re.test(icpText)).map(([n]) => n);
-                return await sellerEvidence(a, 'Your written ICP against your public customer evidence', inds, 'ICP industries');
+                return await sellerEvidence(tool, a, 'Your written ICP against your public customer evidence', inds, 'ICP industries');
             }
             case 'icp_scoring_model': return await scoring(a);
             case 'account_prioritization': return await accounts(a);
@@ -310,7 +425,75 @@ async function lookupSection(tool, args) {
         }
     }
     catch (err) {
-        return { text: `## Lookup\n\nThe public data lookup did not complete (${(0, lookup_ts_1.e)(err instanceof Error ? err.message : 'error')}). The rest of this answer uses your typed input only.\n`, found: 0, companies: 0 };
+        return { text: `## Lookup\n\nThe public data lookup did not complete (${(0, lookup_ts_1.e)(err instanceof Error ? err.message.slice(0, 80) : 'error')}). The rest of this answer uses your typed input only.\n`, found: 0, companies: 0 };
     }
+}
+// Input length cap for the kept tools: free text fields (descriptions, notes, the written ICP and customer base) keep the
+// existing 100,000 character limit; every other text field (names, titles, stakeholders, triggers) is capped at 2,000.
+// Returns the problem naming the field, or null.
+const FREE_TEXT = /(descriptions?|notes|transcripts?|ideal_icp|current_customers|context)$/i;
+function overLongField(v, path = '') {
+    if (typeof v === 'string') {
+        const max = FREE_TEXT.test(path.replace(/\[\d+\]/g, '')) ? 100000 : 2000;
+        return v.length > max ? `the field ${path || 'input'} is ${v.length.toLocaleString('en-US')} characters; the limit is ${max.toLocaleString('en-US')}.` : null;
+    }
+    if (Array.isArray(v)) {
+        for (let i = 0; i < v.length; i++) {
+            const r = overLongField(v[i], `${path}[${i}]`);
+            if (r)
+                return r;
+        }
+        return null;
+    }
+    if (v && typeof v === 'object') {
+        for (const [k, x] of Object.entries(v)) {
+            const r = overLongField(x, path ? `${path}.${k}` : k);
+            if (r)
+                return r;
+        }
+    }
+    return null;
+}
+// When the lookup found facts, the typed input answer is cut to its core sections (the facts above lead; sector notes,
+// region notes, implementation guides and the reading guide are left out). Section titles are matched by their start.
+const CORE = {
+    buyer_group_analyzer: ['First unconfirmed decision role', 'Deal Context'],
+    icp_deep_dive: ['Detected Patterns', 'Synthesized ICP', 'Data Gaps to Fill'],
+    icp_scoring_model: ['Scoring Criteria', 'Qualification Tiers'],
+    account_prioritization: ['Scoring Weights', 'Possible scores', 'Prioritized Account List'],
+    lookalike_signal_generator: ['ICP Summary'],
+    icp_gap_analysis: ['The short version', 'Metric gaps'],
+};
+const DROP_SUB = /^###\s+(Sector notes|Notes for selling|What .* adds|More .* questions)/i;
+function trimToCore(tool, text) {
+    const keep = CORE[tool];
+    if (!keep)
+        return text;
+    const out = [];
+    let on = false, sub = true;
+    for (const ln of text.split('\n')) {
+        if (/^#\s/.test(ln)) {
+            on = false;
+            continue;
+        }
+        if (/^##\s/.test(ln)) {
+            const t = ln.replace(/^##\s+/, '');
+            on = keep.some(k => t.startsWith(k));
+            sub = true;
+            if (on)
+                out.push(ln);
+            continue;
+        }
+        if (/^###\s/.test(ln)) {
+            sub = !DROP_SUB.test(ln);
+            if (on && sub)
+                out.push(ln);
+            continue;
+        }
+        if (on && sub)
+            out.push(ln);
+    }
+    const core = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return core ? `## From your typed inputs (not looked up)\n\n${core.replace(/^## /gm, '### ')}\n` : '';
 }
 //# sourceMappingURL=lookup-tools.js.map
