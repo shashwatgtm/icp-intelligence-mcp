@@ -50,6 +50,23 @@ export function requiredInputMessages(
   return messages;
 }
 
+// A score label is a level, a measurable band, or an attribute with an
+// identifiable subject such as an industry, buyer role, or workflow state.
+const LEVEL = /^(?:yes|no|none|absent|present|partly|partial|full|planned|exploring|confirmed|documented|not documented|approved|complete|incomplete|active|inactive|high|medium|low|large|small|very high|very low|critical|moderate|strong|weak|this (?:year|quarter|month)|next (?:year|quarter|month))$/i;
+const BAND = /^(?:(?:<=?|>=?|under|over|at least|up to|more than|fewer than)\s*)?(?:[$€£]\s*)?\d[\d,]*(?:\.\d+)?\s*(?:[%km]|\+|\s*(?:to|[-–]|or)\s*(?:[$€£]\s*)?\d[\d,]*(?:\.\d+)?|or (?:more|less|fewer))?(?:\s+(?:employees|people|users|seats|sites|branches|locations|days|weeks|months|years|accounts|companies|million|thousand))?$/i;
+const ATTRIBUTE_MODIFIER = String.raw`(?:mid[- ]size|mid[- ]market|small|large|enterprise|commercial|industrial|regional|national|global|local|private|public|nonprofit|municipal|federal|state|clinical|digital|financial|operations?|technical|technology|information|business|sales|service|customer|support|marketing|product|security|logistics|retail|telecom(?:munications)?|manufacturing|insurance|education|healthcare|warehouse|wholesale|software|mobile|web|cloud|food and|banking and)`;
+const ATTRIBUTE_NAME = String.raw`(?:retail|logistics|insurance|banking|lending|education|markets?|manufacturing|chemicals?|chemical|telecom(?:munications)?|healthcare|fintechs?|software|marketplaces?|government|public sector|hospitality|mining|construction|agriculture|real estate|food and beverage|e-commerce|services|operators?|companies|firms?|chains?|banks?|partners?|buyers?|owners?|users?|accounts?|admins?|administrators?|agents?|developers?|engineers?|managers?|directors?|leaders?|officers?|teams?|apps|devices|infrastructure|cloud|AWS|Azure|SAP|Oracle|Salesforce|CFO|CTO|CEO|COO|CIO|CISO|ERP|CRM)`;
+const ATTRIBUTES = new RegExp(String.raw`^(?:${ATTRIBUTE_MODIFIER}\s+){0,4}${ATTRIBUTE_NAME}$`, 'i');
+const QUALIFIED_ATTRIBUTE = /^(?:no|named|measured|documented|approved|confirmed|active|assigned|existing|single|multiple)\s+(?:baseline|owner|budget|date|project|system|process|contract|workflow|decision maker|economic buyer|clear industry|business case)(?:\s+(?:this|next)\s+(?:month|quarter|year))?$/i;
+
+export function isScoringValue(value: unknown): boolean {
+  if (typeof value !== 'string') return false;
+  const label = value.normalize('NFKC').trim().replace(/\s+/g, ' ');
+  if (!label) return false;
+  if (LEVEL.test(label) || BAND.test(label) || QUALIFIED_ATTRIBUTE.test(label)) return true;
+  return ATTRIBUTES.test(label);
+}
+
 export function missingScoringInputs(criteria: unknown): string[] {
   if (!Array.isArray(criteria) || !criteria.length) {
     return [missingInput('scoring_criteria', 'the criteria you use to qualify a lead, the importance of each criterion and the values it scores')];
@@ -61,7 +78,7 @@ export function missingScoringInputs(criteria: unknown): string[] {
     if (typeof criterion?.criterion !== 'string' || isMissing(criterion.criterion)) gaps.push(missingInput(`${path}.criterion`, `the name of criterion ${entry}`));
     if (typeof criterion?.importance !== 'string' || isMissing(criterion.importance)) gaps.push(missingInput(`${path}.importance`, `the importance of criterion ${entry}`));
     const values = criterion?.values;
-    if (!Array.isArray(values) || !values.length || values.some(value => typeof value !== 'string')) {
+    if (!Array.isArray(values) || !values.length || values.some(value => !isScoringValue(value))) {
       gaps.push(missingInput(`${path}.values`, `at least one value you score for criterion ${entry}`));
     }
     return gaps;

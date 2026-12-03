@@ -2,5 +2,5 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BUILD_PROFILE = void 0;
 // Generated at build time. Committed builds must use current.
-exports.BUILD_PROFILE = { profile: "current", payload: "meta", domainEnabled: false, buildHash: "bc3a97bcfd32" };
+exports.BUILD_PROFILE = { profile: "current", payload: "meta", domainEnabled: false, buildHash: "16f940fa5e2f" };
 //# sourceMappingURL=build-profile.js.map
