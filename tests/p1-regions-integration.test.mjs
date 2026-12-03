@@ -6,7 +6,7 @@ import handler from '../netlify/functions/mcp.mjs';
 import {regionNotes,NO_REGION_SUFFIX} from '../src/region-reader.ts';
 import {explainSector} from '../src/verticals.ts';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
-import { withMarketSizingDescriptions } from './fixtures/expected-market-tool-inventory.mjs';
+import { withInputDescriptions } from './fixtures/expected-tool-inventory.mjs';
 import {seedCases,verticalCases,regionCases,rpc} from './p1-regions-cases.mjs';
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/p1-regions-no-region-baseline.json',import.meta.url),'utf8'));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -24,7 +24,7 @@ function historicalAnswer(name, result) {
 }
 const suffix=t=>t.includes('## Region and industry context')?t.slice(t.indexOf('## Region and industry context')):'';
 const liveInventory = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result;
-const expectedInventory = withMarketSizingDescriptions(BUILD_PROFILE.profile === 'current' ? liveInventory : baseline.tool_list);
+const expectedInventory = withInputDescriptions(BUILD_PROFILE.profile === 'current' ? liveInventory : baseline.tool_list);
 const sharedUri = 'ui://helix/results/v1.html';
 for (const tool of expectedInventory.tools) {
  if (tool.name === 'icp_scoring_model' && BUILD_PROFILE.profile === 'wave') continue;

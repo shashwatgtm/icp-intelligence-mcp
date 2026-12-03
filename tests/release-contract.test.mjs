@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
-import { withMarketSizingDescriptions } from './fixtures/expected-market-tool-inventory.mjs';
+import { withInputDescriptions } from './fixtures/expected-tool-inventory.mjs';
 const current = BUILD_PROFILE.profile === 'current';
 const fixturePath = current ? '../docs/live-tools-list-20261201.json' : './fixtures/release-production-tools.json';
 const fixture = JSON.parse(readFileSync(new URL(fixturePath, import.meta.url), 'utf8'));
-const baseline = withMarketSizingDescriptions(current ? fixture.result : fixture.tools_list);
+const baseline = withInputDescriptions(current ? fixture.result : fixture.tools_list);
 const alpha=existsSync(new URL('../netlify/functions/mcp-sse.js',import.meta.url));
 // Result widget links are the only expected additions to the profile's pinned contract.
 const widgetTools = new Set(['account_prioritization']);

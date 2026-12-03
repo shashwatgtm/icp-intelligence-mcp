@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
 import { WIDGET_ORIGIN } from '../dist/widget-origin.js';
-import { withMarketSizingDescriptions } from './fixtures/expected-market-tool-inventory.mjs';
+import { withInputDescriptions } from './fixtures/expected-tool-inventory.mjs';
 
 const TOOL = 'account_prioritization';
 const URI = 'ui://helix/results/v1.html';
@@ -17,7 +17,7 @@ if (BUILD_PROFILE.profile !== 'wave') sharedTools.add('icp_scoring_model');
 const ARGS = {"product_category":"a spend management platform for mid market finance teams","company":"Sample seller 2","accounts":[{"name":"Account Alpha","fit_score":84,"intent_signals":71,"relationship":60,"timing":"now"},{"name":"Account Beta","fit_score":56,"intent_signals":40,"relationship":75,"timing":"soon"},{"name":"Account Gamma","fit_score":32,"intent_signals":25,"relationship":20,"timing":"later"}],"prioritization_weights":{"fit":35,"intent":35,"relationship":15,"timing":15}};
 const BAD = {"accounts":[{"name":"Account Alpha","fit_score":150}]};
 const liveInventory = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result;
-const expectedTools = withMarketSizingDescriptions(liveInventory).tools;
+const expectedTools = withInputDescriptions(liveInventory).tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -28,7 +28,7 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('only selected tools link to the shared widget and the current tool contract retains the market sizing descriptions', async () => {
+test('only selected tools link to the shared widget and the current tool contract has the corrected input descriptions', async () => {
   const { tools } = await rpc('tools/list');
   if (BUILD_PROFILE.profile === 'current') {
     assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), expectedTools.map((t) => [t.name, t.description, t.inputSchema]));
@@ -106,7 +106,7 @@ const addedCases = {
   },
   icp_scoring_model: {
     arguments: { scoring_criteria: [{ criterion: 'Approval ownership', importance: 'critical', values: ['Named owner'] }] },
-    invalid: { scoring_criteria: [{ criterion: 'Approval ownership', importance: 'invalid' }] },
+    invalid: { scoring_criteria: [{ criterion: 'Approval ownership', importance: 'invalid', values: ['Named owner'] }] },
     title: 'ICP Scoring Model',
   },
 };
@@ -183,5 +183,57 @@ for (const { name, args, tam, sam, missing } of partialMarketCases) {
     assert.deepEqual(Array.from(source.matchAll(/^MISSING: (.*)$/gm), match => match[1]), missing);
     for (const field of missing) assert.ok(rendered.includes('MISSING: ' + field));
     assert.doesNotMatch(rendered, /SOM = \$|\bDeals needed\b|\bExample figure\b/i);
+  });
+}
+
+const incompleteScoringCases = [
+  {
+    // A named criterion and one value establish what to look for. No importance means no weight.
+    name: 'a criterion without its importance',
+    args: { scoring_criteria: [{ criterion: 'Deployment maturity', values: ['Pilot approved'] }] },
+    missing: ['scoring criteria entry 1 importance'],
+  },
+  {
+    // Spaces contain no importance label. A named review state still cannot be assigned a weight.
+    name: 'a blank importance',
+    args: { scoring_criteria: [{ criterion: 'Review status', importance: '  ', values: ['Review started'] }] },
+    missing: ['scoring criteria entry 1 importance'],
+  },
+  {
+    // A sales cycle pattern provides neither a scoring criterion nor values and weights for a rubric.
+    name: 'a sales cycle correlation only',
+    args: { success_correlation: 'Deals with a documented pilot close sooner' },
+    missing: ['scoring criteria'],
+  },
+  {
+    // This complete second criterion cannot fill in the missing weight for the first or give a model total.
+    name: 'a missing importance alongside a complete criterion',
+    args: { scoring_criteria: [
+      { criterion: 'Launch scope', values: ['Multi team rollout'] },
+      { criterion: 'Approval owner', importance: 'critical', values: ['Named sponsor'] },
+    ] },
+    missing: ['scoring criteria entry 1 importance'],
+  },
+  {
+    // An explicitly empty scoring list is still zero usable criteria, even with a seller category.
+    name: 'an empty criterion list',
+    args: { product_category: 'deployment software', scoring_criteria: [] },
+    missing: ['scoring criteria'],
+  },
+  {
+    // A critical weighting says how much the criterion matters. It does not supply a value to apply it to.
+    name: 'an empty scoring values list',
+    args: { scoring_criteria: [{ criterion: 'Review ownership', importance: 'critical', values: [] }] },
+    missing: ['scoring criteria entry 1 values'],
+  },
+];
+
+for (const { name, args, missing } of incompleteScoringCases) {
+  test('the scoring tool supplies a MISSING prompt and no widget model for ' + name, async () => {
+    const result = await rpc('tools/call', { name: 'icp_scoring_model', arguments: args });
+    assert.equal(result.isError, true);
+    assert.deepEqual([...text(result).matchAll(/^MISSING: (.*)$/gm)].map(match => match[1]), missing);
+    assert.doesNotMatch(text(result), /\b(?:Maximum Score|Qualification Tiers|Scorecard)\b|\b\d+ (?:points|pts)\b/i);
+    assert.equal(result._meta?.helixResults, undefined);
   });
 }

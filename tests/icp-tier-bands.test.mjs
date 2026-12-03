@@ -18,14 +18,10 @@ const call = async (args) => {
   return j.result.content.map((c) => c.text).join("\n");
 };
 
-test("icp_scoring_model: default weights (M = 100) print today's exact fixed bands", async () => {
-  const out = await call({});
-  assert.match(out, /\*\*Maximum Score\*\*: 100 points/);
-  assert.match(out, /\| \*\*A: Hot\*\* \| 80-100 \| Immediate outreach, fast-track \| Demo within 24 hours \|/);
-  assert.match(out, /\| \*\*B: Warm\*\* \| 60-79 \| Priority follow-up \| Demo within 48 hours \|/);
-  assert.match(out, /\| \*\*C: Developing\*\* \| 40-59 \| Nurture sequence \| Weekly touch \|/);
-  assert.match(out, /\| \*\*D: Unqualified\*\* \| 0-39 \| Marketing nurture only \| Auto-nurture \|/);
-  assert.match(out, /The bands are 80%, 60% and 40% of your maximum score of 100 points\./);
+test("icp_scoring_model: no criteria means no scoring bands", async () => {
+  const text = await call({});
+  assert.match(text, /^MISSING: scoring criteria$/m);
+  assert.doesNotMatch(text, /Tier A/);
 });
 
 test("icp_scoring_model: M = 40 (one critical + one important criterion) gives A 32-40, B 24-31, C 16-23, D 0-15", async () => {
