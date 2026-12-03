@@ -49,3 +49,21 @@ export function requiredInputMessages(
   }
   return messages;
 }
+
+export function missingScoringInputs(criteria: unknown): string[] {
+  if (!Array.isArray(criteria) || !criteria.length) {
+    return [missingInput('scoring_criteria', 'the criteria you use to qualify a lead, the importance of each criterion and the values it scores')];
+  }
+  return criteria.flatMap((criterion, index) => {
+    const path = `scoring_criteria.${index}`;
+    const entry = index + 1;
+    const gaps = [];
+    if (typeof criterion?.criterion !== 'string' || isMissing(criterion.criterion)) gaps.push(missingInput(`${path}.criterion`, `the name of criterion ${entry}`));
+    if (typeof criterion?.importance !== 'string' || isMissing(criterion.importance)) gaps.push(missingInput(`${path}.importance`, `the importance of criterion ${entry}`));
+    const values = criterion?.values;
+    if (!Array.isArray(values) || !values.length || values.some(value => typeof value !== 'string')) {
+      gaps.push(missingInput(`${path}.values`, `at least one value you score for criterion ${entry}`));
+    }
+    return gaps;
+  });
+}

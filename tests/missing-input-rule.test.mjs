@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { after, before, mock, test } from 'node:test';
 import handle from '../netlify/functions/mcp.mjs';
+import { parseHTML } from 'linkedom';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const cases = read('./fixtures/missing-input-cases.json');
@@ -51,7 +52,8 @@ test('only the market sizing and scoring descriptions differ from the live defin
     property.description = liveMarket.inputSchema.properties[field].description;
   }
   const scoring = tools.find(tool => tool.name === 'icp_scoring_model');
-  assert.match(scoring.description, /asks for your criteria and their importance/);
+  assert.match(scoring.description, /asks for them before building a scoring model/);
+  assert.match(scoring.description, /criterion, its importance or its scoring values are missing/);
   assert.doesNotMatch(scoring.description, /returns a labelled example model/);
   scoring.description = live.result.tools.find(tool => tool.name === scoring.name).description;
   assert.equal(digest(definitions(tools)), baseline.definitions);
@@ -168,9 +170,37 @@ const scoringCriteriaCases = [
     name: 'partially named criteria',
     args: { scoring_criteria: [
       { criterion: 'Approval ownership', importance: 'critical', values: ['Named owner'] },
-      { criterion: ' ', importance: 'important' },
+      { criterion: ' ', importance: 'important', values: ['Named sponsor'] },
     ] },
     missing: ['scoring criteria entry 2 criterion'],
+  },
+  {
+    // The name and importance are usable. They do not specify which integration states to score.
+    name: 'an important criterion without values',
+    args: { scoring_criteria: [{ criterion: 'Core system integration', importance: 'important' }] },
+    missing: ['scoring criteria entry 1 values'],
+  },
+  {
+    // A value and a criterion name do not give a weight when the importance field contains only spaces.
+    name: 'a blank importance with a supplied value',
+    args: { scoring_criteria: [{ criterion: 'Review status', importance: ' ', values: ['Review started'] }] },
+    missing: ['scoring criteria entry 1 importance'],
+  },
+  {
+    // An empty list supplies zero security ownership states. Critical importance cannot fill that gap.
+    name: 'a critical criterion with an empty values list',
+    args: { scoring_criteria: [{ criterion: 'Security review ownership', importance: 'critical', values: [] }] },
+    missing: ['scoring criteria entry 1 values'],
+  },
+  {
+    // The first criterion has one usable value. The two placeholders for the second leave it with none.
+    // A maximum or tier based on the first alone would silently drop the second criterion.
+    name: 'a second criterion with placeholders only',
+    args: { scoring_criteria: [
+      { criterion: 'Internal sponsorship', importance: 'critical', values: ['Sponsor identified'] },
+      { criterion: 'Training capacity', importance: 'nice_to_have', values: ['  ', 'TBD'] },
+    ] },
+    missing: ['scoring criteria entry 2 values'],
   },
 ];
 
@@ -180,6 +210,18 @@ for (const { name, args, missing } of scoringCriteriaCases) {
     const text = answer(result);
     assert.equal(result.isError, true);
     assert.deepEqual(Array.from(text.matchAll(/^MISSING: (.*)$/gm), match => match[1]), missing);
-    assert.doesNotMatch(text, /\bexample model\b|\bScorecard\b/i);
+    assert.doesNotMatch(text, /\bexample model\b|\bScorecard\b|\bMaximum Score\b|\bQualification Tiers\b|\bfirst value you listed\b|\b\d+ (?:points|pts)\b/i);
   });
 }
+
+test('the scoring form and HowTo both request criteria, importance and values', () => {
+  const page = readFileSync(new URL('../public/tools/icp-scoring-model/index.html', import.meta.url), 'utf8');
+  const { document } = parseHTML(page);
+  const form = document.querySelector('form[data-tool="icp_scoring_model"]');
+  const howTo = [...document.querySelectorAll('script[type="application/ld+json"]')]
+    .flatMap(script => JSON.parse(script.textContent)['@graph'] ?? [])
+    .find(node => node['@type'] === 'HowTo');
+  assert.match(form.querySelector('.hx-help').textContent, /criterion, its importance and at least one value it scores/);
+  assert.match(howTo.step[0].text, /criterion, its importance and at least one value it scores/);
+  assert.equal(form.querySelector('label[for="f-scoring_criteria"] .hx-opt'), null);
+});

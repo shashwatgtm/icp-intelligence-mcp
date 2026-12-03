@@ -60,7 +60,7 @@ test("B75: no tool prints no-shows or a bracket placeholder, with or without a s
     ["buyer_group_analyzer", { product_category: "managed SD-WAN for companies with many branches" }],
     ["buyer_group_analyzer", { product_category: "spend management software", known_stakeholders: ["CFO", "finance teams"] }],
     ["icp_scoring_model", {}, "scoring criteria"],
-    ["icp_scoring_model", { scoring_criteria: [{ criterion: "Budget", importance: "critical", values: [] }] }],
+    ["icp_scoring_model", { scoring_criteria: [{ criterion: "Budget", importance: "critical", values: [] }] }, "scoring criteria entry 1 values"],
     ["icp_interview_synthesizer", { interview_notes: [{ customer: "Lanehop", role: "COO", pain_points: ["late deliveries"] }] }],
     ["icp_interview_synthesizer", { raw_transcripts: "We talked to three customers." }],
     ["icp_deep_dive", {}, "customers"], ["icp_gap_analysis", { current_customers: "mid-size banks", ideal_icp: "large banks" }],
