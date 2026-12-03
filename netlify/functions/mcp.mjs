@@ -1,5 +1,5 @@
 import { readLimitedText } from "../lib/read-limited-text.mjs";
-import { readerLabel, readerIssue } from "../../dist/text-signals.js";
+import { readerIssue } from "../../dist/text-signals.js";
 // Hosted MCP endpoint: Streamable HTTP, stateless, JSON responses.
 // Follows Netlify's guide "How to build and deploy an MCP server on Netlify" (2026-09-12):
 // one function, a fresh server and transport per request, POST only, rate limited.
@@ -8,7 +8,7 @@ import { readerLabel, readerIssue } from "../../dist/text-signals.js";
 import { countUse } from "../lib/usage-count.mjs";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/sdk/types.js";
-import { createServer } from "../../src/index.ts";
+import { createServer, toolReaderLabel } from "../../src/index.ts";
 import { escapeText, escapePiece, jsonInert } from "../../src/escape-inputs.ts";
 
 // Run 11 addendum 2 (R11-A2-3), addendum 3 (R11-A3-9) and addendum 4 (R11-A4-1): limits and input checks before the SDK,
@@ -176,18 +176,18 @@ export default async (req, context) => {
       const schemas = await toolSchemas();
       const name = params.name;
       if (typeof name !== "string" || name.length > MAX_NAME) {
-        return toolError(body.id, "Unknown tool. Available tools: " + [...schemas.keys()].map(readerLabel).join(", ") + ".");
+        return toolError(body.id, "Unknown tool. Available tools: " + [...schemas.keys()].map(toolReaderLabel).join(", ") + ".");
       }
       const args = params.arguments;
       if (schemas.has(name) && args !== undefined && args !== null) {
         const wrong = wrongType(schemas.get(name), args, "", [], false).map((p) => (p.startsWith(" must") ? "arguments" + p : p));
         if (wrong.length > 0) {
-          return toolError(body.id, "Invalid input for " + readerLabel(name) + ": " + wrong.map(readerIssue).join(" "));
+          return toolError(body.id, "Invalid input for " + toolReaderLabel(name) + ": " + wrong.map(readerIssue).join(" "));
         }
       }
       const long = argumentsTooLong(name, args);
       if (long.length > 0) {
-        return toolError(body.id, "Invalid input for " + readerLabel(schemas.has(name) ? name : "requested tool") + ": " + long.map(readerIssue).join(" "));
+        return toolError(body.id, "Invalid input for " + toolReaderLabel(schemas.has(name) ? name : "requested tool") + ": " + long.map(readerIssue).join(" "));
       }      if (schemas.has(name)) countUse("icp-intelligence", name, req, "mcp", context);
     }
     const server = createServer();

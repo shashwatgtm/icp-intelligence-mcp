@@ -129,7 +129,6 @@ function coerce(prop, raw, key, errors) {
 
 function validate(tool, input) {
   const props = (tool.inputSchema && tool.inputSchema.properties) || {};
-  const required = (tool.inputSchema && tool.inputSchema.required) || [];
   const errors = [];
   const args = {};
   // Fields the tool does not declare are ignored, exactly as the MCP server ignores them, and reported back.
@@ -139,6 +138,8 @@ function validate(tool, input) {
     const v = coerce(prop, input[key], key, errors);
     if (v !== undefined) args[key] = v;
   }
+  const branches = tool.inputSchema?.anyOf?.map((branch) => branch.required || []) || [];
+  const required = tool.inputSchema?.required || (branches.some((keys) => keys.every((key) => args[key] !== undefined)) ? [] : branches[0] || []);
   for (const key of required) {
     // A value that was refused above already has its own message; do not add "is required" as well.
     if (args[key] === undefined && !errors.some((m) => m.startsWith(`${key} `))) errors.push(`${key} is required.`);

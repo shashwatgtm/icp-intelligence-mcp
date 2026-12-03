@@ -79,7 +79,10 @@ const tools = (await call("tools/list", {})).result.tools;
 const sample = (p) => Array.isArray(p.enum) ? p.enum[0] : p.type === "number" || p.type === "integer" ? (typeof p.minimum === "number" && p.minimum > 100 ? p.minimum : 100) : p.type === "boolean" ? true : p.type === "array" ? [p.items && p.items.type === "object" ? {} : "B2B SaaS"] : p.type === "object" ? {} : "a regional logistics company";
 const freeFields = (t) => Object.entries((t.inputSchema || {}).properties || {}).filter(([, p]) => (p.type === "string" && !Array.isArray(p.enum)) || (p.type === "array" && p.items && p.items.type === "string")).map(([k, p]) => [k, p.type]);
 const argsWith = (t, k, type, v) => {
-  const args = Object.fromEntries(Object.entries((t.inputSchema || {}).properties || {}).map(([key, p]) => [key, sample(p)]));
+  // Only the field under test supplies an arbitrary hostname, which should be refused safely.
+  const args = Object.fromEntries(Object.entries((t.inputSchema || {}).properties || {})
+    .filter(([, property]) => property.format !== "hostname")
+    .map(([key, p]) => [key, sample(p)]));
   args[k] = type === "array" ? [v] : v;
   return args;
 };

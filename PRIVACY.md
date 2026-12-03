@@ -2,7 +2,7 @@
 
 The published version is at https://icp-intelligence.gtmhelix.com/privacy/.
 
-Last updated 13 November 2026
+Last updated 3 December 2026
 
 ## Who we are
 
@@ -42,7 +42,7 @@ It never holds your inputs, the answer, your IP address or the full User-Agent. 
 - **Netlify** hosts the site and the functions, and stores the usage counts. Like any web host it processes each request, including your IP address, and keeps its own platform logs under its policy: [netlify.com/privacy](https://www.netlify.com/privacy/).
 - If you use an AI assistant, its provider (for example Anthropic for Claude) handles your conversation under its own policy.
 
-We do not sell or share data with anyone else.
+For a public website lookup, the company website receives the page URLs requested and ordinary web request metadata, which can include network address and user agent. The lookup does not send your other tool inputs to that website. We do not sell lookup inputs or results.
 
 ## Retention and your rights
 
@@ -50,7 +50,7 @@ We keep no inputs or answers, so there is nothing of yours for us to find, corre
 
 ## Local version
 
-The npm package (@shashwatgtmalpha/icp-intelligence-mcp) runs entirely on your own computer and sends nothing to us.
+The npm package (@shashwatgtmalpha/icp-intelligence-mcp) runs on your own computer. Public lookups make requests from that computer to the website you specify.
 
 ## Changes
 

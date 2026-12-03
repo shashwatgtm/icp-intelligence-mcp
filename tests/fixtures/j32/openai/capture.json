@@ -1,0 +1,53 @@
+{
+  "domain": "developers.openai.com",
+  "capturedAt": "2026-12-03T07:21:12.505Z",
+  "responses": [
+    {
+      "url": "https://developers.openai.com/robots.txt",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:12.191Z",
+      "filename": "developers.openai.com.robots.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "url": "https://developers.openai.com/",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:12.505Z",
+      "filename": "home.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/",
+      "status": 308,
+      "fetchedAt": "2026-12-03T07:21:12.752Z",
+      "location": "https://developers.openai.com/api/docs"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:13.122Z",
+      "filename": "api_docs.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://developers.openai.com/blog/",
+      "status": 308,
+      "fetchedAt": "2026-12-03T07:21:13.214Z",
+      "location": "https://developers.openai.com/blog"
+    },
+    {
+      "url": "https://developers.openai.com/blog",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:13.431Z",
+      "filename": "blog.html",
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://developers.openai.com/blog/production-monitoring-with-codex",
+      "status": 200,
+      "fetchedAt": "2026-12-03T07:21:13.696Z",
+      "filename": "blog_production-monitoring-with-codex.html",
+      "contentType": "text/html"
+    }
+  ]
+}

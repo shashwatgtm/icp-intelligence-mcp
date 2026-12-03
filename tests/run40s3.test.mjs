@@ -30,7 +30,14 @@ const call = async (method, params) => parse(await (await mcp(new Request("https
 const tools = (await call("tools/list", {})).result.tools;
 const sample = (p) => Array.isArray(p.enum) ? p.enum[0] : p.type === "number" || p.type === "integer" ? (typeof p.minimum === "number" && p.minimum > 100 ? p.minimum : 100) : p.type === "boolean" ? true : p.type === "array" ? [p.items && p.items.type === "object" ? {} : "B2B SaaS"] : p.type === "object" ? {} : "a regional logistics company";
 const textOf = (r) => { const c = r.result && r.result.content; if (!c) return JSON.stringify(r); const t = c.map((x) => x.text || "").join("\n"); if (G) { try { const out = []; (function w(v) { if (typeof v === "string") out.push(v); else if (v && typeof v === "object") for (const x of Object.values(v)) w(x); })(JSON.parse(t)); return out.join("\n"); } catch {} } return t; };
-const argsWith = (t, k, v) => { const props = (t.inputSchema || {}).properties || {}; const a = {}; for (const [k2, p2] of Object.entries(props)) a[k2] = sample(p2); a[k] = props[k].type === "array" ? [v] : v; return a; };
+const argsWith = (t, k, v) => {
+  const props = (t.inputSchema || {}).properties || {};
+  const args = Object.fromEntries(Object.entries(props)
+    .filter(([, property]) => property.format !== "hostname")
+    .map(([key, property]) => [key, sample(property)]));
+  args[k] = props[k].type === "array" ? [v] : v;
+  return args;
+};
 const freeFields = (t) => Object.entries((t.inputSchema || {}).properties || {}).filter(([, p]) => (p.type === "string" && !Array.isArray(p.enum)) || (p.type === "array" && p.items && p.items.type === "string")).map(([k]) => k);
 
 test("40S2-1: www before _ or - is escaped invisibly, so two of them make no emphasis", () => {
@@ -99,7 +106,7 @@ test("40S-6 guard: no tool puts text from two different caller fields side by si
   let markers = 0;
   for (const t of tools) {
     const props = (t.inputSchema || {}).properties || {};
-    const keys = Object.keys(props);
+    const keys = Object.keys(props).filter(key => props[key].format !== "hostname");
     for (const shape of SHAPES) {
       const a = {};
       keys.forEach((k, ki) => {

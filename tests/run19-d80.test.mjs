@@ -50,9 +50,9 @@ test("problem 1: no clinic or dummy-company word in src/ or in tools/list", asyn
   assert.doesNotMatch(JSON.stringify(tl.result.tools), B75);
 });
 
-test("every tool takes an optional company input and names it; business_model where advice depends on the model", async () => {
+test("analysis tools keep the optional company input and the business models they use for advice", async () => {
   const tl = await rpc("tools/list", {});
-  for (const t of tl.result.tools) {
+  for (const t of tl.result.tools.filter(tool => tool.name !== 'company_profile_lookup')) {
     assert.ok(t.inputSchema.properties.company, `${t.name} has company`);
     assert.ok(!(t.inputSchema.required || []).includes("company"));
   }
