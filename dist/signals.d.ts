@@ -29,6 +29,10 @@ export type FeedItem = {
 };
 export declare function parseFeed(xml: string): FeedItem[];
 export declare const fundingStage: (t: string) => string | undefined;
+export declare function sitemapEntries(text: string, tag: 'url' | 'sitemap'): {
+    loc: string;
+    mod?: string;
+}[];
 export declare function siteActivity(c: Company, domain: string): Promise<void>;
 export declare function githubOrg(c: Company, domain: string): Promise<void>;
 export declare function registers(c: Company, domain: string, name: string | undefined): Promise<void>;

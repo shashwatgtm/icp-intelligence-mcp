@@ -203,6 +203,18 @@ export function parseFeed(xml: string): FeedItem[] {
 const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
 export const fundingStage = (t: string) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
 const sameSite = (host: string, domain: string) => { const h = host.replace(/^www\./, ''); return h === domain || h.endsWith('.' + domain); };
+// Round 8 on the uniq8 draft (N3 took 11.5 s): one pattern for a whole sitemap looked ahead for an optional lastmod past the end of
+// an entry, so a large sitemap with no lastmod on its entries took seconds of CPU (2.2 s on PostHog's), held the event loop past
+// the lookup budget, and could give an entry the next entry's date. Each entry is now cut out first and read on its own.
+export function sitemapEntries(text: string, tag: 'url' | 'sitemap'): { loc: string; mod?: string }[] {
+  const out: { loc: string; mod?: string }[] = [];
+  const block = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'gi');
+  for (const m of text.matchAll(block)) {
+    const loc = m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/i)?.[1];
+    if (loc) out.push({ loc, mod: m[1].match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i)?.[1] });
+  }
+  return out;
+}
 export async function siteActivity(c: Company, domain: string): Promise<void> {
   const at = now();
   const allowed = await robotsAllows(domain);
@@ -238,7 +250,7 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
   // ---- sitemap (an index is followed one level, preferring blog, news or press sitemaps)
   let sg = smGot.find(g => g.ok && /<(urlset|sitemapindex)\b/i.test(g.text.slice(0, 5000)));
   if (sg && /<sitemapindex\b/i.test(sg.text.slice(0, 5000))) {
-    const kids = [...sg.text.matchAll(/<sitemap>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>(?:[\s\S]*?<lastmod>\s*([^<\s]+)\s*<\/lastmod>)?[\s\S]*?<\/sitemap>/gi)].map(m => ({ loc: clean(m[1]), mod: isoDay(m[2]) || '' }))
+    const kids = sitemapEntries(sg.text, 'sitemap').map(m => ({ loc: clean(m.loc), mod: isoDay(m.mod) || '' }))
       .filter(k => { try { return sameSite(new URL(k.loc).hostname, domain); } catch { return false; } });
     const pref = kids.filter(k => /blog|news|press|post|article|resource|update/i.test(k.loc)).sort((a, b) => b.mod.localeCompare(a.mod));
     const chosen = (pref.length ? pref : kids.sort((a, b) => b.mod.localeCompare(a.mod))).slice(0, 2);
@@ -247,7 +259,7 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
     sg = ok.length ? { ...ok[0], text: ok.map(g => g.text).join('\n') } : undefined;
   }
   if (sg) {
-    const urls = [...sg.text.matchAll(/<url>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>(?:[\s\S]*?<lastmod>\s*([^<\s]+)\s*<\/lastmod>)?[\s\S]*?<\/url>/gi)].map(m => ({ loc: clean(m[1]), mod: isoDay(m[2]) }));
+    const urls = sitemapEntries(sg.text, 'url').map(m => ({ loc: clean(m.loc), mod: isoDay(m.mod) }));
     const dated = urls.filter(u => u.mod) as { loc: string; mod: string }[];
     const r30 = dated.filter(u => u.mod >= from30);
     const newest = dated.map(u => u.mod).sort().reverse()[0];

@@ -103,6 +103,17 @@ test('round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; ho
   assert.match(src, /budgetMs: withDomain\.length >= 3 \? 4500 : 6000/);
 });
 
+test('round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry\'s date', () => {
+  const big = '<urlset>' + Array.from({ length: 40000 }, (_, i) => `<url><loc>https://x.io/p${i}</loc></url>`).join('') + '<url><loc>https://x.io/last</loc><lastmod>2026-11-30</lastmod></url></urlset>';
+  const t0 = Date.now();
+  const got = S.sitemapEntries(big, 'url');
+  assert.ok(Date.now() - t0 < 500, `took ${Date.now() - t0} ms`);
+  assert.equal(got.length, 40001);
+  assert.equal(got[0].mod, undefined, 'the first entry has no lastmod of its own');
+  assert.equal(got[40000].mod, '2026-11-30');
+  assert.deepEqual(S.sitemapEntries('<sitemapindex><sitemap><loc>https://x.io/blog.xml</loc><lastmod>2026-12-01</lastmod></sitemap></sitemapindex>', 'sitemap'), [{ loc: 'https://x.io/blog.xml', mod: '2026-12-01' }]);
+});
+
 test('round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names', () => {
   const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
   assert.match(src, /const top = h\.recentTeams\[0\]\?\.\[0\] \|\| h\.teams\[0\]\[0\]/);
