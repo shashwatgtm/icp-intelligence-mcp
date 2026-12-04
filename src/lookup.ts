@@ -776,12 +776,18 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
 // the guess must also fit the seller's context. When other companies share the name, or a context is given, the homepage must
 // mention a word of that context (product category or typed industries); otherwise nothing is assumed and the seller is asked.
 const CTX_STOP = new Set(['software', 'platform', 'platforms', 'solution', 'solutions', 'service', 'services', 'system', 'systems', 'management', 'tool', 'tools', 'product', 'products', 'company', 'companies', 'business', 'enterprise', 'with', 'from', 'that', 'their', 'your', 'for', 'and', 'the']);
-const CTX_SYN: Record<string, string[]> = { telco: ['telecom', 'telco', 'mobile', 'carrier', 'operator', 'network'], telecom: ['telecom', 'telco', 'mobile', 'carrier', 'operator'], fintech: ['payment', 'banking', 'finance', 'financial', 'lending'], saas: ['software', 'cloud'], logistics: ['logistics', 'shipping', 'freight', 'delivery', 'supply chain'], hr: ['people', 'hiring', 'payroll', 'workforce'] };
+// Round 6 on the uniq6 draft: Circles' hospitality homepage passed on common words ("mobile", "network"), so common words do not
+// count, synonyms are distinctive terms only, and with two or more context words at least two must appear (whole words).
+const CTX_COMMON = new Set(['mobile', 'operators', 'operator', 'network', 'networks', 'teams', 'team', 'online', 'digital', 'data', 'cloud', 'app', 'apps', 'users', 'customers', 'customer', 'automation', 'modern', 'smart', 'global', 'leading', 'best', 'new']);
+const CTX_SYN: Record<string, string[]> = { telco: ['telecom', 'telco', 'telecommunications', 'mobile operator', 'carrier', 'bss', 'oss'], telecom: ['telecom', 'telco', 'telecommunications', 'mobile operator', 'carrier'], bss: ['bss', 'billing', 'charging', 'telecom', 'telco'], fintech: ['payment', 'payments', 'banking', 'lending', 'fintech'], logistics: ['logistics', 'shipping', 'freight', 'supply chain'], hr: ['payroll', 'hiring', 'workforce', 'hris'] };
 export function contextFits(text: string, context: string): boolean {
-  const words = context.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !CTX_STOP.has(w));
+  const all = context.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !CTX_STOP.has(w));
+  const words = [...new Set(all.filter(w => !CTX_COMMON.has(w)))];
   if (!words.length) return true;
-  const t = text.toLowerCase();
-  return words.some(w => (CTX_SYN[w] || [w]).some(x => t.includes(x.length > 6 ? x.slice(0, x.length - 2) : x)));
+  const t = ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+  const has = (x: string) => t.includes(` ${x} `) || t.includes(` ${x}s `) || (x.length >= 7 && t.includes(` ${x.slice(0, x.length - 2)}`));
+  const hits = words.filter(w => (CTX_SYN[w] || [w]).some(has)).length;
+  return hits >= Math.min(2, words.length);
 }
 export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}, context = ''): Promise<Company> {
   const t0 = Date.now();

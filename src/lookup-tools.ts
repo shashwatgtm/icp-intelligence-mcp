@@ -574,7 +574,17 @@ const GENERIC_IND = new Set(['Q880371', 'Q11661', 'Q837171', 'Q11016', 'Q75', 'Q
 const GENERIC_WORD = /^(fin ?tech|financial technology|financial services?|finance|software|software industry|computer software|enterprise software|technology|tech|information technology|it|internet|e-?commerce|saas|b2b saas|cloud computing|cloud|banking|mobile payment industry|payments?)$/i;
 const sparqlCache = new Map<string, { at: number; v: Awaited<ReturnType<typeof sparqlOnce>> }>();
 const COUNTRY_Q: Record<string, string> = { india: 'Q668', 'united states': 'Q30', usa: 'Q30', us: 'Q30', 'united kingdom': 'Q145', uk: 'Q145', 'saudi arabia': 'Q851', ksa: 'Q851', 'united arab emirates': 'Q878', uae: 'Q878', singapore: 'Q334', indonesia: 'Q252', nigeria: 'Q1033', kenya: 'Q114', 'south africa': 'Q258', egypt: 'Q79', germany: 'Q183', france: 'Q142', australia: 'Q408', canada: 'Q16', brazil: 'Q155', japan: 'Q17', netherlands: 'Q55', sweden: 'Q34', israel: 'Q801', spain: 'Q29', italy: 'Q38', mexico: 'Q96', malaysia: 'Q833', philippines: 'Q928', vietnam: 'Q881', ireland: 'Q27', switzerland: 'Q39', poland: 'Q36', turkey: 'Q43', qatar: 'Q846' };
-const wdSearch = async (t: string) => { const s = await getText(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(t)}&language=en&type=item&limit=2&format=json&origin=*`, { timeoutMs: 2000 }); try { return (JSON.parse(s.text).search || []).map((x: any) => String(x.id)); } catch { return [] as string[]; } };
+// Round 6: label search is exact about punctuation ("buy now pay later" finds nothing, "buy now, pay later" finds the item), so a
+// full text search is tried when it finds nothing; articles, books and disambiguation pages are never taken as an industry.
+const BAD_DESC = /scientific article|disambiguation|exhibition|book|film|album|song|episode|journal|thesis|painting|family name|given name/i;
+const wdSearch = async (t: string): Promise<string[]> => {
+  const s = await getText(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(t)}&language=en&type=item&limit=5&format=json&origin=*`, { timeoutMs: 2000 });
+  let ids: string[] = [];
+  try { ids = (JSON.parse(s.text).search || []).filter((x: any) => !BAD_DESC.test(String(x.description || ''))).map((x: any) => String(x.id)).slice(0, 2); } catch { /* none */ }
+  if (ids.length) return ids;
+  const s2 = await getText(`https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&srlimit=3&format=json&origin=*`, { timeoutMs: 2000 });
+  try { return (JSON.parse(s2.text).query?.search || []).filter((x: any) => !BAD_DESC.test(String(x.snippet || ''))).map((x: any) => String(x.title)).filter((x: string) => /^Q\d+$/.test(x)).slice(0, 1); } catch { return []; }
+};
 async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const T = 'lookalike_signal_generator';
   const t0 = Date.now(); // Round 6: one deadline for the whole lookalike (R5 took 9.18 s on the draft, too close to the 10 s limit).
@@ -632,7 +642,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   if (!lines.length) lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
   let looks = '', extra = 0;
   if (tooBroad) {
-    looks = `\n**Real lookalike companies:** MISSING (the only industry to match on is a broad one (${e(typedInd.length && !typedSpecific.length ? typedInd.join(', ') : wdNames.join(', '))}), and companies that share only that are not lookalikes. Type a narrower industry in icp_firmographics.industries, for example "buy now pay later" or "restaurant point of sale").\n`;
+    looks = `\n**Real lookalike companies:** MISSING (${typedSpecific.length ? `the industries you typed (${e(typedSpecific.join(', '))}) match no Wikidata item, and ` : ''}the only industry to match on is a broad one (${e(typedInd.length && !typedSpecific.length ? typedInd.join(', ') : wdNames.join(', '))}), and companies that share only that are not lookalikes. Type a narrower industry in icp_firmographics.industries, for example "buy now pay later" or "restaurant point of sale").\n`;
     c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'only a broad industry to match on', at });
   } else if (!inds.length) {
     looks = `\n**Real lookalike companies:** MISSING (${w ? 'the customer has no industry on Wikidata' : 'the customer is not on Wikidata'}${typedInd.length ? ', and the industries you typed in icp_firmographics.industries match no Wikidata item' : ', no industries were typed in icp_firmographics.industries'}${homeFam.length ? '' : ', and its homepage names no industry'}).\n`;

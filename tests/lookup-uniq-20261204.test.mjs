@@ -469,3 +469,24 @@ test('round 6: a name typed in test_accounts is reported, never a blank line', a
     assert.match(r.text, /\*\*Nonexistentco Zeta:\*\* not scored/);
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context', () => {
+  assert.equal(L.contextFits('Circles: Workplace Hospitality and Employee Services. Our mobile app and partner network serve your teams.', 'telco BSS platform for mobile operators'), false);
+  assert.equal(L.contextFits('Circles.Life: the digital telco platform with a cloud native BSS for mobile operators', 'telco BSS platform for mobile operators'), true);
+});
+
+test('round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('wbsearchentities')) return json({ search: [{ id: 'Q59033504', description: 'scientific article published in Nature' }] });
+    if (u.includes('list=search')) return json({ query: { search: [{ title: 'Q18989963', snippet: 'consumer lending approach' }] } });
+    if (u.includes('query.wikidata.org')) return json({ results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q91' }, itemLabel: { value: 'Payin3 Co' }, site: { value: 'https://payin3.example/' }, n: { value: '1' } }] } });
+    if (u.startsWith('https://payin3.example/')) return new Response('<html><title>Payin3</title>' + 'x'.repeat(4000) + '</html>');
+    return new Response('no', { status: 404 });
+  };
+  try {
+    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplebnpl2.com', icp_firmographics: { industries: ['buy now pay later'] }, count: 3 });
+    assert.match(r.text, /Payin3 Co: \[payin3\.example\]/);
+  } finally { globalThis.fetch = realFetch; }
+});
