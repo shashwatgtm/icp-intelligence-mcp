@@ -74,9 +74,9 @@ for(const [tool,base,field] of CASES.india)test(`${tool} ${field}: "in India" gi
  const t=await call(tool,withText(base,field,'Mid-market manufacturers in India'));
  assert.ok(t.includes('### India'),t.slice(-600));assert.ok(!t.includes(QUESTION));
 });
-for(const [tool,base,field] of CASES.us)test(`${tool} ${field}: "United States" gives North America`,async()=>{
+for(const [tool,base,field] of CASES.us)test(`${tool} ${field}: "United States" gives the United States region`,async()=>{
  const t=await call(tool,withText(base,field,'Rollout across sites in the United States'));
- assert.ok(t.includes('### North America'),t.slice(-600));assert.ok(!t.includes(QUESTION));
+ assert.ok(t.includes('### United States'),t.slice(-600));assert.ok(!t.includes(QUESTION));
 });
 for(const [tool,base,field] of CASES.spain)test(`${tool} ${field}: "Spain" gives Western Europe and Spain`,async()=>{
  const t=await call(tool,withText(base,field,'Close cycle of 9 days, target 4 days for the Spain team'));
@@ -99,7 +99,7 @@ test('Safety net: a named country in any supplied free text field removes the qu
  const india=regionNotes({...base,[field]:'Rollout next quarter in India'});
  assert.ok(india.includes('### India')&&!india.includes(QUESTION),india.slice(0,300));
  const us=regionNotes({...base,[field]:'Rollout next quarter in the United States'});
- assert.ok(us.includes('### North America')&&!us.includes(QUESTION),us.slice(0,300));
+ assert.ok(us.includes('### United States')&&!us.includes(QUESTION),us.slice(0,300));
  // Claims and proof list offices and partners: they remove the question but never create a market.
  assert.equal(regionNotes({...base,strengths:'Offices in India and Germany',differentiators:'Customers in Canada'}),'');
 });

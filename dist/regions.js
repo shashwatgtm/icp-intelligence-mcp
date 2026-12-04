@@ -12,7 +12,7 @@ exports.REGION_CHOICES = [
     },
     {
         "id": "middle-east",
-        "name": "Middle East"
+        "name": "Middle East and Africa"
     },
     {
         "id": "uk",
@@ -24,7 +24,7 @@ exports.REGION_CHOICES = [
     },
     {
         "id": "north-america",
-        "name": "North America"
+        "name": "United States"
     }
 ];
 exports.REGION_DATA = [
@@ -4675,15 +4675,17 @@ exports.REGION_DATA = [
     {
         "schema_version": "1.0.0",
         "region_id": "middle-east",
-        "region_name": "Middle East",
+        "region_name": "Middle East and Africa",
         "review_status": "draft",
-        "updated_at": "2026-11-03",
-        "scope_note": "Draft for owner review. Country scoped notes cover the UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait, with activity specific gaps still marked. No Gulf wide regulatory or buying habit claim is made. UAE federal, DIFC and ADGM scopes, and Qatar QCB and QFC scopes, must be distinguished. A city alone does not select a special financial regime. Other Middle East jurisdictions are not covered and must never inherit a neighbouring country's law.",
+        "updated_at": "2026-12-04",
+        "scope_note": "Draft for owner review. Owner scope, 4 December 2026: the Middle East plus North Africa, Nigeria and Kenya; no other African country. Country scoped notes cover the UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait, and Egypt, Morocco, Nigeria and Kenya, with activity specific gaps still marked. Tunisia and Algeria are in scope but have no sourced notes yet. No Gulf wide or Africa wide regulatory or buying habit claim is made. UAE federal, DIFC and ADGM scopes, and Qatar QCB and QFC scopes, must be distinguished. A city alone does not select a special financial regime. Jurisdictions without notes must never inherit a neighbouring country's law.",
         "reader_hints": {
             "aliases": [
                 "Middle East",
                 "Gulf",
-                "GCC"
+                "GCC",
+                "Middle East and Africa",
+                "North Africa"
             ],
             "countries": [
                 {
@@ -4788,6 +4790,85 @@ exports.REGION_DATA = [
                         "Kuwaiti dinar"
                     ],
                     "regulators": []
+                },
+                {
+                    "code": "EG",
+                    "name": "Egypt",
+                    "aliases": [
+                        "Egypt"
+                    ],
+                    "cities": [
+                        "Cairo",
+                        "Alexandria"
+                    ],
+                    "currencies": [
+                        "EGP",
+                        "Egyptian pound"
+                    ],
+                    "regulators": [
+                        "Personal Data Protection Center",
+                        "Egyptian Tax Authority"
+                    ]
+                },
+                {
+                    "code": "MA",
+                    "name": "Morocco",
+                    "aliases": [
+                        "Morocco"
+                    ],
+                    "cities": [
+                        "Casablanca",
+                        "Rabat"
+                    ],
+                    "currencies": [
+                        "MAD",
+                        "Moroccan dirham"
+                    ],
+                    "regulators": [
+                        "CNDP",
+                        "Bank Al-Maghrib"
+                    ]
+                },
+                {
+                    "code": "NG",
+                    "name": "Nigeria",
+                    "aliases": [
+                        "Nigeria"
+                    ],
+                    "cities": [
+                        "Lagos",
+                        "Abuja"
+                    ],
+                    "currencies": [
+                        "NGN",
+                        "Nigerian naira"
+                    ],
+                    "regulators": [
+                        "Nigeria Data Protection Commission",
+                        "NDPC",
+                        "Nigerian Communications Commission"
+                    ]
+                },
+                {
+                    "code": "KE",
+                    "name": "Kenya",
+                    "aliases": [
+                        "Kenya"
+                    ],
+                    "cities": [
+                        "Nairobi",
+                        "Mombasa"
+                    ],
+                    "currencies": [
+                        "KES",
+                        "Kenyan shilling"
+                    ],
+                    "regulators": [
+                        "Office of the Data Protection Commissioner",
+                        "ODPC",
+                        "Central Bank of Kenya",
+                        "Kenya Revenue Authority"
+                    ]
                 }
             ]
         },
@@ -4824,6 +4905,28 @@ exports.REGION_DATA = [
                         "SA"
                     ],
                     "applies_when": "For taxpayers and invoices within the electronic invoicing rules; nonresident and other exclusions require checking."
+                },
+                {
+                    "text": "Kenya: KRA requires all persons engaged in business to on-board eTIMS and issue electronic tax invoices, VAT-registered or not. A buyer cannot deduct the expense, or claim input VAT, on a supplier invoice that is not a valid eTIMS invoice, so a vendor billing Kenyan entities needs eTIMS invoicing in place.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:KE-KRA-ETIMS"
+                    ],
+                    "jurisdictions": [
+                        "KE"
+                    ],
+                    "applies_when": "Supplier invoices a business in Kenya."
+                },
+                {
+                    "text": "Egypt: the Egyptian Tax Authority requires all taxpayers to issue electronic tax invoices for goods and services from 15 December 2022, and from 1 April 2023 only entities that issue e-invoices may import, export or deal with the customs system.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:EG-ETA-EINV"
+                    ],
+                    "jurisdictions": [
+                        "EG"
+                    ],
+                    "applies_when": "Supplier invoices a business in Egypt, or ships goods through Egyptian customs."
                 }
             ],
             "data_privacy": [
@@ -4892,6 +4995,50 @@ exports.REGION_DATA = [
                         "KW"
                     ],
                     "applies_when": "Only where the current CITRA regulation covers the entity and service; scope requires confirmation"
+                },
+                {
+                    "text": "Nigeria: under the NDPC Guidance Notice of 19 December 2024, a controller or processor is of major importance, and must register with the NDPC, if it processes personal data of more than 200 data subjects in six months, provides commercial ICT services on devices holding another person's data, or works in listed sectors such as communication, education, financial services, insurance, e-commerce and export and import. Under section 29(1)(a) of the NDPA, a controller must ensure the processors it engages meet the controller's obligations, so expect Nigerian buyers to pass these duties to a software or service vendor by contract.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:NG-NDPC-REG"
+                    ],
+                    "jurisdictions": [
+                        "NG"
+                    ],
+                    "applies_when": "Seller or buyer processes personal data of people in Nigeria."
+                },
+                {
+                    "text": "Kenya: the ODPC Guidance Note says private sector controllers and processors, in or outside Kenya, that process personal data of people in Kenya must register if annual turnover or revenue is KES 5 million or more or they have more than 10 employees; entities in listed sectors, including financial services, telecommunications, education, hospitality, property management, direct marketing and transport, must register regardless of size. Registration certificates are valid for two years.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:KE-ODPC-REG"
+                    ],
+                    "jurisdictions": [
+                        "KE"
+                    ],
+                    "applies_when": "Seller or buyer processes personal data of people in Kenya."
+                },
+                {
+                    "text": "Egypt: MCIT stated on 12 March 2021 that Law No. 151 of 2020 obliges data collectors and processors to obtain licences, permits and approvals from the Personal Data Protection Center. That release predates the executive regulations; confirm the current licence and transfer rules with the Center before quoting them.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:EG-MCIT-PDPL"
+                    ],
+                    "jurisdictions": [
+                        "EG"
+                    ],
+                    "applies_when": "Seller or buyer processes personal data of people in Egypt."
+                },
+                {
+                    "text": "Morocco: the CNDP allows personal data transfers abroad only to countries on its list or in listed cases, such as express consent, necessity, an international agreement or express CNDP authorisation. A transfer authorisation is granted only after the underlying processing has been declared or authorised (form F118), and the CNDP gives its opinion within two months, extendable once. Plan this before hosting Moroccan buyer data outside Morocco.",
+                    "kind": "legal",
+                    "source_ids": [
+                        "HX:MA-CNDP-TRANSFER"
+                    ],
+                    "jurisdictions": [
+                        "MA"
+                    ],
+                    "applies_when": "Personal data of people in Morocco is hosted or processed outside Morocco."
                 }
             ],
             "buyer_language": [
@@ -5085,6 +5232,28 @@ exports.REGION_DATA = [
                                 "KW"
                             ],
                             "applies_when": "For entities within CBK supervision; confirm the buyer's own category."
+                        },
+                        {
+                            "text": "Kenya: the Central Bank of Kenya regulates and supervises payment systems and payment service providers under the National Payment System Act 2011 and the National Payment System Regulations 2014; mobile money transfer operators are authorised as payment service providers, and the CBK publishes a directory of authorised providers. Check whether the buyer, or the seller's own product, needs CBK authorisation.",
+                            "kind": "legal",
+                            "source_ids": [
+                                "HX:KE-CBK-NPS"
+                            ],
+                            "jurisdictions": [
+                                "KE"
+                            ],
+                            "applies_when": "Payments, wallets or money transfer in Kenya."
+                        },
+                        {
+                            "text": "Morocco: Bank Al-Maghrib licenses credit institutions and payment institutions under Law 103-12; its wali circulars set the conditions, including Circular 7/W/2016 on payment services (amended in 2022 and on 20 December 2024) and Circular 5/W/2015 on the documents for an approval application.",
+                            "kind": "legal",
+                            "source_ids": [
+                                "HX:MA-BAM-AGREMENT"
+                            ],
+                            "jurisdictions": [
+                                "MA"
+                            ],
+                            "applies_when": "Payments or lending in Morocco."
                         }
                     ],
                     "procurement_payment": [],
@@ -5297,6 +5466,17 @@ exports.REGION_DATA = [
                                 "KW"
                             ],
                             "applies_when": "For providers within CITRA remit."
+                        },
+                        {
+                            "text": "Nigeria: the NCC issues Class and Individual licences through its e-services Licensing Application Management System. Value added content services on short codes need an agreement with a licensed VAS aggregator, or CBN approval for mobile money services.",
+                            "kind": "legal",
+                            "source_ids": [
+                                "HX:NG-NCC-LICENCE"
+                            ],
+                            "jurisdictions": [
+                                "NG"
+                            ],
+                            "applies_when": "Telecom or messaging services offered in Nigeria."
                         }
                     ],
                     "procurement_payment": [],
@@ -12961,13 +13141,14 @@ exports.REGION_DATA = [
     {
         "schema_version": "1.0.0",
         "region_id": "north-america",
-        "region_name": "North America",
+        "region_name": "United States",
         "review_status": "draft",
-        "updated_at": "2026-11-03",
-        "scope_note": "This draft covers the United States and Canada. It is not one legal market. State, province, territory, buyer type and activity must be established where relevant. No US state rule is presented as national, and no US or Canadian rule is borrowed by the other country. Draft for owner review. Final owner scope permits remaining subtypes to inherit. Specific means a sourced addition for the named country and activity, not complete country coverage. Pending topics retain narrower research gaps.",
+        "updated_at": "2026-12-04",
+        "scope_note": "This draft covers the United States only. Owner scope, 4 December 2026: Canada and Mexico are outside the six regions. It is not one legal market. State, buyer type and activity must be established where relevant. No US state rule is presented as national. Draft for owner review. Final owner scope permits remaining subtypes to inherit. Specific means a sourced addition for the named activity, not complete country coverage. Pending topics retain narrower research gaps.",
         "reader_hints": {
             "aliases": [
-                "North America"
+                "North America",
+                "United States"
             ],
             "countries": [
                 {
@@ -12997,35 +13178,13 @@ exports.REGION_DATA = [
                         "Securities and Exchange Commission",
                         "FinCEN"
                     ]
-                },
-                {
-                    "code": "CA",
-                    "name": "Canada",
-                    "aliases": [
-                        "Canada"
-                    ],
-                    "cities": [
-                        "Toronto",
-                        "Vancouver",
-                        "Montreal",
-                        "Ottawa"
-                    ],
-                    "currencies": [
-                        "CAD",
-                        "Canadian dollar"
-                    ],
-                    "regulators": [
-                        "Office of the Superintendent of Financial Institutions",
-                        "Bank of Canada",
-                        "Canadian Radio-television and Telecommunications Commission"
-                    ]
                 }
             ]
         },
         "defaults": {
             "decision_approvers": [
                 {
-                    "text": "Which country, state or province and legal entity will buy, and who signs off budget, operational risk and personal data handling?",
+                    "text": "Which state and legal entity will buy, and who signs off budget, operational risk and personal data handling?",
                     "kind": "question",
                     "source_ids": [],
                     "jurisdictions": [],
@@ -13053,28 +13212,6 @@ exports.REGION_DATA = [
                         "US"
                     ],
                     "applies_when": "Business security guidance, not a certification or a substitute for state, sector and contractual requirements."
-                },
-                {
-                    "text": "Canada: under PIPEDA, an organisation remains accountable for personal information sent to a processor and must use contractual or other means to provide comparable protection.",
-                    "kind": "legal",
-                    "source_ids": [
-                        "J:CA-PIPEDA"
-                    ],
-                    "jurisdictions": [
-                        "CA"
-                    ],
-                    "applies_when": "For processing within PIPEDA scope. The cited guidance excludes public sector transfers and does not replace provincial rules."
-                },
-                {
-                    "text": "Canada: establish the province, sector and data flow before selecting privacy requirements. PIPEDA and provincial laws can govern different parts of the same operation.",
-                    "kind": "legal",
-                    "source_ids": [
-                        "J:CA-PROVINCES"
-                    ],
-                    "jurisdictions": [
-                        "CA"
-                    ],
-                    "applies_when": "Private sector commercial processing; do not present one province's law as the rule for all of Canada."
                 }
             ],
             "buyer_language": [
@@ -13137,17 +13274,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For covered US motor carrier operations. Software supply alone does not make the supplier a motor carrier."
-                        },
-                        {
-                            "text": "Canada: for a covered federal motor carrier operation, verify the electronic logging device against the Commercial Vehicle Drivers Hours of Service Regulations and Transport Canada's certification requirement.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-ELD"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For federally regulated operations after checking exemptions; US compliance alone does not establish Canadian compliance."
                         }
                     ],
                     "objections": [],
@@ -13161,19 +13287,7 @@ exports.REGION_DATA = [
                 "inherits_from": "defaults",
                 "inheritance_note": "Country scoped vertical context supplements the defaults. Apply only notes for the named country and activity.",
                 "context": {
-                    "decision_approvers": [
-                        {
-                            "text": "Canada: OSFI Guideline B-10 leaves accountability with the federally regulated financial institution. Identify its third party risk owner and match evidence to the arrangement's risk and criticality.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions and covered branches, not every provincial financial business."
-                        }
-                    ],
+                    "decision_approvers": [],
                     "sector_regulator": [],
                     "procurement_payment": [
                         {
@@ -13203,23 +13317,47 @@ exports.REGION_DATA = [
                 "inheritance_note": "Country scoped vertical context supplements the defaults. Apply only notes for the named country and activity.",
                 "context": {
                     "decision_approvers": [],
-                    "sector_regulator": [],
+                    "sector_regulator": [
+                        {
+                            "text": "United States: OSHA requires many employers with more than 10 employees to record work-related injuries and illnesses on Forms 300, 300A and 301 or equivalents, and establishments meeting size and industry criteria submit the data electronically once a year (2 January to 2 March). Field and construction software that logs incidents should map to these forms.",
+                            "kind": "legal",
+                            "source_ids": [
+                                "HX:US-OSHA-REC"
+                            ],
+                            "jurisdictions": [
+                                "US"
+                            ],
+                            "applies_when": "Buyer runs construction or field service crews in the US."
+                        }
+                    ],
                     "procurement_payment": [],
                     "data_privacy": [
                         {
-                            "text": "Canada: PIPEDA safeguards depend on data sensitivity, amount, use and risk. Health or financial workflows need stronger protection appropriate to that assessment.",
+                            "text": "California: the CCPA regulations (section 7051, March 2023 text) require the business's contract with a service provider to prohibit selling or sharing the personal information, name the specific business purposes, bar use outside the direct business relationship and require the same level of privacy protection. Expect California buyers to ask for these terms in the vendor contract; newer regulations effective 1 January 2026 were not read.",
                             "kind": "legal",
                             "source_ids": [
-                                "J:CA-SAFEGUARDS"
+                                "HX:US-CA-CPPA-7051"
                             ],
                             "jurisdictions": [
-                                "CA"
+                                "US-CA"
                             ],
-                            "applies_when": "Where PIPEDA governs; provincial health and private sector laws are not replaced."
+                            "applies_when": "Buyer is a business covered by the CCPA."
                         }
                     ],
                     "buyer_language": [],
-                    "proof": [],
+                    "proof": [
+                        {
+                            "text": "United States: under the FLSA recordkeeping rules (29 CFR Part 516, DOL Fact Sheet #21), covered employers keep hours worked each day and week, pay rate, earnings and deductions for each non-exempt worker, payroll records for at least three years and time cards for two. Vertical software that captures field or shift time becomes part of the buyer's wage and hour record, so retention and export are part of the proof.",
+                            "kind": "legal",
+                            "source_ids": [
+                                "HX:US-DOL-FLSA-REC"
+                            ],
+                            "jurisdictions": [
+                                "US"
+                            ],
+                            "applies_when": "Buyer has non-exempt hourly workers whose time the software records."
+                        }
+                    ],
                     "objections": [],
                     "sales_motion": []
                 },
@@ -13234,19 +13372,7 @@ exports.REGION_DATA = [
                     "decision_approvers": [],
                     "sector_regulator": [],
                     "procurement_payment": [],
-                    "data_privacy": [
-                        {
-                            "text": "Canada: OPC AI guidance calls for legal authority, transparency, explainability, privacy safeguards and limits on personal information sharing.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-AI-PRIVACY"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Guidance for applicable Canadian privacy law, not a separate AI licensing regime."
-                        }
-                    ],
+                    "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
                         {
@@ -13288,17 +13414,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Business guidance; sector and state obligations need separate scope checks."
-                        },
-                        {
-                            "text": "Canada: demonstrate how outsourced access and processing maintain comparable protection under the PIPEDA organisation's accountability.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For PIPEDA processing; establish province, sector and data flows."
                         }
                     ],
                     "objections": [],
@@ -13314,17 +13429,6 @@ exports.REGION_DATA = [
                 "context": {
                     "decision_approvers": [],
                     "sector_regulator": [
-                        {
-                            "text": "Canada: CRTC registration and the relevant provider obligations depend on the telecommunications service supplied. The CRTC lists specific reseller exemptions; an exemption from registration does not remove all consumer duties.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-TELECOM"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For Canadian telecommunications provision; establish provider type, services and exemptions before assigning obligations."
-                        },
                         {
                             "text": "United States: a covered interconnected voice service must be assessed against the FCC E911 requirements in 47 CFR 9.11. Establish the service classification and geographic scope first.",
                             "kind": "legal",
@@ -13368,17 +13472,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "A government or contractual requirement needs its own scope check; do not infer a universal mandate."
-                        },
-                        {
-                            "text": "Canada: the Canadian Centre for Cyber Security's baseline guidance recommends a written incident plan with named responsibilities. Show the buyer how the proposed service fits its response process.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Recommended baseline guidance for small and medium organisations; confirm suitability for the buyer's risk rather than asserting certification."
                         }
                     ],
                     "objections": [],
@@ -13408,17 +13501,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Recommended framework unless the applicable contract or rule requires it; draft 1.2 is not final."
-                        },
-                        {
-                            "text": "Canada: Cyber Centre joint software guidance recommends evidence of secure design, build protection, maintenance and customer communication.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-SOFTWARE-CODE"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Recommended assurance, not universal statutory certification."
                         }
                     ],
                     "objections": [],
@@ -13435,19 +13517,7 @@ exports.REGION_DATA = [
                     "decision_approvers": [],
                     "sector_regulator": [],
                     "procurement_payment": [],
-                    "data_privacy": [
-                        {
-                            "text": "Canada: hosted personal data within PIPEDA requires comparable protection through contractual or other means while the customer retains accountability.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "PIPEDA scope only; provincial and public sector requirements can differ."
-                        }
-                    ],
+                    "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
                         {
@@ -13595,17 +13665,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For financial institutions under FTC jurisdiction, such as non bank money services businesses and lenders; banks follow banking agency rules."
-                        },
-                        {
-                            "text": "Canada: the Bank of Canada framework requires these risk and safeguarding frameworks but does not name who approves them. Confirm the payment service provider's accountable officer and approver.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only where the provider is within RPAA scope."
                         }
                     ],
                     "sector_regulator": [
@@ -13619,17 +13678,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For federal MSB registration scope; this does not settle state licensing, bank charter or other obligations."
-                        },
-                        {
-                            "text": "Canada: under the Retail Payment Activities Act, payment service providers that meet the registration criteria must register with the Bank of Canada, keep an operational risk and incident response framework and safeguard end user funds they hold; these requirements came into force on 8 September 2025.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only where the provider performs retail payment activities within RPAA scope."
                         }
                     ],
                     "procurement_payment": [],
@@ -13644,32 +13692,10 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For financial institutions under FTC jurisdiction, such as non bank money services businesses and lenders; banks follow banking agency rules."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
                     "proof": [
-                        {
-                            "text": "Canada: a payment service provider within the Retail Payment Activities Act needs the applicable operational risk, incident response and end user funds safeguards. Show how the buyer's framework handles the proposed service.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For payment activities and providers within RPAA scope; determine whether funds are held and check exclusions."
-                        },
                         {
                             "text": "United States: the FTC Safeguards Rule requires a written risk assessment, annual penetration testing unless continuous monitoring is in place, and vulnerability scans every six months.",
                             "kind": "legal",
@@ -13705,17 +13731,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For banking organisations supervised by the Federal Reserve, FDIC or OCC."
-                        },
-                        {
-                            "text": "Canada: under B-10, senior management should be satisfied that third party activities are performed safely and within the institution's risk appetite; OSFI sets board expectations in its Corporate Governance Guideline.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions."
                         }
                     ],
                     "sector_regulator": [
@@ -13729,17 +13744,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For banking organisations supervised by those agencies; the guidance adds no new requirements."
-                        },
-                        {
-                            "text": "Canada: OSFI Guideline B-10 applies to federally regulated financial institutions, which remain ultimately accountable for third party arrangements and should do proportionate due diligence before contracting.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions and the listed foreign branches."
                         }
                     ],
                     "procurement_payment": [],
@@ -13754,28 +13758,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For supervised banking organisations."
-                        },
-                        {
-                            "text": "Canada: B-10 expects the agreement to set responsibilities for the confidentiality, availability and integrity of records and data, and the physical location of the services.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
@@ -13790,17 +13772,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For a supervised bank relationship; a core banking platform supplier does not inherit the bank's charter."
-                        },
-                        {
-                            "text": "Canada: OSFI B-10 applies proportionate oversight to a federally regulated institution's third party arrangement. Agree the criticality and continuity evidence with the institution.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For institutions within B-10 scope; do not assume provincial institutions have the same supervisory route."
                         }
                     ],
                     "objections": [],
@@ -13826,17 +13797,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For financial institutions under FTC jurisdiction, such as non bank money services businesses and lenders; banks follow banking agency rules."
-                        },
-                        {
-                            "text": "Canada: under B-10, senior management should be satisfied that third party activities are performed safely and within the institution's risk appetite; OSFI sets board expectations in its Corporate Governance Guideline.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions."
                         }
                     ],
                     "sector_regulator": [
@@ -13850,17 +13810,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For financial institutions under FTC jurisdiction, such as non bank money services businesses and lenders; banks follow banking agency rules."
-                        },
-                        {
-                            "text": "Canada: OSFI Guideline B-10 applies to federally regulated financial institutions, which remain ultimately accountable for third party arrangements and should do proportionate due diligence before contracting.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions and the listed foreign branches."
                         }
                     ],
                     "procurement_payment": [],
@@ -13875,17 +13824,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For financial institutions under FTC jurisdiction, such as non bank money services businesses and lenders; banks follow banking agency rules."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
@@ -13900,17 +13838,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For covered credit decisions and notices; check business credit, incomplete application and other exceptions rather than applying one notice process to every loan."
-                        },
-                        {
-                            "text": "Canada: B-10 lists due diligence evidence for high risk and critical arrangements, including financial strength, information security, business continuity, subcontractor reliance, location and ease of substitution.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Proportionate to the arrangement's risk and criticality."
                         }
                     ],
                     "objections": [],
@@ -13936,17 +13863,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For SEC registered investment advisers; state registered advisers follow state rules."
-                        },
-                        {
-                            "text": "Canada: under NI 31-103, the ultimate designated person is responsible for promoting a culture of compliance and overseeing the firm's compliance system; a chief compliance officer is also designated.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-NI31103-CP"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For registered firms under NI 31-103 as adopted in each province."
                         }
                     ],
                     "sector_regulator": [
@@ -13960,17 +13876,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Investment adviser registration only; not the registration regime for every broker, fund or software supplier."
-                        },
-                        {
-                            "text": "Canada: National Instrument 31-103 and related rules govern dealer and adviser registration through provincial and territorial securities authorities. Verify the category, permitted activity and exemptions.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-SECURITIES"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For covered securities businesses; the national search does not create a federal securities licence."
                         }
                     ],
                     "procurement_payment": [],
@@ -13985,17 +13890,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For covered institutions; larger entities had 18 months and smaller entities 24 months from Federal Register publication to comply."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
@@ -14010,17 +13904,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "For SEC registered investment advisers."
-                        },
-                        {
-                            "text": "Canada: registered firms must document their policies and procedures, implement controls and maintain records under Part 11 of NI 31-103.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-NI31103-CP"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For registered firms under NI 31-103."
                         }
                     ],
                     "objections": [],
@@ -14046,31 +13929,9 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only where the expense provider is itself a financial institution under the FTC Safeguards Rule."
-                        },
-                        {
-                            "text": "Canada: the Bank of Canada framework requires these risk and safeguarding frameworks but does not name who approves them. Confirm the payment service provider's accountable officer and approver.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only where the provider is within RPAA scope."
                         }
                     ],
                     "sector_regulator": [
-                        {
-                            "text": "Canada: assess any actual retail payment function in an expense product against the Retail Payment Activities Act before promising a payment service.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only if the service performs covered payment functions; expense record keeping alone does not establish RPAA scope."
-                        },
                         {
                             "text": "United States: if the expense product transmits money, check whether the provider is a money services business that must register with FinCEN within 180 days of establishment and renew every two years.",
                             "kind": "legal",
@@ -14095,17 +13956,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only where the expense provider is itself a financial institution under the FTC Safeguards Rule."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
@@ -14120,17 +13970,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only where the expense provider is itself a financial institution under the FTC Safeguards Rule."
-                        },
-                        {
-                            "text": "Canada: a payment service provider must report incidents that have a material impact on end users to the Bank of Canada. Show how the product records and escalates such incidents.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-RPAA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only where the provider is within RPAA scope."
                         }
                     ],
                     "objections": [],
@@ -14156,17 +13995,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only in states that adopted the NAIC Insurance Data Security Model Law; check the state's own version."
-                        },
-                        {
-                            "text": "Canada: under B-10, senior management should be satisfied that third party activities are performed safely and within the institution's risk appetite; OSFI sets board expectations in its Corporate Governance Guideline.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions."
                         }
                     ],
                     "sector_regulator": [
@@ -14180,17 +14008,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Identify the relevant state and adopted instrument before attaching a specific insurance or cyber obligation."
-                        },
-                        {
-                            "text": "Canada: federally incorporated insurers use the Insurance Companies Act route, with Ministerial incorporation and a separate Superintendent order to commence business.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-INSURANCE-INC"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Federal incorporation only. Provincial insurance permissions and foreign branch routes require separate checks."
                         }
                     ],
                     "procurement_payment": [],
@@ -14205,17 +14022,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only in states that adopted the NAIC Insurance Data Security Model Law; check the state's own version."
-                        },
-                        {
-                            "text": "Canada: an organisation remains accountable for personal information it transfers to a service provider and must use contracts or other means to give it comparable protection.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-PIPEDA"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For personal information within PIPEDA scope; provincial private sector laws can apply instead."
                         }
                     ],
                     "buyer_language": [],
@@ -14230,17 +14036,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Only in states that adopted the NAIC Insurance Data Security Model Law; check the state's own version."
-                        },
-                        {
-                            "text": "Canada: B-10 lists due diligence evidence for high risk and critical arrangements, including financial strength, information security, business continuity, subcontractor reliance, location and ease of substitution.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B10"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Proportionate to the arrangement's risk and criticality."
                         }
                     ],
                     "objections": [],
@@ -14575,28 +14370,16 @@ exports.REGION_DATA = [
             {
                 "subtype_id": "operators-connectivity",
                 "vertical_id": "telecom",
-                "status": "specific",
+                "status": "inherited",
                 "inherits_from": "telecom",
-                "inheritance_note": "Country and activity scoped additions supplement the vertical. Other countries use applicable vertical notes. Specific status does not assert complete country depth.",
+                "inheritance_note": "Uses the telecom vertical notes for the United States. No narrower sourced addition yet.",
                 "context": {
                     "decision_approvers": [],
                     "sector_regulator": [],
                     "procurement_payment": [],
                     "data_privacy": [],
                     "buyer_language": [],
-                    "proof": [
-                        {
-                            "text": "A Canadian registration application identifies the provider's services, response manager and facilities status. Facilities based applicants include network and interconnection diagrams; verify the applicable category and exemptions first.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-TELECOM-REGISTER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "For providers required to register with the CRTC; not a licence imposed on a software only vendor."
-                        }
-                    ],
+                    "proof": [],
                     "objections": [],
                     "sales_motion": []
                 },
@@ -14772,17 +14555,6 @@ exports.REGION_DATA = [
                     "buyer_language": [],
                     "proof": [
                         {
-                            "text": "Assess cloud data location, deletion and administrator access; demonstrate protected connections and separate administrative credentials.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
-                        {
                             "text": "United States: federal agency buyers rely on FedRAMP; the FedRAMP Marketplace is a searchable database of FedRAMP certified cloud services. Check the service's status there.",
                             "kind": "operating",
                             "source_ids": [
@@ -14812,17 +14584,6 @@ exports.REGION_DATA = [
                     "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
-                        {
-                            "text": "Use least privilege, individual accounts and prompt removal of obsolete access; demonstrate authentication controls for privileged accounts.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
                         {
                             "text": "United States: NIST SP 800-63B-4 (July 2025) sets authentication and authenticator management requirements at three assurance levels for government systems.",
                             "kind": "operating",
@@ -14854,17 +14615,6 @@ exports.REGION_DATA = [
                     "buyer_language": [],
                     "proof": [
                         {
-                            "text": "Show email filtering and DMARC implementation, including how malicious links and attachments are handled.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
-                        {
                             "text": "United States: NIST SP 800-177 Rev. 1, Trustworthy Email, recommends SPF, DKIM and DMARC for sender authentication and TLS for transport security.",
                             "kind": "operating",
                             "source_ids": [
@@ -14894,17 +14644,6 @@ exports.REGION_DATA = [
                     "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
-                        {
-                            "text": "Cover malicious emails, password practice, approved applications and safe online behaviour in employee training.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
                         {
                             "text": "United States: NIST SP 800-50 Rev. 1 (September 2024) describes a life cycle approach to a cybersecurity and privacy learning program, with metrics to evaluate it.",
                             "kind": "operating",
@@ -14945,17 +14684,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "NIST SSDF 1.1 guidance; not an automatic obligation for every US software supplier."
-                        },
-                        {
-                            "text": "Canada: the Cyber Centre baseline controls ask organisations to make their websites meet OWASP ASVS Level 1 and to know the ASVS level each website needs.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Baseline guidance for small and medium organisations; not a legal duty."
                         }
                     ],
                     "objections": [],
@@ -14976,17 +14704,6 @@ exports.REGION_DATA = [
                     "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
-                        {
-                            "text": "Show separation of work and personal app data, encrypted sensitive storage and trusted application sources.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
                         {
                             "text": "United States: NIST SP 800-163 Rev. 1 describes a mobile application vetting process to confirm that apps meet security requirements and are reasonably free of vulnerabilities.",
                             "kind": "operating",
@@ -15018,17 +14735,6 @@ exports.REGION_DATA = [
                     "buyer_language": [],
                     "proof": [
                         {
-                            "text": "Document who handles incidents and how external responders are engaged; connect detection to the response plan.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
-                        {
                             "text": "United States: NIST SP 800-61 Rev. 3 (April 2025) gives incident response recommendations as a CSF 2.0 community profile, covering preparation, detection, response and recovery.",
                             "kind": "operating",
                             "source_ids": [
@@ -15058,17 +14764,6 @@ exports.REGION_DATA = [
                     "data_privacy": [],
                     "buyer_language": [],
                     "proof": [
-                        {
-                            "text": "Show malware protection, firewall controls and separation between guest access and the corporate network.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Voluntary Canadian guidance for smaller organisations."
-                        },
                         {
                             "text": "United States: NIST SP 800-40 Rev. 4 (April 2022) describes enterprise patch management as identifying, prioritising, acquiring, installing and verifying updates.",
                             "kind": "operating",
@@ -15199,17 +14894,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "Technical testing guidance; establish contractual and system owner authorisation separately."
-                        },
-                        {
-                            "text": "Canada: OSFI Guideline B-13 expects federally regulated financial institutions to test regularly, including penetration testing and red teaming, and to run regular vulnerability assessments ranked by severity and exposure.",
-                            "kind": "legal",
-                            "source_ids": [
-                                "J:CA-OSFI-B13"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Only for federally regulated financial institutions and the listed foreign branches."
                         }
                     ],
                     "objections": [],
@@ -15240,17 +14924,6 @@ exports.REGION_DATA = [
                                 "US"
                             ],
                             "applies_when": "NIST testing guidance; scan coverage alone is not a comprehensive assurance programme."
-                        },
-                        {
-                            "text": "Canada: the Cyber Centre baseline controls call for websites that meet OWASP ASVS Level 1 and for dedicated firewalls at the boundary between the corporate network and the internet.",
-                            "kind": "operating",
-                            "source_ids": [
-                                "J:CA-CYBER"
-                            ],
-                            "jurisdictions": [
-                                "CA"
-                            ],
-                            "applies_when": "Baseline guidance for small and medium organisations; not a legal duty."
                         }
                     ],
                     "objections": [],
@@ -15316,6 +14989,162 @@ exports.REGION_DATA = [
     }
 ];
 exports.REGION_SOURCES = {
+    "HX:EG-ETA-EINV": {
+        "source_id": "HX:EG-ETA-EINV",
+        "region_id": "middle-east",
+        "jurisdiction": "EG",
+        "title": "Egyptian Tax Authority home page (e-invoice and e-receipt)",
+        "publisher": "Egyptian Tax Authority (ETA)",
+        "url": "https://eta.gov.eg/en/home",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "All taxpayers must issue electronic tax invoices for services and goods from 15 December 2022; from 1 April 2023 only entities that issue and deal with e-invoices may import, export or deal with the customs system.",
+        "limitations": "Publication date: not shown on the page. E-receipt dates and later phases were not read."
+    },
+    "HX:EG-MCIT-PDPL": {
+        "source_id": "HX:EG-MCIT-PDPL",
+        "region_id": "middle-east",
+        "jurisdiction": "EG",
+        "title": "Press release on the Personal Data Protection Law No. 151 of 2020",
+        "publisher": "Ministry of Communications and Information Technology (MCIT), Egypt",
+        "url": "https://mcit.gov.eg/en/Media_Center/Press_Room/Press_Releases/63220",
+        "publication_date": "2021-03-12",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "The law obliges data collectors and processors to obtain licences, permits and approvals; requests go to the Personal Data Protection Center.",
+        "limitations": "Predates the executive regulations. The Personal Data Protection Center site (pdpc.gov.eg) timed out on 2026-12-04, so the current licence categories, fees and transfer rules were not read."
+    },
+    "HX:KE-CBK-NPS": {
+        "source_id": "HX:KE-CBK-NPS",
+        "region_id": "middle-east",
+        "jurisdiction": "KE",
+        "title": "National Payments System",
+        "publisher": "Central Bank of Kenya (CBK)",
+        "url": "https://www.centralbank.go.ke/national-payments-system/",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "The National Payment System Act 2011 provides for regulation and supervision of payment systems and payment service providers; mobile money transfer operators are authorised as payment service providers; National Payment System Regulations 2014; CBK publishes a directory of authorised PSPs.",
+        "limitations": "Publication date: not shown on the page. Licence category rules were not read in detail."
+    },
+    "HX:KE-KRA-ETIMS": {
+        "source_id": "HX:KE-KRA-ETIMS",
+        "region_id": "middle-east",
+        "jurisdiction": "KE",
+        "title": "Learn about eTIMS (FAQ)",
+        "publisher": "Kenya Revenue Authority (KRA)",
+        "url": "https://www.kra.go.ke/helping-tax-payers/faqs/learn-about-etims",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "All persons engaged in business must on-board eTIMS and issue electronic tax invoices, including those not registered for VAT; business expense deductions and input VAT need valid eTIMS invoices; for suppliers with turnover up to KES 5 million the buyer may issue the invoice on the supplier's behalf.",
+        "limitations": "Publication date: not shown on the page. The page gives no effective dates."
+    },
+    "HX:KE-ODPC-REG": {
+        "source_id": "HX:KE-ODPC-REG",
+        "region_id": "middle-east",
+        "jurisdiction": "KE",
+        "title": "Guidance Note on Registration of Data Controllers and Data Processors",
+        "publisher": "Office of the Data Protection Commissioner (ODPC), Kenya",
+        "url": "https://www.odpc.go.ke/wp-content/uploads/2024/02/ODPC-Guidance-Note-on-Registration-of-Data-Controllers-and-Data-Processors.pdf",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Section 3: mandatory registration for private sector entities in or outside Kenya that process personal data of persons in Kenya with annual turnover or revenue of KES 5 million and above or more than 10 employees; listed sectors (including financial services, telecommunications, education, hospitality, property management, direct marketing and transport) must register regardless of size; certificates valid for two years.",
+        "limitations": "Publication date: not stated in the text read (PDF created 2023-11-30, uploaded 2024-02). The Data Protection Act 2019 and the 2021 Registration Regulations themselves were not opened (kenyalaw.org returned HTTP 403 on 2026-12-04)."
+    },
+    "HX:MA-BAM-AGREMENT": {
+        "source_id": "HX:MA-BAM-AGREMENT",
+        "region_id": "middle-east",
+        "jurisdiction": "MA",
+        "title": "Conditions d'exercice (Agrement)",
+        "publisher": "Bank Al-Maghrib",
+        "url": "https://www.bkam.ma/Trouvez-l-information-concernant/Reglementation/Activite-des-etablissements-de-credit-et-assimiles/Conditions-d-exercice-agrement",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Lists the wali circulars on licensing under Law 103-12, including Circular 7/W/2016 (10 June 2016) on payment services, amended by 2/W/2022 and 2/W/2024 (20 December 2024), and Circular 5/W/2015 on the documents needed for an approval application.",
+        "limitations": "Publication date: not shown on the page. Only circular titles were read; the circular texts were not opened."
+    },
+    "HX:MA-CNDP-TRANSFER": {
+        "source_id": "HX:MA-CNDP-TRANSFER",
+        "region_id": "middle-east",
+        "jurisdiction": "MA",
+        "title": "Notifier une demande de transfert a l'etranger",
+        "publisher": "Commission Nationale de controle de la protection des Donnees a caractere Personnel (CNDP), Morocco",
+        "url": "https://www.cndp.ma/notifier-une-demande-de-transfert-a-letranger/",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Transfers abroad only to countries on the CNDP list or in listed cases (express consent, necessity, an international agreement, or express CNDP authorisation); a transfer authorisation is granted only after the underlying processing was declared or authorised; form F118; CNDP opinion within two months, extendable once.",
+        "limitations": "Publication date: not shown on the page. Law 09-08 itself was not read; the page does not cite article numbers."
+    },
+    "HX:NG-NCC-LICENCE": {
+        "source_id": "HX:NG-NCC-LICENCE",
+        "region_id": "middle-east",
+        "jurisdiction": "NG",
+        "title": "What are the requirements for obtaining a licence",
+        "publisher": "Nigerian Communications Commission (NCC)",
+        "url": "https://ncc.gov.ng/frequently-asked-questions/what-are-requirements-obtaining-licence",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Two licence categories, Class and Individual, applied for through the NCC e-services Licensing Application Management System; value added content services on short codes need an agreement with a licensed VAS aggregator, or CBN approval for mobile money services.",
+        "limitations": "Publication date: not shown on the page. Does not say which services need a licence under the Nigerian Communications Act 2003."
+    },
+    "HX:NG-NDPC-REG": {
+        "source_id": "HX:NG-NDPC-REG",
+        "region_id": "middle-east",
+        "jurisdiction": "NG",
+        "title": "Guidance Notice on the Registration of Data Controllers and Data Processors of Major Importance",
+        "publisher": "Nigeria Data Protection Commission (NDPC)",
+        "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/Updated-Guidance-Notice-on-Registtration-2024.pdf",
+        "publication_date": "2024-12-19",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Paragraph 1: designation as of major importance (more than 200 data subjects in six months, commercial ICT services on devices holding another person's data, or listed sectors including communication, education, financial, insurance, e-commerce and export and import); paragraph 5: section 29(1)(a) NDPA, a controller must ensure engaged processors meet the controller's obligations; paragraph 6: exempt categories. Notice dated 19 December 2024.",
+        "limitations": "Read as text extracted from the PDF. The NDP Act GAID 2025 and the fee schedule in paragraph 7 onward were not used."
+    },
+    "HX:US-CA-CPPA-7051": {
+        "source_id": "HX:US-CA-CPPA-7051",
+        "region_id": "north-america",
+        "jurisdiction": "US-CA",
+        "title": "California Consumer Privacy Act Regulations, Final Regulations Text, section 7051",
+        "publisher": "California Privacy Protection Agency (CPPA)",
+        "url": "https://cppa.ca.gov/regulations/pdf/20230329_final_regs_text.pdf",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Section 7051(a): the contract with a service provider or contractor must prohibit selling or sharing the personal information, name the specific business purposes (not generic terms), prohibit retention, use or disclosure for other purposes or outside the direct business relationship, and require compliance with the CCPA and the same level of privacy protection.",
+        "limitations": "Publication date: 2023-03-29 (package date in file name). The CPPA lists newer regulations effective 1 January 2026; that version was not read. California law only, not federal."
+    },
+    "HX:US-DOL-FLSA-REC": {
+        "source_id": "HX:US-DOL-FLSA-REC",
+        "region_id": "north-america",
+        "jurisdiction": "US",
+        "title": "Fact Sheet #21: Recordkeeping Requirements under the Fair Labor Standards Act (FLSA)",
+        "publisher": "US Department of Labor, Wage and Hour Division",
+        "url": "https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "29 CFR Part 516: covered employers keep records for each non-exempt worker, including hours worked each day and week, pay basis and rate, earnings and deductions; payroll records kept at least three years, wage computation records such as time cards two years.",
+        "limitations": "Publication date: 2008-07 (revised). Fact sheet summary, not the regulation text."
+    },
+    "HX:US-OSHA-REC": {
+        "source_id": "HX:US-OSHA-REC",
+        "region_id": "north-america",
+        "jurisdiction": "US",
+        "title": "Injury and Illness Recordkeeping and Reporting Requirements",
+        "publisher": "US Occupational Safety and Health Administration (OSHA)",
+        "url": "https://www.osha.gov/recordkeeping",
+        "publication_date": "",
+        "accessed_date": "2026-12-04",
+        "primary_source": "true",
+        "claim_scope": "Many employers with more than 10 employees must record work-related injuries and illnesses on OSHA Forms 300, 300A and 301 or equivalents; certain industries are partially exempt; establishments meeting size and industry criteria submit data electronically once a year (2 January to 2 March) through the Injury Tracking Application.",
+        "limitations": "Publication date: not shown on the page. The partially exempt industry list and 29 CFR 1904 text were not read."
+    },
     "I:AE-AECERT": {
         "source_id": "I:AE-AECERT",
         "region_id": "middle-east",
@@ -17161,201 +16990,6 @@ exports.REGION_SOURCES = {
         "primary_source": "true",
         "claim_scope": "FSMA supervisory category and investment firm rules",
         "limitations": "Selected English guidance only; no legal detail borrowed from outdated 2013 consolidated law."
-    },
-    "J:CA-AI-PRIVACY": {
-        "source_id": "J:CA-AI-PRIVACY",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "AI privacy and your business",
-        "publisher": "OPC",
-        "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/ai_business/",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "AI legal authority transparency safeguards and minimisation",
-        "limitations": "Guidance, not AI licence; provincial scope requires checking."
-    },
-    "J:CA-CYBER": {
-        "source_id": "J:CA-CYBER",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Baseline cyber security controls for small and medium organizations",
-        "publisher": "Canadian Centre for Cyber Security",
-        "url": "https://www.cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations",
-        "publication_date": "",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "Voluntary baseline controls for identity email cloud mobile endpoint protection training and incident response",
-        "limitations": "Publication date not reliably established. Voluntary guidance targeted at smaller organisations, not a universal certification requirement."
-    },
-    "J:CA-ELD": {
-        "source_id": "J:CA-ELD",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Electronic logging devices for commercial drivers and motor carriers",
-        "publisher": "Transport Canada",
-        "url": "https://tc.canada.ca/en/road-transportation/electronic-logging-devices/electronic-logging-devices-commercial-drivers-motor-carriers",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Commercial Vehicle Drivers Hours of Service Regulations and Canadian device certification",
-        "limitations": "Publication date not shown. Federal scope and listed exemptions matter; US compliance alone is not sufficient."
-    },
-    "J:CA-INSURANCE-INC": {
-        "source_id": "J:CA-INSURANCE-INC",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Guide for Incorporating Federally Regulated Insurance Companies",
-        "publisher": "Office of the Superintendent of Financial Institutions",
-        "url": "https://www.osfi-bsif.gc.ca/en/data-forms/applications-approvals/transaction-instructions/guide-incorporating-federally-regulated-insurance-companies",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Insurance Companies Act incorporation and commencement stages",
-        "limitations": "Guide revised May 2013 and describes expectations at 2012 year end. Current Act index separately checked through 2026-09-30. No provincial requirements inferred."
-    },
-    "J:CA-NI31103-CP": {
-        "source_id": "J:CA-NI31103-CP",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Companion Policy 31-103CP, consolidated to 1 March 2021",
-        "publisher": "Financial and Consumer Services Commission (New Brunswick)",
-        "url": "https://fcnb.ca/sites/default/files/2022-01/31-103CP-CONS-2021-03-01-E.pdf",
-        "publication_date": "2021-03-01",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "UDP responsibilities; documented policies, controls and records under Part 11",
-        "limitations": "Consolidated to 1 March 2021; OSC pages returned 403. Check later amendments."
-    },
-    "J:CA-OSFI-B10": {
-        "source_id": "J:CA-OSFI-B10",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Third Party Risk Management Guideline B-10",
-        "publisher": "Office of the Superintendent of Financial Institutions",
-        "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/third-party-risk-management-guideline",
-        "publication_date": "2023-04-30",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "Proportionate third party oversight and retained accountability at federally regulated financial institutions",
-        "limitations": "Guidance scope is federally regulated institutions and relevant branches, not every Canadian fintech or provincial insurer."
-    },
-    "J:CA-OSFI-B13": {
-        "source_id": "J:CA-OSFI-B13",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Technology and Cyber Risk Management Guideline B-13",
-        "publisher": "Office of the Superintendent of Financial Institutions",
-        "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management",
-        "publication_date": "2022-07-31",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "Testing including penetration testing and red teaming; regular vulnerability assessments; applies to FRFIs",
-        "limitations": "Effective date not shown on the page."
-    },
-    "J:CA-PIPEDA": {
-        "source_id": "J:CA-PIPEDA",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Guidelines for processing personal data across borders",
-        "publisher": "Office of the Privacy Commissioner of Canada",
-        "url": "https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/",
-        "publication_date": "",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "PIPEDA accountability and comparable protection for outsourced processing",
-        "limitations": "Publication date not reliably established. Does not cover public sector transfers or detailed provincial private sector requirements."
-    },
-    "J:CA-PROVINCES": {
-        "source_id": "J:CA-PROVINCES",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Provincial laws that may apply instead of PIPEDA",
-        "publisher": "Office of the Privacy Commissioner of Canada",
-        "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/prov-pipeda",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Federal and provincial privacy scope and cross border processing",
-        "limitations": "Publication date not reliably established. Sector, province and data flow determine applicable law."
-    },
-    "J:CA-RPAA": {
-        "source_id": "J:CA-RPAA",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Retail payments supervisory framework",
-        "publisher": "Bank of Canada",
-        "url": "https://www.bankofcanada.ca/regulatory-oversight/retail-payments/supervisory-framework/",
-        "publication_date": "",
-        "accessed_date": "2026-11-05",
-        "primary_source": "true",
-        "claim_scope": "Retail Payment Activities Act operational risk, incident and safeguarding framework",
-        "limitations": "Publication date not shown. Apply only to payment service providers and activities in scope; check exclusions and funds handling."
-    },
-    "J:CA-SAFEGUARDS": {
-        "source_id": "J:CA-SAFEGUARDS",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "PIPEDA Principle 7 Safeguards",
-        "publisher": "OPC",
-        "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_safeguards",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Sensitivity based security controls",
-        "limitations": "PIPEDA scope only; no mandated product."
-    },
-    "J:CA-SECURITIES": {
-        "source_id": "J:CA-SECURITIES",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Registration Information",
-        "publisher": "Canadian Securities Administrators",
-        "url": "https://www.securities-administrators.ca/industry-resources/registration-information/",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "NI 31-103 and provincial or territorial securities registration",
-        "limitations": "Publication date not shown. Check exemptions, registration category and principal regulator; not a federal securities licence."
-    },
-    "J:CA-SOFTWARE-CODE": {
-        "source_id": "J:CA-SOFTWARE-CODE",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Joint software security code guidance",
-        "publisher": "Canadian Centre for Cyber Security",
-        "url": "https://www.cyber.gc.ca/en/news-events/joint-guidance-software-security-code-practice",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Canadian secure software assurance guidance",
-        "limitations": "Recommended practice, not universal certification."
-    },
-    "J:CA-TELECOM": {
-        "source_id": "J:CA-TELECOM",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Responsibilities and Regulatory Obligations for Non Facilities Based Providers",
-        "publisher": "Canadian Radio-television and Telecommunications Commission",
-        "url": "https://crtc.gc.ca/eng/comm/telecom/respnon.htm",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Telecom provider registration, exemptions, emergency duties and BITS licence scope",
-        "limitations": "Publication date not shown. Registration exemptions do not remove all consumer protections."
-    },
-    "J:CA-TELECOM-REGISTER": {
-        "source_id": "J:CA-TELECOM-REGISTER",
-        "region_id": "north-america",
-        "jurisdiction": "CA",
-        "title": "Register as a telecommunications provider: application",
-        "publisher": "CRTC",
-        "url": "https://crtc.gc.ca/eng/comm/telecom/registr4.htm",
-        "publication_date": "",
-        "accessed_date": "2026-11-03",
-        "primary_source": "true",
-        "claim_scope": "Provider registration response manager facilities and service details",
-        "limitations": "Check exemption criteria and registration category first. Publication date not established."
     },
     "J:CH-AI": {
         "source_id": "J:CH-AI",
@@ -19707,7 +19341,7 @@ exports.REGION_TAXONOMY = {
 };
 exports.REGION_GENERATION = {
     "schema_version": "1.0.0",
-    "data_sha256": "2bcbc3fcd2bdcfd0e58ef2a0fdb3ce954e7abc28691c038df48101398a9d72cb",
+    "data_sha256": "7a6199096fa395a7eacf1f5fc541eaba91d0c858e3015d7f7c4407628c799f28",
     "missing_regions": [],
     "complete": false,
     "coverage": {
@@ -19812,8 +19446,8 @@ exports.REGION_GENERATION = {
             },
             "subtypes": {
                 "expected": 57,
-                "specific": 18,
-                "inherited": 39,
+                "specific": 17,
+                "inherited": 40,
                 "waiting_for_source": 0,
                 "missing": 0,
                 "duplicate": 0

@@ -44,7 +44,7 @@ for(const r of REGION_CHOICES){
   for(const text of [`We do not sell in ${r.name}`,`We don't sell in ${r.name}`,`We formerly sold in ${r.name}`,`We may sell in ${r.name}`,`${r.name} is not our market`,`Should we sell in ${r.name}?`])assert.deepEqual(ids(seller(text)),[],text);
  });
 }
-for(const [id,clues] of Object.entries({india:['India','Bengaluru','INR','Reserve Bank of India'], 'southeast-asia':['Singapore','Jakarta','SGD','Monetary Authority of Singapore'],'middle-east':['Saudi Arabia','Dubai','AED','Saudi Central Bank'],uk:['United Kingdom','U.K.','GBP','Financial Conduct Authority'],'western-europe':['Germany','Munich','BaFin'], 'north-america':['United States','U.S.','US','Toronto','CAD']})){
+for(const [id,clues] of Object.entries({india:['India','Bengaluru','INR','Reserve Bank of India'], 'southeast-asia':['Singapore','Jakarta','SGD','Monetary Authority of Singapore'],'middle-east':['Saudi Arabia','Dubai','AED','Saudi Central Bank','Egypt','Nairobi','NGN','Central Bank of Kenya'],uk:['United Kingdom','U.K.','GBP','Financial Conduct Authority'],'western-europe':['Germany','Munich','BaFin'], 'north-america':['United States','U.S.','US','New York']})){
  for(const clue of clues)test(`equivalent clue ${clue}`,()=>assert.deepEqual(ids(seller(`Payment software sold in ${clue}`)),[id]));
 }
 test('no geography is exactly the shared question suffix',()=>assert.equal(regionNotes(seller('Payment reconciliation software')),NO_REGION_SUFFIX));
@@ -118,7 +118,7 @@ for(const [id,input,expected] of [
  ['M009','We sell lending software in India. A customer said "Singapore is next".',['india']],
  ['M010','We sell lending software in the UK. India was our previous market.',['uk']],
  ['M011','We sell lending software in India. Singapore could be next year.',['india']],
- ['J001','We sell lending software in London, Ontario, Canada.',['north-america']],
+ ['J001','We sell lending software in London, Ontario, Canada.',[]],
  ['J002','We sell lending software in New Mexico, United States.',['north-america']],
 ])test(`Independent finding ${id}`,()=>assert.deepEqual(ids(seller(input)),expected));
 for(const [id,input] of [['M005','We sell lending software in the United States except California.'],['M008','We sell lending software in the United States, but not in California.']])test(`Independent finding ${id}: state exclusions`,()=>withScopeFixture(()=>{
@@ -206,7 +206,7 @@ for(const [text,expected] of [
 ])test(text,()=>assert.deepEqual(readRegionContext({product_description:text}).regions.flatMap(r=>r.countries).sort(),expected));
 
 for(const row of fixture.rows.filter(r=>r.subtype&&r.subtype!=='billing-revenue'))test(`inline market preserves subtype ${row.id}`,()=>{
- for(const [country,code] of [['India','IN'],['Singapore','SG'],['Saudi Arabia','SA'],['United Kingdom','GB'],['Germany','DE'],['Canada','CA']]){
+ for(const [country,code] of [['India','IN'],['Singapore','SG'],['Saudi Arabia','SA'],['United Kingdom','GB'],['Germany','DE'],['United States','US'],['Kenya','KE']]){
   const args={product_description:`We sell ${row.text} in ${country}.`};
   const result=readRegionContext(args);assert.equal(result.regions.length,1,country);
   const match=result.regions[0];assert.deepEqual(match.countries,[code],row.text);
@@ -287,7 +287,11 @@ for(const [text,expected] of [
  ['We sell lending software in Liechtenstein.',[]],
  ['We sell lending software in Myanmar, Cambodia and Malaysia.',['MY']],
  ['We sell lending software in New Mexico, United States.',['US']],
- ['We do not sell lending software in Mexico. We sell lending software in Canada.',['CA']],
+ ['We do not sell lending software in Mexico. We sell lending software in Canada.',[]],
+ ['We sell lending software in Toronto.',[]],
+ ['We sell lending software in Nigeria and Kenya.',['KE','NG']],
+ ['We sell lending software in Egypt and Morocco.',['EG','MA']],
+ ['We sell lending software in South Africa.',[]],
 ])test('Out of scope country: '+text,()=>{
  const args={product_description:text},result=readRegionContext(args);
  assert.deepEqual(result.regions.flatMap(r=>r.countries).sort(),expected);
