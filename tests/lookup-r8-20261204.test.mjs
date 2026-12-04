@@ -102,3 +102,12 @@ test('round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; ho
   assert.match(src, /do not agree with what Wikidata says it is/);
   assert.match(src, /budgetMs: withDomain\.length >= 3 \? 4500 : 6000/);
 });
+
+test('round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names', () => {
+  const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
+  assert.match(src, /const top = h\.recentTeams\[0\]\?\.\[0\] \|\| h\.teams\[0\]\[0\]/);
+  assert.match(src, /The team with the most new roles in 30 days is/);
+  assert.doesNotMatch(src, /The team that is growing fastest is where/);
+  const lk = require('node:fs').readFileSync(new URL('../dist/lookup.js', import.meta.url), 'utf8');
+  assert.match(lk, /no English label on Wikidata/);
+});

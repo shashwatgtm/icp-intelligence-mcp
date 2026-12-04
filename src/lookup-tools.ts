@@ -154,10 +154,12 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
   if (h && h.total && hf) {
     const t = (k: string) => h.teams.find(([x]) => x === k)?.[1] || 0;
     // Round 6 (red team round 3, I10): when the team that is hiring is not the team that buys this product, say so.
-    const buyers = buyerTeams(str(a.product_category) || ""); const top = h.teams[0][0];
+    // Round 8 (R17 Mercury: "growing fastest ... ask who leads Engineering" while the new roles were mostly People and operations):
+    // the growth advice names the team with the most new roles in 30 days, the same team the first step names.
+    const buyers = buyerTeams(str(a.product_category) || ""); const top = h.recentTeams[0]?.[0] || h.teams[0][0];
     const advice = !buyers.length || buyers.includes(top)
-      ? `The team that is growing fastest is where a champion with a fresh mandate sits (HEART H): ask who leads ${e(top)}.`
-      : `Most hiring is in ${e(top)}, but ${e(str(a.product_category) || "")} is usually bought by ${e(buyers.join(' or '))}, so this growth is context for the first call, not your champion's mandate${t(buyers[0]) ? `; ${t(buyers[0])} ${e(buyers[0])} role${t(buyers[0]) > 1 ? 's are' : ' is'} open too` : `; ${e(buyers[0])} is not hiring on this board`}.`;
+      ? `${h.recentTeams[0] ? `The team with the most new roles in 30 days is ${e(top)}; that` : `${e(top)} has the most open roles; that`} is where a champion with a fresh mandate sits (HEART H): ask who leads ${e(top)}.`
+      : `${h.recentTeams[0] ? 'Most new roles are' : 'Most hiring is'} in ${e(top)}, but ${e(str(a.product_category) || "")} is usually bought by ${e(buyers.join(' or '))}, so this growth is context for the first call, not your champion's mandate${t(buyers[0]) ? `; ${t(buyers[0])} ${e(buyers[0])} role${t(buyers[0]) > 1 ? 's are' : ' is'} open too` : `; ${e(buyers[0])} is not hiring on this board`}.`;
     out.push(line(`**Hiring:** ${h.capped ? 'at least ' : ''}${h.total} open roles on its ${e(h.board)} job board, most in ${e(h.teams.slice(0, 2).map(([k, x]) => `${k} ${x}`).join(' and '))}; ${h.recent30} first published in the last 30 days. ${advice}`, hf));
     if (t('Security')) out.push(line(`**${t('Security')} security role${t('Security') > 1 ? 's' : ''} open:** the security team that will review you is hiring; plan the review with the technical evaluator early (HEART T).`, hf));
     if (h.places.length) out.push(line(`**Where it hires:** ${e(h.places.slice(0, 3).map(([p, x]) => `${p}: ${x}`).join("; "))}: run outreach in those locations and time zones.`, hf));

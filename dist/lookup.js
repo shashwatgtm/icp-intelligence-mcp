@@ -695,7 +695,7 @@ async function wikidata(c, name, domain) {
     add('stock exchange (as listed on Wikidata)', w.listed.join(', '));
     add('parent organisation', w.parent.join(', '));
     add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
-    c.sources.push({ source: 'Wikidata', status: 'found', detail: `${pick.labels?.en?.value || id} (${id})`, url, at });
+    c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
 }
 // --------------------------------------------------------------------------------------------------------------- GLEIF
 const SUFFIX = /\b(inc|incorporated|ltd|limited|llc|plc|pvt|private|corp|corporation|co|company|gmbh|ag|sa|sas|bv|nv|pte|pty|ab|oy|spa|srl|kk|holdings?|group)\b\.?/g;

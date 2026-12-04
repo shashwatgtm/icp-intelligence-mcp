@@ -481,7 +481,7 @@ export async function wikidata(c: Company, name: string | undefined, domain: str
   add('industry', w.industries.join(', ')); add('country', w.countries.join(', ')); add('headquarters', lab('P159', 2).join(', '));
   add('employees', w.employees); add('founded', w.inception); add('stock exchange (as listed on Wikidata)', w.listed.join(', '));
   add('parent organisation', w.parent.join(', ')); add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
-  c.sources.push({ source: 'Wikidata', status: 'found', detail: `${pick.labels?.en?.value || id} (${id})`, url, at });
+  c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
 }
 
 // --------------------------------------------------------------------------------------------------------------- GLEIF
