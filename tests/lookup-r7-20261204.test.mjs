@@ -144,6 +144,21 @@ test('round 7 (fix 7): prose pipes lose their escape, table rows keep it, an emp
   assert.ok(out.includes('**Hiring:** 3 roles'));
 });
 
+test('round 7 on the draft (R8): body words alone do not fit; the homepage headline must name the context', () => {
+  const body = 'Pay contractors worldwide. Our team will review your application. Venture firms trust us.';
+  assert.equal(L.contextFits(body, 'contract review AI for law firms'), true, 'loose body words pass without a headline');
+  assert.equal(L.contextFits(body, 'contract review AI for law firms', 'Mercury: banking for ambitious companies'), false);
+  assert.equal(L.contextFits('Contract review for law firms. ' + body, 'contract review AI for law firms', 'AI contract review for law firms'), true);
+});
+
+test('round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address', () => {
+  const c = co({ secCountry: 'United Kingdom', facts: [{ field: 'SEC registrant', value: 'Endava plc (CIK 1656081)', source: 'SEC EDGAR', url: 'https://www.sec.gov/', fetched_at: at }] });
+  const cell = T.scoreCriterion(c, { criterion: 'Region', importance: 'critical', values: ['hires mostly in Europe'] });
+  assert.match(cell.missing, /where it hires is unknown \(a registered or SEC address is not where it hires\)/);
+  const reg = T.scoreCriterion(c, { criterion: 'Region', importance: 'critical', values: ['Europe'] });
+  assert.equal(reg.missing, undefined, 'a plain region criterion still uses the SEC address');
+});
+
 test('round 7: one candidate is never called "several companies"', () => {
   const src = require('node:fs').readFileSync(new URL('../dist/lookup.js', import.meta.url), 'utf8');
   assert.match(src, /1 company answers/);

@@ -512,6 +512,12 @@ function scoreCriterion(c, k) {
         // "mostly", "mainly" and similar need more than half of all its open roles; otherwise 40% or more. Roles that name no place
         // (Remote alone) count in the total but never for a region, so they cannot make a region look larger than it is.
         const nv = `${n} ${vals.join(' ').toLowerCase()}`;
+        // Round 7 on the uniq7 draft (Endava scored "hires mostly in Europe" from its SEC address): with no role locations, where it
+        // hires is MISSING; a registered or SEC address never answers a question about where it hires.
+        if (HIRE_CRIT.test(nv) && !/headquarter|\bhq\b|registered|based in/.test(n) && !c.hiring?.places.length) {
+            cell.missing = `${c.hiring ? 'its job board gives no role locations' : 'no job board with role locations is tied to this company'}, so where it hires is unknown (a registered or SEC address is not where it hires)`;
+            return cell;
+        }
         if (HIRE_CRIT.test(nv) && !/headquarter|\bhq\b|registered|based in/.test(n) && c.hiring?.places.length) {
             const h = c.hiring;
             const placed = h.places.map(([p, x]) => ({ p, x, ct: (0, signals_ts_1.placeCountry)(p) }));
@@ -678,7 +684,7 @@ async function scoring(a) {
         const got = filled.reduce((s, x) => s + (x.points || 0), 0), max = filled.reduce((s, x) => s + x.weight, 0);
         const cover = total ? max / total : 0, pct = max ? Math.round(100 * got / max) : 0;
         const tier = cover < 0.6 ? 'no tier' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 40 ? 'C' : 'D';
-        const rows = cells.map(x => `| ${(0, lookup_ts_1.e)(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${(0, lookup_ts_1.e)(x.missing)}` : `${(0, lookup_ts_1.e)(String(x.shown).slice(0, 140))}${x.fact ? ` (${(0, lookup_ts_1.cite)(x.fact)})` : ''}`} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${(0, lookup_ts_1.e)(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
+        const rows = cells.map(x => `| ${(0, lookup_ts_1.e)(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${(0, lookup_ts_1.e)(x.missing)}` : `${(0, lookup_ts_1.e)(String(x.shown).slice(0, 240))}${x.fact ? ` (${(0, lookup_ts_1.cite)(x.fact)})` : ''}`} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${(0, lookup_ts_1.e)(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
         const verdict = !max ? `**No score:** none of the ${cells.length} criteria has a public fact, so ${label} cannot be scored from public data. Score it from discovery.`
             : cover < 0.6 ? `**Partial score: ${got} of ${max}** on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight). No tier: facts cover less than 60% of the weight, and MISSING is not 0.`
                 : `**Score: ${got} of ${max} (${pct}%), tier ${tier}**, on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight)${filled.length < cells.length ? '; the rest are MISSING and left out, not scored 0' : ''}.`;

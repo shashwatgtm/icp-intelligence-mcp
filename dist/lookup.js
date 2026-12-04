@@ -1081,15 +1081,23 @@ const CTX_STOP = new Set(['software', 'platform', 'platforms', 'solution', 'solu
 // count, synonyms are distinctive terms only, and with two or more context words at least two must appear (whole words).
 const CTX_COMMON = new Set(['mobile', 'operators', 'operator', 'network', 'networks', 'teams', 'team', 'online', 'digital', 'data', 'cloud', 'app', 'apps', 'users', 'customers', 'customer', 'automation', 'modern', 'smart', 'global', 'leading', 'best', 'new']);
 const CTX_SYN = { telco: ['telecom', 'telco', 'telecommunications', 'mobile operator', 'carrier', 'bss', 'oss'], telecom: ['telecom', 'telco', 'telecommunications', 'mobile operator', 'carrier'], bss: ['bss', 'billing', 'charging', 'telecom', 'telco'], fintech: ['payment', 'payments', 'banking', 'lending', 'fintech'], logistics: ['logistics', 'shipping', 'freight', 'supply chain'], hr: ['payroll', 'hiring', 'workforce', 'hris'] };
-function contextFits(text, context) {
+// Round 7 on the uniq7 draft (mercury.com passed "contract review AI for law firms" on body words such as "contractors"): when a
+// headline is given (homepage title, description and the top of the page, or a Wikidata description), at least one distinctive
+// context word must appear there too, since that is where a company says what it does.
+function contextFits(text, context, headline) {
     const all = context.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !CTX_STOP.has(w));
     const words = [...new Set(all.filter(w => !CTX_COMMON.has(w)))];
     if (!words.length)
         return true;
-    const t = ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
-    const has = (x) => t.includes(` ${x} `) || t.includes(` ${x}s `) || (x.length >= 7 && t.includes(` ${x.slice(0, x.length - 2)}`));
+    const hasIn = (src) => { const t = ` ${src.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `; return (x) => t.includes(` ${x} `) || t.includes(` ${x}s `) || (x.length >= 7 && t.includes(` ${x.slice(0, x.length - 2)}`)); };
+    const has = hasIn(text);
     const hits = words.filter(w => (CTX_SYN[w] || [w]).some(has)).length;
-    return hits >= Math.min(2, words.length);
+    if (hits < Math.min(2, words.length))
+        return false;
+    if (headline === undefined)
+        return true;
+    const inHead = hasIn(headline);
+    return words.some(w => (CTX_SYN[w] || [w]).some(inHead));
 }
 // Round 7 (red team round 4, R8: "Mercury" with "contract review AI for law firms" was read as mercury.com, a bank account
 // company): when the context describes the named company itself (selfContext, the seller's own product), a name Wikidata settles
@@ -1101,7 +1109,7 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', s
     if (selfContext && !domainIn && name && !c.refused && context.trim() && c.wikidata && !c.ambiguous?.length) {
         const desc = c.facts.find(f => f.field === 'description')?.value || '';
         const text = [desc, c.wikidata.industries.join(' '), c.homeText || ''].join(' ');
-        if (!contextFits(text, context)) {
+        if (!contextFits(text, context, [desc, c.wikidata.industries.join(' '), (c.homeText || '').slice(0, 1500)].join(' '))) {
             const at = new Date().toISOString();
             return { query: name, name, facts: [], sources: [{ source: 'Wikidata', status: 'skipped', detail: 'the company found for this name does not fit your product context, so it was not used', at }], pages: [], tech: [], news: [], ties: { how: [] },
                 guessRefused: { domain: c.domain || c.name || name, why: `the company that name resolves to${desc ? ` (${desc.slice(0, 70)})` : ''} does not mention your context (${context.trim().slice(0, 80)}) in its description or homepage` } };
@@ -1130,7 +1138,8 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', s
     if (others || context.trim()) {
         const p = readPage(home.text);
         const pageText = `${p.title} ${p.description} ${home.text.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').slice(0, 40_000)}`;
-        if (!context.trim() || !contextFits(pageText, context)) {
+        const headline = `${p.title} ${p.description} ${pageText.slice((p.title + p.description).length + 2, (p.title + p.description).length + 1502)}`;
+        if (!context.trim() || !contextFits(pageText, context, headline)) {
             c.guessRefused = { domain: guess, why: context.trim() ? `its homepage does not mention your context (${context.trim().slice(0, 80)})` : 'other companies share this name and no product context was given to choose between them' };
             return c;
         }

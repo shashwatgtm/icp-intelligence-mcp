@@ -183,7 +183,7 @@ export type LookupPlan = {
     budgetMs?: number;
 };
 export declare function companyLookup(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
-export declare function contextFits(text: string, context: string): boolean;
+export declare function contextFits(text: string, context: string, headline?: string): boolean;
 export declare function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan?: LookupPlan, context?: string, selfContext?: boolean): Promise<Company>;
 export declare const e: (s: unknown) => string;
 export declare function safeUrl(u: string): string;
