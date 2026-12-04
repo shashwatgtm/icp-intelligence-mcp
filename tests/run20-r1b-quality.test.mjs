@@ -184,7 +184,8 @@ test("lookalike_signal_generator: no US startup defaults; what is missing is nam
   const r = await call("lookalike_signal_generator", { champion_titles: ["CFO", "finance teams", "managers", "employees", "HR", "Head of Treasury"],
     icp_firmographics: { industries: ["Banks", "Insurance"] }, product_category: "spend management software", company: "Spendrill" });
   clean(r, "lookalike");
-  assert.doesNotMatch(r.text, /Salesforce|HubSpot|United States|51-200|201-500|Series A|New leadership hire|Funding round/);
+  // The region question names the six regions, the United States among them; it is not a default (owner scope 4 Dec 2026).
+  assert.doesNotMatch(r.text.replace(/Region context: Which region applies:.*/g, ""), /Salesforce|HubSpot|United States|51-200|201-500|Series A|New leadership hire|Funding round/);
   assert.match(r.text, /Current job title: "CFO" OR "Head of Treasury"/);
   assert.match(r.text, /Not job titles, so not in the title search: finance teams, managers, employees, HR/);
   assert.match(r.text, /Company Sizes\*\*: Not supplied\. Ask the account owner for employee ranges/);

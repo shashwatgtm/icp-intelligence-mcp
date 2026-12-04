@@ -1,7 +1,7 @@
 import {REGION_CHOICES,REGION_DATA,REGION_SOURCES,REGION_TAXONOMY,type RegionId,type RegionNote,type RegionContext,type ContextField} from './regions.ts';
 import {explainSector} from './verticals.ts';
 
-export const NO_REGION_SUFFIX='\n\nRegion context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.';
+export const NO_REGION_SUFFIX='\n\nRegion context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.';
 export interface RegionMatch {region_id:RegionId;countries:string[];jurisdictions:string[];evidence:string[];vertical_id:string|null;subtype_id:string|null}
 export interface RegionReading {regions:RegionMatch[];unresolved_hints:string[]}
 interface Clue {region:RegionId|'outside';country?:string;jurisdiction?:string;value:string;kind:'region'|'country'|'city'|'currency'|'regulator'|'state'}
@@ -45,13 +45,15 @@ const COUNTRY_SEEDS:[RegionId,string,string[]][]=[
  ['india','IN',['India','Indian market']],
  ['southeast-asia','SG',['Singapore']],['southeast-asia','ID',['Indonesia']],['southeast-asia','MY',['Malaysia']],['southeast-asia','PH',['Philippines']],
  ['middle-east','AE',['United Arab Emirates','UAE']],['middle-east','SA',['Saudi Arabia']],['middle-east','QA',['Qatar']],['middle-east','BH',['Bahrain']],['middle-east','OM',['Oman']],['middle-east','KW',['Kuwait']],
+ ['middle-east','EG',['Egypt']],['middle-east','MA',['Morocco']],['middle-east','NG',['Nigeria']],['middle-east','KE',['Kenya']],
  ['uk','GB',['United Kingdom','UK','Britain']],
  ['western-europe','DE',['Germany','German market']],['western-europe','FR',['France']],['western-europe','NL',['Netherlands']],['western-europe','BE',['Belgium']],['western-europe','AT',['Austria']],['western-europe','CH',['Switzerland']],['western-europe','LU',['Luxembourg']],
- ['north-america','US',['United States','USA']],['north-america','CA',['Canada']]
+ ['north-america','US',['United States','USA']]
 ];
-// Owner scope 5 Nov 2026: these countries are outside the six regions. They stay recognisable as
+// Owner scope 5 Nov 2026 (Canada added 4 Dec 2026): these countries are outside the six regions. They stay recognisable as
 // places so lists, denials and past markets parse as before, but they never select a region or notes.
 const OUT_OF_SCOPE:[RegionId,string,string[],string[]][]=[
+ ['north-america','CA',['Canada'],['Toronto']],
  ['north-america','MX',['Mexico','México'],['Mexico City','Ciudad de México','Monterrey','Guadalajara']],
  ['southeast-asia','TH',['Thailand'],['Bangkok']],['southeast-asia','VN',['Vietnam','Viet Nam'],['Hanoi','Ho Chi Minh City']],
  ['southeast-asia','BN',['Brunei','Brunei Darussalam'],['Bandar Seri Begawan']],['southeast-asia','KH',['Cambodia'],['Phnom Penh']],
@@ -62,9 +64,9 @@ const OUT_OF_SCOPE:[RegionId,string,string[],string[]][]=[
 // Other countries a seller commonly names. Only unambiguous names are listed; they never select a region.
 const OUTSIDE:[string,string[]][]=[
  ['JP',['Japan']],['KR',['South Korea']],['AU',['Australia']],['NZ',['New Zealand']],['BR',['Brazil']],['AR',['Argentina']],['CO',['Colombia']],
- ['ZA',['South Africa']],['NG',['Nigeria']],['KE',['Kenya']],['EG',['Egypt']],['IL',['Israel']],['IE',['Ireland']],['DK',['Denmark']],['PL',['Poland']],
+ ['ZA',['South Africa']],['IL',['Israel']],['IE',['Ireland']],['DK',['Denmark']],['PL',['Poland']],
  ['CZ',['Czechia','Czech Republic']],['HU',['Hungary']],['RO',['Romania']],['IS',['Iceland']],['EE',['Estonia']],['LV',['Latvia']],['LT',['Lithuania']],
- ['PK',['Pakistan']],['BD',['Bangladesh']],['LK',['Sri Lanka']],['NP',['Nepal']],['HK',['Hong Kong']],['TW',['Taiwan']],['UA',['Ukraine']],['MA',['Morocco']]
+ ['PK',['Pakistan']],['BD',['Bangladesh']],['LK',['Sri Lanka']],['NP',['Nepal']],['HK',['Hong Kong']],['TW',['Taiwan']],['UA',['Ukraine']]
 ];
 const OUT_OF_SCOPE_CODES=new Set([...OUT_OF_SCOPE.map(x=>x[1]),...OUTSIDE.map(x=>x[0])]);
 const OUTSIDE_NAME=new Map<string,string>([...OUT_OF_SCOPE.map(x=>[x[1],x[2][0]] as [string,string]),...OUTSIDE.map(x=>[x[0],x[1][0]] as [string,string])]);
@@ -78,7 +80,7 @@ const EXTRA_SEEDS:[RegionId,string,string,Clue['kind']][]=[
  ['middle-east','AE','Dubai','city'],['middle-east','AE','Abu Dhabi','city'],['middle-east','AE','AED','currency'],['middle-east','SA','Riyadh','city'],['middle-east','SA','SAR','currency'],['middle-east','SA','Saudi Central Bank','regulator'],
  ['uk','GB','London','city'],['uk','GB','GBP','currency'],['uk','GB','pound sterling','currency'],['uk','GB','Financial Conduct Authority','regulator'],['uk','GB','FCA','regulator'],
  ['western-europe','DE','Berlin','city'],['western-europe','DE','Munich','city'],['western-europe','DE','BaFin','regulator'],['western-europe','NL','Amsterdam','city'],
- ['north-america','CA','CAD','currency'],['north-america','CA','Canadian dollar','currency'],['north-america','CA','Toronto','city'],['north-america','US','New York','city'],['north-america','US','San Francisco','city']
+ ['north-america','US','New York','city'],['north-america','US','San Francisco','city']
 ];
 const AMBIGUOUS=/\b(?:USD|EUR|euro|euros|dollars?|Paris|Birmingham|Cambridge|Manchester|Georgia|SEC|APAC|EMEA|Europe|European Union)\b|[$€]/i;
 function clues():Clue[]{
