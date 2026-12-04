@@ -175,11 +175,15 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
     const recent = items.filter(i => i.date >= from90);
     for (const i of recent.filter(i => safeText(i.title)).slice(0, 5)) {
       seenLinks.add(i.link);
+      if (c.news.some(n => n.value.includes(`"${i.title}"`))) continue; // already read from its newsroom page
       c.news.push({ field: triggerOf(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
       const st = fundingStage(i.title); if (st && !c.funding) c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
     }
-    c.facts.push({ field: 'own feed', value: items.length ? `${recent.length} posts from ${from90} to ${today()}; latest ${items[0].date}` : 'feed has no dated posts', source: 'Company feed', url: fg.url, fetched_at: at });
-    c.sources.push({ source: 'Company feed', status: 'found', detail: `${recent.length} posts in 90 days`, url: fg.url, at });
+    // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
+    const capped = items.length >= 10 && recent.length === items.length;
+    const cnt = capped ? `at least ${recent.length} posts` : `${recent.length} posts`;
+    c.facts.push({ field: 'own feed', value: items.length ? `${cnt} from ${from90} to ${today()}; latest ${items[0].date}${capped ? `; the feed lists only its latest ${items.length} posts, so there may be more` : ''}` : 'feed has no dated posts', source: 'Company feed', url: fg.url, fetched_at: at });
+    c.sources.push({ source: 'Company feed', status: 'found', detail: `${cnt} in 90 days${capped ? ' (the feed lists only its latest ' + items.length + ')' : ''}`, url: fg.url, at });
   } else c.sources.push({ source: 'Company feed', status: 'not found', detail: feedTry.length ? 'no RSS or Atom feed answered' : 'robots.txt disallows the feed paths', at });
   // ---- sitemap (an index is followed one level, preferring blog, news or press sitemaps)
   let sg = smGot.find(g => g.ok && /<(urlset|sitemapindex)\b/i.test(g.text.slice(0, 5000)));

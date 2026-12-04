@@ -20,6 +20,7 @@ export type Page = {
     blocks: string[];
     dates: string[];
     fetched_at: string;
+    items?: number;
 };
 export type Candidate = {
     label: string;
@@ -84,6 +85,10 @@ export type Company = {
         why: string;
         alternatives: Candidate[];
     };
+    guessRefused?: {
+        domain: string;
+        why: string;
+    };
     otc?: boolean;
     refused?: string;
     wikidata?: {
@@ -129,6 +134,12 @@ export declare function cleanName(input: unknown): {
 export declare const namesPerson: (t: string) => boolean;
 export declare function fullDate(v: string): string | undefined;
 export declare function pageDates(html: string): string[];
+export declare function newsItems(html: string): {
+    title: string;
+    date: string;
+}[];
+export declare function listedItems(html: string, pageUrl: string): number;
+export declare const newsLabel: (url: string) => "blog" | "press page" | "newsroom";
 export declare function readPage(html: string): {
     title: string;
     description: string;
@@ -172,7 +183,8 @@ export type LookupPlan = {
     budgetMs?: number;
 };
 export declare function companyLookup(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
-export declare function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
+export declare function contextFits(text: string, context: string): boolean;
+export declare function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan?: LookupPlan, context?: string): Promise<Company>;
 export declare const e: (s: unknown) => string;
 export declare function safeUrl(u: string): string;
 export declare const cite: (f: {

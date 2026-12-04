@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.cite = exports.e = exports.windowStart = exports.DAY = exports.exchangeLabel = exports.triggerOf = exports.flat = exports.TECH_NAMES = exports.namesPerson = void 0;
+exports.cite = exports.e = exports.windowStart = exports.DAY = exports.exchangeLabel = exports.triggerOf = exports.flat = exports.TECH_NAMES = exports.newsLabel = exports.namesPerson = void 0;
 exports.privateAddress = privateAddress;
 exports.getText = getText;
 exports.getJson = getJson;
@@ -8,6 +8,8 @@ exports.cleanDomain = cleanDomain;
 exports.cleanName = cleanName;
 exports.fullDate = fullDate;
 exports.pageDates = pageDates;
+exports.newsItems = newsItems;
+exports.listedItems = listedItems;
 exports.readPage = readPage;
 exports.robotsSitemaps = robotsSitemaps;
 exports.robotsAllows = robotsAllows;
@@ -21,6 +23,7 @@ exports.gdelt = gdelt;
 exports.filingTrigger = filingTrigger;
 exports.edgar = edgar;
 exports.companyLookup = companyLookup;
+exports.contextFits = contextFits;
 exports.companyLookupOrGuess = companyLookupOrGuess;
 exports.safeUrl = safeUrl;
 exports.sourcesBlock = sourcesBlock;
@@ -247,10 +250,14 @@ function fullDate(v) {
         return undefined;
     return new Date(t).toISOString().slice(0, 10);
 }
+// Round 6 (red team round 3, I03: 13 newsroom items dated in a JSON "date" field were missed): structured dates in page data
+// (embedded JSON, also with escaped quotes as in framework payloads) are read before the visible text.
+const JSON_DATE_KEYS = '(?:date|datePublished|dateCreated|publishedAt|published_at|publishDate|publish_date|pubDate|releaseDate|postDate|post_date|firstPublishedAt)';
 function pageDates(html) {
+    const un = html.length < 3_000_000 ? html.replace(/\\"/g, '"') : html;
     const raw = [
         ...[...html.matchAll(/<time[^>]+datetime=["']([^"']+)["']/gi)].map(m => m[1]),
-        ...[...html.matchAll(/"date(?:Published|Created)"\s*:\s*"([^"]{8,40})"/g)].map(m => m[1]),
+        ...[...un.matchAll(new RegExp(`"${JSON_DATE_KEYS}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2}[^"]{0,30})"`, 'g'))].slice(0, 300).map(m => m[1]),
     ];
     const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
     for (const m of text.matchAll(new RegExp(`\\b(?:${MON}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{1,2}(?:st|nd|rd|th)?\\s+${MON}\\.?,?\\s+\\d{4})\\b`, 'gi'))) {
@@ -260,6 +267,72 @@ function pageDates(html) {
     }
     return [...new Set(raw.map(fullDate).filter(Boolean))].sort().reverse().slice(0, 15);
 }
+// Round 6: dated items on a newsroom or blog page, as title and full date: from JSON objects in the page data (title and a date
+// key within one object) and from <article> or <li> blocks that hold a <time datetime> and a heading or link text.
+function newsItems(html) {
+    const out = [];
+    const seen = new Set();
+    const push = (t, d) => {
+        const date = fullDate(d);
+        const title = decode(strip(t)).replace(/\s+/g, ' ').trim();
+        if (!date || title.length < 8 || title.length > 200 || /^https?:/i.test(title) || (0, exports.namesPerson)(title) || (0, escape_inputs_ts_1.quoteIfInstruction)(title) !== title || seen.has(title.toLowerCase()))
+            return;
+        seen.add(title.toLowerCase());
+        out.push({ title, date });
+    };
+    const un = html.length < 3_000_000 ? html.replace(/\\"/g, '"') : html;
+    for (const m of un.matchAll(new RegExp(`"title"\\s*:\\s*"([^"]{8,200})"[^{}]{0,600}?"${JSON_DATE_KEYS}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2}[^"]{0,30})"`, 'g'))) {
+        push(m[1], m[2]);
+        if (out.length > 60)
+            break;
+    }
+    for (const m of un.matchAll(new RegExp(`"${JSON_DATE_KEYS}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2}[^"]{0,30})"[^{}]{0,600}?"title"\\s*:\\s*"([^"]{8,200})"`, 'g'))) {
+        push(m[2], m[1]);
+        if (out.length > 60)
+            break;
+    }
+    for (const m of html.matchAll(/<(article|li)\b[^>]*>([\s\S]{0,3000}?)<\/\1>/gi)) {
+        const b = m[2];
+        const t = b.match(/<time[^>]+datetime=["']([^"']+)["']/i);
+        const h = b.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i) || b.match(/<a\b[^>]*>([^<]{8,200})<\/a>/i);
+        if (t && h)
+            push(h[1], t[1]);
+        if (out.length > 60)
+            break;
+    }
+    return out.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+}
+// How many items a newsroom or blog page links to under its own path (to say "could not read" when few of them carry a date).
+function listedItems(html, pageUrl) {
+    let base;
+    try {
+        base = new URL(pageUrl);
+    }
+    catch {
+        return 0;
+    }
+    const pre = base.pathname.replace(/\/$/, '') + '/';
+    const set = new Set();
+    for (const m of html.matchAll(/href=["']([^"'#?]+)["']/gi)) {
+        let u;
+        try {
+            u = new URL(m[1], base);
+        }
+        catch {
+            continue;
+        }
+        if (u.hostname !== base.hostname || !u.pathname.startsWith(pre) || u.pathname.length <= pre.length + 3)
+            continue;
+        if (/\/(page|tag|tags|category|categories|author|authors)\//i.test(u.pathname.slice(pre.length - 1)))
+            continue;
+        set.add(u.pathname.replace(/\/$/, ''));
+        if (set.size > 200)
+            break;
+    }
+    return set.size;
+}
+const newsLabel = (url) => /\/blog(\/|$)/i.test(url) ? 'blog' : /\/press/i.test(url) ? 'press page' : 'newsroom';
+exports.newsLabel = newsLabel;
 function readPage(html) {
     let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
     if ((0, exports.namesPerson)(title) || (0, escape_inputs_ts_1.quoteIfInstruction)(title) !== title)
@@ -466,7 +539,23 @@ async function website(domain, want, c, maxPages = 3) {
             for (const h of (0, signals_ts_1.boardHints)(got.text))
                 if (!c.hints.boards.some(b => b.board === h.board && b.slug === h.slug))
                     c.hints.boards.push(h);
-        c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates, fetched_at: pat });
+        let items;
+        if (kind === 'news') {
+            // Round 6: dated items on the newsroom or blog page become dated news (a trigger kind from the title, else routine).
+            const its = newsItems(got.text);
+            items = listedItems(got.text, got.url);
+            const from = new Date(Date.now() - 90 * exports.DAY).toISOString().slice(0, 10), label = (0, exports.newsLabel)(got.url);
+            for (const d of its.map(x => x.date))
+                if (!r.dates.includes(d))
+                    r.dates.push(d);
+            r.dates.sort().reverse();
+            for (const it of its.filter(x => x.date >= from).slice(0, 6)) {
+                if (c.news.some(n => n.value.includes(`"${it.title}"`)))
+                    continue;
+                c.news.push({ field: (0, exports.triggerOf)(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat });
+            }
+        }
+        c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}) });
     }
     const kinds = c.pages.map(x => x.kind).join(', ');
     c.sources.push({ source: 'Company website', status: 'found', detail: `pages read: ${kinds}${want.length && !order.length ? '; none of the wanted pages linked from the homepage' : ''}`, url: home.url, at });
@@ -677,11 +766,18 @@ async function gleif(c, name) {
 const TRIGGERS = [
     ['funding', /\b(raises?|raised|funding|series [a-f]|investment round|valuation)\b/i], ['acquisition', /\b(acquires?|acquired|acquisition|merger|buys)\b/i],
     ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
-    ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i], ['partnership', /\b(partners? with|partnership|alliance)\b/i],
+    // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
+    ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
     ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
     ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
 ];
-const triggerOf = (t) => (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
+// Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
+// content piece is not a launch of the company's own product.
+const CONTENT_PIECE = /\b(info ?brief|report|white ?paper|e-?book|webinar|guide|survey|study|analyst|whitepaper|podcast|case study|playbook|checklist|template)s?\b/i;
+const triggerOf = (t) => {
+    const k = (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
+    return k === 'product launch' && CONTENT_PIECE.test(t) ? 'news' : k;
+};
 exports.triggerOf = triggerOf;
 async function gdelt(c, name) {
     const at = now();
@@ -976,7 +1072,19 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
 // Round 4 (red team: for an ambiguous name, state the assumption and still answer): a name with no domain that the registries
 // cannot settle is tried as name.com. It is used only when that homepage answers on its own domain and its title names the
 // company; the answer then says so at the top and lists the other companies of that name. Otherwise the candidates are listed.
-async function companyLookupOrGuess(nameIn, domainIn, plan = {}) {
+// Round 6 (red team round 3, S12: "Circles" in a telco product context was read as circles.com, a workplace hospitality firm):
+// the guess must also fit the seller's context. When other companies share the name, or a context is given, the homepage must
+// mention a word of that context (product category or typed industries); otherwise nothing is assumed and the seller is asked.
+const CTX_STOP = new Set(['software', 'platform', 'platforms', 'solution', 'solutions', 'service', 'services', 'system', 'systems', 'management', 'tool', 'tools', 'product', 'products', 'company', 'companies', 'business', 'enterprise', 'with', 'from', 'that', 'their', 'your', 'for', 'and', 'the']);
+const CTX_SYN = { telco: ['telecom', 'telco', 'mobile', 'carrier', 'operator', 'network'], telecom: ['telecom', 'telco', 'mobile', 'carrier', 'operator'], fintech: ['payment', 'banking', 'finance', 'financial', 'lending'], saas: ['software', 'cloud'], logistics: ['logistics', 'shipping', 'freight', 'delivery', 'supply chain'], hr: ['people', 'hiring', 'payroll', 'workforce'] };
+function contextFits(text, context) {
+    const words = context.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !CTX_STOP.has(w));
+    if (!words.length)
+        return true;
+    const t = text.toLowerCase();
+    return words.some(w => (CTX_SYN[w] || [w]).some(x => t.includes(x.length > 6 ? x.slice(0, x.length - 2) : x)));
+}
+async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '') {
     const t0 = Date.now();
     const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : 3500 });
     const name = cleanName(nameIn).name;
@@ -999,6 +1107,15 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}) {
     const how = nameRe.test(title) ? `its homepage title, "${title.slice(0, 80)}", names ${name}` : nameRe.test(site) ? `its homepage site name is ${site.slice(0, 60)}` : copy ? `its homepage copyright line names ${name}` : '';
     if (!home.ok || !sameSite(fin, guess) || !how || /for sale|parked/i.test(title))
         return c;
+    const others = (c.ambiguous || []).length > 0;
+    if (others || context.trim()) {
+        const p = readPage(home.text);
+        const pageText = `${p.title} ${p.description} ${home.text.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').slice(0, 40_000)}`;
+        if (!context.trim() || !contextFits(pageText, context)) {
+            c.guessRefused = { domain: guess, why: context.trim() ? `its homepage does not mention your context (${context.trim().slice(0, 80)})` : 'other companies share this name and no product context was given to choose between them' };
+            return c;
+        }
+    }
     const left = Math.max(2500, 7500 - (Date.now() - t0));
     const g = await companyLookup(name, guess, { ...plan, budgetMs: left });
     g.assumed = { domain: guess, why: how, alternatives: (c.ambiguous || []).filter(a => !a.website || !a.website.includes(guess)) };
