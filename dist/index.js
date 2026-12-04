@@ -5,6 +5,7 @@ exports.SERVER_VERSION = exports.SERVER_NAME = void 0;
 exports.createServer = createServer;
 const input_evidence_ts_1 = require("./input-evidence.js");
 const region_reader_ts_1 = require("./region-reader.js");
+const lookup_tools_ts_1 = require("./lookup-tools.js");
 const echo_layer_ts_1 = require("./echo-layer.js");
 const reader_actions_ts_1 = require("./reader-actions.js");
 const evolution_membership_ts_1 = require("./evolution-membership.js");
@@ -925,10 +926,11 @@ const tools = {
                     const champs = topChampions.map(r => r[0]);
                     const out = [];
                     for (const c of champs.slice(0, 3)) {
-                        const m = bestRole(aliasRole(c, sector), sector.buyerRoles);
+                        // Blind test bug fix (4 Dec 2026): a title typed exactly as a listed role ("Head of QA") is that role; it was reported as not listed.
+                        const m = sector.buyerRoles.find(r => r.trim().toLowerCase() === String(c).trim().toLowerCase()) || bestRole(aliasRole(c, sector), sector.buyerRoles);
                         out.push(m ? `- **Champion ${c}**: matches a role that ${sideName} deals usually involve (${m}).` : `- **Champion ${c}**: not among the roles listed for ${sideName} (${sector.buyerRoles.slice(0, 4).join(', ')}); check who signs the contract in your deals.`);
                     }
-                    const missing = sector.buyerRoles.filter(r => !champs.some(c => sameRole(aliasRole(c, sector), r))).slice(0, 4);
+                    const missing = sector.buyerRoles.filter(r => !champs.some(c => String(c).trim().toLowerCase() === r.trim().toLowerCase() || sameRole(aliasRole(c, sector), r))).slice(0, 4);
                     if (missing.length)
                         out.push(`- **Roles your records do not name**: ${andList(missing)}. Add the people in these roles to the next records to see who signs and who evaluates.`);
                     out.push(`- **What to compare across your customers**: ${andList(sector.metrics.slice(0, 3))}. Records that share an industry but differ on these show where the best fit is.`);
@@ -1211,6 +1213,8 @@ Confirm which values predict worse outcomes, the comparison group and the observ
                 const pf = kindOf(c);
                 const labels = c.values.map(v2 => valueLabel(c, v2));
                 const inFull = (l) => l.endsWith('(full wording below)');
+                if (pf.kind === 'single' && pf.points[0] === 0)
+                    return [`${labels[0]} (0 pts: reads as a disqualifier, such as a competing or in-house product; screen these out)`];
                 if (pf.kind === 'single')
                     return [inFull(labels[0]) ? `${labels[0]}: ${c.weight} pts if it applies, 0 if not` : `${labels[0]} (${c.weight} pts; 0 if not)`];
                 const out = labels.map((l, i) => (inFull(l) ? `${l}: ${pf.points[i]} pts` : `${l} (${pf.points[i]} pts)`));
@@ -1282,7 +1286,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
             const singleNames = userGiven ? criteria.filter(c => kindOf(c).kind === 'single').map(c => c.criterion) : [];
             const pointsExplained = userGiven ? [
                 namedNames.length ? `For ${andList(namedNames)}, you listed the customers or roles you want, so every value you listed scores the full weight and a prospect that matches none of them scores 0. Every value in such a list scores the same, so the model does not rank your targets against each other yet: it tells a prospect inside your list from one outside it. If your closed deals show that one scores better, lower the others.` : '',
-                gradedNames.length ? `For ${andList(gradedNames)}, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight, the last scores 0, and the values between score even steps; list each of these criteria's values from best fit to worst fit.` : '',
+                gradedNames.length ? `For ${andList(gradedNames)}, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight and each later value one even step less; the last value you listed still scores one step above 0, because you listed it as a fit, and a value you did not list scores 0. List each of these criteria's values from best fit to worst fit.` : '',
                 singleNames.length ? `${andList(singleNames)} ${singleNames.length === 1 ? 'has' : 'have'} one value, which scores its full weight when it applies and 0 when it does not.` : '',
             ].filter(Boolean).join(' ') : '';
             const noValues = userGiven ? criteria.filter(c => !(args.scoring_criteria || []).find(x => (x.criterion || '') === c.criterion)?.values?.length).map(c => c.criterion) : [];
@@ -3221,18 +3225,37 @@ for (const [name, tool] of Object.entries(tools)) {
     Object.assign(tool.inputSchema.properties, (0, decision_limits_ts_1.decisionInputs)(name));
     tool.description += (0, decision_limits_ts_1.decisionHelp)(name);
 }
+// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): the kept tools take optional company names and domains for call time lookups,
+// and their descriptions say what is looked up and from where (the directory reviewer reads these).
+for (const [name, tool] of Object.entries(tools)) {
+    const extra = lookup_tools_ts_1.LOOKUP_INPUTS[name];
+    if (!extra)
+        continue;
+    Object.assign(tool.inputSchema.properties, extra);
+    for (const [from, to] of lookup_tools_ts_1.DESCRIPTION_FIXES[name] || [])
+        tool.description = tool.description.replace(from, to);
+    tool.description += lookup_tools_ts_1.LOOKUP_DESCRIPTIONS[name] || '';
+    const props = tool.inputSchema.properties;
+    if (name === 'account_prioritization' && props.accounts?.items?.properties) {
+        props.accounts.items.properties.domain = lookup_tools_ts_1.ACCOUNT_DOMAIN;
+        props.accounts.items.properties.fit_score = lookup_tools_ts_1.FIT_SCORE;
+    }
+}
 function createServer() {
-    const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...(build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
+    const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...((0, lookup_tools_ts_1.lookupsEnabled)() ? { instructions: lookup_tools_ts_1.LOOKUP_INSTRUCTIONS } : build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
     if (build_profile_ts_1.BUILD_PROFILE.profile !== "current")
         (0, widget_layer_ts_1.attachWidgets)(server);
     server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => ({
-        tools: [...Object.entries(tools).map(([name, config]) => withMeta((0, conversation_guidance_ts_1.conversationDefinition)({ name, description: config.description, inputSchema: config.inputSchema }))), ...(build_profile_ts_1.BUILD_PROFILE.profile === "wave" ? (0, reserve_tools_ts_1.reserveTools)() : [])],
+        // Uniqueness round 3: the directory build lists only the six tools that look up public facts (the offline suite, with lookups off, still lists all nine).
+        tools: [...Object.entries(tools).filter(([name]) => !(0, lookup_tools_ts_1.lookupsEnabled)() || lookup_tools_ts_1.LOOKUP_TOOLS.includes(name)).map(([name, config]) => withMeta((0, conversation_guidance_ts_1.conversationDefinition)({ name, description: config.description, inputSchema: config.inputSchema }))), ...(build_profile_ts_1.BUILD_PROFILE.profile === "wave" ? (0, reserve_tools_ts_1.reserveTools)() : [])],
     }));
     server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
         if (build_profile_ts_1.BUILD_PROFILE.profile === "wave" && (0, reserve_tools_ts_1.isReserveTool)(request.params.name))
             return (0, reserve_tools_ts_1.callReserveTool)(request.params.name, request.params.arguments);
         // Run 20 round 1d (D086), the one choke point: every tools/call (stdio, hosted /mcp and /api/tools all come through here)
         // reaches a tool here. Run 40S (D6, safe by design): the input checks read the text as typed (hidden characters removed); then every text is escaped once, so nothing the caller typed can form markup in any answer. The words stay (src/escape-inputs.ts).
+        if ((0, lookup_tools_ts_1.lookupsEnabled)() && !lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(request.params.name)))
+            return { content: [{ type: 'text', text: `Unknown tool: ${(0, escape_inputs_ts_1.escapeText)(String(request.params.name))}. Available tools: ${lookup_tools_ts_1.LOOKUP_TOOLS.map(text_signals_ts_3.readerLabel).join(', ')}` }], isError: true };
         let typed = (0, escape_inputs_ts_1.cleanDeep)(request.params.arguments);
         // Buyer fault fix (25 Nov 2026): "unknown" is one of the four listed timings of account_prioritization, so it is kept as
         // given and never reported as "not supplied". The shared input guard (byte identical in six repositories) is unchanged:
@@ -3256,6 +3279,10 @@ function createServer() {
                 isError: true
             };
         }
+        // Uniqueness rebuild round 2: the kept tools refuse an over long text field (naming the field, never echoing the text).
+        const long = lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(toolName)) ? (0, lookup_tools_ts_1.overLongField)(typed) : null;
+        if (long)
+            return { content: [{ type: 'text', text: `Invalid input for ${(0, text_signals_ts_3.readerLabel)(String(toolName))}: ${long} Shorten it and call again.` }], isError: true };
         const advice = (0, software_policy_ts_1.softwareAdvice)(typed);
         if (advice)
             return { content: [{ type: 'text', text: advice }] };
@@ -3263,8 +3290,17 @@ function createServer() {
             const limit = (0, decision_limits_ts_1.decisionLimit)(String(toolName), safeArgs);
             // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
             const result = (0, pricing_lines_ts_1.pricingLines)(String(toolName), limit.stop ? limit.text : limit.text + (0, echo_layer_ts_1.applyEcho)(String(toolName), safeArgs, tool.execute(safeArgs)));
+            // Uniqueness rebuild (4 Dec 2026): the call time lookup section comes first; the typed input answer follows unchanged.
+            const look = !limit.stop && (0, lookup_tools_ts_1.lookupsEnabled)() && lookup_tools_ts_1.LOOKUP_TOOLS.includes(String(toolName)) ? await (0, lookup_tools_ts_1.lookupSection)(String(toolName), typed) : null;
+            if (look)
+                console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
+            // Uniqueness round 3: a kept tool called without a company or domain asks for one, instead of returning the old template.
+            if (look && !look.companies)
+                return { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } }, content: [{ type: 'text', text: (inputEvidence.notice ? inputEvidence.notice + '\n\n' : '') + look.text }] };
             const answer = {
-                content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (0, reader_actions_ts_1.withReadingGuide)(toolName, (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result), safeArgs) + (limit.stop ? '' : (0, region_reader_ts_1.regionNotes)(typed)) }]
+                ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
+                // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.
+                content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? (0, lookup_tools_ts_1.tidyProse)(look.text) + '\n---\n\n' : '') + (look && look.companies ? (0, lookup_tools_ts_1.tidyProse)((0, lookup_tools_ts_1.trimToCore)(String(toolName), (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result))) : (0, reader_actions_ts_1.withReadingGuide)(toolName, (0, input_evidence_ts_1.holdBuyerCopy)(toolName, safeArgs, result), safeArgs) + (limit.stop ? '' : (0, region_reader_ts_1.regionNotes)(typed))) + (look && !look.companies ? '\n\n---\n\n' + (0, lookup_tools_ts_1.tidyProse)(look.text) : '') }]
             };
             // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
             const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs) : undefined;
