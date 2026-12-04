@@ -91,6 +91,24 @@ test('round 8 (I03): posting text is read before a board is called not tied; the
   } finally { globalThis.fetch = realFetch; }
 });
 
+test('round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board', async () => {
+  assert.equal(S.postingText(undefined, '<p>Read our <a href="https://www.chainguard.dev/unchained">blog</a>.</p>'), 'chainguard.dev  Read our  blog .');
+  assert.match(S.postingText('Plain words only', '<a href="https://jobs.example.org/x">apply</a>'), /^example\.org Plain words only$|^jobs\.example\.org Plain words only$/);
+  const realFetch = globalThis.fetch;
+  const dept = json({ departments: [{ name: 'Engineering', jobs: [1, 2].map(i => ({ id: i, title: 'Engineer', location: { name: 'Remote' }, company_name: 'Chainguard' })) }] });
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('boards/chainguard/departments')) return dept.clone();
+    if (u.includes('boards/chainguard/jobs?content=true')) return json({ jobs: [{ id: 1, content: '&lt;p&gt;See &lt;a href=&quot;https://www.chainguard.dev/careers&quot;&gt;our careers page&lt;/a&gt;.&lt;/p&gt;' }] });
+    return new Response('no', { status: 404 });
+  };
+  try {
+    const c = co({ query: 'chainguard.dev', domain: 'chainguard.dev', name: 'Chainguard', hints: { boards: [], feeds: [] } });
+    await S.jobBoards(c, 'chainguard.dev', 'Chainguard');
+    assert.equal(c.hiring?.total, 2);
+  } finally { globalThis.fetch = realFetch; }
+});
+
 test('round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails', () => {
   assert.equal(L.contextFits('Banking for ambitious companies. Business checking.', 'business banking fraud monitoring', 'Mercury: banking for ambitious companies'), true);
   assert.equal(L.contextFits('Banking for ambitious companies. Pay contractors.', 'contract review AI for law firms', 'Mercury: banking for ambitious companies'), false);

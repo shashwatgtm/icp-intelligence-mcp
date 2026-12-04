@@ -21,6 +21,7 @@ export declare function boardHints(html: string): {
     board: string;
     slug: string;
 }[];
+export declare function postingText(plain: unknown, html: unknown): string;
 export declare function jobBoards(c: Company, domain: string, name: string | undefined): Promise<void>;
 export type FeedItem = {
     title: string;

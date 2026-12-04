@@ -104,14 +104,14 @@ async function fetchBoard(board: string, slug: string): Promise<{ jobs: Job[]; n
     const r = await getJson(`https://api.lever.co/v0/postings/${s}?mode=json&limit=100`, { timeoutMs: 3000, maxBytes: 8_000_000 });
     if (!Array.isArray(r.data)) return undefined;
     const jobs = r.data.map((j: any) => ({ title: String(j.text || ''), team: teamOf(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: String(j.categories?.location || ''), date: isoDay(Number(j.createdAt)) }));
-    return { jobs, text: r.data.slice(0, 20).map((j: any) => String(j.descriptionPlain || '').slice(0, 3000)).join(' '), url: `https://jobs.lever.co/${s}`, capped: r.data.length >= 100 };
+    return { jobs, text: r.data.slice(0, 20).map((j: any) => postingText(j.descriptionPlain, j.description)).join(' '), url: `https://jobs.lever.co/${s}`, capped: r.data.length >= 100 };
   }
   if (board === 'Ashby') {
     const r = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${s}?includeCompensation=false`, { timeoutMs: 3000, maxBytes: 10_000_000 });
     if (!Array.isArray(r.data?.jobs)) return undefined;
     const live = r.data.jobs.filter((j: any) => j.isListed !== false);
     const jobs = live.map((j: any) => ({ title: String(j.title || ''), team: teamOf(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: String(j.location || ''), date: isoDay(j.publishedAt) }));
-    return { jobs, text: live.slice(0, 20).map((j: any) => String(j.descriptionPlain || j.descriptionHtml || '').slice(0, 3000)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
+    return { jobs, text: live.slice(0, 20).map((j: any) => postingText(j.descriptionPlain, j.descriptionHtml)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
   }
   if (board === 'Workable') {
     const r = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
@@ -125,7 +125,16 @@ async function fetchBoard(board: string, slug: string): Promise<{ jobs: Job[]; n
 async function greenhouseText(slug: string): Promise<string> {
   const r = await getJson(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`, { timeoutMs: 2500, maxBytes: 4_000_000 });
   const jobs: any[] = Array.isArray(r.data?.jobs) ? r.data.jobs.slice(0, 20) : [];
-  return jobs.map(j => String(j.content || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/<[^>]+>/g, ' ').slice(0, 3000)).join(' ');
+  return jobs.map(j => postingText(undefined, String(j.content || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))).join(' ');
+}
+// Round 8 on the uniq8 draft (Chainguard was still "not tied": its postings name chainguard.dev only in their links, which were
+// stripped with the tags): a posting's text is its plain words plus the hosts its links point to, so a posting that links to the
+// company's own site counts as naming its domain.
+export function postingText(plain: unknown, html: unknown): string {
+  const h = typeof html === 'string' ? html : '';
+  const hosts = [...new Set([...h.matchAll(/href\s*=\s*["']?(https?:\/\/[^"'\s>]+)/gi)].map(m => { try { return new URL(m[1]).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean))];
+  const words = typeof plain === 'string' && plain ? plain : h.replace(/<[^>]+>/g, ' ');
+  return `${hosts.join(' ')} ${words.slice(0, 3000)}`.trim();
 }
 export async function jobBoards(c: Company, domain: string, name: string | undefined): Promise<void> {
   const at = now();
