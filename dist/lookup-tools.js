@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.lookQuery = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = void 0;
+exports.lookQuery = exports.hostOnly = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = void 0;
 exports.assumedLine = assumedLine;
 exports.heartRead = heartRead;
 exports.scoreCriterion = scoreCriterion;
@@ -89,13 +89,17 @@ const BUYER_TEAMS = [
     [/data|analytics|warehouse|observab|devops|developer|\bapi\b|database|cloud|infrastructure|monitoring|testing/i, ['Engineering', 'Product and design']],
 ];
 const buyerTeams = (product) => (BUYER_TEAMS.find(([re]) => re.test(product)) || [, []])[1];
+// Round 7 on the uniq7 draft ("www\\.mercuryrecords.com" showed an escape): a candidate's website is shown as its bare host
+// (no scheme, no "www.", no path), made of letters, digits, dots and hyphens only, so it needs no escape.
+const hostOnly = (w) => { const h = w.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase(); return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) ? h : ''; };
+exports.hostOnly = hostOnly;
 // A refused input or an ambiguous name stops the lookup: the seller is told why, or asked which company they mean.
 function stopped(tool, title, c) {
     // The refused value itself is never echoed back.
     if (c.refused && !c.facts.length && !c.pages.length)
         return result(tool, `## Company lookup\n\nNot looked up: ${(0, lookup_ts_1.e)(c.refused)}.\n`, [c]);
     if (c.ambiguous?.length) {
-        const list = c.ambiguous.map(a => `- ${(0, lookup_ts_1.e)(a.label)}${a.description ? `: ${(0, lookup_ts_1.e)(a.description)}` : ''}${a.website ? ` (${(0, lookup_ts_1.e)(a.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''} ([${(0, lookup_ts_1.e)(a.source)}](${(0, lookup_ts_1.safeUrl)(a.url)}))`).join('\n');
+        const list = c.ambiguous.map(a => `- ${(0, lookup_ts_1.e)(a.label)}${a.description ? `: ${(0, lookup_ts_1.e)(a.description)}` : ''}${a.website && (0, exports.hostOnly)(a.website) ? ` (${(0, exports.hostOnly)(a.website)})` : ''} ([${(0, lookup_ts_1.e)(a.source)}](${(0, lookup_ts_1.safeUrl)(a.url)}))`).join('\n');
         return result(tool, `## ${title}\n\n**Which company do you mean?** ${c.ambiguous.length > 1 ? `Several companies answer to "${(0, lookup_ts_1.e)(c.query)}", so no facts were printed for any of them:` : `"${(0, lookup_ts_1.e)(c.query)}" could not be tied to one company for certain, so no facts were printed; the closest record is:`}\n${list}\n${c.guessRefused ? `\n${(0, lookup_ts_1.e)(c.guessRefused.domain)} was not assumed: ${(0, lookup_ts_1.e)(c.guessRefused.why)}.\n` : ''}\nCall again with the company's website domain to look up the right one.\n`, [c]);
     }
     // Round 6: a name guess that does not fit the seller's context is not used; the seller is asked for the domain.
@@ -668,7 +672,7 @@ async function scoring(a) {
             continue;
         }
         if (c.ambiguous?.length) {
-            blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${(0, lookup_ts_1.e)(x.label)}${x.website ? ` (${(0, lookup_ts_1.e)(x.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''}`).join('; ')}). Give its website domain in test_accounts.`);
+            blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${(0, lookup_ts_1.e)(x.label)}${x.website && (0, exports.hostOnly)(x.website) ? ` (${(0, exports.hostOnly)(x.website)})` : ''}`).join('; ')}). Give its website domain in test_accounts.`);
             continue;
         }
         if (!c.domain && !c.facts.length) {

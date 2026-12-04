@@ -85,12 +85,15 @@ const BUYER_TEAMS: [RegExp, string[]][] = [
   [/data|analytics|warehouse|observab|devops|developer|\bapi\b|database|cloud|infrastructure|monitoring|testing/i, ['Engineering', 'Product and design']],
 ];
 const buyerTeams = (product: string) => (BUYER_TEAMS.find(([re]) => re.test(product)) || [, [] as string[]])[1];
+// Round 7 on the uniq7 draft ("www\\.mercuryrecords.com" showed an escape): a candidate's website is shown as its bare host
+// (no scheme, no "www.", no path), made of letters, digits, dots and hyphens only, so it needs no escape.
+export const hostOnly = (w: string) => { const h = w.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase(); return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) ? h : ''; };
 // A refused input or an ambiguous name stops the lookup: the seller is told why, or asked which company they mean.
 function stopped(tool: string, title: string, c: Company): LookupResult | null {
   // The refused value itself is never echoed back.
   if (c.refused && !c.facts.length && !c.pages.length) return result(tool, `## Company lookup\n\nNot looked up: ${e(c.refused)}.\n`, [c]);
   if (c.ambiguous?.length) {
-    const list = c.ambiguous.map(a => `- ${e(a.label)}${a.description ? `: ${e(a.description)}` : ''}${a.website ? ` (${e(a.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''} ([${e(a.source)}](${safeUrl(a.url)}))`).join('\n');
+    const list = c.ambiguous.map(a => `- ${e(a.label)}${a.description ? `: ${e(a.description)}` : ''}${a.website && hostOnly(a.website) ? ` (${hostOnly(a.website)})` : ''} ([${e(a.source)}](${safeUrl(a.url)}))`).join('\n');
     return result(tool, `## ${title}\n\n**Which company do you mean?** ${c.ambiguous.length > 1 ? `Several companies answer to "${e(c.query)}", so no facts were printed for any of them:` : `"${e(c.query)}" could not be tied to one company for certain, so no facts were printed; the closest record is:`}\n${list}\n${c.guessRefused ? `\n${e(c.guessRefused.domain)} was not assumed: ${e(c.guessRefused.why)}.\n` : ''}\nCall again with the company's website domain to look up the right one.\n`, [c]);
   }
   // Round 6: a name guess that does not fit the seller's context is not used; the seller is asked for the domain.
@@ -510,7 +513,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
   for (const c of cs) {
     const label = e(c.name || c.domain || c.query || 'account');
     if (c.refused) { blocks.push(`**${label}:** not looked up: ${e(c.refused)}.`); continue; }
-    if (c.ambiguous?.length) { blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${e(x.label)}${x.website ? ` (${e(x.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''}`).join('; ')}). Give its website domain in test_accounts.`); continue; }
+    if (c.ambiguous?.length) { blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${e(x.label)}${x.website && hostOnly(x.website) ? ` (${hostOnly(x.website)})` : ''}`).join('; ')}). Give its website domain in test_accounts.`); continue; }
     if (!c.domain && !c.facts.length) { blocks.push(`**${label}:** not scored: no company record could be tied to this name${c.guessRefused ? ` (${e(c.guessRefused.domain)} was not assumed: ${e(c.guessRefused.why)})` : ''}. Give its website domain in test_accounts.`); continue; }
     if (!crit.length) { blocks.push(`**${label}:** no scoring_criteria given, so nothing can be scored. Facts found: ${c.facts.length ? c.facts.slice(0, 4).map(f => `${e(f.field)} ${e(f.value)}`).join('; ') : 'none'}.`); continue; }
     const cells = crit.map(k => scoreCriterion(c, k));

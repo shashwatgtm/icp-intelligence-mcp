@@ -159,6 +159,12 @@ test('round 7 on the draft (I08): where it hires is MISSING with no job board, n
   assert.equal(reg.missing, undefined, 'a plain region criterion still uses the SEC address');
 });
 
+test('round 7 on the draft: a candidate website is shown as a bare host with no escape', () => {
+  assert.equal(T.hostOnly('http://www.mercuryrecords.com/'), 'mercuryrecords.com');
+  assert.equal(T.hostOnly('https://Example.co.uk/path?x=1'), 'example.co.uk');
+  assert.equal(T.hostOnly('javascript:alert(1)'), '');
+});
+
 test('round 7: one candidate is never called "several companies"', () => {
   const src = require('node:fs').readFileSync(new URL('../dist/lookup.js', import.meta.url), 'utf8');
   assert.match(src, /1 company answers/);

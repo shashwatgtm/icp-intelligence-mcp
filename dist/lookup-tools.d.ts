@@ -47,6 +47,7 @@ export type LookupResult = {
     meta?: LookupMeta;
 };
 export declare function assumedLine(c: Company): string;
+export declare const hostOnly: (w: string) => string;
 export declare function heartRead(c: Company, product: string): string;
 type Cell = {
     criterion: string;
