@@ -264,12 +264,12 @@ test('round 4: a guessed job board for a short common name is not used (wrong co
   } finally { globalThis.fetch = realFetch; }
 });
 
-test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap page address scores half', () => {
+test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)', () => {
   const at = new Date().toISOString();
   const n = (field, value, source = 'SEC EDGAR') => ({ field, value, source, url: 'https://www.sec.gov/x', fetched_at: at });
   const c = { news: [n('results', `SEC 10-Q quarterly report filed ${dayAgo(5)}`), n('results', `SEC 8-K filed ${dayAgo(6)}: Item 2.02 (results of operations and financial condition)`), n('late filing notice', `SEC NT 20-F filed ${dayAgo(7)} (notification of late filing)`), n('acquisition', `page /news/acme-acquires-beta last modified ${dayAgo(8)} (its own sitemap; the address reads as acquisition)`, 'Company sitemap'), n('funding', `"Acme raises Series B" (posted ${dayAgo(200)} on its own feed)`, 'Company feed')] };
   const t = T.triggersOf(c);
-  assert.deepEqual(t.map(x => x.points), [0, 0, 10, 8], 'the 200 day old post is outside the window and left out');
+  assert.deepEqual(t.map(x => x.points), [0, 0, 10, 0], 'the 200 day old post is outside the window and left out');
   assert.equal(t[0].kind, 'routine');
 });
 
@@ -309,5 +309,79 @@ test('round 4: lookalikes read the schema field icp_firmographics.industries and
     assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
     assert.match(r.text, /the industries you typed \(fintech\)/);
     assert.doesNotMatch(r.text, /icp_profile/);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+// ---------------------------------------------------------------------------------------------- round 5 (4 Dec 2026)
+test('round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).startsWith('https://blockedco.com') ? new Response('denied', { status: 403 }) : new Response('<html><title>Real company</title>' + 'x'.repeat(4000) + '</html>');
+  try {
+    const r = await S.liveSite('https://blockedco.com/');
+    assert.equal(r.ok, false);
+    assert.equal(r.unconfirmed, true);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('round 5: lookalikes put a 403 site on a separate not confirmed line', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('wbsearchentities') && u.includes('search=paytech')) return json({ search: [{ id: 'Q6' }] });
+    if (u.includes('wbsearchentities')) return json({ search: [] });
+    if (u.includes('query.wikidata.org')) return json({ results: { bindings: [
+      { item: { value: 'http://www.wikidata.org/entity/Q9' }, itemLabel: { value: 'Realpay Company' }, site: { value: 'https://realpay.co/' }, n: { value: '1' } },
+      { item: { value: 'http://www.wikidata.org/entity/Q10' }, itemLabel: { value: 'Blockedpay' }, site: { value: 'https://blockedpay.co/' }, n: { value: '1' } }] } });
+    if (u.startsWith('https://realpay.co/')) return new Response('<html><title>Realpay</title>' + 'x'.repeat(4000) + '</html>');
+    if (u.startsWith('https://blockedpay.co/')) return new Response('denied', { status: 403 });
+    return new Response('no', { status: 404 });
+  };
+  try {
+    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplefin.com', icp_firmographics: { industries: ['paytech'] }, champion_titles: ['CFO'], count: 5 });
+    assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
+    assert.doesNotMatch(r.text, /- Blockedpay:/);
+    assert.match(r.text, /Not confirmed live[^\n]*Blockedpay \(blockedpay\.co\)/);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('round 5: escapes that only matter at a line start are removed inside a line, kept at a line start', () => {
+  assert.equal(L.e('Freshworks Inc. (CIK 1544522)'), 'Freshworks Inc. (CIK 1544522)');
+  assert.equal(L.e('Remote - Canada'), 'Remote - Canada');
+  assert.doesNotMatch(L.e('1) first'), /^1\)/, 'a list marker at the start stays escaped');
+  assert.doesNotMatch(L.e('a\n12) injected'), /\n12\)/, 'a list marker after a line break stays escaped');
+  assert.doesNotMatch(L.e('a\n- item'), /\n- item/, 'a bullet after a line break stays escaped');
+});
+
+test('round 5: region from where a company hires needs one place with most of the roles', () => {
+  const base = (places, total) => ({ query: 'x.io', domain: 'x.io', name: 'X', facts: [{ field: 'open roles', value: 'roles', source: 'Ashby job board', url: 'https://jobs.ashbyhq.com/x', fetched_at: new Date().toISOString() }], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hiring: { board: 'Ashby', url: '', total, capped: false, teams: [], places, recent30: 0, recentTeams: [], how: '', at: '' } });
+  const loose = T.scoreCriterion(base([['Remote', 4], ['Remote (US)', 3], ['Remote (EMEA)', 1], ['Hybrid (UK)', 1]], 9), { criterion: 'Region', importance: 'critical', values: ['Europe', 'North America'] });
+  assert.ok(loose.missing, 'Remote alone names no country, so the region is missing, not Europe');
+  assert.match(loose.missing, /no single place/);
+  const clear = T.scoreCriterion(base([['Remote U.S.', 28], ['London, UK', 12], ['Dublin, Ireland', 8]], 56), { criterion: 'Region', importance: 'critical', values: ['North America', 'Europe'] });
+  assert.equal(clear.missing, undefined);
+  assert.match(clear.shown, /28 of its 56 open roles are in Remote U\.S\./);
+});
+
+test('round 5: a sitemap news page scores only with a publication date on the page itself', async () => {
+  const realFetch = globalThis.fetch;
+  const recent = dayAgo(10), old = '2025-09-09';
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\nSitemap: https://acme.io/sitemap.xml');
+    if (u === 'https://acme.io/sitemap.xml') return new Response(`<urlset><url><loc>https://acme.io/news/acme-raises-series-b</loc><lastmod>${dayAgo(3)}</lastmod></url><url><loc>https://acme.io/news/acme-acquires-beta</loc><lastmod>${dayAgo(4)}</lastmod></url><url><loc>https://acme.io/news/acme-partners-with-gamma</loc><lastmod>${dayAgo(5)}</lastmod></url></urlset>`);
+    if (u.endsWith('/news/acme-raises-series-b')) return new Response(`<html><time datetime="${old}">old</time></html>`);
+    if (u.endsWith('/news/acme-acquires-beta')) return new Response(`<html><time datetime="${recent}">new</time></html>`);
+    if (u.endsWith('/news/acme-partners-with-gamma')) return new Response('<html>no date here</html>');
+    return new Response('no', { status: 404 });
+  };
+  try {
+    const c = { query: 'acme.io', domain: 'acme.io', name: 'Acme', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hints: { boards: [], feeds: [] } };
+    await S.siteActivity(c, 'acme.io');
+    assert.equal(c.funding, undefined, 'the funding page carries an old date, so no funding stage is read');
+    assert.ok(!c.news.some(n => /raises/.test(n.value)), 'a page dated before the window is dropped');
+    const t = T.triggersOf(c);
+    const acq = t.find(x => x.kind === 'acquisition'); const part = t.find(x => x.kind === 'partnership');
+    assert.equal(acq.points, 15); assert.equal(acq.date, recent); assert.equal(acq.source, 'Company page');
+    assert.equal(part.points, 0); assert.match(part.text, /no publication date on the page, so not scored/);
   } finally { globalThis.fetch = realFetch; }
 });

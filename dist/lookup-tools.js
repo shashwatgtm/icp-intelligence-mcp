@@ -468,12 +468,24 @@ function scoreCriterion(c, k) {
         // Round 4: Wikidata country, else a national register, the SEC business address, the country domain, or where its open roles are.
         const f = fact(c, 'country');
         const tld = (c.domain || '').replace(/\.co\.uk$/, '.uk').split('.').pop() || '';
+        // Round 5: where it hires counts only for the single place with the most roles, at least 40% of them, and only when that
+        // place names somewhere ("Remote" alone names no country). PostHog scored Europe on 1 EMEA role of 9 in round 4.
+        const hirePlace = (() => {
+            const h = c.hiring;
+            if (!h?.places.length || !h.total)
+                return undefined;
+            const [raw, n] = h.places[0];
+            const place = raw.replace(/\b(remote|hybrid|on-?site|anywhere|flexible|office)\b/gi, ' ').replace(/[()]/g, ' ').replace(/\bU\.S\.?(A\.?)?/g, 'US').replace(/\bU\.K\.?/g, 'UK').replace(/\s*[-,;]\s*$|^\s*[-,;]\s*/g, '').replace(/\s+/g, ' ').trim();
+            if (!/[A-Za-z]{2}/.test(place) || n / h.total < 0.4 || (h.places[1] && h.places[1][1] === n))
+                return undefined;
+            return { raw, n, place };
+        })();
         const alt = c.regCountry ? { ctry: c.regCountry, how: `national register (${c.regCountry})`, ref: c.facts.find(x => x.field.startsWith('national register')) }
             : c.secCountry ? { ctry: c.secCountry, how: `SEC business address in ${c.secCountry}`, ref: fact(c, 'SEC registrant') }
                 : CCTLD[tld] ? { ctry: CCTLD[tld], how: `its website is on the .${tld} country domain (${CCTLD[tld]})`, ref: c.pages[0] ? pageRef(c.pages[0]) : undefined }
-                    : c.hiring?.places.length ? { ctry: c.hiring.places.slice(0, 3).map(([p]) => p).join('; '), how: `most open roles are in ${c.hiring.places.slice(0, 3).map(([p, x]) => `${p}: ${x}`).join('; ')} (where it hires, not a registered country)`, ref: fact(c, 'open roles') } : undefined;
+                    : hirePlace ? { ctry: hirePlace.place, how: `${hirePlace.n} of its ${c.hiring.total} open roles are in ${hirePlace.raw}, the most of any place (where it hires, not a registered country)`, ref: fact(c, 'open roles') } : undefined;
         if (!f && !alt) {
-            cell.missing = 'no country on Wikidata, a register, an SEC address, a country domain or its job board';
+            cell.missing = c.hiring?.places.length ? `no registered country; its open roles name no single place that holds most of them (${c.hiring.places.slice(0, 3).map(([p, x]) => `${p} ${x}`).join(', ')})` : 'no country on Wikidata, a register, an SEC address, a country domain or its job board';
             return cell;
         }
         cell.fact = f || alt.ref;
@@ -626,7 +638,7 @@ async function accounts(a) {
     const rows = sorted.map(r => `| ${rankable.includes(r) ? rankable.indexOf(r) + 1 : 'not ranked'} | ${r.label} | ${r.fit !== undefined ? r.fit : 'not typed'} | ${r.cells} | ${r.prio >= 0 && rankable.includes(r) ? (r.fit !== undefined ? `${r.fit} + ${r.pts} = **${r.prio}**` : `**${r.pts}** (triggers only)`) : 'none'} | ${r.routine} | ${r.older} |`);
     const lead = rankable[0];
     const why = !rankable.length ? `\n**No ranking:** no account has a scored trigger from ${from} to ${to}, and no fit_score was typed, so the public facts cannot order these accounts.\n`
-        : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Points by trigger kind: funding 20; acquisition, merger, offering or deregistration 15; leadership change (8-K Item 5.02), material agreement (Item 1.01), exit costs (Item 2.05), late filing notice, expansion or breach 10; 10 or more roles opened in 30 days 15, 3 to 9 roles 8; partnership or launch 5; a trigger read only from a page address in the sitemap scores half. Routine filings (10-Q, 10-K, 20-F, undescribed 6-K, 8-K with only Items 2.02, 7.01, 8.01 or 9.01) score 0. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
+        : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Points by trigger kind: funding 20; acquisition, merger, offering or deregistration 15; leadership change (8-K Item 5.02), material agreement (Item 1.01), exit costs (Item 2.05), late filing notice, expansion or breach 10; 10 or more roles opened in 30 days 15, 3 to 9 roles 8; partnership or launch 5; a news or press page counts only with a publication date on the page itself; a sitemap change date alone scores 0. Routine filings (10-Q, 10-K, 20-F, undescribed 6-K, 8-K with only Items 2.02, 7.01, 8.01 or 9.01) score 0. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
     const text = `${head('Accounts ranked from public signals', cs)}\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}`;
     return result(T, text, cs);
 }
@@ -635,14 +647,15 @@ function triggersOf(c) {
     const from = (0, lookup_ts_1.windowStart)(), to = today();
     const out = [];
     for (const n of c.news) {
-        const date = n.value.match(/(?:filed|posted|modified|newest) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
+        const date = n.value.match(/(?:filed|posted|modified|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
         if (date && (date < from || date > to))
             continue;
         let points = KIND_POINTS[n.field] ?? 0;
         if (n.field === 'hiring')
             points = c.hiring && c.hiring.recent30 >= 10 ? 15 : 8;
+        // Round 5: a sitemap lastmod alone is not a publication date, so it scores 0 (a page with its own date is "Company page").
         if (n.source === 'Company sitemap')
-            points = Math.round(points / 2);
+            points = 0;
         out.push({ kind: n.field === 'filing' || n.field === 'results' || n.field === 'foreign issuer report' || n.field === 'news' ? 'routine' : n.field, text: n.value, date, points, source: n.source, url: n.url });
     }
     return out;
@@ -776,16 +789,21 @@ async function lookalike(a) {
         await Promise.race([Promise.all(pool.map(async (r, i) => { done[i] = await (0, signals_ts_1.liveSite)(r.site); })), new Promise(res => setTimeout(res, 2800))]);
         const checked = pool.map((r, i) => ({ r, live: done[i] || { ok: false, url: r.site, why: 'not checked in time' } }));
         const rows = checked.filter(x => x.live.ok).slice(0, want);
-        const dropped = checked.filter(x => !x.live.ok);
+        const unconf = checked.filter(x => !x.live.ok && x.live.unconfirmed);
+        const dropped = checked.filter(x => !x.live.ok && !x.live.unconfirmed);
+        const unconfLine = unconf.length ? `\nNot confirmed live (the site blocks automated checks, so it may be parked; open it before you use it): ${unconf.slice(0, 6).map(({ r }) => { let h = ''; try {
+            h = new URL(r.site).hostname.replace(/^www\./, '');
+        }
+        catch { /* none */ } return `${(0, lookup_ts_1.e)(r.label)}${h ? ` (${(0, lookup_ts_1.e)(h)})` : ''}`; }).join('; ')}.\n` : '';
         const ok = local.ok || world.ok;
-        c.sources.push({ source: 'Wikidata lookalike query', status: ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: ok ? `${pool.length} companies sharing ${basis}${useLocal ? ` in ${countryName}` : ' (worldwide)'}; ${rows.length} with a live website listed, ${dropped.length} left out` : `${world.why || local.why} within 5 seconds`, at });
+        c.sources.push({ source: 'Wikidata lookalike query', status: ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: ok ? `${pool.length} companies sharing ${basis}${useLocal ? ` in ${countryName}` : ' (worldwide)'}; ${rows.length} with a live website listed, ${dropped.length} left out${unconf.length ? `, ${unconf.length} not confirmed live` : ''}` : `${world.why || local.why} within 5 seconds`, at });
         extra = rows.length;
         const nInd = inds.length;
         looks = rows.length ? `\n**Real lookalike companies** (${rows.length}${rows.length < want ? ` of the ${want} asked for` : ''}; sharing ${(0, lookup_ts_1.e)(basis)}${useLocal ? `, in ${(0, lookup_ts_1.e)(String(countryName))}` : ', worldwide'}; most shared industries first; each website checked live ${at.slice(0, 16).replace('T', ' ')} UTC):\n${rows.map(({ r, live }) => { let h = ''; try {
             h = new URL(live.url).hostname.replace(/^www\./, '');
         }
-        catch { /* none */ } return `- ${(0, lookup_ts_1.e)(r.label)}: ${h && (0, lookup_ts_1.safeUrl)(live.url) ? `[${h}](${(0, lookup_ts_1.safeUrl)(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${(0, lookup_ts_1.e)(live.why)})` : ''}`; }).join('\n')}\n${dropped.length ? `\nLeft out (website not live): ${dropped.slice(0, 6).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}.\n` : ''}`
-            : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${(0, lookup_ts_1.e)(basis)} have no live website: ${dropped.slice(0, 4).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}` : `Wikidata has no other company with ${(0, lookup_ts_1.e)(basis)} and an official website`) : `the Wikidata query did not answer within 5 seconds (${(0, lookup_ts_1.e)(world.why || local.why)})`}).\n`;
+        catch { /* none */ } return `- ${(0, lookup_ts_1.e)(r.label)}: ${h && (0, lookup_ts_1.safeUrl)(live.url) ? `[${h}](${(0, lookup_ts_1.safeUrl)(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${(0, lookup_ts_1.e)(live.why)})` : ''}`; }).join('\n')}\n${dropped.length ? `\nLeft out (website not live): ${dropped.slice(0, 6).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}.\n` : ''}${unconfLine}`
+            : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${(0, lookup_ts_1.e)(basis)} have no live website: ${dropped.slice(0, 4).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}` : `Wikidata has no other company with ${(0, lookup_ts_1.e)(basis)} and an official website`) : `the Wikidata query did not answer within 5 seconds (${(0, lookup_ts_1.e)(world.why || local.why)})`}).\n${unconfLine}`;
     }
     const text = `${head(title, [c])}${assumedLine(c)}\n${lines.join('\n')}\n${looks}`;
     return result(T, text, [c], extra);

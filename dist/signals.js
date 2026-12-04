@@ -254,7 +254,10 @@ async function siteActivity(c, domain) {
         // News, blog and press pages changed in the window whose address reads as a trigger (funding, launch, partnership, expansion...).
         const posts = dated.filter(u => u.mod >= from90 && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(u.loc))
             .sort((a, b) => b.mod.localeCompare(a.mod));
-        let n = 0;
+        // Round 5: a sitemap lastmod is when a page last changed, not when it was published (Mistral's older funding page scored
+        // in round 4). Each candidate page is opened and its own full publication date read; only a date inside the 90 days makes it
+        // a scored trigger (source "Company page"). With no date on the page it is listed at 0 points; an older date drops it.
+        const cands = [];
         const slugs = new Set();
         for (const p of posts) {
             let path = '';
@@ -269,13 +272,29 @@ async function siteActivity(c, domain) {
             if (kind === 'news' || kind === 'leadership change' || words.length > 140 || (0, escape_inputs_ts_1.quoteIfInstruction)(words) !== words || slugs.has(words))
                 continue;
             slugs.add(words);
-            c.news.push({ field: kind, value: `page ${path} last modified ${p.mod} (its own sitemap; the address reads as ${kind})`, source: 'Company sitemap', url: p.loc, fetched_at: at });
-            const st = (0, exports.fundingStage)(words);
-            if (st && !c.funding)
-                c.funding = { stage: st, text: path, date: p.mod, url: p.loc, source: 'Company sitemap (page address, last modified date)', at };
-            if (++n >= 3)
+            cands.push({ p, path, words, kind });
+            if (cands.length >= 3)
                 break;
         }
+        const pageGot = await Promise.all(cands.map(x => { let ok = false; try {
+            const u = new URL(x.p.loc);
+            ok = (0, lookup_ts_1.hostOf)(u.hostname) === (0, lookup_ts_1.hostOf)(domain) && allowed(u.pathname);
+        }
+        catch { /* none */ } return ok ? (0, lookup_ts_1.getText)(x.p.loc, { timeoutMs: 1800, maxBytes: 400_000 }) : Promise.resolve(undefined); }));
+        cands.forEach((x, i) => {
+            const g = pageGot[i];
+            const pub = g?.ok ? (0, lookup_ts_1.pageDates)(g.text).filter(d => d <= today()).sort().pop() : undefined;
+            if (pub && pub < from90)
+                return;
+            if (pub) {
+                c.news.push({ field: x.kind, value: `page ${x.path} published ${pub} (date on the page itself; the address reads as ${x.kind})`, source: 'Company page', url: x.p.loc, fetched_at: at });
+                const st = (0, exports.fundingStage)(x.words);
+                if (st && !c.funding)
+                    c.funding = { stage: st, text: x.path, date: pub, url: x.p.loc, source: 'Company page (publication date on the page)', at };
+            }
+            else
+                c.news.push({ field: x.kind, value: `page ${x.path} last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: x.p.loc, fetched_at: at });
+        });
         c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
     }
     else
@@ -372,6 +391,8 @@ async function registers(c, domain, name) {
 // A lookalike's website must answer, stay on its own domain and not be a parked or for sale page.
 const PARKED_HOST = /(sedoparking|bodis|parkingcrew|above\.com|dan\.com|afternic|hugedomains|undeveloped|domainmarket|buydomains|parklogic|sedo\.com|godaddy\.com|namecheap|porkbun|squadhelp|atom\.com)/i;
 const PARKED_TEXT = /(this domain (?:is|may be) for sale|buy this domain|domain is parked|parked free|domain for sale|is available for purchase|inquire about this domain|related searches)/i;
+// Round 5: a site that only answers 403, 429 or 503 is not confirmed live (a parked domain can block data centre
+// addresses too: Mozido did from Netlify), so it is returned with ok false and unconfirmed true and never listed as live.
 async function liveSite(site) {
     let u;
     try {
@@ -383,7 +404,7 @@ async function liveSite(site) {
     const tryOne = async (href) => {
         const g = await (0, lookup_ts_1.getText)(href, { timeoutMs: 2200, maxBytes: 150_000 });
         if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503))
-            return { ok: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
+            return { ok: false, unconfirmed: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
         if (!g.ok)
             return { ok: false, url: href, why: g.error || `HTTP ${g.status}` };
         let fin;

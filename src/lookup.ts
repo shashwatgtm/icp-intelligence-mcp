@@ -737,7 +737,10 @@ export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, p
 }
 
 // --------------------------------------------------------------------------------------------------------------- print
-export const e = (s: unknown) => escapeText(String(s ?? ''));
+// Round 5: escapeText treats every value as if it could start a line, so "(CIK 1544522)" showed as "(CIK 1544522\)" and
+// "Remote - Canada" as "Remote \- Canada". A list marker needs the start of a line, so the escape is removed only where the
+// digits or the space follow another character on the same line; anything at a line start stays escaped.
+export const e = (s: unknown) => escapeText(String(s ?? '')).replace(/(?<=[^\n\\0-9][0-9]{1,12})\\\)/g, ')').replace(/(?<=[^\n\s\\] )\\-/g, '-');
 // A link address is never escaped as text (that would break it): only http(s) addresses pass, with brackets, quotes and spaces percent encoded.
 export function safeUrl(u: string): string {
   try { const x = new URL(u); if (!/^https?:$/.test(x.protocol)) return ''; return x.href.replace(/[()\[\]<>"'\s\`]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')); } catch { return ''; }

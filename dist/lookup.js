@@ -1005,7 +1005,10 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}) {
     return g;
 }
 // --------------------------------------------------------------------------------------------------------------- print
-const e = (s) => (0, escape_inputs_ts_1.escapeText)(String(s ?? ''));
+// Round 5: escapeText treats every value as if it could start a line, so "(CIK 1544522)" showed as "(CIK 1544522\)" and
+// "Remote - Canada" as "Remote \- Canada". A list marker needs the start of a line, so the escape is removed only where the
+// digits or the space follow another character on the same line; anything at a line start stays escaped.
+const e = (s) => (0, escape_inputs_ts_1.escapeText)(String(s ?? '')).replace(/(?<=[^\n\\0-9][0-9]{1,12})\\\)/g, ')').replace(/(?<=[^\n\s\\] )\\-/g, '-');
 exports.e = e;
 // A link address is never escaped as text (that would break it): only http(s) addresses pass, with brackets, quotes and spaces percent encoded.
 function safeUrl(u) {

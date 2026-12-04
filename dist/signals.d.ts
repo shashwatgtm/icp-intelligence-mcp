@@ -34,5 +34,6 @@ export declare function liveSite(site: string): Promise<{
     ok: boolean;
     url: string;
     why: string;
+    unconfirmed?: boolean;
 }>;
 //# sourceMappingURL=signals.d.ts.map

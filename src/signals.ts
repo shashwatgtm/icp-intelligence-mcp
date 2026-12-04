@@ -8,7 +8,7 @@
 // - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
-import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, triggerOf, flat, nameOnSite, hostOf, DAY } from './lookup.ts';
+import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
 
@@ -201,17 +201,28 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
     // News, blog and press pages changed in the window whose address reads as a trigger (funding, launch, partnership, expansion...).
     const posts = dated.filter(u => u.mod >= from90 && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(u.loc))
       .sort((a, b) => b.mod.localeCompare(a.mod));
-    let n = 0; const slugs = new Set<string>();
+    // Round 5: a sitemap lastmod is when a page last changed, not when it was published (Mistral's older funding page scored
+    // in round 4). Each candidate page is opened and its own full publication date read; only a date inside the 90 days makes it
+    // a scored trigger (source "Company page"). With no date on the page it is listed at 0 points; an older date drops it.
+    const cands: { p: { loc: string; mod: string }; path: string; words: string; kind: string }[] = []; const slugs = new Set<string>();
     for (const p of posts) {
       let path = ''; try { path = new URL(p.loc).pathname; } catch { continue; }
       const words = path.split('/').filter(Boolean).pop()!.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
       const kind = triggerOf(words);
       if (kind === 'news' || kind === 'leadership change' || words.length > 140 || quoteIfInstruction(words) !== words || slugs.has(words)) continue;
-      slugs.add(words);
-      c.news.push({ field: kind, value: `page ${path} last modified ${p.mod} (its own sitemap; the address reads as ${kind})`, source: 'Company sitemap', url: p.loc, fetched_at: at });
-      const st = fundingStage(words); if (st && !c.funding) c.funding = { stage: st, text: path, date: p.mod, url: p.loc, source: 'Company sitemap (page address, last modified date)', at };
-      if (++n >= 3) break;
+      slugs.add(words); cands.push({ p, path, words, kind });
+      if (cands.length >= 3) break;
     }
+    const pageGot = await Promise.all(cands.map(x => { let ok = false; try { const u = new URL(x.p.loc); ok = hostOf(u.hostname) === hostOf(domain) && allowed(u.pathname); } catch { /* none */ } return ok ? getText(x.p.loc, { timeoutMs: 1800, maxBytes: 400_000 }) : Promise.resolve(undefined); }));
+    cands.forEach((x, i) => {
+      const g = pageGot[i];
+      const pub = g?.ok ? pageDates(g.text).filter(d => d <= today()).sort().pop() : undefined;
+      if (pub && pub < from90) return;
+      if (pub) {
+        c.news.push({ field: x.kind, value: `page ${x.path} published ${pub} (date on the page itself; the address reads as ${x.kind})`, source: 'Company page', url: x.p.loc, fetched_at: at });
+        const st = fundingStage(x.words); if (st && !c.funding) c.funding = { stage: st, text: x.path, date: pub, url: x.p.loc, source: 'Company page (publication date on the page)', at };
+      } else c.news.push({ field: x.kind, value: `page ${x.path} last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: x.p.loc, fetched_at: at });
+    });
     c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
   } else c.sources.push({ source: 'Company sitemap', status: 'not found', detail: 'no sitemap.xml answered', at });
 }
@@ -284,11 +295,13 @@ export async function registers(c: Company, domain: string, name: string | undef
 // A lookalike's website must answer, stay on its own domain and not be a parked or for sale page.
 const PARKED_HOST = /(sedoparking|bodis|parkingcrew|above\.com|dan\.com|afternic|hugedomains|undeveloped|domainmarket|buydomains|parklogic|sedo\.com|godaddy\.com|namecheap|porkbun|squadhelp|atom\.com)/i;
 const PARKED_TEXT = /(this domain (?:is|may be) for sale|buy this domain|domain is parked|parked free|domain for sale|is available for purchase|inquire about this domain|related searches)/i;
-export async function liveSite(site: string): Promise<{ ok: boolean; url: string; why: string }> {
+// Round 5: a site that only answers 403, 429 or 503 is not confirmed live (a parked domain can block data centre
+// addresses too: Mozido did from Netlify), so it is returned with ok false and unconfirmed true and never listed as live.
+export async function liveSite(site: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> {
   let u: URL; try { u = new URL(site); } catch { return { ok: false, url: site, why: 'no valid address' }; }
-  const tryOne = async (href: string) => {
+  const tryOne = async (href: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> => {
     const g = await getText(href, { timeoutMs: 2200, maxBytes: 150_000 });
-    if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503)) return { ok: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
+    if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503)) return { ok: false, unconfirmed: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
     if (!g.ok) return { ok: false, url: href, why: g.error || `HTTP ${g.status}` };
     let fin: URL; try { fin = new URL(g.url); } catch { return { ok: false, url: href, why: 'bad redirect' }; }
     const base = (h: string) => h.replace(/^www\./, '').split('.').slice(-2).join('.');
