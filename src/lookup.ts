@@ -3,6 +3,7 @@
 // no contact data, nothing behind a login. No disk or user data storage: a short in memory cache per instance only.
 import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
+import { boardHints, jobBoards, siteActivity, githubOrg, registers } from './signals.ts';
 
 export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string };
 export type SourceStatus = { source: string; status: 'found' | 'not found' | 'unavailable' | 'skipped'; detail: string; url?: string; at: string };
@@ -15,6 +16,15 @@ export type Company = {
   ties: { wikidata?: string; lei?: string; cik?: string; how: string[] };
   // Several companies answer to the name and no domain picks one: list them and ask, print no facts.
   secListed?: boolean; secCountry?: string; homeText?: string; ambiguous?: Candidate[];
+  // Round 4: links found on the company's own pages (job boards, feeds, GitHub, careers), and the signals read from them.
+  hints?: { boards: { board: string; slug: string }[]; feeds: string[]; github?: string; careers?: string };
+  hiring?: import('./signals.ts').Hiring;
+  funding?: { stage: string; text: string; date: string; url: string; source: string; at: string };
+  github?: { login: string; repos: number; pushed30: number; latest?: string; url: string; at: string };
+  regEmployees?: { low: number; text: string; year: number }; regCountry?: string;
+  // A name with no domain read as a guessed domain: said at the top of the answer, with the other companies of that name.
+  assumed?: { domain: string; why: string; alternatives: Candidate[] };
+  otc?: boolean;
   refused?: string;
   wikidata?: { id: string; industries: string[]; industryIds: string[]; countries: string[]; countryIds: string[]; listed: string[]; usTicker?: string; lei?: string; cik?: string; parent: string[]; subsidiaries: string[]; employees?: string; employeesDated: boolean; inception?: string; website?: string };
 };
@@ -92,7 +102,7 @@ export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?
     return { ok: false, status: 0, url, text: '', error: msg.slice(0, 80) };
   } finally { clearTimeout(t); }
 }
-async function getJson(url: string, opts: Parameters<typeof getText>[1] = {}): Promise<{ data?: any; got: Got }> {
+export async function getJson(url: string, opts: Parameters<typeof getText>[1] = {}): Promise<{ data?: any; got: Got }> {
   const got = await getText(url, { ...opts, headers: { Accept: 'application/json', ...(opts?.headers || {}) } });
   if (!got.ok) return { got };
   try { return { data: JSON.parse(got.text), got }; } catch { return { got: { ...got, ok: false, error: 'not JSON' } }; }
@@ -153,6 +163,33 @@ const PERSON: RegExp[] = [
   /\b(?:led by|founded by|co-?founded by|joined by|meet)\s+[A-Z][a-z]/i,
 ];
 export const namesPerson = (t: string) => PERSON.some(re => re.test(t));
+// Round 4 (ICP red team round 2: a Figma blog date printed as "September" with no day or year): page dates are read from
+// <time datetime>, JSON-LD datePublished and visible dates such as "3 December 2026" or "Dec 3, 2026", and kept only as a full
+// YYYY-MM-DD that is not in the future. A partial date (a month alone) is dropped, never printed.
+const MON = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const MON_IX = (m: string) => ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m.slice(0, 3).toLowerCase());
+export function fullDate(v: string): string | undefined {
+  const s = v.trim();
+  let y: number, mo: number, d: number;
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+  else if ((m = s.match(new RegExp(`^${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})`, 'i')))) { y = +m[3]; mo = MON_IX(m[1]); d = +m[2]; }
+  else if ((m = s.match(new RegExp(`^(\\d{1,2})(?:st|nd|rd|th)?\\s+${MON}\\.?,?\\s+(\\d{4})`, 'i')))) { y = +m[3]; mo = MON_IX(m[2]); d = +m[1]; }
+  else return undefined;
+  if (mo < 0 || d < 1 || d > 31 || y < 2000) return undefined;
+  const t = Date.UTC(y, mo, d);
+  if (new Date(t).getUTCDate() !== d || t > Date.now() + 86_400_000) return undefined;
+  return new Date(t).toISOString().slice(0, 10);
+}
+export function pageDates(html: string): string[] {
+  const raw = [
+    ...[...html.matchAll(/<time[^>]+datetime=["']([^"']+)["']/gi)].map(m => m[1]),
+    ...[...html.matchAll(/"date(?:Published|Created)"\s*:\s*"([^"]{8,40})"/g)].map(m => m[1]),
+  ];
+  const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  for (const m of text.matchAll(new RegExp(`\\b(?:${MON}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{1,2}(?:st|nd|rd|th)?\\s+${MON}\\.?,?\\s+\\d{4})\\b`, 'gi'))) { raw.push(m[0]); if (raw.length > 200) break; }
+  return [...new Set(raw.map(fullDate).filter(Boolean) as string[])].sort().reverse().slice(0, 15);
+}
 export function readPage(html: string): { title: string; description: string; blocks: string[]; dates: string[]; links: string[] } {
   let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
   if (namesPerson(title) || quoteIfInstruction(title) !== title) title = '';
@@ -168,15 +205,18 @@ export function readPage(html: string): { title: string; description: string; bl
     seen.add(t); blocks.push(t);
     if (blocks.length >= 40) break;
   }
-  const dates = [...new Set([...html.matchAll(/<time[^>]+datetime=["']([^"']+)["']/gi)].map(m => m[1].slice(0, 10)))].slice(0, 10);
+  const dates = pageDates(html);
   const links = [...html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["']/gi)].map(m => m[1]).slice(0, 600);
   return { title, description, blocks, dates, links };
 }
 
-async function robotsAllows(domain: string): Promise<(path: string) => boolean> {
+const sitemapsOf = new Map<string, string[]>();
+export async function robotsSitemaps(domain: string): Promise<string[]> { await robotsAllows(domain); return sitemapsOf.get(domain) || []; }
+export async function robotsAllows(domain: string): Promise<(path: string) => boolean> {
   return cached('robots:' + domain, async () => {
     const got = await getText(`https://${domain}/robots.txt`, { timeoutMs: 2000, maxBytes: 300_000 });
     if (!got.ok) return (_: string) => true;
+    sitemapsOf.set(domain, [...got.text.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim)].map(m => m[1]).slice(0, 5));
     // Groups: consecutive User-agent lines share the rules that follow. Rules for our agent win over the * group.
     type Rule = { allow: boolean; re: RegExp; len: number };
     const groups: { agents: string[]; rules: Rule[] }[] = [];
@@ -256,6 +296,14 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   if (!sameSite(finalHost, domain)) { domain = finalHost.replace(/^www\./, ''); allowed = await robotsAllows(domain); }
   if (/\/(login|signin|sign-in|sso|auth|account)(\/|$|\?)/i.test(new URL(home.url).pathname)) { c.sources.push({ source: 'Company website', status: 'skipped', detail: 'redirects to a login page', url: home.url, at }); return ''; }
   const p = readPage(home.text);
+  // Round 4: links on the homepage to its job board, feed, GitHub organisation and careers page (read by signals.ts).
+  {
+    const feeds = [...home.text.matchAll(/<link\b[^>]*type=["']application\/(?:rss|atom)\+xml["'][^>]*>/gi)].map(m => (m[0].match(/href=["']([^"']+)["']/i) || [])[1]).filter(Boolean).map(h => { try { return new URL(h!, home.url).href; } catch { return ''; } }).filter(Boolean);
+    const gh = count1([...home.text.matchAll(/github\.com\/([A-Za-z0-9-]{2,39})(?=["'/?#\s])/g)].map(m => m[1]).filter(x => !/^(features|about|login|join|orgs|topics|sponsors|marketplace|pricing|enterprise|site|security|apps|collections|trending|customer-stories|readme|github)$/i.test(x)));
+    let careers: string | undefined;
+    for (const href of p.links) { try { const u = new URL(href, home.url); if (/^https?:$/.test(u.protocol) && (sameSite(u.hostname, domain) || sameSite(u.hostname, finalHost.replace(/^www\./, ''))) && /\/(careers?|jobs|join-us|work-with-us)(\/|$)/i.test(u.pathname)) { careers = u.origin + u.pathname; break; } if (/^careers?\.|^jobs\./.test(u.hostname) && sameSite(u.hostname.replace(/^(careers?|jobs)\./, ''), domain)) { careers = u.href; break; } } catch { /* skip */ } }
+    c.hints = { boards: boardHints(home.text), feeds: [...new Set(feeds)].slice(0, 3), github: gh, careers };
+  }
   // Plain homepage text, kept only to confirm a registry legal name through the domain (never printed).
   c.homeText = flat(decode(home.text.slice(0, 600_000).replace(/<(script|style)[^>]*>[^]*?<\/(script|style)>/gi, ' ').replace(/<[^>]+>/g, ' ')));
   c.pages.push({ url: home.url, kind: 'home', title: p.title, description: p.description, blocks: p.blocks.slice(0, 8), dates: p.dates, fetched_at: at });
@@ -277,6 +325,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   for (const { kind, got, at: pat } of pages) {
     if (!got.ok) { c.sources.push({ source: `Company website (${kind} page)`, status: 'unavailable', detail: why(got), url: picked.get(kind), at: pat }); continue; }
     const r = readPage(got.text);
+    if (kind === 'careers' && c.hints) for (const h of boardHints(got.text)) if (!c.hints.boards.some(b => b.board === h.board && b.slug === h.slug)) c.hints.boards.push(h);
     c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates, fetched_at: pat });
   }
   const kinds = c.pages.map(x => x.kind).join(', ');
@@ -289,7 +338,8 @@ const WD = 'https://www.wikidata.org/w/api.php';
 const BUSINESS = new Set(['Q4830453', 'Q783794', 'Q6881511', 'Q891723', 'Q1058914', 'Q18388277', 'Q43229', 'Q161726', 'Q1589009', 'Q167037', 'Q219577', 'Q2659904', 'Q22687', 'Q658255', 'Q15911314', 'Q1331793', 'Q1320047', 'Q210167']);
 function claimIds(e: any, p: string): string[] { return (e?.claims?.[p] || []).map((c: any) => c?.mainsnak?.datavalue?.value?.id).filter(Boolean); }
 function claimStr(e: any, p: string): string[] { return (e?.claims?.[p] || []).map((c: any) => c?.mainsnak?.datavalue?.value).filter((v: any) => typeof v === 'string'); }
-function hostOf(u: string): string { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
+const count1 = (xs: string[]) => { const m = new Map<string, number>(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; };
+export function hostOf(u: string): string { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
   const at = now();
@@ -433,8 +483,8 @@ const TRIGGERS: [string, RegExp][] = [
   ['funding', /\b(raises?|raised|funding|series [a-f]|investment round|valuation)\b/i], ['acquisition', /\b(acquires?|acquired|acquisition|merger|buys)\b/i],
   ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
   ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i], ['partnership', /\b(partners? with|partnership|alliance)\b/i],
-  ['regulation', /\b(regulator|fined|penalty|compliance|licen[cs]e|sanction)/i], ['outage or breach', /\b(outage|breach|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
-  ['product launch', /\b(launch(es|ed)?|unveils?|introduces?|announces? new)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
+  ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
+  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
 ];
 export const triggerOf = (t: string) => (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
 export async function gdelt(c: Company, name: string | undefined): Promise<void> {
@@ -454,9 +504,18 @@ export async function gdelt(c: Company, name: string | undefined): Promise<void>
 }
 
 // ----------------------------------------------------------------------------------------------------------- SEC EDGAR
-async function secTickers(): Promise<Record<string, { cik_str: number; ticker: string; title: string }> | undefined> {
-  return cached('sec:tickers', async () => (await getJson('https://www.sec.gov/files/company_tickers.json', { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
+// The SEC ticker list with each ticker's exchange (OTC is shown as OTC, never as a listing).
+type SecRow = { cik_str: number; ticker: string; title: string; exchange: string };
+async function secTickers(): Promise<Record<string, SecRow> | undefined> {
+  return cached('sec:tickers', async () => {
+    const d = (await getJson('https://www.sec.gov/files/company_tickers_exchange.json', { timeoutMs: 4000, maxBytes: 4_000_000, headers: { 'User-Agent': SEC_UA } })).data;
+    if (!Array.isArray(d?.data)) return undefined;
+    const out: Record<string, SecRow> = {};
+    d.data.forEach((r: any[], i: number) => { out[i] = { cik_str: Number(r[0]), title: String(r[1] || ''), ticker: String(r[2] || ''), exchange: String(r[3] || '') }; });
+    return out;
+  });
 }
+export const exchangeLabel = (x: string) => !x || x === 'null' ? 'exchange not given' : /^otc/i.test(x) ? 'OTC, over the counter, not a stock exchange listing' : x;
 const US_STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' '));
 // EDGAR's country codes for business addresses outside the US (the ones this lookup can compare with Wikidata's country).
 const SEC_COUNTRY: Record<string, string> = { X0: 'United Kingdom', K3: 'Hong Kong', U0: 'Singapore', L2: 'Ireland', P7: 'Netherlands', '2M': 'Germany', I0: 'France', L3: 'Israel', F4: "People's Republic of China", K7: 'India', M0: 'Japan', E9: 'Cayman Islands', D0: 'Bermuda' };
@@ -558,16 +617,22 @@ export async function edgar(c: Company, name: string | undefined): Promise<void>
   c.secCountry = secCountry(String(sub.addresses?.business?.stateOrCountry || ''));
   const add = (field: string, value: string) => c.facts.push({ field, value, source: 'SEC EDGAR', url, fetched_at: at });
   add('SEC registrant', `${sub.name} (CIK ${cik}; ${how})`);
-  const tickers: string[] = (sub.tickers || []).map((tk: string, i: number) => `${sub.exchanges?.[i] || 'exchange not given'}: ${tk}`);
+  const tickers: string[] = (sub.tickers || []).map((tk: string, i: number) => `${exchangeLabel(String(sub.exchanges?.[i] || ''))}: ${tk}`);
+  const onExchange = (sub.exchanges || []).some((x: string) => x && !/^otc/i.test(x));
   // Listing status comes from EDGAR, not Wikidata: current tickers on the filer record, or a deregistration filing.
   const goneSince = dereg && (!periodic || periodic.date <= dereg.date) ? dereg : undefined;
   if (goneSince) {
     add('listing status', `no longer listed: SEC ${goneSince.form} filed ${goneSince.date}, and no periodic report since`);
     c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
     if (w) w.listed = [];
+  } else if (tickers.length && !onExchange) {
+    add('listing status', `traded over the counter only (${tickers.join(', ')}): not listed on a stock exchange${periodic ? `; latest report ${periodic.form} filed ${periodic.date}` : ''}`);
+    c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
+    if (w) w.listed = [];
+    c.otc = true;
   } else if (tickers.length) {
     add('listing (SEC EDGAR)', `${tickers.join(', ')}${periodic ? `; latest report ${periodic.form} filed ${periodic.date}` : ''}`);
-    if (w) w.listed = (sub.tickers || []).map((tk: string, i: number) => `${sub.exchanges?.[i] || 'US exchange'} (${tk})`);
+    if (w) w.listed = (sub.tickers || []).map((tk: string, i: number) => `${sub.exchanges?.[i] || 'US exchange'} (${tk})`).filter((x: string) => !/^otc/i.test(x));
     c.secListed = true;
   } else if (w?.usTicker && (!periodic || Date.now() - Date.parse(periodic.date) > 548 * DAY)) {
     add('listing status', `Wikidata lists a US listing (${w.usTicker}), but EDGAR shows no current ticker and the last periodic report was ${periodic ? `filed ${periodic.date}` : 'not found'}: likely no longer listed`);
@@ -591,7 +656,7 @@ export async function edgar(c: Company, name: string | undefined): Promise<void>
 }
 
 // ---------------------------------------------------------------------------------------------------------- orchestrate
-export type LookupPlan = { pages?: string[]; maxPages?: number; wikidata?: boolean; gleif?: boolean; edgar?: boolean; site?: boolean };
+export type LookupPlan = { pages?: string[]; maxPages?: number; wikidata?: boolean; gleif?: boolean; edgar?: boolean; site?: boolean; signals?: boolean; budgetMs?: number };
 export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}): Promise<Company> {
   const nm0 = cleanName(nameIn);
   const name = nm0.name;
@@ -601,7 +666,8 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
   if (typeof domainIn === 'string' && domainIn.trim() && !domain) c.refused = (c.refused ? c.refused + '; ' : '') + 'the domain is not a public company website domain (private, local, numeric or malformed addresses are refused), so it was not looked up';
   // A refused input stops the whole lookup (no fallback to the other field), so a bad value is never half used.
   if (c.refused || (!name && !domain)) return c;
-  const budget = new Promise<void>(res => setTimeout(res, 6000));
+  const budgetMs = plan.budgetMs ?? 6000;
+  const budget = new Promise<void>(res => setTimeout(res, budgetMs));
   const site = (d: string | undefined) => plan.site !== false && d ? website(d, plan.pages || [], c, plan.maxPages ?? 3) : Promise.resolve(void c.sources.push({ source: 'Company website', status: 'skipped', detail: 'no website domain given or found', at: now() }));
   const work = (async () => {
     // With a domain, the website is read at the same time as Wikidata; without one, Wikidata first finds the official website.
@@ -621,22 +687,53 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
         const legal = c.facts.find(f => f.field === 'SEC registrant')?.value.replace(/\s*\(CIK[\s\S]*$/, '');
         if (plan.gleif !== false) await gleif(c, legal || nm);
       })(),
+      // Round 4: sources that cover private companies, once the homepage has given its links (job board, feed, GitHub).
+      (async () => {
+        if (plan.signals === false || !domain) return;
+        await Promise.race([siteP, waitHome(3000)]);
+        const d = c.domain && c.pages.length ? (() => { try { return new URL(c.pages[0].url).hostname.replace(/^www\./, ''); } catch { return domain!; } })() : domain!;
+        await Promise.all([jobBoards(c, d, c.name || name), siteActivity(c, d), githubOrg(c, d), registers(c, d, c.name || name)]);
+      })(),
     ]);
   })();
   await Promise.race([work, budget]);
   // A source still running when the 6 second budget ends says so, rather than leaving no status at all.
-  const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : ''].filter(Boolean);
-  for (const src of planned) if (!c.sources.some(s => s.source === src)) c.sources.push({ source: src, status: 'unavailable', detail: 'no answer within the 6 second lookup budget', at: now() });
+  const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : '', ...(plan.signals !== false && domain ? ['Job boards', 'Company feed', 'Company sitemap', 'GitHub'] : [])].filter(Boolean);
+  for (const src of planned) if (!c.sources.some(s => s.source === src)) c.sources.push({ source: src, status: 'unavailable', detail: `no answer within the ${budgetMs / 1000} second lookup budget`, at: now() });
   // A name with no domain that Wikidata could not settle: US registrants whose name starts with it are candidates too.
   if (!domain && name && !c.wikidata) {
     c.ambiguous ||= [];
     const t = await Promise.race([secTickers(), new Promise<undefined>(res => setTimeout(() => res(undefined), 1500))]);
     const want = norm(name);
     for (const r of Object.values(t || {}).filter(r => { const n = norm(r.title); return n === want || n.startsWith(want + ' '); }).slice(0, 4))
-      if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `US listed, ticker ${r.ticker}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
+      if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `SEC registrant, ticker ${r.ticker}, ${exchangeLabel(r.exchange)}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
     if (!c.ambiguous.length) delete c.ambiguous;
   }
   return c;
+}
+// Round 4 (red team: for an ambiguous name, state the assumption and still answer): a name with no domain that the registries
+// cannot settle is tried as name.com. It is used only when that homepage answers on its own domain and its title names the
+// company; the answer then says so at the top and lists the other companies of that name. Otherwise the candidates are listed.
+export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}): Promise<Company> {
+  const t0 = Date.now();
+  const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : 3500 });
+  const name = cleanName(nameIn).name;
+  if (domainIn || !name || c.refused || (!c.ambiguous?.length && c.wikidata)) return c;
+  const guess = `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
+  if (!cleanDomain(guess) || guess.length < 6) return c;
+  const home = await getText(`https://${guess}/`, { timeoutMs: 2000, maxBytes: 400_000 });
+  let fin = ''; try { fin = new URL(home.url).hostname.replace(/^www\./, ''); } catch { /* none */ }
+  const title = readPage(home.text || '').title;
+  const nameRe = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+  // The homepage must name the company: in its title, its og:site_name, or its copyright line.
+  const site = (home.text.match(/<meta[^>]+property=["']og:site_name["'][^>]*content=["']([^"']+)["']/i) || [])[1] || '';
+  const copy = (home.text.replace(/<[^>]+>/g, ' ').match(new RegExp(`(?:©|&copy;|copyright)\\s*(?:\\d{4}\\s*)?[^.]{0,30}?\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^.]{0,30}`, 'i')) || [])[0] || '';
+  const how = nameRe.test(title) ? `its homepage title, "${title.slice(0, 80)}", names ${name}` : nameRe.test(site) ? `its homepage site name is ${site.slice(0, 60)}` : copy ? `its homepage copyright line names ${name}` : '';
+  if (!home.ok || !sameSite(fin, guess) || !how || /for sale|parked/i.test(title)) return c;
+  const left = Math.max(2500, 7500 - (Date.now() - t0));
+  const g = await companyLookup(name, guess, { ...plan, budgetMs: left });
+  g.assumed = { domain: guess, why: how, alternatives: (c.ambiguous || []).filter(a => !a.website || !a.website.includes(guess)) };
+  return g;
 }
 
 // --------------------------------------------------------------------------------------------------------------- print
@@ -656,7 +753,7 @@ export function sourcesBlock(cs: Company[]): string {
 // Facts as a numbered list, each with its source link and fetch time (the evidence the answer is built from).
 export function factsTable(c: Company, fields?: string[]): string {
   const rows = c.facts.filter(f => !fields || fields.includes(f.field));
-  if (!rows.length) return '_No company facts found in Wikidata, GLEIF or SEC EDGAR: MISSING._';
+  if (!rows.length) return '_No company facts found in Wikidata, GLEIF, SEC EDGAR, job boards, its own feed and sitemap, GitHub or a national register: MISSING._';
   return rows.map((f, i) => `${i + 1}. **${e(f.field)}:** ${e(f.value)} (${cite(f)})`).join('\n');
 }
 export function found(cs: Company[]): number { return cs.reduce((n, c) => n + c.facts.length + c.tech.length + c.news.length + c.pages.length, 0); }

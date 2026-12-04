@@ -97,7 +97,7 @@ test('buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched 
     assert.match(r.text, /GLEIF not found \(no active record tied by a legal name on its homepage or an exact legal name in IN\)/);
     assert.doesNotMatch(r.text, /5299000TEST0000000X1/);
     assert.doesNotMatch(r.text, /not an SEC registrant/i);
-    assert.match(r.text, /Never read from public data/);
+    assert.match(r.text, /never read from public data/i);
     assert.equal(r.meta.companies[0].ties.wikidata, 'Q1653258');
     assert.ok(Array.isArray(r.meta.companies[0].sources) && r.meta.as_of);
   } finally { globalThis.fetch = realFetch; }
@@ -173,8 +173,8 @@ test('round 3: a score is computed from facts; MISSING criteria are left out; li
     wikidata: { id: 'Q1', industries: ['logistics'], industryIds: [], countries: ['India'], countryIds: [], listed: [], parent: [], subsidiaries: [], employeesDated: false } };
   assert.equal(T.scoreCriterion(c, { criterion: 'region', importance: 'important', values: ['India', 'Middle East'] }).points, 15);
   assert.equal(T.scoreCriterion(c, { criterion: 'industry', importance: 'critical', values: ['logistics'] }).points, 25);
-  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no free public source/);
-  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no employee count/);
+  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no funding announcement on its own feed or sitemap/);
+  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no dated employee count/);
   assert.equal(T.scoreCriterion(c, { criterion: 'uses HubSpot', importance: 'nice_to_have', values: ['HubSpot'] }).points, 10);
   assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /no public source/);
   const P = require('../dist/rw-icp.js');
@@ -186,7 +186,7 @@ test('round 3: a score is computed from facts; MISSING criteria are left out; li
 test('round 3: the lookalike query has no company type filter and can run worldwide', () => {
   const q = T.lookQuery(['Q16319025'], 'Q1');
   assert.match(q, /VALUES \?ind \{ wd:Q16319025 \}/);
-  assert.doesNotMatch(q, /wdt:P31/);
+  assert.doesNotMatch(q, /\?item wdt:P31 wd:/);
   assert.doesNotMatch(q, /wdt:P17/);
   assert.match(T.lookQuery(['Q16319025'], 'Q1', 'Q668'), /wdt:P17 wd:Q668/);
 });
@@ -202,4 +202,112 @@ test('trimToCore keeps the core typed sections and drops sector notes and the re
   // Filler lines for fields the caller did not give are dropped.
   assert.doesNotMatch(T.trimToCore('buyer_group_analyzer', '## First unconfirmed decision role\nBudget authority\n- **Target Company**: not given (add target company size)\n'), /not given/);
   assert.doesNotMatch(out, /noise/);
+});
+
+// ---------------------------------------------------------------------------------------------- round 4 (4 Dec 2026)
+const S = require('../dist/signals.js');
+const dayAgo = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+
+test('round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression)', () => {
+  assert.equal(L.fullDate('September'), undefined);
+  assert.equal(L.fullDate('December 3, 2025'), '2025-12-03');
+  assert.equal(L.fullDate('3 Dec 2025'), '2025-12-03');
+  assert.equal(L.fullDate('2025-12-03T10:00:00Z'), '2025-12-03');
+  assert.equal(L.fullDate('2999-01-01'), undefined, 'a future date is refused');
+  const d = L.pageDates('<time datetime="September">September</time><p>Posted December 1, 2025</p><script type="application/ld+json">{"datePublished":"2025-11-30T08:00:00Z"}</script>');
+  assert.deepEqual(d, ['2025-12-01', '2025-11-30']);
+});
+
+test('round 4: own feed posts are dated and a funding stage is read only from a post that says it raised', () => {
+  const items = S.parseFeed('<rss><channel><item><title>Acme raises $40M Series B to expand in Europe</title><link>https://acme.io/blog/series-b</link><pubDate>Tue, 25 Nov 2025 10:00:00 GMT</pubDate></item><item><title>What a Series B means for founders</title><pubDate>Mon, 24 Nov 2025 10:00:00 GMT</pubDate></item></channel></rss>');
+  assert.equal(items.length, 2);
+  assert.equal(items[0].date, '2025-11-25');
+  assert.equal(S.fundingStage(items[0].title), 'Series B');
+  assert.equal(S.fundingStage(items[1].title), undefined);
+  assert.equal(L.triggerOf('Introducing our new data platform'), 'product launch');
+  assert.equal(L.triggerOf('Our non production license explained'), 'news', 'a licence is not a regulation trigger');
+});
+
+test('round 4: job board links are read from the page and titles are counted by team', () => {
+  const h = S.boardHints('<a href="https://boards.greenhouse.io/acmeco">Jobs</a><script src="https://boards.greenhouse.io/embed/job_board/js?for=acmeco"></script><a href="https://jobs.ashbyhq.com/acme">x</a>');
+  assert.deepEqual(h, [{ board: 'Greenhouse', slug: 'acmeco' }, { board: 'Ashby', slug: 'acme' }]);
+  assert.equal(S.teamOf('', 'Senior Security Engineer'), 'Security');
+  assert.equal(S.teamOf('', 'Account Executive, Enterprise'), 'Sales');
+  assert.equal(S.teamOf('EPD', 'Data Platform Engineer'), 'Engineering');
+});
+
+test('round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger', async () => {
+  const realFetch = globalThis.fetch;
+  const jobs = Array.from({ length: 12 }, (_x, i) => ({ id: i + 1, title: i < 8 ? 'Account Executive' : 'Software Engineer', location: { name: i < 6 ? 'London' : 'Remote' }, first_published: dayAgo(i + 1) + 'T00:00:00Z', company_name: 'Acme' }));
+  globalThis.fetch = async (url) => String(url).includes('boards-api.greenhouse.io/v1/boards/acmeco/departments') ? json({ departments: [{ name: 'Sales', jobs: jobs.slice(0, 8) }, { name: 'Engineering', jobs: jobs.slice(8) }] }) : new Response('no', { status: 404 });
+  try {
+    const c = { query: 'acme.io', domain: 'acme.io', name: 'Acme', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hints: { boards: [{ board: 'Greenhouse', slug: 'acmeco' }], feeds: [] } };
+    await S.jobBoards(c, 'acme.io', 'Acme');
+    assert.equal(c.hiring.total, 12);
+    assert.deepEqual(c.hiring.teams[0], ['Sales', 8]);
+    assert.equal(c.hiring.recent30, 12);
+    assert.match(c.facts.find(f => f.field === 'open roles').value, /12 open roles on its Greenhouse job board \(linked from its own website\); by team: Sales 8, Engineering 4; by location: London 6, Remote 6/);
+    assert.equal(c.news[0].field, 'hiring');
+    const t = T.triggersOf(c);
+    assert.equal(t[0].points, 15, '10 or more roles in 30 days scores 15');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('round 4: a guessed job board for a short common name is not used (wrong company risk)', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).includes('greenhouse.io/v1/boards/ramp/departments') ? json({ departments: [{ name: 'Ops', jobs: [{ id: 1, title: 'Office Manager', location: { name: 'Dublin' }, company_name: 'RAMP' }] }] }) : new Response('no', { status: 404 });
+  try {
+    const c = { query: 'ramp.com', domain: 'ramp.com', name: 'Ramp', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hints: { boards: [], feeds: [] } };
+    await S.jobBoards(c, 'ramp.com', 'Ramp');
+    assert.equal(c.hiring, undefined);
+    assert.equal(c.sources[0].status, 'not found');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap page address scores half', () => {
+  const at = new Date().toISOString();
+  const n = (field, value, source = 'SEC EDGAR') => ({ field, value, source, url: 'https://www.sec.gov/x', fetched_at: at });
+  const c = { news: [n('results', `SEC 10-Q quarterly report filed ${dayAgo(5)}`), n('results', `SEC 8-K filed ${dayAgo(6)}: Item 2.02 (results of operations and financial condition)`), n('late filing notice', `SEC NT 20-F filed ${dayAgo(7)} (notification of late filing)`), n('acquisition', `page /news/acme-acquires-beta last modified ${dayAgo(8)} (its own sitemap; the address reads as acquisition)`, 'Company sitemap'), n('funding', `"Acme raises Series B" (posted ${dayAgo(200)} on its own feed)`, 'Company feed')] };
+  const t = T.triggersOf(c);
+  assert.deepEqual(t.map(x => x.points), [0, 0, 10, 8], 'the 200 day old post is outside the window and left out');
+  assert.equal(t[0].kind, 'routine');
+});
+
+test('round 4: a disqualifier criterion scores its good value above 0', () => {
+  const P = require('../dist/rw-icp.js');
+  assert.deepEqual(P.pointsFor('Own product', ['own product exists', 'no own product'], 15, true).points, [0, 15]);
+  assert.deepEqual(P.pointsFor('Uses a competing product', ['yes', 'no'], 10, true).points, [0, 10]);
+  assert.equal(P.pointsFor('Region', ['India'], 25, true).points[0], 25);
+});
+
+test('round 4: OTC is never shown as a listing', () => {
+  assert.match(L.exchangeLabel('OTC'), /not a stock exchange listing/);
+  assert.equal(L.exchangeLabel('Nasdaq'), 'Nasdaq');
+});
+
+test('round 4: a parked domain is not a live lookalike', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => { const u = String(url); if (u === 'https://mozido.example-co.com/') return new Response('', { status: 302, headers: { location: '/lander' } }); if (u.endsWith('/lander')) return new Response('<html>parked</html>'); return new Response('<html><title>Real company</title>' + 'x'.repeat(4000) + '</html>'); };
+  try {
+    assert.equal((await S.liveSite('https://mozido.example-co.com/')).ok, false);
+    assert.equal((await S.liveSite('https://realpay.co/')).ok, true);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('wbsearchentities') && u.includes('search=fintech')) return json({ search: [{ id: 'Q5' }] });
+    if (u.includes('wbsearchentities')) return json({ search: [] });
+    if (u.includes('query.wikidata.org')) return json({ results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q9' }, itemLabel: { value: 'Realpay Company' }, site: { value: 'https://realpay.co/' }, n: { value: '1' } }] } });
+    if (u.startsWith('https://realpay.co/')) return new Response('<html><title>Realpay</title>' + 'x'.repeat(4000) + '</html>');
+    return new Response('no', { status: 404 });
+  };
+  try {
+    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplefin.com', icp_firmographics: { industries: ['fintech'] }, champion_titles: ['CFO'], count: 5 });
+    assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
+    assert.match(r.text, /the industries you typed \(fintech\)/);
+    assert.doesNotMatch(r.text, /icp_profile/);
+  } finally { globalThis.fetch = realFetch; }
 });

@@ -1,0 +1,418 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fundingStage = exports.teamOf = exports.TEAMS = void 0;
+exports.isoDay = isoDay;
+exports.boardHints = boardHints;
+exports.jobBoards = jobBoards;
+exports.parseFeed = parseFeed;
+exports.siteActivity = siteActivity;
+exports.githubOrg = githubOrg;
+exports.registers = registers;
+exports.liveSite = liveSite;
+// Uniqueness round 4 (4 Dec 2026, ICP red team round 2: "most tasks are private companies with almost no free data"): keyless
+// public sources that cover private companies. Every value is a dated company fact with its link; nothing is estimated.
+// - Public job board APIs (Greenhouse, Lever, Ashby, Workable): open roles by team and location, and how many were first
+//   published in the last 30 days. A board counts only when the company's own website links to it, or the board's own company
+//   name (Greenhouse, Workable) or its postings (Lever, Ashby) name the company or its domain.
+// - The company's own RSS or Atom feed and sitemap.xml (robots.txt respected): dated post titles and recently changed pages.
+// - The GitHub organisation, only when its profile website is the company's domain or the company's site links to it.
+// - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
+//   name in that country or the legal name shown on the company's own homepage.
+// Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
+const lookup_ts_1 = require("./lookup.js");
+const escape_inputs_ts_1 = require("./escape-inputs.js");
+const now = () => new Date().toISOString();
+const today = () => new Date().toISOString().slice(0, 10);
+const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const ago = (days) => new Date(Date.now() - days * lookup_ts_1.DAY).toISOString().slice(0, 10);
+// A date as YYYY-MM-DD, or undefined: ISO strings, RFC 822 dates (feeds), epoch milliseconds (Lever). Future dates are refused.
+function isoDay(v) {
+    if (v === undefined || v === null || v === '')
+        return undefined;
+    let d;
+    if (typeof v === 'number')
+        d = v;
+    else {
+        const s = String(v).trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        d = m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : Date.parse(s);
+    }
+    if (!Number.isFinite(d))
+        return undefined;
+    const out = new Date(d).toISOString().slice(0, 10);
+    return out >= '2000-01-01' && out <= ago(-1) ? out : undefined;
+}
+const clean = (t) => t.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;|&#8217;|&rsquo;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n) > 31 && Number(n) < 65536 ? Number(n) : 32)).replace(/\s+/g, ' ').trim();
+const safeText = (t) => !!t && t.length <= 220 && !(0, lookup_ts_1.namesPerson)(t) && (0, escape_inputs_ts_1.quoteIfInstruction)(t) === t;
+// ----------------------------------------------------------------------------------------------------------- job boards
+exports.TEAMS = [
+    ['Security', /\b(security|secops|appsec|infosec|threat|grc|trust and safety)\b/i],
+    ['Sales', /\b(sales|account executive|business development|bdr|sdr|account manager|partnerships?|revenue|go[- ]to[- ]market|gtm|commercial)\b/i],
+    ['Customer success and support', /\b(customer success|customer support|support|customer experience|implementation|onboarding|solutions? (?:engineer|consultant|architect)|professional services|technical account)\b/i],
+    ['Marketing', /\b(marketing|growth|brand|content|demand gen\w*|communications|community)\b/i],
+    ['Engineering', /\b(engineer\w*|developer|software|devops|sre|platform|infrastructure|backend|frontend|full[- ]stack|mobile|qa|data|machine learning|ml|ai|research scientist|epd|r&d|technology)\b/i],
+    ['Product and design', /\b(product|design\w*|ux|ui)\b/i],
+    ['Finance and legal', /\b(finance|accounting|accountant|controller|tax|legal|counsel|fp&a|treasury|payroll|compliance)\b/i],
+    ['People and operations', /\b(people|hr|human resources|talent|recruit\w*|operations|ops|office|workplace|admin\w*|g&a)\b/i],
+];
+const teamOf = (dept, title) => (exports.TEAMS.find(([, re]) => re.test(dept)) || exports.TEAMS.find(([, re]) => re.test(title)) || ['Other'])[0];
+exports.teamOf = teamOf;
+const BOARD_RE = [
+    ['Greenhouse', /(?:boards|job-boards)(?:-api)?\.greenhouse\.io\/(?:v1\/boards\/|embed\/job_board(?:\/js)?\?for=)?([a-z0-9_-]{2,60})/gi],
+    ['Lever', /jobs\.lever\.co\/([a-z0-9_.-]{2,60})/gi],
+    ['Ashby', /jobs\.ashbyhq\.com\/([a-z0-9_.%-]{2,60})/gi],
+    ['Workable', /apply\.workable\.com\/([a-z0-9_-]{2,60})/gi],
+];
+const NOT_SLUG = /^(embed|api|v1|jobs|js|static|assets|widget|careers?|boards?)$/i;
+function boardHints(html) {
+    const out = [];
+    for (const [board, re] of BOARD_RE)
+        for (const m of html.matchAll(re)) {
+            const slug = m[1].replace(/[.]+$/, '');
+            if (!NOT_SLUG.test(slug) && !out.some(o => o.board === board && o.slug === slug))
+                out.push({ board, slug });
+        }
+    return out.slice(0, 4);
+}
+const count = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+async function fetchBoard(board, slug) {
+    const s = encodeURIComponent(slug);
+    if (board === 'Greenhouse') {
+        const r = await (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}/departments`, { timeoutMs: 3000, maxBytes: 6_000_000 });
+        if (!r.data?.departments)
+            return undefined;
+        const seen = new Set();
+        const jobs = [];
+        let name;
+        for (const d of r.data.departments)
+            for (const j of d.jobs || []) {
+                if (seen.has(j.id))
+                    continue;
+                seen.add(j.id);
+                name ||= j.company_name;
+                jobs.push({ title: String(j.title || ''), team: (0, exports.teamOf)(String(d.name || ''), String(j.title || '')), place: String(j.location?.name || ''), date: isoDay(j.first_published) });
+            }
+        return { jobs, name, url: `https://job-boards.greenhouse.io/${s}` };
+    }
+    if (board === 'Lever') {
+        const r = await (0, lookup_ts_1.getJson)(`https://api.lever.co/v0/postings/${s}?mode=json&limit=100`, { timeoutMs: 3000, maxBytes: 8_000_000 });
+        if (!Array.isArray(r.data))
+            return undefined;
+        const jobs = r.data.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: String(j.categories?.location || ''), date: isoDay(Number(j.createdAt)) }));
+        return { jobs, text: r.data.slice(0, 20).map((j) => String(j.descriptionPlain || '').slice(0, 3000)).join(' '), url: `https://jobs.lever.co/${s}`, capped: r.data.length >= 100 };
+    }
+    if (board === 'Ashby') {
+        const r = await (0, lookup_ts_1.getJson)(`https://api.ashbyhq.com/posting-api/job-board/${s}?includeCompensation=false`, { timeoutMs: 3000, maxBytes: 10_000_000 });
+        if (!Array.isArray(r.data?.jobs))
+            return undefined;
+        const live = r.data.jobs.filter((j) => j.isListed !== false);
+        const jobs = live.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: String(j.location || ''), date: isoDay(j.publishedAt) }));
+        return { jobs, text: live.slice(0, 20).map((j) => String(j.descriptionPlain || j.descriptionHtml || '').slice(0, 3000)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
+    }
+    if (board === 'Workable') {
+        const r = await (0, lookup_ts_1.getJson)(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
+        if (!Array.isArray(r.data?.jobs))
+            return undefined;
+        const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: [j.city, j.country].filter(Boolean).join(', '), date: isoDay(j.published_on || j.created_at) }));
+        return { jobs, name: r.data.name, url: `https://apply.workable.com/${s}` };
+    }
+    return undefined;
+}
+async function jobBoards(c, domain, name) {
+    const at = now();
+    const label = domain.split('.')[0];
+    let hints = c.hints?.boards || [];
+    // The careers page often holds the board link when the homepage does not.
+    if (!hints.length && c.hints?.careers) {
+        try {
+            const u = new URL(c.hints.careers);
+            const allowed = await (0, lookup_ts_1.robotsAllows)(u.hostname.replace(/^www\./, ''));
+            if (allowed(u.pathname)) {
+                const g = await (0, lookup_ts_1.getText)(u.href, { timeoutMs: 2500 });
+                if (g.ok)
+                    hints = boardHints(g.text);
+            }
+        }
+        catch { /* none */ }
+    }
+    const brands = [...new Set([label, name ? squash(name) : ''].filter(x => x.length >= 3))];
+    const tries = hints.length ? hints.map(h => ({ ...h, linked: true })) : ['Greenhouse', 'Ashby', 'Lever'].flatMap(board => [...new Set([label, label.replace(/-/g, '')])].map(slug => ({ board, slug, linked: false })));
+    const got = await Promise.all(tries.map(async (t) => ({ t, b: await fetchBoard(t.board, t.slug) })));
+    // A board found by guessing its address must name the company: by the domain in its postings, or (for a name of 6 or more
+    // letters, which collides less often) by the board's own company name or the name in its postings.
+    const long = brands.some(b => b.length >= 6);
+    const named = (n) => long && !!n && brands.includes(squash(n));
+    const textNames = (txt) => !!txt && (txt.toLowerCase().includes(domain) || (name && long ? new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(txt) : false));
+    const pick = got.find(x => x.b && x.b.jobs.length && (x.t.linked || named(x.b.name) || textNames(x.b.text)));
+    if (!pick || !pick.b) {
+        const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || named(x.b.name)));
+        c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles` : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
+        if (empty?.b)
+            c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `the board's company name is ${empty.b.name}`, at };
+        return;
+    }
+    const { t, b } = pick;
+    const how = t.linked ? 'linked from its own website' : named(b.name) ? `the board's own company name is ${b.name}` : `its postings name ${name || domain}`;
+    const from30 = ago(30);
+    const recent = b.jobs.filter(j => j.date && j.date >= from30);
+    const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse();
+    const places = count(b.jobs.map(j => j.place.split(/[;|]/)[0].trim()).filter(Boolean));
+    const h = { board: t.board, url: b.url, total: b.jobs.length, capped: !!b.capped, teams: count(b.jobs.map(j => j.team)), places, recent30: recent.length, recentTeams: count(recent.map(j => j.team)), newest: dates[0], how, at };
+    c.hiring = h;
+    const top = (xs, n) => xs.slice(0, n).map(([k, v]) => `${k} ${v}`).join(', ');
+    c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in the 30 days from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+    c.tech.push({ field: 'job board in use', value: t.board, source: `${t.board} job board`, url: b.url, fetched_at: at });
+    if (h.recent30 >= 3)
+        c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+    c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles`, url: b.url, at });
+}
+function parseFeed(xml) {
+    const items = [];
+    for (const m of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
+        const x = m[0];
+        const title = clean((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+        const link = clean((x.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '') || ((x.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || '');
+        const date = isoDay(clean((x.match(/<(pubDate|published|dc:date|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || ''));
+        if (title && date)
+            items.push({ title, link, date });
+        if (items.length >= 60)
+            break;
+    }
+    return items.sort((a, b) => b.date.localeCompare(a.date));
+}
+// A funding stage only from a post title on the company's own feed or a page address on its own site that says it raised.
+const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
+const fundingStage = (t) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
+exports.fundingStage = fundingStage;
+const sameSite = (host, domain) => { const h = host.replace(/^www\./, ''); return h === domain || h.endsWith('.' + domain); };
+async function siteActivity(c, domain) {
+    const at = now();
+    const allowed = await (0, lookup_ts_1.robotsAllows)(domain);
+    const from90 = ago(90), from30 = ago(30);
+    // Feed: the one the homepage declares, else /feed or /rss.xml (robots respected).
+    const feeds = (c.hints?.feeds || []).filter(u => { try {
+        const x = new URL(u);
+        return sameSite(x.hostname, domain) && allowed(x.pathname);
+    }
+    catch {
+        return false;
+    } }).slice(0, 2);
+    const fallback = ['/feed', '/rss.xml', '/blog/rss.xml'].filter(p => allowed(p)).map(p => `https://${domain}${p}`);
+    const feedTry = feeds.length ? feeds : fallback.slice(0, 2);
+    const sms = (await (0, lookup_ts_1.robotsSitemaps)(domain)).filter(u => { try {
+        return sameSite(new URL(u).hostname, domain);
+    }
+    catch {
+        return false;
+    } });
+    const smTry = (sms.length ? sms : [`https://${domain}/sitemap.xml`]).slice(0, 1);
+    const [feedGot, smGot] = await Promise.all([
+        Promise.all(feedTry.map(u => (0, lookup_ts_1.getText)(u, { timeoutMs: 2500, maxBytes: 2_000_000, headers: { Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml' } }))),
+        Promise.all(smTry.map(u => (0, lookup_ts_1.getText)(u, { timeoutMs: 2500, maxBytes: 4_000_000, headers: { Accept: 'application/xml, text/xml' } }))),
+    ]);
+    // ---- feed
+    const fg = feedGot.find(g => g.ok && /<(rss|feed|rdf)\b/i.test(g.text.slice(0, 2000)));
+    const seenLinks = new Set();
+    if (fg) {
+        const items = parseFeed(fg.text);
+        const recent = items.filter(i => i.date >= from90);
+        for (const i of recent.filter(i => safeText(i.title)).slice(0, 5)) {
+            seenLinks.add(i.link);
+            c.news.push({ field: (0, lookup_ts_1.triggerOf)(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
+            const st = (0, exports.fundingStage)(i.title);
+            if (st && !c.funding)
+                c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
+        }
+        c.facts.push({ field: 'own feed', value: items.length ? `${recent.length} posts from ${from90} to ${today()}; latest ${items[0].date}` : 'feed has no dated posts', source: 'Company feed', url: fg.url, fetched_at: at });
+        c.sources.push({ source: 'Company feed', status: 'found', detail: `${recent.length} posts in 90 days`, url: fg.url, at });
+    }
+    else
+        c.sources.push({ source: 'Company feed', status: 'not found', detail: feedTry.length ? 'no RSS or Atom feed answered' : 'robots.txt disallows the feed paths', at });
+    // ---- sitemap (an index is followed one level, preferring blog, news or press sitemaps)
+    let sg = smGot.find(g => g.ok && /<(urlset|sitemapindex)\b/i.test(g.text.slice(0, 5000)));
+    if (sg && /<sitemapindex\b/i.test(sg.text.slice(0, 5000))) {
+        const kids = [...sg.text.matchAll(/<sitemap>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>(?:[\s\S]*?<lastmod>\s*([^<\s]+)\s*<\/lastmod>)?[\s\S]*?<\/sitemap>/gi)].map(m => ({ loc: clean(m[1]), mod: isoDay(m[2]) || '' }))
+            .filter(k => { try {
+            return sameSite(new URL(k.loc).hostname, domain);
+        }
+        catch {
+            return false;
+        } });
+        const pref = kids.filter(k => /blog|news|press|post|article|resource|update/i.test(k.loc)).sort((a, b) => b.mod.localeCompare(a.mod));
+        const chosen = (pref.length ? pref : kids.sort((a, b) => b.mod.localeCompare(a.mod))).slice(0, 2);
+        const subs = await Promise.all(chosen.map(k => (0, lookup_ts_1.getText)(k.loc, { timeoutMs: 2000, maxBytes: 4_000_000, headers: { Accept: 'application/xml, text/xml' } })));
+        const ok = subs.filter(g => g.ok && /<urlset\b/i.test(g.text.slice(0, 5000)));
+        sg = ok.length ? { ...ok[0], text: ok.map(g => g.text).join('\n') } : undefined;
+    }
+    if (sg) {
+        const urls = [...sg.text.matchAll(/<url>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>(?:[\s\S]*?<lastmod>\s*([^<\s]+)\s*<\/lastmod>)?[\s\S]*?<\/url>/gi)].map(m => ({ loc: clean(m[1]), mod: isoDay(m[2]) }));
+        const dated = urls.filter(u => u.mod);
+        const r30 = dated.filter(u => u.mod >= from30);
+        const newest = dated.map(u => u.mod).sort().reverse()[0];
+        if (dated.length)
+            c.facts.push({ field: 'site activity (sitemap)', value: `${r30.length} of ${urls.length} listed pages last modified from ${from30} to ${today()}${newest ? `; newest ${newest}` : ''}`, source: 'Company sitemap', url: sg.url, fetched_at: at });
+        // News, blog and press pages changed in the window whose address reads as a trigger (funding, launch, partnership, expansion...).
+        const posts = dated.filter(u => u.mod >= from90 && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(u.loc))
+            .sort((a, b) => b.mod.localeCompare(a.mod));
+        let n = 0;
+        const slugs = new Set();
+        for (const p of posts) {
+            let path = '';
+            try {
+                path = new URL(p.loc).pathname;
+            }
+            catch {
+                continue;
+            }
+            const words = path.split('/').filter(Boolean).pop().replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
+            const kind = (0, lookup_ts_1.triggerOf)(words);
+            if (kind === 'news' || kind === 'leadership change' || words.length > 140 || (0, escape_inputs_ts_1.quoteIfInstruction)(words) !== words || slugs.has(words))
+                continue;
+            slugs.add(words);
+            c.news.push({ field: kind, value: `page ${path} last modified ${p.mod} (its own sitemap; the address reads as ${kind})`, source: 'Company sitemap', url: p.loc, fetched_at: at });
+            const st = (0, exports.fundingStage)(words);
+            if (st && !c.funding)
+                c.funding = { stage: st, text: path, date: p.mod, url: p.loc, source: 'Company sitemap (page address, last modified date)', at };
+            if (++n >= 3)
+                break;
+        }
+        c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
+    }
+    else
+        c.sources.push({ source: 'Company sitemap', status: 'not found', detail: 'no sitemap.xml answered', at });
+}
+// ------------------------------------------------------------------------------------------------------------- GitHub
+async function githubOrg(c, domain) {
+    const at = now();
+    const hint = c.hints?.github;
+    const slug = hint || domain.split('.')[0];
+    if (!/^[A-Za-z0-9-]{2,39}$/.test(slug)) {
+        c.sources.push({ source: 'GitHub', status: 'skipped', detail: 'no organisation name to check', at });
+        return;
+    }
+    const H = { Accept: 'application/vnd.github+json' };
+    const org = await (0, lookup_ts_1.getJson)(`https://api.github.com/orgs/${slug}`, { timeoutMs: 2500, headers: H });
+    if (!org.data?.login) {
+        c.sources.push({ source: 'GitHub', status: org.got.status === 404 ? 'not found' : 'unavailable', detail: org.got.status === 404 ? `no organisation ${slug}` : (org.got.error || `HTTP ${org.got.status}`), at });
+        return;
+    }
+    const blog = (0, lookup_ts_1.hostOf)(/^https?:/.test(String(org.data.blog || '')) ? String(org.data.blog) : `https://${org.data.blog || ''}`);
+    // Tied when its profile website is the company's domain, or the same brand on another host (careers.brand.com for brand.fr), or the site links to it.
+    const brandOf = (h) => h.replace(/^www\./, '').split('.').slice(-2)[0];
+    const tied = (blog && (sameSite(blog, domain) || (brandOf(blog) === brandOf(domain) && brandOf(domain).length >= 6))) || (!!hint && (squash(org.data.login).includes(squash(brandOf(domain))) || squash(brandOf(domain)).includes(squash(org.data.login))));
+    if (!tied) {
+        c.sources.push({ source: 'GitHub', status: 'not found', detail: `organisation ${slug} exists, but its profile website is ${blog || 'not given'}, not ${domain}: not used`, at });
+        return;
+    }
+    const repos = await (0, lookup_ts_1.getJson)(`https://api.github.com/orgs/${slug}/repos?sort=pushed&per_page=30&type=public`, { timeoutMs: 2500, headers: H, maxBytes: 3_000_000 });
+    const list = Array.isArray(repos.data) ? repos.data.filter((r) => !r.fork && !r.archived) : [];
+    const from30 = ago(30);
+    const pushed = list.map(r => ({ name: String(r.name || ''), at: isoDay(r.pushed_at) })).filter(r => r.at);
+    const r30 = pushed.filter(r => r.at >= from30);
+    const url = `https://github.com/${org.data.login}`;
+    c.facts.push({ field: 'GitHub organisation', value: `github.com/${org.data.login} (${blog && brandOf(blog) === brandOf(domain) ? `profile website ${blog}` : 'linked from its own website, same name'}): ${org.data.public_repos} public repositories; ${r30.length}${pushed.length >= 30 ? '+' : ''} pushed from ${from30} to ${today()}${pushed[0] ? ` (latest ${pushed[0].at}, ${pushed[0].name})` : ''}`, source: 'GitHub', url, fetched_at: at });
+    c.github = { login: org.data.login, repos: Number(org.data.public_repos || 0), pushed30: r30.length, latest: pushed[0]?.at, url, at };
+    c.sources.push({ source: 'GitHub', status: 'found', detail: `${org.data.login}, ${org.data.public_repos} public repositories`, url, at });
+}
+// ------------------------------------------------------------------------------------------------- national registers
+const FR_BAND = { '00': '0', '01': '1 to 2', '02': '3 to 5', '03': '6 to 9', '11': '10 to 19', '12': '20 to 49', '21': '50 to 99', '22': '100 to 199', '31': '200 to 249', '32': '250 to 499', '41': '500 to 999', '42': '1,000 to 1,999', '51': '2,000 to 4,999', '52': '5,000 to 9,999', '53': '10,000 or more' };
+const lowOf = (band) => Number(band.replace(/,/g, '').match(/\d+/)?.[0] ?? NaN);
+async function registers(c, domain, name) {
+    const at = now();
+    const tld = domain.split('.').pop() || '';
+    const ctry = c.wikidata?.countries || [];
+    const fr = tld === 'fr' || ctry.includes('France'), no = tld === 'no' || ctry.includes('Norway');
+    if (!name || (!fr && !no))
+        return;
+    const want = (0, lookup_ts_1.flat)(name).replace(/\b(sas|sa|sarl|as|asa)\b/g, '').trim();
+    const same = (legal) => { const l = (0, lookup_ts_1.flat)(legal).replace(/\b(sas|sa|sarl|as|asa)\b/g, '').trim(); return l === want; };
+    if (fr) {
+        const r = await (0, lookup_ts_1.getJson)(`https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(name)}&per_page=10`, { timeoutMs: 2500 });
+        const rows = (r.data?.results || []).filter((x) => x.etat_administratif !== 'C');
+        const hits = rows.filter(x => (0, lookup_ts_1.nameOnSite)(c, String(x.nom_raison_sociale || x.nom_complet || ''))).length === 1 ? rows.filter(x => (0, lookup_ts_1.nameOnSite)(c, String(x.nom_raison_sociale || x.nom_complet || ''))) : rows.filter(x => same(String(x.nom_raison_sociale || x.nom_complet || '')));
+        if (hits.length === 1) {
+            const x = hits[0], url = `https://annuaire-entreprises.data.gouv.fr/entreprise/${x.siren}`;
+            const band = FR_BAND[String(x.tranche_effectif_salarie || '')];
+            c.facts.push({ field: 'national register (France)', value: `${x.nom_raison_sociale || x.nom_complet}, SIREN ${x.siren}, created ${x.date_creation || 'MISSING'}, activity code ${x.activite_principale || 'MISSING'}, active`, source: 'Recherche d\'entreprises (French state register)', url, fetched_at: at });
+            if (band) {
+                c.facts.push({ field: 'employees (register band)', value: `${band} employees (French register band for ${x.annee_tranche_effectif_salarie || 'year not given'})`, source: 'Recherche d\'entreprises (French state register)', url, fetched_at: at });
+                const y = Number(x.annee_tranche_effectif_salarie);
+                if (y && new Date().getUTCFullYear() - y < 3)
+                    c.regEmployees = { low: lowOf(band), text: band, year: y };
+            }
+            if (!c.facts.some(f => f.field === 'founded') && x.date_creation)
+                c.facts.push({ field: 'founded', value: String(x.date_creation).slice(0, 4), source: 'Recherche d\'entreprises (French state register)', url, fetched_at: at });
+            if (!c.wikidata?.countries.length)
+                c.regCountry = 'France';
+            c.sources.push({ source: 'French register', status: 'found', detail: `SIREN ${x.siren}, tied by ${(0, lookup_ts_1.nameOnSite)(c, String(x.nom_raison_sociale || '')) ? 'the legal name on its homepage' : 'exact legal name in France'}`, url, at });
+        }
+        else
+            c.sources.push({ source: 'French register', status: 'not found', detail: hits.length > 1 ? 'several active companies share the name: cannot tell which' : 'no active company with exactly this name', at });
+    }
+    if (no) {
+        const r = await (0, lookup_ts_1.getJson)(`https://data.brreg.no/enhetsregisteret/api/enheter?navn=${encodeURIComponent(name)}&size=10`, { timeoutMs: 2500 });
+        const rows = (r.data?._embedded?.enheter || []).filter((x) => !x.konkurs && !x.underAvvikling && !x.slettedato);
+        const hits = rows.filter(x => same(String(x.navn || '')));
+        if (hits.length === 1) {
+            const x = hits[0], url = `https://virksomhet.brreg.no/oppslag/enheter/${x.organisasjonsnummer}`;
+            c.facts.push({ field: 'national register (Norway)', value: `${x.navn}, organisation number ${x.organisasjonsnummer}, founded ${x.stiftelsesdato || 'MISSING'}, industry ${x.naeringskode1?.beskrivelse || 'MISSING'}`, source: 'Brønnøysund Register Centre', url, fetched_at: at });
+            if (typeof x.antallAnsatte === 'number') {
+                c.facts.push({ field: 'employees (register)', value: `${x.antallAnsatte} employees as registered (current register entry)`, source: 'Brønnøysund Register Centre', url, fetched_at: at });
+                c.regEmployees = { low: x.antallAnsatte, text: String(x.antallAnsatte), year: new Date().getUTCFullYear() };
+            }
+            if (!c.wikidata?.countries.length)
+                c.regCountry = 'Norway';
+            c.sources.push({ source: 'Norwegian register', status: 'found', detail: `organisation number ${x.organisasjonsnummer}, tied by exact legal name in Norway`, url, at });
+        }
+        else
+            c.sources.push({ source: 'Norwegian register', status: 'not found', detail: hits.length > 1 ? 'several active companies share the name' : 'no active company with exactly this name', at });
+    }
+}
+// -------------------------------------------------------------------------------------------------------- liveness
+// A lookalike's website must answer, stay on its own domain and not be a parked or for sale page.
+const PARKED_HOST = /(sedoparking|bodis|parkingcrew|above\.com|dan\.com|afternic|hugedomains|undeveloped|domainmarket|buydomains|parklogic|sedo\.com|godaddy\.com|namecheap|porkbun|squadhelp|atom\.com)/i;
+const PARKED_TEXT = /(this domain (?:is|may be) for sale|buy this domain|domain is parked|parked free|domain for sale|is available for purchase|inquire about this domain|related searches)/i;
+async function liveSite(site) {
+    let u;
+    try {
+        u = new URL(site);
+    }
+    catch {
+        return { ok: false, url: site, why: 'no valid address' };
+    }
+    const tryOne = async (href) => {
+        const g = await (0, lookup_ts_1.getText)(href, { timeoutMs: 2200, maxBytes: 150_000 });
+        if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503))
+            return { ok: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
+        if (!g.ok)
+            return { ok: false, url: href, why: g.error || `HTTP ${g.status}` };
+        let fin;
+        try {
+            fin = new URL(g.url);
+        }
+        catch {
+            return { ok: false, url: href, why: 'bad redirect' };
+        }
+        const base = (h) => h.replace(/^www\./, '').split('.').slice(-2).join('.');
+        if (/\/lander\b|\/parked|\/forsale/i.test(fin.pathname) || PARKED_HOST.test(fin.hostname) || (g.text.length < 3000 && /window\.location|location\.href/i.test(g.text) && /lander/i.test(g.text)))
+            return { ok: false, url: href, why: 'parked domain page' };
+        if (PARKED_TEXT.test(g.text.slice(0, 20000)))
+            return { ok: false, url: href, why: 'parked or for sale page' };
+        if (base(fin.hostname) !== base(new URL(href).hostname))
+            return { ok: false, url: href, why: `redirects to ${fin.hostname.replace(/^www\./, '')}` };
+        return { ok: true, url: g.url, why: '' };
+    };
+    const first = await tryOne(u.href);
+    if (first.ok)
+        return first;
+    // A subdomain that does not answer (go.example.com) is retried on the company's main domain.
+    const parts = u.hostname.replace(/^www\./, '').split('.');
+    if (parts.length > 2 && !/redirects|parked/.test(first.why)) {
+        const root = `https://${parts.slice(-2).join('.')}/`;
+        const r = await tryOne(root);
+        if (r.ok)
+            return r;
+    }
+    return first;
+}
+//# sourceMappingURL=signals.js.map

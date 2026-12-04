@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
-import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, lookupSection, trimToCore, overLongField } from './lookup-tools.ts';
+import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, overLongField } from './lookup-tools.ts';
 import {applyEcho} from './echo-layer.ts';
 import { withReadingGuide } from './reader-actions.ts';
 import { evolutionMatch } from './evolution-membership.ts';
@@ -3241,7 +3241,7 @@ for(const [name,tool]of Object.entries(tools)){
   for(const [from,to] of DESCRIPTION_FIXES[name]||[]) tool.description=tool.description.replace(from,to);
   tool.description+=LOOKUP_DESCRIPTIONS[name]||'';
   const props=tool.inputSchema.properties as Record<string, any>;
-  if(name==='account_prioritization'&&props.accounts?.items?.properties) props.accounts.items.properties.domain=ACCOUNT_DOMAIN;
+  if(name==='account_prioritization'&&props.accounts?.items?.properties) {props.accounts.items.properties.domain=ACCOUNT_DOMAIN; props.accounts.items.properties.fit_score=FIT_SCORE;}
 }
 
 export function createServer(): Server {

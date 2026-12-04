@@ -47,6 +47,44 @@ export type Company = {
     secCountry?: string;
     homeText?: string;
     ambiguous?: Candidate[];
+    hints?: {
+        boards: {
+            board: string;
+            slug: string;
+        }[];
+        feeds: string[];
+        github?: string;
+        careers?: string;
+    };
+    hiring?: import('./signals.ts').Hiring;
+    funding?: {
+        stage: string;
+        text: string;
+        date: string;
+        url: string;
+        source: string;
+        at: string;
+    };
+    github?: {
+        login: string;
+        repos: number;
+        pushed30: number;
+        latest?: string;
+        url: string;
+        at: string;
+    };
+    regEmployees?: {
+        low: number;
+        text: string;
+        year: number;
+    };
+    regCountry?: string;
+    assumed?: {
+        domain: string;
+        why: string;
+        alternatives: Candidate[];
+    };
+    otc?: boolean;
     refused?: string;
     wikidata?: {
         id: string;
@@ -79,12 +117,18 @@ export declare function getText(url: string, opts?: {
     maxBytes?: number;
     headers?: Record<string, string>;
 }): Promise<Got>;
+export declare function getJson(url: string, opts?: Parameters<typeof getText>[1]): Promise<{
+    data?: any;
+    got: Got;
+}>;
 export declare function cleanDomain(input: unknown): string | undefined;
 export declare function cleanName(input: unknown): {
     name?: string;
     refused?: string;
 };
 export declare const namesPerson: (t: string) => boolean;
+export declare function fullDate(v: string): string | undefined;
+export declare function pageDates(html: string): string[];
 export declare function readPage(html: string): {
     title: string;
     description: string;
@@ -92,15 +136,19 @@ export declare function readPage(html: string): {
     dates: string[];
     links: string[];
 };
+export declare function robotsSitemaps(domain: string): Promise<string[]>;
+export declare function robotsAllows(domain: string): Promise<(path: string) => boolean>;
 export declare const TECH_NAMES: string[];
 export declare function techHints(html: string): string[];
 export declare function website(domain: string, want: string[], c: Company, maxPages?: number): Promise<string>;
+export declare function hostOf(u: string): string;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void>;
 export declare const flat: (s: string) => string;
 export declare function nameOnSite(c: Company, legal: string): boolean;
 export declare function gleif(c: Company, name: string | undefined): Promise<void>;
 export declare const triggerOf: (t: string) => string;
 export declare function gdelt(c: Company, name: string | undefined): Promise<void>;
+export declare const exchangeLabel: (x: string) => string;
 export declare const DAY = 86400000;
 export declare const windowStart: () => string;
 export declare function filingTrigger(x: {
@@ -120,8 +168,11 @@ export type LookupPlan = {
     gleif?: boolean;
     edgar?: boolean;
     site?: boolean;
+    signals?: boolean;
+    budgetMs?: number;
 };
 export declare function companyLookup(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
+export declare function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
 export declare const e: (s: unknown) => string;
 export declare function safeUrl(u: string): string;
 export declare const cite: (f: {

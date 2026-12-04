@@ -843,8 +843,13 @@ export type PointKind = 'single' | 'graded' | 'named';
 export function pointsFor(criterion: string, values: string[], weight: number, userGiven: boolean): { kind: PointKind; points: number[]; closing: boolean } {
   if (!userGiven) return { kind: 'graded', points: [], closing: false };
   // Uniqueness round 3: a value or criterion that reads as a competing or in-house product is a disqualifier and scores 0.
-  if (values.length === 1) return { kind: 'single', points: [DISQUALIFIER.test(values[0]) || DISQUALIFIER.test(criterion) ? 0 : weight], closing: false };
-  const negative = values.map((v) => NEGATIVE_VALUE.test(v.trim()) || DISQUALIFIER.test(v));
+  // Round 4 (ICP red team round 2: "own product exists" and "no own product" both scored 0): a value that negates the disqualifier
+  // ("no own product", "no competitor in place") is the good value and scores; for a disqualifier criterion ("Uses a competing
+  // product"), a plain "no" is the good value and a plain "yes" scores 0.
+  const disqCrit = DISQUALIFIER.test(criterion);
+  const bad = (v: string) => { const t = v.trim(); const neg = NEGATIVE_VALUE.test(t); if (DISQUALIFIER.test(t)) return !neg; return disqCrit ? !neg : neg; };
+  if (values.length === 1) return { kind: 'single', points: [bad(values[0]) ? 0 : weight], closing: false };
+  const negative = values.map(bad);
   if (values.length === 2 && negative.filter(Boolean).length === 1) return { kind: 'graded', points: negative.map((n) => (n ? 0 : weight)), closing: false };
   const graded = GRADED_NAME.test(criterion) || values.filter((v) => GRADED_NUMBER.test(v) || GRADED_WORD.test(v.trim())).length * 2 >= values.length;
   // Uniqueness round 3 (ICP red team: Series C scored 0 when the seller said Series A to C all fit): every listed value scores, best

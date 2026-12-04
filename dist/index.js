@@ -3236,8 +3236,10 @@ for (const [name, tool] of Object.entries(tools)) {
         tool.description = tool.description.replace(from, to);
     tool.description += lookup_tools_ts_1.LOOKUP_DESCRIPTIONS[name] || '';
     const props = tool.inputSchema.properties;
-    if (name === 'account_prioritization' && props.accounts?.items?.properties)
+    if (name === 'account_prioritization' && props.accounts?.items?.properties) {
         props.accounts.items.properties.domain = lookup_tools_ts_1.ACCOUNT_DOMAIN;
+        props.accounts.items.properties.fit_score = lookup_tools_ts_1.FIT_SCORE;
+    }
 }
 function createServer() {
     const server = new index_js_1.Server({ name: exports.SERVER_NAME, version: exports.SERVER_VERSION }, { capabilities: { tools: {} }, ...((0, lookup_tools_ts_1.lookupsEnabled)() ? { instructions: lookup_tools_ts_1.LOOKUP_INSTRUCTIONS } : build_profile_ts_1.BUILD_PROFILE.profile !== "current" ? { instructions: conversation_guidance_ts_1.CONVERSATION_INSTRUCTIONS } : {}) });
