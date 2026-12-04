@@ -71,9 +71,10 @@ type Trig = {
     url: string;
 };
 export declare function triggersOf(c: Company): Trig[];
-export declare const lookQuery: (inds: string[], self: string, country?: string) => string;
+export declare const lookQuery: (inds: string[], self: string, country?: string | string[]) => string;
 export declare function lookupSection(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null>;
 export declare function overLongField(v: unknown, path?: string): string | null;
+export declare function tidyProse(text: string): string;
 export declare function trimToCore(tool: string, text: string): string;
 export {};
 //# sourceMappingURL=lookup-tools.d.ts.map

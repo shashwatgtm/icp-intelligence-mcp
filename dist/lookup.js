@@ -628,7 +628,7 @@ async function wikidata(c, name, domain) {
         else {
             for (const e of [...exact, ...starts].slice(0, 6))
                 (c.ambiguous ||= []).push({ label: e.labels?.en?.value || e.id, description: e.descriptions?.en?.value || '', source: 'Wikidata', url: `https://www.wikidata.org/wiki/${e.id}`, website: claimStr(e, 'P856')[0] });
-            c.sources.push({ source: 'Wikidata', status: 'not found', detail: exact.length + starts.length ? `${exact.length + starts.length} companies answer to "${term}"; give the website domain to pick one` : `no company entity named "${term}"; give the website domain`, at });
+            c.sources.push({ source: 'Wikidata', status: 'not found', detail: exact.length + starts.length ? `${exact.length + starts.length === 1 ? "1 company answers" : `${exact.length + starts.length} companies answer`} to "${term}"; give the website domain to pick one` : `no company entity named "${term}"; give the website domain`, at });
             return;
         }
     }
@@ -769,7 +769,8 @@ const TRIGGERS = [
     // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
     ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
     ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
-    ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
+    // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
+    ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?|self[- ]?serve|new (?:plans?|pricing|tiers?|editions?|products?)|(?:free|team|starter|pro|growth|business|enterprise|self[- ]?serve) (?:plans?|tiers?|editions?))\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
 ];
 // Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
 // content piece is not a launch of the company's own product.
@@ -1090,10 +1091,22 @@ function contextFits(text, context) {
     const hits = words.filter(w => (CTX_SYN[w] || [w]).some(has)).length;
     return hits >= Math.min(2, words.length);
 }
-async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '') {
+// Round 7 (red team round 4, R8: "Mercury" with "contract review AI for law firms" was read as mercury.com, a bank account
+// company): when the context describes the named company itself (selfContext, the seller's own product), a name Wikidata settles
+// must fit that context too: its Wikidata description, industry and homepage words. Otherwise nothing is assumed or printed.
+async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', selfContext = false) {
     const t0 = Date.now();
     const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : 3500 });
     const name = cleanName(nameIn).name;
+    if (selfContext && !domainIn && name && !c.refused && context.trim() && c.wikidata && !c.ambiguous?.length) {
+        const desc = c.facts.find(f => f.field === 'description')?.value || '';
+        const text = [desc, c.wikidata.industries.join(' '), c.homeText || ''].join(' ');
+        if (!contextFits(text, context)) {
+            const at = new Date().toISOString();
+            return { query: name, name, facts: [], sources: [{ source: 'Wikidata', status: 'skipped', detail: 'the company found for this name does not fit your product context, so it was not used', at }], pages: [], tech: [], news: [], ties: { how: [] },
+                guessRefused: { domain: c.domain || c.name || name, why: `the company that name resolves to${desc ? ` (${desc.slice(0, 70)})` : ''} does not mention your context (${context.trim().slice(0, 80)}) in its description or homepage` } };
+        }
+    }
     if (domainIn || !name || c.refused || (!c.ambiguous?.length && c.wikidata))
         return c;
     const guess = `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;

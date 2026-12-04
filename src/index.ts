@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
-import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, overLongField } from './lookup-tools.ts';
+import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, tidyProse, overLongField } from './lookup-tools.ts';
 import {applyEcho} from './echo-layer.ts';
 import { withReadingGuide } from './reader-actions.ts';
 import { evolutionMatch } from './evolution-membership.ts';
@@ -3307,7 +3307,7 @@ export function createServer(): Server {
       const answer = {
         ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
         // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.
-        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? look.text + '\n---\n\n' : '') + (look && look.companies ? trimToCore(String(toolName), holdBuyerCopy(toolName, safeArgs, result)) : withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed))) + (look && !look.companies ? '\n\n---\n\n' + look.text : '') }]
+        content: [{ type: 'text', text: inputEvidence.notice + (inputEvidence.notice ? '\n\n' : '') + (look && look.companies ? tidyProse(look.text) + '\n---\n\n' : '') + (look && look.companies ? tidyProse(trimToCore(String(toolName), holdBuyerCopy(toolName, safeArgs, result))) : withReadingGuide(toolName, holdBuyerCopy(toolName, safeArgs, result), safeArgs as Record<string,unknown>) + (limit.stop ? '' : regionNotes(typed))) + (look && !look.companies ? '\n\n---\n\n' + tidyProse(look.text) : '') }]
       };
       // Account Prioritization: the structured result for the widget is the same model object the text above was printed from.
       const accountModel = toolName === 'account_prioritization' && !limit.stop && safeArgs && typeof safeArgs === 'object' ? accountModels.get(safeArgs as object) : undefined;

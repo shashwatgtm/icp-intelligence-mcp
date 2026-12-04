@@ -1,4 +1,6 @@
 import type { Company } from './lookup.ts';
+export declare function placeCountry(place: string): string | undefined;
+export declare function placesAgree(places: string[], country: string): boolean;
 export declare function isoDay(v: unknown): string | undefined;
 export declare const TEAMS: [string, RegExp][];
 export declare const teamOf: (dept: string, title: string) => string;

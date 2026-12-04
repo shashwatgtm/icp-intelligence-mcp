@@ -15,6 +15,34 @@ import { quoteIfInstruction } from './escape-inputs.ts';
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+type Board = { jobs: Job[]; name?: string; text?: string; url: string; capped?: boolean };
+// Round 7: country words and main cities, to test whether a guessed board's roles are in the company's own country.
+const COUNTRY_WORDS: Record<string, string[]> = {
+  'United States': ['united states', 'usa', 'u.s.', 'us', 'new york', 'san francisco', 'seattle', 'austin', 'boston', 'chicago', 'los angeles', 'denver', 'atlanta', 'miami', 'washington'],
+  'United Kingdom': ['united kingdom', 'uk', 'u.k.', 'london', 'manchester', 'edinburgh', 'england', 'scotland', 'bristol'],
+  Germany: ['germany', 'deutschland', 'berlin', 'munich', 'münchen', 'hamburg', 'frankfurt', 'cologne', 'köln'],
+  France: ['france', 'paris', 'lyon', 'marseille', 'toulouse', 'nantes'], Sweden: ['sweden', 'sverige', 'stockholm', 'gothenburg', 'göteborg', 'malmö'],
+  India: ['india', 'bengaluru', 'bangalore', 'mumbai', 'delhi', 'new delhi', 'hyderabad', 'pune', 'chennai', 'gurgaon', 'gurugram', 'noida'],
+  Netherlands: ['netherlands', 'amsterdam', 'rotterdam', 'utrecht'], Canada: ['canada', 'toronto', 'vancouver', 'montreal', 'ottawa'], Ireland: ['ireland', 'dublin', 'cork'],
+  Spain: ['spain', 'madrid', 'barcelona', 'valencia'], Italy: ['italy', 'italia', 'milan', 'milano', 'rome', 'roma', 'turin', 'torino'], Singapore: ['singapore'],
+  Australia: ['australia', 'sydney', 'melbourne', 'brisbane'], Israel: ['israel', 'tel aviv'], Brazil: ['brazil', 'brasil', 'são paulo', 'sao paulo', 'rio de janeiro'],
+  Poland: ['poland', 'warsaw', 'kraków', 'krakow', 'wrocław'], Denmark: ['denmark', 'copenhagen'], Norway: ['norway', 'oslo'], Finland: ['finland', 'helsinki'],
+  Switzerland: ['switzerland', 'zurich', 'zürich', 'geneva', 'lausanne'], Estonia: ['estonia', 'tallinn'], Portugal: ['portugal', 'lisbon', 'porto'],
+};
+// Round 7: the country a job place names (a country word or a large city), or undefined when it names none.
+export function placeCountry(place: string): string | undefined {
+  for (const [k, words] of Object.entries(COUNTRY_WORDS)) {
+    const re = new RegExp(`(^|[^a-zà-ÿ])(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})($|[^a-zà-ÿ])`, 'i');
+    if (re.test(place)) return k;
+  }
+  return undefined;
+}
+export function placesAgree(places: string[], country: string): boolean {
+  const words = COUNTRY_WORDS[country] || [country.toLowerCase()];
+  const re = new RegExp(`(^|[^a-zà-ÿ])(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})($|[^a-zà-ÿ])`, 'i');
+  const named = places.filter(Boolean);
+  return named.length > 0 && named.filter(p => re.test(p)).length / named.length >= 0.3;
+}
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString().slice(0, 10);
 // A date as YYYY-MM-DD, or undefined: ISO strings, RFC 822 dates (feeds), epoch milliseconds (Lever). Future dates are refused.
 export function isoDay(v: unknown): string | undefined {
@@ -110,18 +138,28 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   const got = await Promise.all(tries.map(async t => ({ t, b: await fetchBoard(t.board, t.slug) })));
   // A board found by guessing its address must name the company: by the domain in its postings, or (for a name of 6 or more
   // letters, which collides less often) by the board's own company name or the name in its postings.
+  // Round 7 (red team round 4, I04 critical: an Italian retail chain's board named "Lovable" was printed for lovable.dev): a board
+  // name, or the company name in the postings, is not a tie on its own. A guessed board counts only when its postings name the
+  // company's domain, or when it carries the company's name AND at least 30% of its roles are in the company's own country.
   const long = brands.some(b => b.length >= 6);
   const named = (n?: string) => long && !!n && brands.includes(squash(n));
-  const textNames = (txt?: string) => !!txt && (txt.toLowerCase().includes(domain) || (name && long ? new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(txt) : false));
-  const pick = got.find(x => x.b && x.b.jobs.length && (x.t.linked || named(x.b.name) || textNames(x.b.text)));
+  const domainInText = (txt?: string) => !!txt && txt.toLowerCase().includes(domain);
+  const nameInText = (txt?: string) => !!txt && !!name && long && new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(txt);
+  const country = c.wikidata?.countries?.[0] || c.regCountry || c.secCountry || '';
+  const agree = (b: Board) => !!country && placesAgree(b.jobs.map(j => j.place), country);
+  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || ((named(x.b.name) || nameInText(x.b.text)) && agree(x.b)));
+  const pick = got.find(x => x.b && x.b.jobs.length && tie(x));
   if (!pick || !pick.b) {
-    const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || named(x.b.name)));
-    c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles` : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
-    if (empty?.b) c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `the board's company name is ${empty.b.name}`, at };
+    const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || domainInText(x.b.text)));
+    const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
+    c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
+      : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site, its postings do not name ${domain}, and its locations are not mostly in ${country || 'a country known for this company'}): no count printed`
+      : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
+    if (empty?.b) c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `its postings name ${domain}`, at };
     return;
   }
   const { t, b } = pick;
-  const how = t.linked ? 'linked from its own website' : named(b.name) ? `the board's own company name is ${b.name}` : `its postings name ${name || domain}`;
+  const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board carries the name ${b.name || name} and most of its roles are in ${country}`;
   const from30 = ago(30);
   const recent = b.jobs.filter(j => j.date && j.date >= from30);
   const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse() as string[];
@@ -239,7 +277,9 @@ export async function githubOrg(c: Company, domain: string): Promise<void> {
   if (!/^[A-Za-z0-9-]{2,39}$/.test(slug)) { c.sources.push({ source: 'GitHub', status: 'skipped', detail: 'no organisation name to check', at }); return; }
   const H = { Accept: 'application/vnd.github+json' };
   const org = await getJson(`https://api.github.com/orgs/${slug}`, { timeoutMs: 2500, headers: H });
-  if (!org.data?.login) { c.sources.push({ source: 'GitHub', status: org.got.status === 404 ? 'not found' : 'unavailable', detail: org.got.status === 404 ? `no organisation ${slug}` : (org.got.error || `HTTP ${org.got.status}`), at }); return; }
+  // A link from the site that is not an organisation is a personal account: never print the handle.
+  if (!org.data?.login) { c.sources.push({ source: 'GitHub', status: org.got.status === 404 ? 'not found' : 'unavailable', detail: org.got.status === 404 ? (hint ? 'the GitHub link on its website is not an organisation account (a personal account is not used or named)' : 'no organisation under the company name') : (org.got.error || `HTTP ${org.got.status}`), at }); return; }
+  if (String(org.data.type || 'Organization') !== 'Organization') { c.sources.push({ source: 'GitHub', status: 'not found', detail: 'the GitHub account found is not an organisation (a personal account is not used or named)', at }); return; }
   const blog = hostOf(/^https?:/.test(String(org.data.blog || '')) ? String(org.data.blog) : `https://${org.data.blog || ''}`);
   // Tied when its profile website is the company's domain, or the same brand on another host (careers.brand.com for brand.fr), or the site links to it.
   const brandOf = (h: string) => h.replace(/^www\./, '').split('.').slice(-2)[0];
@@ -299,6 +339,7 @@ export async function registers(c: Company, domain: string, name: string | undef
 // A lookalike's website must answer, stay on its own domain and not be a parked or for sale page.
 const PARKED_HOST = /(sedoparking|bodis|parkingcrew|above\.com|dan\.com|afternic|hugedomains|undeveloped|domainmarket|buydomains|parklogic|sedo\.com|godaddy\.com|namecheap|porkbun|squadhelp|atom\.com)/i;
 const PARKED_TEXT = /(this domain (?:is|may be) for sale|buy this domain|domain is parked|parked free|domain for sale|is available for purchase|inquire about this domain|related searches)/i;
+const BLOCK_TEXT = /(not available in your (?:country|region|location|area)|unavailable in your (?:country|region|location)|not accessible (?:from|in) your (?:country|region|location)|access (?:to this (?:site|website|page) )?(?:is )?(?:denied|restricted|blocked)|you have been blocked|website is not available (?:in|to visitors from)|only available (?:to|for) (?:visitors|users|residents) (?:in|from) the|error 1009|this site can.?t be reached from your)/i;
 // Round 5: a site that only answers 403, 429 or 503 is not confirmed live (a parked domain can block data centre
 // addresses too: Mozido did from Netlify), so it is returned with ok false and unconfirmed true and never listed as live.
 export async function liveSite(site: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> {
@@ -311,6 +352,9 @@ export async function liveSite(site: string): Promise<{ ok: boolean; url: string
     const base = (h: string) => h.replace(/^www\./, '').split('.').slice(-2).join('.');
     if (/\/lander\b|\/parked|\/forsale/i.test(fin.pathname) || PARKED_HOST.test(fin.hostname) || (g.text.length < 3000 && /window\.location|location\.href/i.test(g.text) && /lander/i.test(g.text))) return { ok: false, url: href, why: 'parked domain page' };
     if (PARKED_TEXT.test(g.text.slice(0, 20000))) return { ok: false, url: href, why: 'parked or for sale page' };
+    // Round 7 (red team round 4: innovis.com answers 200 with a block page for visitors outside the US): a short page that says
+    // access is blocked or not available in the visitor's country or region is not confirmed live.
+    if (g.text.length < 40_000 && BLOCK_TEXT.test(g.text.replace(/<[^>]+>/g, ' ').slice(0, 20000))) return { ok: false, unconfirmed: true, url: href, why: 'shows a block page (not available in this region, or access denied)' };
     if (base(fin.hostname) !== base(new URL(href).hostname)) return { ok: false, url: href, why: `redirects to ${fin.hostname.replace(/^www\./, '')}` };
     return { ok: true, url: g.url, why: '' };
   };

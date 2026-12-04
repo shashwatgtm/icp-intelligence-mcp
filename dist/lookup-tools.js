@@ -7,6 +7,7 @@ exports.scoreCriterion = scoreCriterion;
 exports.triggersOf = triggersOf;
 exports.lookupSection = lookupSection;
 exports.overLongField = overLongField;
+exports.tidyProse = tidyProse;
 exports.trimToCore = trimToCore;
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
 // call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not
@@ -95,7 +96,7 @@ function stopped(tool, title, c) {
         return result(tool, `## Company lookup\n\nNot looked up: ${(0, lookup_ts_1.e)(c.refused)}.\n`, [c]);
     if (c.ambiguous?.length) {
         const list = c.ambiguous.map(a => `- ${(0, lookup_ts_1.e)(a.label)}${a.description ? `: ${(0, lookup_ts_1.e)(a.description)}` : ''}${a.website ? ` (${(0, lookup_ts_1.e)(a.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''} ([${(0, lookup_ts_1.e)(a.source)}](${(0, lookup_ts_1.safeUrl)(a.url)}))`).join('\n');
-        return result(tool, `## ${title}\n\n**Which company do you mean?** Several companies answer to "${(0, lookup_ts_1.e)(c.query)}", so no facts were printed for any of them:\n${list}\n${c.guessRefused ? `\n${(0, lookup_ts_1.e)(c.guessRefused.domain)} was not assumed: ${(0, lookup_ts_1.e)(c.guessRefused.why)}.\n` : ''}\nCall again with the company's website domain to look up the right one.\n`, [c]);
+        return result(tool, `## ${title}\n\n**Which company do you mean?** ${c.ambiguous.length > 1 ? `Several companies answer to "${(0, lookup_ts_1.e)(c.query)}", so no facts were printed for any of them:` : `"${(0, lookup_ts_1.e)(c.query)}" could not be tied to one company for certain, so no facts were printed; the closest record is:`}\n${list}\n${c.guessRefused ? `\n${(0, lookup_ts_1.e)(c.guessRefused.domain)} was not assumed: ${(0, lookup_ts_1.e)(c.guessRefused.why)}.\n` : ''}\nCall again with the company's website domain to look up the right one.\n`, [c]);
     }
     // Round 6: a name guess that does not fit the seller's context is not used; the seller is asked for the domain.
     if (c.guessRefused && !c.facts.length)
@@ -162,7 +163,7 @@ async function buyerGroup(a) {
                             : t.kind === 'partnership' ? 'a partnership: check whether the partner covers what you sell before you pitch'
                                 : t.kind === 'layoffs' ? 'exit or disposal costs (Item 2.05): read it before you pitch (HEART A)'
                                     : t.kind === 'material agreement' ? 'Item 1.01 reports a material agreement: read what it covers'
-                                        : t.kind === 'late filing notice' ? 'the company told the SEC a report will be late: ask about the reporting timetable before you plan approvals (HEART E)'
+                                        : t.kind === 'late filing notice' ? `${LATE_NOTE}; ask about the reporting timetable before you plan approvals (HEART E)`
                                             : t.kind === 'outage or breach' ? 'an outage or breach: security and risk owners will be in the room (HEART T)'
                                                 : sec ? 'routine report: quote its figures only if they bear on your case' : 'its most recent dated post: open with it in the first message';
         out.push(line(`**${(0, lookup_ts_1.e)(t.text)}**: ${lens}.`, { source: t.source, url: t.url, fetched_at: c.news.find(n => n.value === t.text)?.fetched_at || new Date().toISOString() }));
@@ -185,8 +186,13 @@ async function buyerGroup(a) {
             out.push(line(`**${t('Security')} security role${t('Security') > 1 ? 's' : ''} open:** the security team that will review you is hiring; plan the review with the technical evaluator early (HEART T).`, hf));
         if (h.places.length)
             out.push(line(`**Where it hires:** ${(0, lookup_ts_1.e)(h.places.slice(0, 3).map(([p, x]) => `${p}: ${x}`).join("; "))}: run outreach in those locations and time zones.`, hf));
+        // Round 7 (red team round 4, S17: the mismatch note was followed by "Reach the leader of Sales"): the first step names the
+        // team that buys the product when the hiring team is not that team.
+        const hot = h.recentTeams[0]?.[0] || h.teams[0][0];
         if (h.recent30 >= 3)
-            first.push(`Reach the leader of ${(0, lookup_ts_1.e)(h.recentTeams[0]?.[0] || h.teams[0][0])}, the team with the most new roles in 30 days.`);
+            first.push(!buyers.length || buyers.includes(hot)
+                ? `Reach the leader of ${(0, lookup_ts_1.e)(hot)}, the team with the most new roles in 30 days.`
+                : `Reach the leader of ${(0, lookup_ts_1.e)(buyers[0])}, the team that usually buys ${(0, lookup_ts_1.e)(str(a.product_category) || 'this product')}; the ${(0, lookup_ts_1.e)(hot)} hiring is context for that call, not the entry point.`);
     }
     const gh = c.github, gf = fact(c, 'GitHub organisation');
     if (gh && gf && gh.pushed30)
@@ -347,7 +353,7 @@ async function sellerEvidence(tool, a, title, compare, compareLabel) {
     const name = str(a.company), domain = str(a.seller_domain);
     if (!name && !domain)
         return { text: `## Which company is yours?\n\nThis tool compares your ICP with the customer evidence on your own website, looked up at call time. Call again with seller_domain (your website, for example "browserstack.com") or company${tool === 'icp_scoring_model' ? ', or with test_accounts (up to 5 company domains) to score real companies against your model' : ''}.\n`, found: 0, companies: 0 };
-    const c = await (0, lookup_ts_1.companyLookupOrGuess)(name, domain, { pages: ['customers', 'industries', 'solutions'], maxPages: 3, signals: false }, [a.product_category, a.product_description, a.product, a.ideal_icp].map(x => typeof x === 'string' ? x : '').join(' ').slice(0, 300));
+    const c = await (0, lookup_ts_1.companyLookupOrGuess)(name, domain, { pages: ['customers', 'industries', 'solutions'], maxPages: 3, signals: false }, [a.product_category, a.product_description, a.product, a.ideal_icp].map(x => typeof x === 'string' ? x : '').join(' ').slice(0, 300), true);
     const stop = stopped(tool, title, c);
     if (stop)
         return stop;
@@ -398,7 +404,7 @@ const FAMILY = [
     ['security', /\b(cyber ?security|information security|application security|software supply chain security|identity)\b/i], ['telecom', /\b(telecom\w*|telco|mobile operator|communications? platform|cpaas|sms)\b/i],
     ['construction', /\b(construction|contractors?|field service|building services|hvac)\b/i], ['restaurant and hospitality', /\b(restaurants?|hospitality|food ?service|point of sale|pos)\b/i],
     // Round 6 (red team round 3, I08: "IT services firm" came back MISSING for Endava).
-    ['it services', /\b(it services?|it consulting|information technology(?: services| consulting)?|technology consulting|outsourc\w*|digital (?:engineering|transformation)|software (?:development|engineering) services|computer (?:programming|integrated systems|related) services|systems? integrat\w*|services-computer)\b/i],
+    ['it services', /\b(it services?|it consulting|it (?:company|companies|firms?|providers?)|information technology(?: services| consulting)?|technology consulting|outsourc\w*|digital (?:engineering|transformation)|software (?:development|engineering) services|computer (?:programming|integrated systems|related) services|systems? integrat\w*|services-computer)\b/i],
     ['healthcare', /\b(health ?care|hospital|pharma\w*|medical|life sciences)\b/i], ['manufacturing', /\b(manufactur\w*|industrial|automotive)\b/i], ['media', /\b(media|publishing|entertainment|gaming)\b/i],
 ];
 // Country code domains (a website on .in is a fact about the company's market, shown as such).
@@ -419,6 +425,10 @@ function sizeFits(n, v) {
 }
 // Round 6: a criterion about where the company hires (the only kind for which where it hires may stand in for a region).
 const HIRE_CRIT = /\b(hir(e|es|ing)|recruit|talent|workforce|where (it|they) (hire|work)|team location|staff location)/;
+// Round 7 (red team round 4, R10: "hires mostly in Europe" came back MISSING): wording about WHERE it hires goes to the region
+// branch, which then counts the open roles whose place lies in the region or country named.
+const HIRE_WHERE = /\b(where (it|they) (hires?|works?)|hir(?:e|es|ing) (?:mostly |mainly |primarily |largely |chiefly )?(?:in|from|across)|team locations?|staff locations?|roles? (?:are |based )?(?:mostly |mainly )?in)\b/;
+const MOSTLY = /\b(mostly|mainly|primarily|largely|chiefly|majority|predominantly)\b/i;
 function scoreCriterion(c, k) {
     const criterion = String(k.criterion || 'criterion'), n = criterion.toLowerCase();
     const weight = WEIGHT[String(k.importance || 'important')] ?? 15;
@@ -434,11 +444,20 @@ function scoreCriterion(c, k) {
     else
         cell.points = 0; };
     const techNamed = lookup_ts_1.TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
-    if (/fund|series|stage|raised|investor|valuation/.test(n)) {
+    if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
         // Round 4: a stage only from the company's own feed post title or page address that says it raised; never a database guess.
         const fd = c.funding;
+        // Round 7 (red team round 4: scoring came back all MISSING): a company with a current stock listing is at the listed stage,
+        // a fact the lookup already holds; it matches values that name a listed, public or IPO stage only.
+        const lf = fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange (as listed on Wikidata)') || fact(c, 'stock exchange');
+        if (!fd && lf && vals.some(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v))) {
+            cell.fact = lf;
+            cell.shown = `listed company: ${lf.value}`;
+            pick(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v) && !/\bnot\b|\bpre-?ipo\b|private|un ?listed/i.test(v));
+            return cell;
+        }
         if (!fd) {
-            cell.missing = 'no funding announcement on its own feed or sitemap in the last 90 days (no free funding database)';
+            cell.missing = `no funding announcement on its own feed or sitemap in the last 90 days (no free funding database)${lf ? `; it is listed (${lf.value}), but none of your values names a listed stage` : ''}`;
             return cell;
         }
         cell.fact = { field: 'funding stage', value: fd.stage, source: fd.source, url: fd.url, fetched_at: fd.at };
@@ -451,7 +470,7 @@ function scoreCriterion(c, k) {
             return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); });
         return cell;
     }
-    if (/hiring|open roles|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)/.test(n)) {
+    if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
         const h = c.hiring, f = fact(c, 'open roles');
         if (!h) {
             cell.missing = 'no Greenhouse, Lever, Ashby or Workable board tied to this company';
@@ -488,7 +507,29 @@ function scoreCriterion(c, k) {
         }
         return cell;
     }
-    if (/region|countr|geo|location|headquarter|\bhq\b|based|market/.test(n)) {
+    if (/region|countr|geo|location|headquarter|\bhq\b|based|market|footprint/.test(n) || HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
+        // Round 7: a criterion about where it hires is scored from the share of open roles placed in the region or country named:
+        // "mostly", "mainly" and similar need more than half of all its open roles; otherwise 40% or more. Roles that name no place
+        // (Remote alone) count in the total but never for a region, so they cannot make a region look larger than it is.
+        const nv = `${n} ${vals.join(' ').toLowerCase()}`;
+        if (HIRE_CRIT.test(nv) && !/headquarter|\bhq\b|registered|based in/.test(n) && c.hiring?.places.length) {
+            const h = c.hiring;
+            const placed = h.places.map(([p, x]) => ({ p, x, ct: (0, signals_ts_1.placeCountry)(p) }));
+            const named = placed.filter(r => r.ct || REGION.some(([w]) => w.test(r.p)));
+            const totalNamed = named.reduce((s, r) => s + r.x, 0);
+            if (!totalNamed) {
+                cell.missing = `its open roles name no country or region (${h.places.slice(0, 3).map(([p, x]) => `${p} ${x}`).join(', ')})`;
+                return cell;
+            }
+            const inV = (v) => { const reg = REGION.find(([w]) => w.test(v)); return named.filter(r => reg ? reg[0].test(r.p) || (!!r.ct && reg[1].test(r.ct)) : !!r.ct && new RegExp(`\\b${r.ct.toLowerCase()}\\b`).test(v.toLowerCase())).reduce((s, r) => s + r.x, 0); };
+            const shares = vals.map(v => ({ v, hit: inV(v) }));
+            cell.fact = fact(c, 'open roles') || { field: 'open roles', value: String(h.total), source: `${h.board} job board`, url: h.url, fetched_at: h.at };
+            const best = [...shares].sort((x, y) => y.hit - x.hit)[0];
+            const all = Math.max(h.total, h.places.reduce((s, [, x]) => s + x, 0));
+            cell.shown = `${best.hit} of its ${all} open roles are in ${best.v.replace(/^.*?\b(in|across|from)\s+/i, '')} (${named.slice(0, 4).map(r => `${r.p} ${r.x}`).join(', ')}${all > totalNamed ? `; ${all - totalNamed} name no country` : ''}); where it hires, not where it is registered`;
+            pick(v => { const s = shares.find(x => x.v === v); return MOSTLY.test(v) ? s.hit / all > 0.5 : s.hit / all >= 0.4; });
+            return cell;
+        }
         // Round 4: Wikidata country, else a national register, the SEC business address, the country domain, or where its open roles are.
         const f = fact(c, 'country');
         const tld = (c.domain || '').replace(/\.co\.uk$/, '.uk').split('.').pop() || '';
@@ -531,9 +572,10 @@ function scoreCriterion(c, k) {
     if (/size|employee|headcount|staff|people/.test(n)) {
         const wf = fact(c, 'employees');
         const rf = c.regEmployees ? c.facts.find(x => x.field.startsWith('employees (register')) : undefined;
-        const f = wf && c.wikidata?.employeesDated ? wf : rf;
+        // Round 7 (red team round 4): an undated or older Wikidata count is still used when nothing newer exists, and is labelled so.
+        const f = wf && c.wikidata?.employeesDated ? wf : rf || wf;
         if (!f) {
-            cell.missing = wf ? `only an undated or old count (${wf.value})` : 'no dated employee count on Wikidata or a national register';
+            cell.missing = 'no employee count on Wikidata or a national register';
             return cell;
         }
         if (!vals.some(v => nums(v).length)) {
@@ -542,7 +584,7 @@ function scoreCriterion(c, k) {
         }
         const count = f === rf ? c.regEmployees.low : nums(f.value)[0];
         cell.fact = f;
-        cell.shown = `employees ${f.value}`;
+        cell.shown = `employees ${f.value}${f === wf && !c.wikidata?.employeesDated ? ' (not a current count: check before you rely on it)' : ''}`;
         pick(v => count !== undefined && sizeFits(count, v));
         return cell;
     }
@@ -574,16 +616,19 @@ function scoreCriterion(c, k) {
         pick(v => { const ns = nums(v).filter(x => x > 1800); return ns.length ? (/after|since|or later|newer/i.test(v) ? y >= ns[0] : /before|or earlier|older/i.test(v) ? y <= ns[0] : ns.length >= 2 ? y >= ns[0] && y <= ns[1] : y === ns[0]) : false; });
         return cell;
     }
-    if (/industr|vertical|sector|categor/.test(n)) {
+    if (/industr|vertical|sector|categor|segment|business model|company type|type of (?:company|business)|\bspace\b|niche|what (?:it|they) (?:do|sell|make)/.test(n)) {
         // Round 4: with no registry industry, the company's own homepage title and description (its own words) are read instead.
+        // Round 7 (red team round 4: I08 "IT services firm" MISSING although Wikidata says "British IT Company"): the Wikidata
+        // description counts on its own, and every fact the lookup holds (industry, SEC code, description) is compared together.
         const home = c.pages.find(p => p.kind === 'home');
         const homeWords = home ? [home.title, home.description].filter(Boolean).join('. ') : '';
-        const f = fact(c, 'industry') || fact(c, 'SEC industry code') || (homeWords && families(homeWords).size ? { field: 'homepage', value: homeWords, ...pageRef(home) } : undefined);
+        const df = fact(c, 'description');
+        const f = fact(c, 'industry') || fact(c, 'SEC industry code') || (df && families(df.value).size ? df : undefined) || (homeWords && families(homeWords).size ? { field: 'homepage', value: homeWords, ...pageRef(home) } : undefined);
         if (!f) {
-            cell.missing = 'no industry on Wikidata or EDGAR, and its homepage title and description name none';
+            cell.missing = 'no industry on Wikidata or EDGAR, and neither its Wikidata description nor its homepage title and description names one';
             return cell;
         }
-        const text = f.field === 'homepage' ? `its homepage says "${homeWords.slice(0, 160)}"` : [fact(c, 'industry')?.value, fact(c, 'SEC industry code')?.value, fact(c, 'description')?.value].filter(Boolean).join('; ');
+        const text = f.field === 'homepage' ? `its homepage says "${homeWords.slice(0, 160)}"` : [fact(c, 'industry')?.value, fact(c, 'SEC industry code')?.value, df?.value].filter(Boolean).join('; ');
         const have = families(text);
         cell.fact = f;
         cell.shown = text;
@@ -617,7 +662,7 @@ async function scoring(a) {
             continue;
         }
         if (c.ambiguous?.length) {
-            blocks.push(`**${label}:** not scored: several companies answer to this name (${c.ambiguous.slice(0, 3).map(x => `${(0, lookup_ts_1.e)(x.label)}${x.website ? ` (${(0, lookup_ts_1.e)(x.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''}`).join('; ')}). Give its website domain in test_accounts.`);
+            blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${(0, lookup_ts_1.e)(x.label)}${x.website ? ` (${(0, lookup_ts_1.e)(x.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))})` : ''}`).join('; ')}). Give its website domain in test_accounts.`);
             continue;
         }
         if (!c.domain && !c.facts.length) {
@@ -683,9 +728,11 @@ async function accounts(a) {
     const lead = rankable[0];
     const why = !rankable.length ? `\n**No ranking:** no account has a scored trigger from ${from} to ${to}, and no fit_score was typed, so the public facts cannot order these accounts.\n`
         : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Points by trigger kind: funding 20; acquisition, merger, offering or deregistration 15; leadership change (8-K Item 5.02), material agreement (Item 1.01), exit costs (Item 2.05), late filing notice, expansion or breach 10; 10 or more roles opened in 30 days 15, 3 to 9 roles 8; partnership or launch 5; a news or press page counts only with a publication date on the page itself; a sitemap change date alone scores 0. Routine filings (10-Q, 10-K, 20-F, undescribed 6-K, 8-K with only Items 2.02, 7.01, 8.01 or 9.01) score 0. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
-    const text = `${head('Accounts ranked from public signals', cs)}\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}`;
+    const text = `${head('Accounts ranked from public signals', cs)}\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}${rowsData.some(r => /\+10 late filing notice/.test(r.cells)) ? `\n**What a late filing notice means:** ${LATE_NOTE}. It scores 10 because it marks a busy finance calendar, not because the account is in trouble.\n` : ''}`;
     return result(T, text, cs);
 }
+// Round 7 (red team round 4, I08: a late filing notice was ranked first with no line on what it signals).
+const LATE_NOTE = 'a late filing notice (SEC Form 12b-25, filed as NT 10-K, NT 10-Q or NT 20-F) tells the SEC a periodic report will miss its deadline; companies file it for reasons from audit timing to an accounting review, so it signals finance and audit work in progress and a likely delay in approvals, not distress on its own';
 const KIND_POINTS = { funding: 20, acquisition: 15, deregistration: 15, 'securities offering': 15, 'leadership change': 10, 'material agreement': 10, layoffs: 10, 'late filing notice': 10, expansion: 10, 'outage or breach': 10, partnership: 5, 'product launch': 5, regulation: 5 };
 function triggersOf(c) {
     const from = (0, lookup_ts_1.windowStart)(), to = today();
@@ -738,7 +785,7 @@ async function sparqlOnce(q, ms) {
         return { rows: [], ok: false, why: got.error || `HTTP ${got.status}` };
     try {
         const seen = new Set();
-        const rows = (JSON.parse(got.text).results.bindings || []).map((b) => ({ label: String(b.itemLabel?.value || ''), site: String(b.site?.value || ''), id: String(b.item?.value || '').split('/').pop() || '', n: Number(b.n?.value || 1) }))
+        const rows = (JSON.parse(got.text).results.bindings || []).map((b) => ({ label: String(b.itemLabel?.value || ''), site: String(b.site?.value || ''), id: String(b.item?.value || '').split('/').pop() || '', n: Number(b.n?.value || 1), desc: String(b.desc?.value || '') }))
             .filter((r) => r.label && !/^Q\d+$/.test(r.label) && !(0, lookup_ts_1.namesPerson)(r.label) && !seen.has(r.label) && seen.add(r.label));
         return { rows, ok: true, why: '' };
     }
@@ -747,13 +794,20 @@ async function sparqlOnce(q, ms) {
     }
 }
 // Round 4: companies that share the most of the customer's industries come first; dissolved or replaced companies are left out.
-const lookQuery = (inds, self, country) => `SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (COUNT(DISTINCT ?ind) AS ?n) WHERE { VALUES ?ind { ${inds.map(i => `wd:${i}`).join(' ')} } ?item wdt:P452 ?ind; wdt:P856 ?s. ${country ? `?item wdt:P17 wd:${country}.` : ''} ${self ? `FILTER(?item != wd:${self})` : ''} FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30`;
+const countryFilter = (country) => { const cs = (Array.isArray(country) ? country : country ? [country] : []).filter(Boolean); return cs.length === 1 ? `?item wdt:P17 wd:${cs[0]}.` : cs.length ? `VALUES ?ctry { ${cs.map(q => `wd:${q}`).join(' ')} } ?item wdt:P17 ?ctry.` : ''; };
+// Round 7: several typed countries at once, and the English description of each candidate (to check its own industry and nationality).
+const lookQuery = (inds, self, country) => `SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (SAMPLE(?d) AS ?desc) (COUNT(DISTINCT ?ind) AS ?n) WHERE { VALUES ?ind { ${inds.map(i => `wd:${i}`).join(' ')} } ?item wdt:P452 ?ind; wdt:P856 ?s. ${countryFilter(country)} OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") } ${self ? `FILTER(?item != wd:${self})` : ''} FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30`;
 exports.lookQuery = lookQuery;
 const GENERIC_IND = new Set(['Q880371', 'Q11661', 'Q837171', 'Q11016', 'Q75', 'Q21198', 'Q43015']);
 // Round 6: broad industry words, typed or on Wikidata, that alone do not make two companies lookalikes.
 const GENERIC_WORD = /^(fin ?tech|financial technology|financial services?|finance|software|software industry|computer software|enterprise software|technology|tech|information technology|it|internet|e-?commerce|saas|b2b saas|cloud computing|cloud|banking|mobile payment industry|payments?)$/i;
 const sparqlCache = new Map();
-const COUNTRY_Q = { india: 'Q668', 'united states': 'Q30', usa: 'Q30', us: 'Q30', 'united kingdom': 'Q145', uk: 'Q145', 'saudi arabia': 'Q851', ksa: 'Q851', 'united arab emirates': 'Q878', uae: 'Q878', singapore: 'Q334', indonesia: 'Q252', nigeria: 'Q1033', kenya: 'Q114', 'south africa': 'Q258', egypt: 'Q79', germany: 'Q183', france: 'Q142', australia: 'Q408', canada: 'Q16', brazil: 'Q155', japan: 'Q17', netherlands: 'Q55', sweden: 'Q34', israel: 'Q801', spain: 'Q29', italy: 'Q38', mexico: 'Q96', malaysia: 'Q833', philippines: 'Q928', vietnam: 'Q881', ireland: 'Q27', switzerland: 'Q39', poland: 'Q36', turkey: 'Q43', qatar: 'Q846' };
+const COUNTRY_Q = { india: 'Q668', 'united states': 'Q30', usa: 'Q30', us: 'Q30', 'united kingdom': 'Q145', uk: 'Q145', 'saudi arabia': 'Q851', ksa: 'Q851', 'united arab emirates': 'Q878', uae: 'Q878', singapore: 'Q334', indonesia: 'Q252', nigeria: 'Q1033', kenya: 'Q114', 'south africa': 'Q258', egypt: 'Q79', germany: 'Q183', france: 'Q142', australia: 'Q408', canada: 'Q16', brazil: 'Q155', japan: 'Q17', netherlands: 'Q55', sweden: 'Q34', israel: 'Q801', spain: 'Q29', italy: 'Q38', mexico: 'Q96', malaysia: 'Q833', philippines: 'Q928', vietnam: 'Q881', ireland: 'Q27', switzerland: 'Q39', poland: 'Q36', turkey: 'Q43', qatar: 'Q846', norway: 'Q20', denmark: 'Q35', finland: 'Q33', belgium: 'Q31', austria: 'Q40', portugal: 'Q45', 'new zealand': 'Q664', 'south korea': 'Q884', estonia: 'Q191', 'great britain': 'Q145', britain: 'Q145', england: 'Q145', 'united states of america': 'Q30' };
+// Round 7: region words typed as a location stand for these countries.
+const EU_Q = ['Q183', 'Q142', 'Q55', 'Q34', 'Q29', 'Q38', 'Q27', 'Q36', 'Q31', 'Q40', 'Q45', 'Q35', 'Q33', 'Q191'];
+const REGION_Q = { europe: ['Q145', 'Q39', 'Q20', ...EU_Q], emea: ['Q145', 'Q39', 'Q20', ...EU_Q], eu: EU_Q, 'european union': EU_Q, nordics: ['Q34', 'Q20', 'Q35', 'Q33'], 'north america': ['Q30', 'Q16'], dach: ['Q183', 'Q40', 'Q39'], benelux: ['Q31', 'Q55'], 'southeast asia': ['Q334', 'Q252', 'Q833', 'Q928', 'Q881'], sea: ['Q334', 'Q252', 'Q833', 'Q928', 'Q881'], gcc: ['Q878', 'Q851', 'Q846'], 'middle east': ['Q878', 'Q851', 'Q846', 'Q801'], anz: ['Q408', 'Q664'] };
+// A nationality word in a Wikidata description, and the country it names.
+const NATIONALITY = [[/\bamerican\b/i, 'Q30'], [/\b(british|english|scottish|welsh)\b/i, 'Q145'], [/\bgerman\b/i, 'Q183'], [/\bfrench\b/i, 'Q142'], [/\bswedish\b/i, 'Q34'], [/\bindian\b/i, 'Q668'], [/\bdutch\b/i, 'Q55'], [/\bcanadian\b/i, 'Q16'], [/\baustralian\b/i, 'Q408'], [/\birish\b/i, 'Q27'], [/\bspanish\b/i, 'Q29'], [/\bitalian\b/i, 'Q38'], [/\bisraeli\b/i, 'Q801'], [/\bjapanese\b/i, 'Q17'], [/\bchinese\b/i, 'Q148'], [/\bsingaporean\b/i, 'Q334'], [/\bbrazilian\b/i, 'Q155'], [/\bswiss\b/i, 'Q39'], [/\bpolish\b/i, 'Q36'], [/\bnorwegian\b/i, 'Q20'], [/\bdanish\b/i, 'Q35'], [/\bfinnish\b/i, 'Q33'], [/\bemirati\b/i, 'Q878'], [/\bsaudi\b/i, 'Q851'], [/\bnigerian\b/i, 'Q1033'], [/\bkenyan\b/i, 'Q114'], [/\bindonesian\b/i, 'Q252'], [/\bmexican\b/i, 'Q96'], [/\bbelgian\b/i, 'Q31'], [/\baustrian\b/i, 'Q40'], [/\bportuguese\b/i, 'Q45'], [/\bestonian\b/i, 'Q191'], [/\bkorean\b/i, 'Q884']];
 // Round 6: label search is exact about punctuation ("buy now pay later" finds nothing, "buy now, pay later" finds the item), so a
 // full text search is tried when it finds nothing; articles, books and disambiguation pages are never taken as an industry.
 const BAD_DESC = /scientific article|disambiguation|exhibition|book|film|album|song|episode|journal|thesis|painting|family name|given name/i;
@@ -833,7 +887,12 @@ async function lookalike(a) {
     if (tooBroad)
         inds = [];
     // Round 6: a typed location wins over the customer's own country, and then only companies in that country are listed.
-    const locQ = typedLoc.map(l => COUNTRY_Q[l.toLowerCase().trim()]).find(Boolean);
+    // Round 7 (red team round 4, R6 dropped Germany): every typed location is used, and a region word stands for its countries.
+    const locKey = (l) => l.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const locQs = [...new Set(typedLoc.flatMap(l => COUNTRY_Q[locKey(l)] ? [COUNTRY_Q[locKey(l)]] : REGION_Q[locKey(l)] || []))];
+    const locKnown = typedLoc.filter(l => COUNTRY_Q[locKey(l)] || REGION_Q[locKey(l)]);
+    const locUnknown = typedLoc.filter(l => !COUNTRY_Q[locKey(l)] && !REGION_Q[locKey(l)]);
+    const locQ = locQs.length ? locQs : undefined;
     const country = locQ || w?.countryIds[0];
     const queryP = inds.length ? Promise.all([country ? sparqlRows((0, exports.lookQuery)(inds, w?.id || '', country), 5000) : Promise.resolve({ rows: [], ok: true, why: '' }), sparqlRows((0, exports.lookQuery)(inds, w?.id || ''), 5000)]) : undefined;
     await readHome();
@@ -860,11 +919,31 @@ async function lookalike(a) {
         c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'no industry to query', at });
     }
     else {
-        const countryName = (locQ ? typedLoc.find(l => COUNTRY_Q[l.toLowerCase().trim()] === locQ) : undefined) || w?.countries[0];
+        const countryName = (locQ ? locKnown.join(', ') : undefined) || w?.countries[0];
         const [local, world] = await queryP;
         // A typed location is a requirement: only companies in that country. Otherwise the customer's country first, then worldwide.
         const useLocal = !!locQ || local.rows.length >= Math.min(3, want);
-        const pool = (useLocal ? local.rows : [...local.rows, ...world.rows.filter(r => !local.rows.some(l => l.label === r.label))]).filter(r => !c.domain || !r.site.includes(c.domain)).filter(r => !broadOnly || r.n >= 2).slice(0, want + 5);
+        const cand = (useLocal ? local.rows : [...local.rows, ...world.rows.filter(r => !local.rows.some(l => l.label === r.label))]).filter(r => !c.domain || !r.site.includes(c.domain)).filter(r => !broadOnly || r.n >= 2);
+        // Round 7 (red team round 4, I02: an American credit bureau listed for the UK because Wikidata gives it a UK country): each
+        // candidate's own Wikidata description is checked. A nationality outside the required countries, or a description that reads
+        // as a different industry family from the one typed, drops it; the drops are counted and named, never silent.
+        const reqQs = locQ || (useLocal && w?.countryIds[0] ? [w.countryIds[0]] : []);
+        const wantFam = new Set(typedInd.flatMap(t => [...families(t)]));
+        const misfit = (r) => {
+            const d = r.desc || '';
+            const nat = NATIONALITY.find(([re]) => re.test(d));
+            if (reqQs.length && nat && !reqQs.includes(nat[1]))
+                return `its Wikidata description reads "${d.slice(0, 70)}", not a company of ${countryName}`;
+            const fam = families(d);
+            if (wantFam.size && fam.size && ![...fam].some(f => wantFam.has(f)))
+                return `its Wikidata description reads "${d.slice(0, 70)}", a different industry from the one you typed`;
+            return '';
+        };
+        const judged = cand.map(r => ({ r, why: misfit(r) }));
+        const misfits = judged.filter(x => x.why);
+        const pool = judged.filter(x => !x.why).map(x => x.r).slice(0, want + 5);
+        const outside = locQ ? world.rows.filter(r => !local.rows.some(l => l.label === r.label) && (!c.domain || !r.site.includes(c.domain))).length : 0;
+        const nearLine = misfits.length || outside || locUnknown.length ? `\nNear matches left out: ${[misfits.length ? `${misfits.length} that share the industry but do not fit (${misfits.slice(0, 3).map(x => `${(0, lookup_ts_1.e)(x.r.label)}: ${(0, lookup_ts_1.e)(x.why)}`).join('; ')})` : '', outside ? `${outside} that share ${(0, lookup_ts_1.e)(basis)} but are outside ${(0, lookup_ts_1.e)(String(countryName))}, the location you typed` : '', locUnknown.length ? `the location${locUnknown.length > 1 ? 's' : ''} ${(0, lookup_ts_1.e)(locUnknown.join(', '))} could not be matched to a country, so ${locUnknown.length > 1 ? 'they were' : 'it was'} not searched` : ''].filter(Boolean).join('; ')}.\n` : '';
         // Liveness: each website must answer on its own domain and not be parked or for sale (round 2: a parked domain was listed).
         // Checks that finish inside 2.8 seconds count; a site not checked in time is left out (never listed unchecked).
         const done = pool.map(() => undefined);
@@ -876,16 +955,16 @@ async function lookalike(a) {
         // Round 6 (red team round 3, C0): a site that is not confirmed live is left out with the rest, not listed on a line of its own.
         const unconf = checked.filter(x => !x.live.ok && x.live.unconfirmed);
         const dropped = checked.filter(x => !x.live.ok).map(x => x.live.unconfirmed ? { ...x, live: { ...x.live, why: `${x.live.why}, so not confirmed live` } } : x);
-        const unconfLine = '';
+        const unconfLine = nearLine;
         const ok = local.ok || world.ok;
-        c.sources.push({ source: 'Wikidata lookalike query', status: ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: ok ? `${pool.length} companies sharing ${basis}${useLocal ? ` in ${countryName}` : ' (worldwide)'}; ${rows.length} with a live website listed, ${dropped.length} left out${unconf.length ? ` (${unconf.length} not confirmed live)` : ''}` : `${world.why || local.why} within 5 seconds`, at });
+        c.sources.push({ source: 'Wikidata lookalike query', status: ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: ok ? `${pool.length === 1 ? "1 company" : `${pool.length} companies`} sharing ${basis}${useLocal ? ` in ${countryName}` : ' (worldwide)'}; ${rows.length} with a live website listed, ${dropped.length} left out${unconf.length ? ` (${unconf.length} not confirmed live)` : ''}` : `${world.why || local.why} within 5 seconds`, at });
         extra = rows.length;
         const nInd = inds.length;
         looks = rows.length ? `\n**Real lookalike companies** (${rows.length}${rows.length < want ? ` of the ${want} asked for` : ''}; sharing ${(0, lookup_ts_1.e)(basis)}${useLocal ? `, in ${(0, lookup_ts_1.e)(String(countryName))}` : ', worldwide'}; most shared industries first; each website checked live ${at.slice(0, 16).replace('T', ' ')} UTC):\n${rows.map(({ r, live }) => { let h = ''; try {
             h = new URL(live.url).hostname.replace(/^www\./, '');
         }
         catch { /* none */ } return `- ${(0, lookup_ts_1.e)(r.label)}: ${h && (0, lookup_ts_1.safeUrl)(live.url) ? `[${h}](${(0, lookup_ts_1.safeUrl)(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${(0, lookup_ts_1.e)(live.why)})` : ''}`; }).join('\n')}\n${dropped.length ? `\nLeft out (website not live): ${dropped.slice(0, 6).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}.\n` : ''}${unconfLine}`
-            : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${(0, lookup_ts_1.e)(basis)} have no live website: ${dropped.slice(0, 4).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}` : `Wikidata has no other company with ${(0, lookup_ts_1.e)(basis)} and an official website`) : `the Wikidata query did not answer within 5 seconds (${(0, lookup_ts_1.e)(world.why || local.why)})`}).\n${unconfLine}`;
+            : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${(0, lookup_ts_1.e)(basis)} have no live website: ${dropped.slice(0, 4).map(({ r, live }) => `${(0, lookup_ts_1.e)(r.label)} (${(0, lookup_ts_1.e)(live.why)})`).join('; ')}` : `Wikidata has no other company with ${(0, lookup_ts_1.e)(basis)}${useLocal ? ` in ${(0, lookup_ts_1.e)(String(countryName))}` : ''} that fits and has an official website`) : `the Wikidata query did not answer within 5 seconds (${(0, lookup_ts_1.e)(world.why || local.why)})`}).\n${unconfLine}`;
     }
     const text = `${head(title, [c])}${assumedLine(c)}\n${lines.join('\n')}\n${looks}`;
     return result(T, text, [c], extra);
@@ -952,6 +1031,28 @@ const CORE = {
     lookalike_signal_generator: ['ICP Summary'],
     icp_gap_analysis: ['The short version'],
 };
+// Round 7 (red team round 4, fix 7): outside tables and code blocks a pipe needs no escape, so "\|" in a homepage quote or page
+// title reads as " / "; an input label left with no value (an "**company**:" line after a refused host) is dropped.
+function tidyProse(text) {
+    let fence = false;
+    return text.split('\n').filter(ln => {
+        if (/^\s*```/.test(ln)) {
+            fence = !fence;
+            return true;
+        }
+        return fence || !/^\s*(?:[-*]\s+)?\*\*[a-z_]+\*\*\s*:\s*$/.test(ln);
+    }).map((ln, i) => {
+        if (i === 0)
+            fence = false;
+        if (/^\s*```/.test(ln)) {
+            fence = !fence;
+            return ln;
+        }
+        if (fence || /^\s*\|/.test(ln))
+            return ln;
+        return ln.replace(/\s*\\\|\s*/g, ' / ');
+    }).join('\n');
+}
 const DROP_SUB = /^###\s+(Sector notes|Notes for selling|What .* adds|More .* questions)/i;
 function trimToCore(tool, text) {
     const keep = CORE[tool];

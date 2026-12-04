@@ -174,7 +174,7 @@ test('round 3: a score is computed from facts; MISSING criteria are left out; li
   assert.equal(T.scoreCriterion(c, { criterion: 'region', importance: 'important', values: ['India', 'Middle East'] }).points, 15);
   assert.equal(T.scoreCriterion(c, { criterion: 'industry', importance: 'critical', values: ['logistics'] }).points, 25);
   assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no funding announcement on its own feed or sitemap/);
-  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no dated employee count/);
+  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no employee count on Wikidata or a national register/);
   assert.equal(T.scoreCriterion(c, { criterion: 'uses HubSpot', importance: 'nice_to_have', values: ['HubSpot'] }).points, 10);
   assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /no public source/);
   const P = require('../dist/rw-icp.js');
@@ -359,11 +359,14 @@ test('round 5 and 6 (R1): where a company hires counts only for a hiring locatio
   const hq = T.scoreCriterion(base([['Remote U.S.', 28], ['London, UK', 12]], 56), { criterion: 'Headquartered in', importance: 'critical', values: ['Europe', 'North America'] });
   assert.match(hq.missing, /where it hires is not used for a headquarters or region criterion/, 'R1: hiring places never stand in for a headquarters');
   const loose = T.scoreCriterion(base([['Remote', 4], ['Remote (US)', 3], ['Remote (EMEA)', 1], ['Hybrid (UK)', 1]], 9), { criterion: 'Location where it hires', importance: 'critical', values: ['Europe', 'North America'] });
-  assert.ok(loose.missing, 'Remote alone names no country, so the region is missing, not Europe');
-  assert.match(loose.missing, /no single place/);
+  // Round 7: the share is of all open roles; "Remote" alone counts in the total but for no region, so 2 of 9 is not Europe.
+  assert.equal(loose.missing, undefined);
+  assert.equal(loose.points, 0, 'Remote alone names no country, so neither region reaches 40% of the 9 roles');
+  assert.match(loose.shown, /of its 9 open roles/);
   const clear = T.scoreCriterion(base([['Remote U.S.', 28], ['London, UK', 12], ['Dublin, Ireland', 8]], 56), { criterion: 'Location where it hires', importance: 'critical', values: ['North America', 'Europe'] });
   assert.equal(clear.missing, undefined);
-  assert.match(clear.shown, /28 of its 56 open roles are in Remote U\.S\./);
+  assert.equal(clear.matched, 'North America');
+  assert.match(clear.shown, /28 of its 56 open roles are in North America/);
 });
 
 test('round 5: a sitemap news page scores only with a publication date on the page itself', async () => {
