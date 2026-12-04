@@ -392,13 +392,26 @@ function claimStr(e: any, p: string): string[] { return (e?.claims?.[p] || []).m
 const count1 = (xs: string[]) => { const m = new Map<string, number>(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; };
 export function hostOf(u: string): string { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }
 
+// The Wikidata entities whose official website (P856) is this domain, in its usual spellings; at most 3 seconds, none on error.
+export async function officialSiteIds(domain: string): Promise<string[]> {
+  const hosts = [domain, `www.${domain}`];
+  const urls = hosts.flatMap(h => ['https', 'http'].flatMap(p => [`<${p}://${h}/>`, `<${p}://${h}>`]));
+  const q = `SELECT DISTINCT ?item WHERE { VALUES ?u { ${urls.join(' ')} } ?item wdt:P856 ?u. } LIMIT 5`;
+  const r = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 3000, headers: { Accept: 'application/sparql-results+json' } });
+  return ((r.data?.results?.bindings || []) as any[]).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
+}
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
   const at = now();
   const term = name || (domain ? domain.split('.')[0] : '');
   if (!term) { c.sources.push({ source: 'Wikidata', status: 'skipped', detail: 'no company name or domain', at }); return; }
+  // Round 8 (red team round 5, R13: mistral.ai gave "no company entity whose official website is mistral.ai", though Wikidata
+  // lists it): with a domain, the entities whose official website is exactly that site are asked for directly, alongside the
+  // name search, so a common word name (mistral, the wind) cannot hide the company. Every tool resolves through this one lookup.
+  const siteIds = domain ? officialSiteIds(domain) : Promise.resolve([] as string[]);
   const s = await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 4000 });
-  if (!s.data) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
-  const ids: string[] = (s.data.search || []).map((x: any) => x.id).filter(Boolean);
+  const byUrl = await siteIds;
+  if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
+  const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
   if (!ids.length) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no entity for "${term}"`, at }); return; }
   const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|descriptions&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
   if (!g.data) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(g.got), at }); return; }
@@ -789,12 +802,12 @@ export function contextFits(text: string, context: string, headline?: string): b
   const words = [...new Set(all.filter(w => !CTX_COMMON.has(w)))];
   if (!words.length) return true;
   const hasIn = (src: string) => { const t = ` ${src.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `; return (x: string) => t.includes(` ${x} `) || t.includes(` ${x}s `) || (x.length >= 7 && t.includes(` ${x.slice(0, x.length - 2)}`)); };
+  // Round 8 (red team round 5, R17: Mercury with "business banking fraud monitoring" was refused, though its headline says
+  // banking): with a headline, a distinctive context word in the headline is enough; the body count applies only without one.
+  if (headline !== undefined) { const inHead = hasIn(headline); return words.some(w => (CTX_SYN[w] || [w]).some(inHead)); }
   const has = hasIn(text);
   const hits = words.filter(w => (CTX_SYN[w] || [w]).some(has)).length;
-  if (hits < Math.min(2, words.length)) return false;
-  if (headline === undefined) return true;
-  const inHead = hasIn(headline);
-  return words.some(w => (CTX_SYN[w] || [w]).some(inHead));
+  return hits >= Math.min(2, words.length);
 }
 // Round 7 (red team round 4, R8: "Mercury" with "contract review AI for law firms" was read as mercury.com, a bank account
 // company): when the context describes the named company itself (selfContext, the seller's own product), a name Wikidata settles

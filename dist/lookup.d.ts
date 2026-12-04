@@ -153,6 +153,7 @@ export declare const TECH_NAMES: string[];
 export declare function techHints(html: string): string[];
 export declare function website(domain: string, want: string[], c: Company, maxPages?: number): Promise<string>;
 export declare function hostOf(u: string): string;
+export declare function officialSiteIds(domain: string): Promise<string[]>;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void>;
 export declare const flat: (s: string) => string;
 export declare function nameOnSite(c: Company, legal: string): boolean;

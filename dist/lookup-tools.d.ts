@@ -63,6 +63,7 @@ export declare function scoreCriterion(c: Company, k: {
     importance?: string;
     values?: string[];
 }): Cell;
+export declare function industrySupports(text: string, v: string): number;
 type Trig = {
     kind: string;
     text: string;
@@ -73,6 +74,7 @@ type Trig = {
 };
 export declare function triggersOf(c: Company): Trig[];
 export declare const lookQuery: (inds: string[], self: string, country?: string | string[]) => string;
+export declare function locationQs(l: string): string[];
 export declare function lookupSection(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null>;
 export declare function overLongField(v: unknown, path?: string): string | null;
 export declare function tidyProse(text: string): string;

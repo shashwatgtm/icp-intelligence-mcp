@@ -121,6 +121,12 @@ async function fetchBoard(board: string, slug: string): Promise<{ jobs: Job[]; n
   }
   return undefined;
 }
+// The text of a Greenhouse board's first postings (HTML entities decoded, tags removed), at most 2.5 seconds; '' on error.
+async function greenhouseText(slug: string): Promise<string> {
+  const r = await getJson(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`, { timeoutMs: 2500, maxBytes: 4_000_000 });
+  const jobs: any[] = Array.isArray(r.data?.jobs) ? r.data.jobs.slice(0, 20) : [];
+  return jobs.map(j => String(j.content || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/<[^>]+>/g, ' ').slice(0, 3000)).join(' ');
+}
 export async function jobBoards(c: Company, domain: string, name: string | undefined): Promise<void> {
   const at = now();
   const label = domain.split('.')[0];
@@ -148,6 +154,12 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   const country = c.wikidata?.countries?.[0] || c.regCountry || c.secCountry || '';
   const agree = (b: Board) => !!country && placesAgree(b.jobs.map(j => j.place), country);
   const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || ((named(x.b.name) || nameInText(x.b.text)) && agree(x.b)));
+  // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
+  // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
+  // Lever already carry it), so the domain test sees what the postings say.
+  if (!got.some(x => x.b && x.b.jobs.length && tie(x))) {
+    await Promise.all(got.filter(x => x.t.board === 'Greenhouse' && x.b && x.b.jobs.length && !x.b.text).map(async x => { x.b!.text = await greenhouseText(x.t.slug); }));
+  }
   const pick = got.find(x => x.b && x.b.jobs.length && tie(x));
   if (!pick || !pick.b) {
     const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || domainInText(x.b.text)));
