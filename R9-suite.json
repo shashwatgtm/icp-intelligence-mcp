@@ -1,0 +1,767 @@
+﻿{
+    "started":  "2026-12-05T06:33:49.2249371+05:30",
+    "files":  107,
+    "completedFiles":  107,
+    "tests":  6684,
+    "passed":  6573,
+    "failed":  105,
+    "skipped":  6,
+    "failures":  [
+                     "form-js-off.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\form-js-off.test.mjs",
+                     "helix-results.test.mjs: tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for icp_scoring_model",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for buyer_group_analyzer",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for tam_sam_som_calculator",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for account_prioritization",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for icp_evolution_tracker",
+                     "overnight-sector-equivalence.test.mjs: Billing equivalence preserves the sector for icp_interview_synthesizer",
+                     "p1-regions-integration.test.mjs: All tool names descriptions schemas annotations and lists stay unchanged",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_deep_dive cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_scoring_model cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: buyer_group_analyzer cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: tam_sam_som_calculator cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: account_prioritization cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_gap_analysis cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_evolution_tracker cybersecurity",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer logistics-tech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer fintech",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer vertical-saas",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer ai-native",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer ites",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer telecom",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer software",
+                     "p1-regions-integration.test.mjs: No region byte parity and three runs: icp_interview_synthesizer cybersecurity",
+                     "ph3b-sector.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\ph3b-sector.test.mjs",
+                     "ph3c-heading.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\ph3c-heading.test.mjs",
+                     "ph3-faults.test.mjs: PH3 C11",
+                     "ph3-faults.test.mjs: PH3 C12",
+                     "ph3-faults.test.mjs: PH3 tools/list bytes",
+                     "qfix-input-evidence.test.mjs: RTM12 account_prioritization.accounts.0.timing placeholders",
+                     "release-contract.test.mjs: complete tools/list bytes equal the pinned reviewed production contract over HTTP",
+                     "release-contract.test.mjs: complete tools/list bytes equal the pinned reviewed production contract over compiled stdio",
+                     "round4-owner-quality.test.mjs: Part 1d tam_sam_som_calculator unstated model",
+                     "run16-zero-and-money.test.mjs: D45: account scores given as 0 are used as 0, not 50 (default); omitted and null remain unknown",
+                     "run19-d80.test.mjs: icp_scoring_model: points per value, the correlation matched to a criterion, sector signals",
+                     "run20-percent-round.test.mjs: A17-O24: the account_prioritization hints give the relationship and timing ranges",
+                     "run20-r1b-quality.test.mjs: the repo has one sector reader: src/verticals.ts (byte copy of the shared one) and no own sellerSector rule",
+                     "run20-r1b-quality.test.mjs: the seller\u0027s words decide the sector; the buyer\u0027s industry does not outrank them",
+                     "run20-r2-quality.test.mjs: tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it",
+                     "run20-r2-quality.test.mjs: account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it",
+                     "run22-icp_scoring_model-rewrite.test.mjs: Kestrel: the long criterion text is never cut, and is printed whole once",
+                     "run22-icp_scoring_model-rewrite.test.mjs: a list that is ordered by nature keeps the preset steps (employee ranges, yes or no, timelines)",
+                     "wave4-api-icp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-api-icp.test.mjs",
+                     "wave4-correlation.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-correlation.test.mjs",
+                     "wave4-f6-icp-intelligence-mcp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-f6-icp-intelligence-mcp.test.mjs",
+                     "wave4-f7-icp-intelligence-mcp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-f7-icp-intelligence-mcp.test.mjs",
+                     "wave4-fix3-tiers.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-fix3-tiers.test.mjs",
+                     "wave4-fix5-sector-icp-intelligence-mcp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+                     "wave4-gap-reader.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-gap-reader.test.mjs",
+                     "wave4-h1-icp-intelligence-mcp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-h1-icp-intelligence-mcp.test.mjs",
+                     "wave4-icp-remaining.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-icp-remaining.test.mjs",
+                     "wave4-sector-icp-intelligence-mcp.test.mjs: F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r9-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs"
+                 ],
+    "processErrors":  [
+
+                      ],
+    "notRun":  [
+
+               ],
+    "results":  [
+                    {
+                        "tests":  3,
+                        "file":  "account-prioritization-shared.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "api-body-bytes.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "echo-buyer-group-region-20261106.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "echo-fixes-20261106.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "fix-26oct-buyer-group-lookalike.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "form-js-off.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  26,
+                        "file":  "gtmhelix-mirror.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "helix-results.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "host-review-20261030.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "icp-account-tiers.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "icp-display-rounding.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "icp-gap-joiners-20261113.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "icp-tier-bands.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "lane-b-12-evolution-periods.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3,
+                        "file":  "lane-b-5-tam-share.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  90,
+                        "file":  "lane-p-binding.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "lane-p-evidence.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  9,
+                        "file":  "lane-p-runtime-parity.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "lane-p-sector.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "longrun-reader.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  13,
+                        "file":  "lookup-r7-20261204.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  11,
+                        "file":  "lookup-r8-20261204.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  24,
+                        "file":  "lookup-r9.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  43,
+                        "file":  "lookup-uniq-20261204.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  6,
+                        "file":  "matrix-fixes.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  12,
+                        "file":  "mcp-limits.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  8,
+                        "file":  "mcp-protocol-version.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "mcp-utf8-body.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  7,
+                        "file":  "overnight-guide13-buyer-matching.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "overnight-guide26-loss-hold.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  9,
+                        "file":  "overnight-guide26-membership.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "overnight-guide26-membership-edges.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "overnight-sector-equivalence.test.mjs",
+                        "failed":  6,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  139,
+                        "file":  "p1-regions-integration.test.mjs",
+                        "failed":  69,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  468,
+                        "file":  "p1-regions-reader.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "ph3b-sector.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "ph3c-heading.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  14,
+                        "file":  "ph3-faults.test.mjs",
+                        "failed":  3,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "q13-fixes.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  142,
+                        "file":  "qfix-input-evidence.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "qfix-rtm.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  9,
+                        "file":  "region-fields-20261106.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "release-answer-structure.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "release-contract.test.mjs",
+                        "failed":  2,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  82,
+                        "file":  "release-field-scenarios.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  484,
+                        "file":  "release-software-matrix.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  18,
+                        "file":  "required-text.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  14,
+                        "file":  "reserve-icp.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  19,
+                        "file":  "reserve-lead.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  14,
+                        "file":  "reserve-pmf.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "reserve-protocol-report.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "reserve-structured-escape.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  81,
+                        "file":  "rfix-binding.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  64,
+                        "file":  "rfix-headcount.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  3888,
+                        "file":  "rfix-routing.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "round4-billing.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "round4-owner-quality.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "round4-software-policy.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "round5-reader.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "run16-zero-and-money.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "run17-share-and-reason.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  18,
+                        "file":  "run19-d80.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  17,
+                        "file":  "run20-percent-round.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  25,
+                        "file":  "run20-r1b-quality.test.mjs",
+                        "failed":  2,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  30,
+                        "file":  "run20-r2-quality.test.mjs",
+                        "failed":  2,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  160,
+                        "file":  "run20-sector-table.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  6,
+                        "file":  "run21c-draft-icp_evolution_tracker.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  2,
+                        "file":  "run21c-fixes.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "run21c-gap-parse.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  20,
+                        "file":  "run21c-reader.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "run21-stock-icp_evolution_tracker.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  141,
+                        "file":  "run21-subtype-table.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  8,
+                        "file":  "run21-tables-icp.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  26,
+                        "file":  "run22-icp_gap_analysis-rewrite.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  19,
+                        "file":  "run22-icp_scoring_model-rewrite.test.mjs",
+                        "failed":  2,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "run22-sector-awareness.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "run22-sector-bank-data.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  5,
+                        "file":  "run22-sector-localization.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "run22-sector-newkinds.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  198,
+                        "file":  "run22-sector-reader.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  12,
+                        "file":  "run26b-sector-kinds.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  10,
+                        "file":  "run40s2-tool-side.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  11,
+                        "file":  "run40s3.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  11,
+                        "file":  "run40s-escape.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "stream-limit.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "swpolicy-own-offering-analytics-20261113.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  6,
+                        "file":  "swpolicy-search-style-20261114.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  12,
+                        "file":  "timing-this-quarter-20261106.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "usage-retention-20261113.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  7,
+                        "file":  "version-surfaces.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  18,
+                        "file":  "wave2-market-widget.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  22,
+                        "file":  "wave2-render.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  4,
+                        "file":  "wave2-widgets.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave3-market-rounding.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave3-resource-composition.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-api-icp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-correlation.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-f6-icp-intelligence-mcp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-f7-icp-intelligence-mcp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-fix3-tiers.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-gap-reader.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-h1-icp-intelligence-mcp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-icp-remaining.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  9,
+                        "file":  "wave4-reader-refusals.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    },
+                    {
+                        "tests":  1,
+                        "file":  "wave4-sector-icp-intelligence-mcp.test.mjs",
+                        "failed":  1,
+                        "exit":  1
+                    },
+                    {
+                        "tests":  9,
+                        "file":  "wave4-sector-table.test.mjs",
+                        "failed":  0,
+                        "exit":  0
+                    }
+                ],
+    "finished":  "2026-12-05T06:44:25.3078159+05:30"
+}

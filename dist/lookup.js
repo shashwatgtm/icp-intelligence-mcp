@@ -1,15 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.cite = exports.e = exports.windowStart = exports.DAY = exports.exchangeLabel = exports.triggerOf = exports.flat = exports.TECH_NAMES = exports.newsLabel = exports.namesPerson = void 0;
+exports.canonicalNewsUrl = canonicalNewsUrl;
+exports.uniqueNews = uniqueNews;
+exports.rememberPublicCompany = rememberPublicCompany;
+exports.recentPublicCompanies = recentPublicCompanies;
 exports.privateAddress = privateAddress;
 exports.getText = getText;
 exports.getJson = getJson;
 exports.cleanDomain = cleanDomain;
 exports.cleanName = cleanName;
+exports.namesPersonUrl = namesPersonUrl;
 exports.fullDate = fullDate;
 exports.pageDates = pageDates;
 exports.newsItems = newsItems;
 exports.listedItems = listedItems;
+exports.customerNamesFromHtml = customerNamesFromHtml;
 exports.readPage = readPage;
 exports.robotsSitemaps = robotsSitemaps;
 exports.robotsAllows = robotsAllows;
@@ -36,9 +42,47 @@ exports.found = found;
 const escape_inputs_ts_1 = require("./escape-inputs.js");
 const promises_1 = require("node:dns/promises");
 const signals_ts_1 = require("./signals.js");
+const lookup_budget_ts_1 = require("./lookup-budget.js");
+function canonicalNewsUrl(raw) {
+    try {
+        const u = new URL(raw);
+        for (const key of [...u.searchParams.keys()])
+            if (/^(utm_|gclid$|fbclid$|mc_cid$|mc_eid$)/i.test(key))
+                u.searchParams.delete(key);
+        u.searchParams.sort();
+        return u.hostname.toLowerCase().replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + u.search;
+    }
+    catch {
+        return '';
+    }
+}
+function uniqueNews(news) {
+    const urls = new Set(), titles = new Set();
+    return [...news].sort((a, b) => Number(a.source === 'Company sitemap') - Number(b.source === 'Company sitemap')).filter(n => {
+        const url = n.listing ? '' : canonicalNewsUrl(n.url);
+        const title = (n.value.match(/^"([^"]+)"/)?.[1] || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const duplicate = !!((url && urls.has(url)) || (title && titles.has(title)));
+        if (url)
+            urls.add(url);
+        if (title)
+            titles.add(title);
+        return !duplicate;
+    });
+}
 const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';
 const SEC_UA = 'Helix GTM Consulting research tools (https://gtmhelix.com)';
 const now = () => new Date().toISOString();
+const publicCompanies = new Map();
+function rememberPublicCompany(c) {
+    if (!c.domain || c.refused || c.ambiguous?.length || !c.pages.length && !c.facts.length)
+        return;
+    publicCompanies.set(c.domain, { at: Date.now(), company: structuredClone(c) });
+    if (publicCompanies.size > 100)
+        publicCompanies.delete(publicCompanies.keys().next().value);
+}
+function recentPublicCompanies() {
+    return [...publicCompanies.values()].filter(v => Date.now() - v.at < 1_800_000).map(v => structuredClone(v.company));
+}
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)\s?\d{3,4}[\s-]\d{3,4}|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{5}\s\d{5}\b)/;
 const COOKIE = /cookie|consent|privacy preference|accept all/i;
@@ -89,13 +133,18 @@ async function hostAllowed(url) {
     return ok;
 }
 async function getText(url, opts = {}) {
+    const timeoutMs = (0, lookup_budget_ts_1.remainingLookupMs)(opts.timeoutMs ?? 5000);
+    if (timeoutMs <= 0)
+        return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 5000);
+    const t = setTimeout(() => ctl.abort(), timeoutMs);
     try {
         let res, at = url;
         for (let hop = 0; hop < 5; hop++) {
             if (!(await hostAllowed(at)))
                 return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };
+            if (ctl.signal.aborted || (0, lookup_budget_ts_1.remainingLookupMs)(1) <= 0)
+                return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
             res = await fetch(at, { headers: { 'User-Agent': UA, Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) }, redirect: 'manual', signal: ctl.signal });
             const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
             if (!loc)
@@ -218,6 +267,19 @@ const PERSON = [
 ];
 const namesPerson = (t) => PERSON.some(re => re.test(t));
 exports.namesPerson = namesPerson;
+function namesPersonUrl(raw) {
+    try {
+        const u = new URL(raw), path = decodeURIComponent(u.pathname);
+        if (/\/(?:authors?|people|team|leadership|speakers?|profiles?)\/[^/]+/i.test(path))
+            return true;
+        const words = path.replace(/[-_/.]+/g, ' ');
+        const titled = words.replace(/\b[a-z]+\b/gi, w => /^(ceo|cfo|cto|coo|cmo|cro|ciso|vp)$/i.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase());
+        return (0, exports.namesPerson)(words) || (0, exports.namesPerson)(titled);
+    }
+    catch {
+        return true;
+    }
+}
 // Round 4 (ICP red team round 2: a Figma blog date printed as "September" with no day or year): page dates are read from
 // <time datetime>, JSON-LD datePublished and visible dates such as "3 December 2026" or "Dec 3, 2026", and kept only as a full
 // YYYY-MM-DD that is not in the future. A partial date (a month alone) is dropped, never printed.
@@ -334,6 +396,18 @@ function listedItems(html, pageUrl) {
 }
 const newsLabel = (url) => /\/blog(\/|$)/i.test(url) ? 'blog' : /\/press/i.test(url) ? 'press page' : 'newsroom';
 exports.newsLabel = newsLabel;
+function customerNamesFromHtml(html) {
+    const names = new Map();
+    for (const m of html.matchAll(/<img\b[^>]*\balt=["']([^"']+)["'][^>]*>/gi)) {
+        if (!/\blogo\b/i.test(m[1]))
+            continue;
+        const name = strip(m[1]).replace(/\blogo\b/gi, '').trim();
+        if (name.length < 4 || name.length > 80 || /^(our|customer|client|partner|company|brand|your)$/i.test(name) || (0, exports.namesPerson)(name) || (0, escape_inputs_ts_1.quoteIfInstruction)(name) !== name)
+            continue;
+        names.set(name.toLowerCase(), name);
+    }
+    return [...names.values()].slice(0, 30);
+}
 function readPage(html) {
     let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
     if ((0, exports.namesPerson)(title) || (0, escape_inputs_ts_1.quoteIfInstruction)(title) !== title)
@@ -412,6 +486,7 @@ const PAGE_KINDS = [
     ['industries', /\/(industr(y|ies)|sectors?|verticals?)(\/|$)/i],
     ['solutions', /\/(solutions?|use-cases?|products?|platform)(\/|$)/i],
     ['pricing', /\/(pricing|plans)(\/|$)/i],
+    ['partners', /\/(partners?|alliances?|cloud-partners?)(\/|$)/i],
     ['careers', /\/(careers?|jobs|join-us|work-with-us)(\/|$)/i],
     ['security', /\/(security|trust|trust-center|compliance)(\/|$)/i],
     ['suppliers', /\/(suppliers?|vendors?|procurement|supplier-portal)(\/|$)/i],
@@ -518,7 +593,7 @@ async function website(domain, want, c, maxPages = 3) {
         catch {
             continue;
         }
-        if (!/^https?:$/.test(u.protocol) || !sameSite(u.hostname, domain) || !allowed(u.pathname))
+        if (!/^https?:$/.test(u.protocol) || !sameSite(u.hostname, domain) || !allowed(u.pathname) || namesPersonUrl(u.href))
             continue;
         for (const [kind, re] of PAGE_KINDS) {
             if (!want.includes(kind) || picked.has(kind) || !re.test(u.pathname))
@@ -553,13 +628,14 @@ async function website(domain, want, c, maxPages = 3) {
             for (const it of its.filter(x => x.date >= from).slice(0, 6)) {
                 if (c.news.some(n => n.value.includes(`"${it.title}"`)))
                     continue;
-                c.news.push({ field: (0, exports.triggerOf)(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat });
+                c.news.push({ field: (0, exports.triggerOf)(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
             }
         }
-        c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}) });
+        c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}), ...(kind === 'customers' ? { customers: customerNamesFromHtml(got.text) } : {}) });
     }
     const kinds = c.pages.map(x => x.kind).join(', ');
     c.sources.push({ source: 'Company website', status: 'found', detail: `pages read: ${kinds}${want.length && !order.length ? '; none of the wanted pages linked from the homepage' : ''}`, url: home.url, at });
+    rememberPublicCompany(c);
     return home.text;
 }
 // ------------------------------------------------------------------------------------------------------------ wikidata
@@ -584,6 +660,11 @@ async function officialSiteIds(domain) {
     return (r.data?.results?.bindings || []).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
 }
 async function wikidata(c, name, domain) {
+    return (0, lookup_budget_ts_1.runWithinLookupBudget)(3000, () => wikidataWork(c, name, domain), () => {
+        c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
+    });
+}
+async function wikidataWork(c, name, domain) {
     const at = now();
     const term = name || (domain ? domain.split('.')[0] : '');
     if (!term) {
@@ -839,7 +920,7 @@ exports.windowStart = windowStart;
 async function submissions(cik) {
     return cached('sec:sub:' + cik, async () => (await getJson(`https://data.sec.gov/submissions/CIK${cik.padStart(10, '0')}.json`, { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
 }
-const reports = (s) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form, i) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i], desc: String(f.primaryDocDescription?.[i] || '') })); };
+const reports = (s) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form, i) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i], doc: String(f.primaryDocument?.[i] || ''), desc: String(f.primaryDocDescription?.[i] || '') })); };
 const PERIODIC = /^(10-K|10-Q|20-F|40-F|6-K)(\/A)?$/;
 const DEREG = /^(15-12G|15-12B|15-15D|25-NSE|25)$/;
 // A dated SEC filing as a trigger. The line says only what the filing states: its form, its date, the 8-K item numbers with the
@@ -883,7 +964,7 @@ function filingTrigger(x) {
 // registrant on the SEC ticker list whose name is the company's name (or starts with it) and whose business address is in the
 // company's country, for a company whose Wikidata entity was found through the website domain given. EDGAR runs for every
 // company, US or not (foreign issuers file 20-F and 6-K). A miss is never written as "not an SEC registrant".
-async function edgar(c, name) {
+async function edgar(c, name, datedEvidence = false) {
     const at = now();
     const w = c.wikidata;
     let cik = w?.cik ? String(Number(w.cik)) : '', how = cik ? 'tied by the CIK on its Wikidata entity' : '';
@@ -993,11 +1074,23 @@ async function edgar(c, name) {
     if (annual)
         add('latest annual report', `${annual.form} filed ${annual.date}`);
     const from = (0, exports.windowStart)();
+    let documentsRead = 0;
     for (const x of rs.filter((x) => x.date >= from)) {
         const tr = filingTrigger(x);
         if (!tr)
             continue;
-        c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url, fetched_at: at });
+        const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
+            ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
+        if (datedEvidence && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)$/.test(x.form)) {
+            documentsRead++;
+            const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
+            if (document.ok) {
+                const body = readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2);
+                if (body.length)
+                    tr.value += `: ${body.join('; ')}`;
+            }
+        }
+        c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url: documentUrl, fetched_at: at, ...(documentUrl === url ? { listing: true } : {}) });
         if (c.news.filter(n => n.source === 'SEC EDGAR').length >= 6)
             break;
     }
@@ -1011,6 +1104,7 @@ async function edgar(c, name) {
     c.sources.push({ source: 'SEC EDGAR', status: 'found', detail: `${sub.name} (CIK ${cik}); ${how}`, url, at });
 }
 async function companyLookup(nameIn, domainIn, plan = {}) {
+    const started = Date.now();
     const nm0 = cleanName(nameIn);
     const name = nm0.name;
     let domain = cleanDomain(domainIn);
@@ -1023,7 +1117,8 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
     if (c.refused || (!name && !domain))
         return c;
     const budgetMs = plan.budgetMs ?? 6000;
-    const budget = new Promise(res => setTimeout(res, budgetMs));
+    let budgetTimer;
+    const budget = new Promise(res => { budgetTimer = setTimeout(res, budgetMs); });
     const site = (d) => plan.site !== false && d ? website(d, plan.pages || [], c, plan.maxPages ?? 3) : Promise.resolve(void c.sources.push({ source: 'Company website', status: 'skipped', detail: 'no website domain given or found', at: now() }));
     const work = (async () => {
         // With a domain, the website is read at the same time as Wikidata; without one, Wikidata first finds the official website.
@@ -1045,7 +1140,7 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
                 if (domain)
                     await Promise.race([siteP, waitHome(2500)]);
                 if (plan.edgar !== false)
-                    await edgar(c, nm);
+                    await edgar(c, nm, plan.datedEvidence);
                 const legal = c.facts.find(f => f.field === 'SEC registrant')?.value.replace(/\s*\(CIK[\s\S]*$/, '');
                 if (plan.gleif !== false)
                     await gleif(c, legal || nm);
@@ -1066,6 +1161,8 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
         ]);
     })();
     await Promise.race([work, budget]);
+    if (budgetTimer)
+        clearTimeout(budgetTimer);
     // A source still running when the 6 second budget ends says so, rather than leaving no status at all.
     const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : '', ...(plan.signals !== false && domain ? ['Job boards', 'Company feed', 'Company sitemap', 'GitHub'] : [])].filter(Boolean);
     for (const src of planned)
@@ -1074,7 +1171,7 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
     // A name with no domain that Wikidata could not settle: US registrants whose name starts with it are candidates too.
     if (!domain && name && !c.wikidata) {
         c.ambiguous ||= [];
-        const t = await Promise.race([secTickers(), new Promise(res => setTimeout(() => res(undefined), 1500))]);
+        const t = await (0, lookup_budget_ts_1.runWithinLookupBudget)(Math.min(1500, budgetMs - (Date.now() - started)), secTickers, () => undefined);
         const want = norm(name);
         for (const r of Object.values(t || {}).filter(r => { const n = norm(r.title); return n === want || n.startsWith(want + ' '); }).slice(0, 4))
             if (!c.ambiguous.some(a => norm(a.label) === norm(r.title)))
@@ -1082,6 +1179,7 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
         if (!c.ambiguous.length)
             delete c.ambiguous;
     }
+    rememberPublicCompany(c);
     return c;
 }
 // Round 4 (red team: for an ambiguous name, state the assumption and still answer): a name with no domain that the registries
@@ -1119,7 +1217,8 @@ function contextFits(text, context, headline) {
 // must fit that context too: its Wikidata description, industry and homepage words. Otherwise nothing is assumed or printed.
 async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', selfContext = false) {
     const t0 = Date.now();
-    const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : 3500 });
+    const deadline = t0 + Math.min(7500, plan.budgetMs ?? 7500);
+    const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : Math.min(3500, plan.budgetMs ?? 3500) });
     const name = cleanName(nameIn).name;
     if (selfContext && !domainIn && name && !c.refused && context.trim() && c.wikidata && !c.ambiguous?.length) {
         const desc = c.facts.find(f => f.field === 'description')?.value || '';
@@ -1132,10 +1231,12 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', s
     }
     if (domainIn || !name || c.refused || (!c.ambiguous?.length && c.wikidata))
         return c;
+    if (Date.now() >= deadline)
+        return c;
     const guess = `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
     if (!cleanDomain(guess) || guess.length < 6)
         return c;
-    const home = await getText(`https://${guess}/`, { timeoutMs: 2000, maxBytes: 400_000 });
+    const home = await getText(`https://${guess}/`, { timeoutMs: Math.min(2000, deadline - Date.now()), maxBytes: 400_000 });
     let fin = '';
     try {
         fin = new URL(home.url).hostname.replace(/^www\./, '');
@@ -1159,7 +1260,9 @@ async function companyLookupOrGuess(nameIn, domainIn, plan = {}, context = '', s
             return c;
         }
     }
-    const left = Math.max(2500, 7500 - (Date.now() - t0));
+    const left = Math.max(0, deadline - Date.now());
+    if (!left)
+        return c;
     const g = await companyLookup(name, guess, { ...plan, budgetMs: left });
     g.assumed = { domain: guess, why: how, alternatives: (c.ambiguous || []).filter(a => !a.website || !a.website.includes(guess)) };
     return g;

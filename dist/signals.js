@@ -232,6 +232,9 @@ async function jobBoards(c, domain, name) {
     c.tech.push({ field: 'job board in use', value: t.board, source: `${t.board} job board`, url: b.url, fetched_at: at });
     if (h.recent30 >= 3)
         c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+    const ai = recent.filter(j => /\b(ai|artificial intelligence|machine learning|llms?)\b/i.test(j.title));
+    if (ai.length >= 3)
+        c.facts.push({ field: 'AI hiring burst', value: `${ai.length} AI roles first published in 30 days, newest ${ai.map(j => j.date).sort().pop()}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
     c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles`, url: b.url, at });
 }
 function parseFeed(xml) {
@@ -297,8 +300,8 @@ async function siteActivity(c, domain) {
     if (fg) {
         const items = parseFeed(fg.text);
         const recent = items.filter(i => i.date >= from90);
-        for (const i of recent.filter(i => safeText(i.title)).slice(0, 5)) {
-            seenLinks.add(i.link);
+        for (const i of recent.filter(i => safeText(i.title) && !(0, lookup_ts_1.namesPersonUrl)(i.link || fg.url)).slice(0, 5)) {
+            seenLinks.add((0, lookup_ts_1.canonicalNewsUrl)(i.link));
             if (c.news.some(n => n.value.includes(`"${i.title}"`)))
                 continue; // already read from its newsroom page
             c.news.push({ field: (0, lookup_ts_1.triggerOf)(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
@@ -338,7 +341,7 @@ async function siteActivity(c, domain) {
         if (dated.length)
             c.facts.push({ field: 'site activity (sitemap)', value: `${r30.length} of ${urls.length} listed pages last modified from ${from30} to ${today()}${newest ? `; newest ${newest}` : ''}`, source: 'Company sitemap', url: sg.url, fetched_at: at });
         // News, blog and press pages changed in the window whose address reads as a trigger (funding, launch, partnership, expansion...).
-        const posts = dated.filter(u => u.mod >= from90 && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(u.loc))
+        const posts = dated.filter(u => u.mod >= from90 && u.mod <= today() && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has((0, lookup_ts_1.canonicalNewsUrl)(u.loc)) && !(0, lookup_ts_1.namesPersonUrl)(u.loc))
             .sort((a, b) => b.mod.localeCompare(a.mod));
         // Round 5: a sitemap lastmod is when a page last changed, not when it was published (Mistral's older funding page scored
         // in round 4). Each candidate page is opened and its own full publication date read; only a date inside the 90 days makes it
@@ -353,12 +356,11 @@ async function siteActivity(c, domain) {
             catch {
                 continue;
             }
-            const words = path.split('/').filter(Boolean).pop().replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
-            const kind = (0, lookup_ts_1.triggerOf)(words);
-            if (kind === 'news' || kind === 'leadership change' || words.length > 140 || (0, escape_inputs_ts_1.quoteIfInstruction)(words) !== words || slugs.has(words))
+            const key = (0, lookup_ts_1.canonicalNewsUrl)(p.loc);
+            if (slugs.has(key) || (0, escape_inputs_ts_1.quoteIfInstruction)(path) !== path)
                 continue;
-            slugs.add(words);
-            cands.push({ p, path, words, kind });
+            slugs.add(key);
+            cands.push({ p, path });
             if (cands.length >= 3)
                 break;
         }
@@ -369,17 +371,28 @@ async function siteActivity(c, domain) {
         catch { /* none */ } return ok ? (0, lookup_ts_1.getText)(x.p.loc, { timeoutMs: 1800, maxBytes: 400_000 }) : Promise.resolve(undefined); }));
         cands.forEach((x, i) => {
             const g = pageGot[i];
+            if (!g?.ok || (0, lookup_ts_1.namesPersonUrl)(g.url))
+                return;
+            const rawTitle = clean(g.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+            if ((0, lookup_ts_1.namesPerson)(rawTitle))
+                return;
+            const read = (0, lookup_ts_1.readPage)(g.text);
+            const body = [read.description, ...read.blocks].filter(Boolean).join('. ');
+            const kind = (0, lookup_ts_1.triggerOf)(read.title) !== 'news' ? (0, lookup_ts_1.triggerOf)(read.title) : (0, lookup_ts_1.triggerOf)(body);
+            const title = read.title || read.description || read.blocks[0];
+            if (!title || !safeText(title))
+                return;
             const pub = g?.ok ? (0, lookup_ts_1.pageDates)(g.text).filter(d => d <= today()).sort().pop() : undefined;
             if (pub && pub < from90)
                 return;
             if (pub) {
-                c.news.push({ field: x.kind, value: `page ${x.path} published ${pub} (date on the page itself; the address reads as ${x.kind})`, source: 'Company page', url: x.p.loc, fetched_at: at });
-                const st = (0, exports.fundingStage)(x.words);
+                c.news.push({ field: kind, value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
+                const st = (0, exports.fundingStage)([read.title, body].join('. '));
                 if (st && !c.funding)
-                    c.funding = { stage: st, text: x.path, date: pub, url: x.p.loc, source: 'Company page (publication date on the page)', at };
+                    c.funding = { stage: st, text: title, date: pub, url: g.url, source: 'Company page (publication date on the page)', at };
             }
             else
-                c.news.push({ field: x.kind, value: `page ${x.path} last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: x.p.loc, fetched_at: at });
+                c.news.push({ field: kind, value: `"${title}" last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: g.url, fetched_at: at });
         });
         c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
     }
@@ -497,6 +510,8 @@ async function liveSite(site) {
         const g = await (0, lookup_ts_1.getText)(href, { timeoutMs: 2200, maxBytes: 150_000 });
         if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503))
             return { ok: false, unconfirmed: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
+        if (!g.ok && (!g.status || g.status >= 500))
+            return { ok: false, unconfirmed: true, url: href, why: `could not check: ${g.error || `HTTP ${g.status}`}` };
         if (!g.ok)
             return { ok: false, url: href, why: g.error || `HTTP ${g.status}` };
         let fin;

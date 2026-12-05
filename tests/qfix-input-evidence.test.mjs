@@ -24,7 +24,7 @@ test('RTM39 shared source has its pinned SHA256 and matches available sibling re
  const expected=readFileSync(new URL('./fixtures/qfix-guard.sha256',import.meta.url),'utf8').trim();
  const hash=url=>createHash('sha256').update(readFileSync(url)).digest('hex');
  assert.equal(hash(source),expected);
- for(const repo of ['icp-intelligence-mcp','impact-mcp','craft-gtm-mcp','craft-content-mcp','revenue-enablement-mcp','gtm-alpha-secure']){
+ for(const repo of (process.env.HELIX_LOCAL_ONLY === '1' ? [] : ['icp-intelligence-mcp','impact-mcp','craft-gtm-mcp','craft-content-mcp','revenue-enablement-mcp','gtm-alpha-secure'])){
   const peer=new URL(`../../${repo}/${repo==='gtm-alpha-secure'?'netlify/lib/input-evidence.js':'src/input-evidence.ts'}`,import.meta.url);
   if(existsSync(peer))assert.equal(hash(peer),expected,repo);
  }

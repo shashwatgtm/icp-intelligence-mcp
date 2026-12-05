@@ -1,45 +1,48 @@
-# ICP Intelligence R9
+# ICP Intelligence R9 — local run
 
-Local branch: `codex/icp-r9-20261205`. No push, PR, deployment or merge.
+Branch: codex/icp-r9-20261205, based on R8 45f9a08. All fix commits start with R9. No push, PR, deployment or merge.
 
-## Completed fixes
+## Result
 
-| Fix | Change | Proof | Gate |
+- Latest targeted gate: **91 passed, 0 failed** — 24 R9 tests and 67 existing lookup tests. TypeScript checking (npx --no-install tsc --noEmit -p .) passed before each fix commit.
+- Full suite, run once, serially: **6,684 tests: 6,573 passed, 105 failed, 6 skipped**. All 107 files completed; no process errors or unrun files. Started 06:33:49 IST and finished 06:44:25 IST on 5 December 2026.
+- All four lookup files passed in that full run: R9 24, R8 11, R7 13, uniqueness 43.
+- npm run build succeeded. The repository tracks dist; regenerated JavaScript, declarations and maps are included, including both new modules.
+- Exact failure names and per-file counts are in [R9-suite.json](R9-suite.json). **The full suite is not green.** The failures have not been classified as pre-existing; the coordinator will compare them against R8 outside the sandbox.
+
+## Fixes and proof
+
+All new cases are in [tests/lookup-r9.test.mjs](tests/lookup-r9.test.mjs). Fixtures are fictional and expected values are handwritten. Test prefixes below identify the cases in that file.
+
+| Fix | Result | Tests proving it | Commit / gate at that point |
 |---|---|---|---|
-| 1 | Unsupported industry values are no evidence, excluded from score and coverage; a contradictory employee count still scores zero. | `tests/lookup-r9.test.mjs`: `R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero`; `R9 fix 1: no evidence contributes neither points nor weight nor tier`. Updated the superseded R8 zero-score assertion. | TypeScript clean; 69/69 relevant tests passed (2 R9, 11 R8, 13 R7, 43 uniqueness). |
+| 1 | Unsupported values remain no evidence and contribute neither points nor denominator weight. Numeric contradictions score zero. Opaque funding/hiring/listing/technology values and overlapping employee bands remain unknown. | Four “R9 fix 1:” cases: unsupported industry versus contradiction; exclusion from score/coverage/tier; opaque values; overlapping versus disjoint intervals. | 0517134 (69 passed), 6ce14c7 (91 passed) |
+| 2 | Classify using name and values together. Credit/usage-based values use pricing evidence. “Who they sell to” uses customer evidence, not the company's own industry. Request appropriate pages. | Two “R9 fix 2:” cases cover pricing routing and customer evidence/page requests. | e719bf8 (72 passed) |
+| 3 | Rank by the exact score on known criteria; show coverage beside it and use coverage to break ties. | “R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account”. | 8111c23 (70 passed) |
+| 4 | Deduplicate triggers by canonical URL and normalized title across feeds, listings and articles. Separate events on a listing page remain separate. | “R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page”; expected total: two events, 25 points. | ede0841 (73 passed) |
+| 5 | Type articles from fetched title/body, including neutral URL paths. Funding stage requires content evidence. Filter detected personal names in headlines and decoded URL slugs, including author/profile paths. Absolute name exclusion remains a limitation below. | Two “R9 fix 5:” cases cover misleading URL wording and fictional person names in titles/slugs. | 397c9a4 (75 passed) |
+| 6 | Timeouts, blocked checks, transient errors and exhausted budgets say “could not check,” separately from confirmed website failures. | “R9 fix 6: timeout means could not check, never website not live”, including rendered lookalike output. | b811fae (76 passed) |
+| 7 | Dated newsroom/feed events, filing content, AI hiring bursts and dated partner pages support initiative criteria. Read up to two tied filing documents when needed. | Four “R9 fix 7:” cases cover source-to-score mapping, a stubbed Ashby board, requested pages/budgets and a tied filing document with its own citation. Stale, undated and negated claims receive no positive points. | 9f5af19 (80 passed) |
+| 8 | Add peers from tied SEC same-sector records and recent public company lookups, corroborated with named customer logos, job-board stack and filing sector. Reject a shared board or sector alone; show reasons and citations. Preserve typed constraints and website checks. | Four “R9 fix 8:” cases cover corroboration versus weak matches, logo extraction, same-sector discovery without industry tags and discovery through two shared named customers. | 139bb2c (87 passed) |
+| 9 | Scoring and lookalikes share and print country expansion: EMEA, Middle East, all 54 African countries, North Africa, Southeast Asia, Nordics, DACH, Western Europe, UK, India and US. EMEA-only jobs no longer count as confirmed European jobs. | “R9 fix 9: shared region expansion covers requested countries in scoring and search”, with handwritten country/Q-ID cases and visible expansion assertions. | 3b604c0 (81 passed) |
+| 10 | Every displayed industry fact has its own source URL and source label. | “R9 fix 10: every displayed industry fact cites its own source URL” checks separate Wikidata and filing citations in the rendered row. | d7a1d2e (82 passed) |
+| 11 | Computed weights and points appear under “Calculated scoring model,” with their preset-rule origin stated. Other derived sections are labelled as analysis. | “R9 fix 11: computed weights and points are labelled as calculations”. | d1fa520 (83 passed) |
 
-## Validation and constraints
+Additional safeguard: 579f01c imposes a **three-second Wikidata budget** and **7.5-second overall tool budget**. Nested requests inherit remaining time; completed timers are cleared; name/domain fallback no longer adds a minimum wait beyond the deadline. Two “R9 budget:” tests use stalled fixture transports and pass, bringing that gate to 89 tests before the final fix-1 cases.
 
-Deadline hardening: Wikidata has a three-second budget; the entire lookup tool has a 7.5-second budget. Requests inherit the remaining time, completed timers are cleared, and name/domain fallbacks cannot extend a deadline with a minimum wait. `R9 budget` tests use stalled fixture transports to prove both limits. TypeScript clean; 89/89 relevant tests passed (22 R9 + 67 existing).
+Superseded older assertions were updated only for required behavior changes: unsupported industry is unknown, blocked HTTP checks are unconfirmed, EMEA is broader than Europe, and computed matrices have calculated provenance. Independent filing fixtures now have separate document URLs; publication-date fixtures contain fictional headlines rather than relying on URL words.
 
-Fix 1 follow-up: uninterpretable funding/hiring/listing/technology values remain no evidence. Employee intervals score only when the whole observed band supports a value; overlapping intervals remain unknown and disjoint intervals contradict. Two additional `R9 fix 1` tests cover these cases. TypeScript clean; **91/91 relevant tests passed (24 R9 + 67 existing)**.
+## Validation scope
 
-Fix 3: rank by the exact score on known criteria, with coverage beside it and as the tie-breaker. Proof: `R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account`. TypeScript clean; 70/70 relevant tests passed (3 R9 + 67 existing).
+The coordinator replaced the original full-suite-before-each-commit rule with type-check plus relevant serial tests per fix, and one full suite at the end. That revised gate was used.
 
-Fix 2: route pricing and downstream customer industry criteria from the name and values together; request relevant website pages. Proof: `R9 fix 2: name and values route credit and usage based pricing to pricing evidence`; `R9 fix 2: who they sell to uses customer evidence and requests customer pages`. TypeScript clean; 72/72 relevant tests passed (5 R9 + 67 existing).
+The sandbox rejected Node's default test-worker spawn with EPERM. Each file therefore ran in its own serial invocation with --test-concurrency=1 --test-isolation=none. The full pass used [scripts/r9-suite.ps1](scripts/r9-suite.ps1) and the compact reporter. Fetch and DNS fail locally unless explicitly stubbed; no browser or network was used in tests. Temporary files stayed inside the worktree. HELIX_LOCAL_ONLY=1 skips the existing sibling-repository comparison to respect the read boundary; the local pinned-source hash check still runs.
 
-Fix 4: deduplicate scored and buying-role triggers by canonical URL and normalized title across feeds, listings and article pages. Listing pages retain separate titled events. Proof: `R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page`. Corrected an old independent-filing fixture to give each filing its own URL; points expectations unchanged. TypeScript clean; 73/73 relevant tests passed.
+No frozen ten-task set was present in docs. Lookup output assertions cover the available task shapes. The build also regenerates two unrelated public routing files; those rewrites are restored rather than included in R9.
 
-Fix 5: type sitemap articles from their fetched title/body; read neutral URL paths too; funding stage requires article words. Drop detected person names in trigger text and decoded URL slugs, including author/profile paths. Proof: both `R9 fix 5` tests (content versus URL and fictional personal names). Updated the old publication-date fixture with actual headlines. TypeScript clean; 75/75 relevant tests passed. Person detection is rule-based; arbitrary names without role, attribution or personal-path context cannot be guaranteed recognizable.
+## What remains unresolved
 
-Fix 6: timeouts, transient errors, blocked requests and checks that exceed the remaining budget are unconfirmed. Output separates `could not check` from confirmed `website not live`. Proof: `R9 fix 6: timeout means could not check, never website not live`, including rendered lookalike output. Updated the superseded R6 HTTP 403 wording assertion. TypeScript clean; 76/76 relevant tests passed.
-
-Fix 7: score dated AI/cloud/security initiatives from newsroom/feed events, filing document text, topic-specific hiring bursts and dated partner pages. Fetch up to two tied filing documents only when a scoring criterion needs them; source URLs identify the actual documents. Proof: four `R9 fix 7` tests cover source-to-score mapping, a stubbed Ashby board, requested lookup pages/budgets and a tied filing document. Undated, stale and negated claims do not receive positive points. TypeScript clean; 80/80 relevant tests passed.
-
-Fix 9: scoring and lookalikes share country expansion, printed in the answer. Coverage includes EMEA, Middle East, all 54 African countries, North Africa, Southeast Asia, Nordics, DACH, Western Europe, UK/US abbreviations and India. Proof: `R9 fix 9: shared region expansion covers requested countries in scoring and search` uses handwritten country/Q-ID cases and checks visible expansion. Corrected an old assertion that treated EMEA-only roles as European. TypeScript clean; 81/81 relevant tests passed.
-
-Fix 10: every industry fact in a scoring cell has its own citation; source labels come from the actual fact. Proof: `R9 fix 10: every displayed industry fact cites its own source URL` checks the rendered row for separate Wikidata and filing links. TypeScript clean; 82/82 relevant tests passed.
-
-Fix 11: computed scoring matrices appear under `Calculated scoring model`, with their preset-rule origin explained. Other derived sections are labelled as analysis. Proof: `R9 fix 11: computed weights and points are labelled as calculations`. Updated the old attribution assertion. TypeScript clean; 83/83 relevant tests passed.
-
-Fix 8: add discovery from tied SEC same-sector directory records and recent public company lookups, corroborated with named customer logos, job-board stack and filing sector. A job board or sector alone is rejected with a reason; retained peers cite both companies' evidence and pass a live-site check. Typed locations and industries still restrict the additional candidates. Four `R9 fix 8` tests cover comparison/rejection, customer extraction, a cold same-sector lookup without industry tags and two-customer overlap discovery. TypeScript clean; 87/87 relevant tests passed (20 R9 + 67 existing). The public pool expires after 30 minutes and holds at most 100 companies in memory. Cold private-company discovery still depends on available industry records or previously fetched public customer evidence; live source availability was not tested.
-
-Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
-
-The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
-
-No frozen ten-task set was present in `docs`. The existing lookup regression suites provide output and fixture checks.
-
-## Outstanding
-
-All eleven fixes have targeted coverage; the person-recognition and cold private-company discovery limitations above remain. Final build and full-suite receipt pending.
+1. **Person recognition is rule-based.** It rejects contextual personal names, honorifics/role attributions, personal paths and matching decoded slugs. Arbitrary unfamiliar names without such context cannot be guaranteed recognizable, so fix 5's absolute “never” guarantee is not claimed.
+2. **Cold private-company lookalike discovery remains coverage-limited.** Named-customer discovery reuses public facts fetched in this process; the pool expires after 30 minutes and holds at most 100 companies. A private company absent from industry records and with no corroborated peers in that pool may still return no strong matches. Sector-only or stack-only guesses are not substituted.
+3. **Live source availability and real-world latency were not tested.** Tests are offline. Deadline behavior is verified with stalled fixture transports; public endpoint coverage still needs live checks.
+4. **105 full-suite failures remain unresolved**, across 26 older test files, including pinned contract/byte-parity, sector and stdio suites. Exact names are in R9-suite.json. No R8 failure comparison was performed here and no claim that all failures are pre-existing is made.

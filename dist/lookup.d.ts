@@ -4,7 +4,10 @@ export type Fact = {
     source: string;
     url: string;
     fetched_at: string;
+    listing?: boolean;
 };
+export declare function canonicalNewsUrl(raw: string): string;
+export declare function uniqueNews(news: Fact[]): Fact[];
 export type SourceStatus = {
     source: string;
     status: 'found' | 'not found' | 'unavailable' | 'skipped';
@@ -21,6 +24,7 @@ export type Page = {
     dates: string[];
     fetched_at: string;
     items?: number;
+    customers?: string[];
 };
 export type Candidate = {
     label: string;
@@ -109,6 +113,8 @@ export type Company = {
         website?: string;
     };
 };
+export declare function rememberPublicCompany(c: Company): void;
+export declare function recentPublicCompanies(): Company[];
 type Got = {
     ok: boolean;
     status: number;
@@ -132,6 +138,7 @@ export declare function cleanName(input: unknown): {
     refused?: string;
 };
 export declare const namesPerson: (t: string) => boolean;
+export declare function namesPersonUrl(raw: string): boolean;
 export declare function fullDate(v: string): string | undefined;
 export declare function pageDates(html: string): string[];
 export declare function newsItems(html: string): {
@@ -140,6 +147,7 @@ export declare function newsItems(html: string): {
 }[];
 export declare function listedItems(html: string, pageUrl: string): number;
 export declare const newsLabel: (url: string) => "blog" | "press page" | "newsroom";
+export declare function customerNamesFromHtml(html: string): string[];
 export declare function readPage(html: string): {
     title: string;
     description: string;
@@ -172,7 +180,7 @@ export declare function filingTrigger(x: {
     field: string;
     value: string;
 } | null;
-export declare function edgar(c: Company, name: string | undefined): Promise<void>;
+export declare function edgar(c: Company, name: string | undefined, datedEvidence?: boolean): Promise<void>;
 export type LookupPlan = {
     pages?: string[];
     maxPages?: number;
@@ -182,6 +190,7 @@ export type LookupPlan = {
     site?: boolean;
     signals?: boolean;
     budgetMs?: number;
+    datedEvidence?: boolean;
 };
 export declare function companyLookup(nameIn: unknown, domainIn: unknown, plan?: LookupPlan): Promise<Company>;
 export declare function contextFits(text: string, context: string, headline?: string): boolean;
