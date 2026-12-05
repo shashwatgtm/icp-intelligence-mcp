@@ -43,7 +43,7 @@ test('R11 d: last six months applies to source collection and trigger scoring, w
   assert.equal(G.sellerScope({notes:'in 2025'}, new Date('2026-12-05')).to,'2025-12-31');
 });
 test('R11 e: industry vendor and consumer service fail the shared peer gate', () => {
-  const make = text => co({pages:[page('home','',text)]});
+  const make = text => co({wikidata:{industryIds:['Q880012'],industries:['logistics'],instanceIds:['Q783794'],website:'https://peer-fixture.test'},pages:[page('home','',text)]});
   const seed = make('Logistics operator serving businesses');
   assert.equal(G.peerGate(seed,make('Software platform for logistics businesses')).verified,false);
   assert.equal(G.peerGate(seed,make('Logistics service for consumers')).verified,false);
@@ -62,24 +62,24 @@ test('R11 hiring: undated board entries cannot inflate a criterion; explicit rol
   assert.equal(T.scoreCriterion(c,{criterion:'Hiring',values:['10+ roles']}).points,0);
   G.withSellerScope({product_category:'sales software',notes:'Buyer role: VP of Revenue; last 6 months'},()=>assert.equal(B.buyerRolesFor('sales software').champion,'VP of Revenue'));
 });
-test('R11 e integration: outside peer is marked last; vendor and consumer candidates are omitted', async () => {
+test('R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted', async () => {
   const lookup = L.companyLookupOrGuess, website = L.website, live = S.liveSite;
-  const wd = {id:'Q880011',industries:['logistics'],industryIds:['Q880012'],countries:['Germany'],countryIds:['Q183'],listed:[],parent:[],subsidiaries:[]};
+  const wd = {id:'Q880011',instanceIds:['Q783794'],website:'https://seed-loom.test',industries:['logistics'],industryIds:['Q880012'],countries:['Germany'],countryIds:['Q183'],listed:[],parent:[],subsidiaries:[]};
   L.companyLookupOrGuess = async () => co({wikidata:wd,pages:[page('home','Seed Loom','Logistics operator for businesses')]});
   L.website = async () => '';
   S.liveSite = async site => ({ok:true,url:site,why:'',page:page('home','',site.includes('vendor') ? 'Software platform for logistics businesses' : site.includes('consumer') ? 'Logistics services for consumers' : 'Logistics operator for businesses')});
-  const binding = (name,id) => ({itemLabel:{value:name},item:{value:`http://www.wikidata.org/entity/${id}`},site:{value:`https://${name.toLowerCase()}.test`},n:{value:'1'}});
+  const binding = (name,id) => ({itemLabel:{value:name},item:{value:`http://www.wikidata.org/entity/${id}`},site:{value:`https://${name.toLowerCase()}.test`},n:{value:'1'},industryIds:{value:'Q880012'},businessIds:{value:'Q783794'},countryIds:{value:name==='AwayPeer'?'Q30':'Q183'}});
   try { await network(async url => {
     if (!url.includes('sparql')) return json({},404);
-    const local = decodeURIComponent(url).includes('?item wdt:P17 wd:Q183');
-    return json({results:{bindings:local ? [binding('LocalPeer','Q880013'),binding('Vendor','Q880014'),binding('Consumer','Q880015')] : [binding('AwayPeer','Q880016')]}});
+    const local = decodeURIComponent(url).includes('VALUES ?ctry { wd:Q183 }');
+    return json({results:{bindings:local ? [binding('LocalPeer','Q880013'),binding('Vendor','Q880014'),binding('Consumer','Q880015'),binding('AwayPeer','Q880016')] : [binding('AwayPeer','Q880016')]}});
   }, async () => {
     const out = await T.lookupSection('lookalike_signal_generator',{best_customer_domain:'seed-loom.test',icp_firmographics:{locations:['Germany']},count:5});
-    assert.match(out.text,/2 of 4 candidates passed/);
-    assert.match(out.text,/- AwayPeer:.*outside the asked region/);
-    assert.ok(out.text.indexOf('- LocalPeer:') < out.text.indexOf('- AwayPeer:'));
+    assert.match(out.text,/1 of 4 candidates passed/);
+    assert.doesNotMatch(out.text,/- AwayPeer:/);
+    assert.match(out.text,/- LocalPeer:/);
     assert.doesNotMatch(out.text,/- Vendor:|- Consumer:/);
-    assert.match(out.text,/business buyers; industry logistics/);
+    assert.match(out.text,/business buyers; shared industry class logistics/);
   }); } finally { L.companyLookupOrGuess=lookup; L.website=website; S.liveSite=live; }
 });
 test('R11 integration: live scoring prints not scored with one of four verified and source fact beside points', async () => {

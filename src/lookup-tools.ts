@@ -12,6 +12,7 @@ import { pointsFor, EXPLICIT_DISQUALIFIER } from './rw-icp.ts';
 import { liveSite, placeCountry, latestFunding, fundingIsOld } from './signals.ts';
 import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
+import { BUSINESS } from './company-types.ts';
 export { compareLookalikeEvidence } from './lookalike-evidence.ts';
 
 // The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.
@@ -774,28 +775,30 @@ function nextStep(t: Trig): string {
 }
 
 // ------------------------------------------------------------------------------------------ lookalike_signal_generator
-// Round 3: lookalikes come from one Wikidata query on the customer's industries (up to 3) in its country, and worldwide when the
-// country gives too few; with no industry on Wikidata, the industries you typed are matched to Wikidata items first. The query
-// has 3.5 seconds; a miss prints MISSING with the reason, never a silent gap.
-async function sparqlRows(q: string, ms: number): Promise<{ rows: { label: string; site: string; id: string; n: number; desc?: string }[]; ok: boolean; why: string }> {
+// Discover companies sharing the seed's verified industry classes. An asked region
+// limits discovery itself; missing buyer-side wording remains explicitly unchecked.
+type Candidate = { label: string; site: string; id: string; n: number; desc: string; industryIds: string[]; businessIds: string[]; countryIds: string[] };
+async function sparqlRows(q: string, ms: number): Promise<{ rows: Candidate[]; ok: boolean; why: string }> {
   const hit = sparqlCache.get(q); if (hit && Date.now() - hit.at < 1_800_000) return hit.v;
   const v = await sparqlOnce(q, ms); if (v.ok) { sparqlCache.set(q, { at: Date.now(), v }); if (sparqlCache.size > 100) sparqlCache.delete(sparqlCache.keys().next().value as string); }
   return v;
 }
-async function sparqlOnce(q: string, ms: number): Promise<{ rows: { label: string; site: string; id: string; n: number; desc?: string }[]; ok: boolean; why: string }> {
+async function sparqlOnce(q: string, ms: number): Promise<{ rows: Candidate[]; ok: boolean; why: string }> {
   const got = await getText(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: ms, headers: { Accept: 'application/sparql-results+json' } });
   if (!got.ok) return { rows: [], ok: false, why: got.error || `HTTP ${got.status}` };
   try {
     const seen = new Set<string>();
-    const rows = (JSON.parse(got.text).results.bindings || []).map((b: any) => ({ label: String(b.itemLabel?.value || ''), site: String(b.site?.value || ''), id: String(b.item?.value || '').split('/').pop() || '', n: Number(b.n?.value || 1), desc: String(b.desc?.value || '') }))
+    const ids = (b: any, field: string): string[] => String(b[field]?.value || '').split('|').map(s => s.split('/').pop() || '').filter(q => /^Q\d+$/.test(q));
+    const rows = (JSON.parse(got.text).results.bindings || []).map((b: any) => ({ label: String(b.itemLabel?.value || ''), site: String(b.site?.value || ''), id: String(b.item?.value || '').split('/').pop() || '', n: Number(b.n?.value || 1), desc: String(b.desc?.value || ''), industryIds: ids(b, 'industryIds'), businessIds: ids(b, 'businessIds'), countryIds: ids(b, 'countryIds') }))
       .filter((r: any) => r.label && !/^Q\d+$/.test(r.label) && !namesPerson(r.label) && !seen.has(r.label) && seen.add(r.label));
     return { rows, ok: true, why: '' };
   } catch { return { rows: [], ok: false, why: 'unreadable answer' }; }
 }
 // Round 4: companies that share the most of the customer's industries come first; dissolved or replaced companies are left out.
-const countryFilter = (country?: string | string[]) => { const cs = (Array.isArray(country) ? country : country ? [country] : []).filter(Boolean); return cs.length === 1 ? `?item wdt:P17 wd:${cs[0]}.` : cs.length ? `VALUES ?ctry { ${cs.map(q => `wd:${q}`).join(' ')} } ?item wdt:P17 ?ctry.` : ''; };
+const countryPath = '?item (wdt:P17|wdt:P159/wdt:P131*/wdt:P17|wdt:P159) ?ctry.';
+const countryFilter = (country?: string | string[]) => { const cs = (Array.isArray(country) ? country : country ? [country] : []).filter(Boolean); return cs.length ? `VALUES ?ctry { ${cs.map(q => `wd:${q}`).join(' ')} } ${countryPath}` : `OPTIONAL { ${countryPath} }`; };
 // Round 7: several typed countries at once, and the English description of each candidate (to check its own industry and nationality).
-export const lookQuery = (inds: string[], self: string, country?: string | string[]) => `SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (SAMPLE(?d) AS ?desc) (COUNT(DISTINCT ?ind) AS ?n) WHERE { VALUES ?ind { ${inds.map(i => `wd:${i}`).join(' ')} } ?item wdt:P452 ?ind; wdt:P856 ?s. ${countryFilter(country)} OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") } ${self ? `FILTER(?item != wd:${self})` : ''} FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30`;
+export const lookQuery = (inds: string[], self: string, country?: string | string[]) => `SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (SAMPLE(?d) AS ?desc) (COUNT(DISTINCT ?ind) AS ?n) (GROUP_CONCAT(DISTINCT STR(?ind); separator="|") AS ?industryIds) (GROUP_CONCAT(DISTINCT STR(?businessClass); separator="|") AS ?businessIds) (GROUP_CONCAT(DISTINCT STR(?ctry); separator="|") AS ?countryIds) WHERE { VALUES ?ind { ${inds.map(i => `wd:${i}`).join(' ')} } VALUES ?businessClass { ${[...BUSINESS].map(q => `wd:${q}`).join(' ')} } ?item wdt:P31/wdt:P279* ?businessClass; wdt:P452/wdt:P279* ?ind; wdt:P856 ?s. ${countryFilter(country)} OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") } ${self ? `FILTER(?item != wd:${self})` : ''} FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 wd:Q5 wd:Q201296 wd:Q131569 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30`;
 const GENERIC_IND = new Set(['Q880371', 'Q11661', 'Q837171', 'Q11016', 'Q75', 'Q21198', 'Q43015']);
 // Round 6: broad industry words, typed or on Wikidata, that alone do not make two companies lookalikes.
 const GENERIC_WORD = /^(fin ?tech|financial technology|financial services?|finance|software|software industry|computer software|enterprise software|technology|tech|information technology|it|internet|e-?commerce|saas|b2b saas|cloud computing|cloud|banking|mobile payment industry|payments?)$/i;
@@ -838,21 +841,6 @@ function locationMatches(wanted: string, actual: string): boolean {
   const target = locationQs(wanted), have = locationQs(actual);
   return !!have.length && have.every(q => target.includes(q) || q === 'Q29999' && target.includes('Q55') || q === 'Q55' && target.includes('Q29999'));
 }
-// A nationality word in a Wikidata description, and the country it names.
-const NATIONALITY: [RegExp, string][] = [[/\bamerican\b/i, 'Q30'], [/\b(british|english|scottish|welsh)\b/i, 'Q145'], [/\bgerman\b/i, 'Q183'], [/\bfrench\b/i, 'Q142'], [/\bswedish\b/i, 'Q34'], [/\bindian\b/i, 'Q668'], [/\bdutch\b/i, 'Q55'], [/\bcanadian\b/i, 'Q16'], [/\baustralian\b/i, 'Q408'], [/\birish\b/i, 'Q27'], [/\bspanish\b/i, 'Q29'], [/\bitalian\b/i, 'Q38'], [/\bisraeli\b/i, 'Q801'], [/\bjapanese\b/i, 'Q17'], [/\bchinese\b/i, 'Q148'], [/\bsingaporean\b/i, 'Q334'], [/\bbrazilian\b/i, 'Q155'], [/\bswiss\b/i, 'Q39'], [/\bpolish\b/i, 'Q36'], [/\bnorwegian\b/i, 'Q20'], [/\bdanish\b/i, 'Q35'], [/\bfinnish\b/i, 'Q33'], [/\bemirati\b/i, 'Q878'], [/\bsaudi\b/i, 'Q851'], [/\bnigerian\b/i, 'Q1033'], [/\bkenyan\b/i, 'Q114'], [/\bindonesian\b/i, 'Q252'], [/\bmexican\b/i, 'Q96'], [/\bbelgian\b/i, 'Q31'], [/\baustrian\b/i, 'Q40'], [/\bportuguese\b/i, 'Q45'], [/\bestonian\b/i, 'Q191'], [/\bkorean\b/i, 'Q884']];
-// Round 6: label search is exact about punctuation ("buy now pay later" finds nothing, "buy now, pay later" finds the item), so a
-// full text search is tried when it finds nothing; articles, books and disambiguation pages are never taken as an industry.
-const BAD_DESC = /scientific article|disambiguation|exhibition|book|film|album|song|episode|journal|thesis|painting|family name|given name/i;
-const wdSearch = async (t: string): Promise<string[]> => {
-  const deadline = Date.now() + 3000;
-  const s = await getText(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(t)}&language=en&type=item&limit=5&format=json&origin=*`, { timeoutMs: 2000 });
-  let ids: string[] = [];
-  try { ids = (JSON.parse(s.text).search || []).filter((x: any) => !BAD_DESC.test(String(x.description || ''))).map((x: any) => String(x.id)).slice(0, 2); } catch { /* none */ }
-  if (ids.length) return ids;
-  if (Date.now() >= deadline) return [];
-  const s2 = await getText(`https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&srlimit=3&format=json&origin=*`, { timeoutMs: Math.min(2000, deadline - Date.now()) });
-  try { return (JSON.parse(s2.text).query?.search || []).filter((x: any) => !BAD_DESC.test(String(x.snippet || ''))).map((x: any) => String(x.title)).filter((x: string) => /^Q\d+$/.test(x)).slice(0, 1); } catch { return []; }
-};
 async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const T = 'lookalike_signal_generator';
   const t0 = Date.now(); // Round 6: one deadline for the whole lookalike (R5 took 9.18 s on the draft, too close to the 10 s limit).
@@ -867,11 +855,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const scopeLocations = currentScope().text.match(/(?:in|region[: ]|countries[: ]|based in)\s+(Europe|North America|Asia|DACH|United Kingdom|Germany|France|India|United States|Canada|Australia|Singapore)\b/gi)?.map(s => s.replace(/^(?:in|region[: ]|countries[: ]|based in)\s+/i, '')) || [];
   const typedLoc = [...new Set([...locRaw, ...scopeLocations].map(String).map(x => x.trim()).filter(Boolean))].slice(0, 8);
   const want = Math.max(1, Math.min(20, typeof a.count === 'number' ? Math.round(a.count) : 10));
-  // The typed industries are matched to Wikidata items while the customer is looked up (both in parallel, to keep inside the time limit).
-  // Round 6 (red team round 3, I02 I07 I09): a broad industry (fintech, software) alone is too wide to find lookalikes.
-  const typedSpecific = typedInd.filter(t => !GENERIC_WORD.test(t.trim()));
-  const typedIdsP = Promise.all((typedSpecific.length ? typedSpecific : typedInd).map(wdSearch)).then(xs => [...new Set(xs.flat())].slice(0, 4));
-  // Wikidata first (fast), then the homepage read and the lookalike query run at the same time, to stay inside the time limit.
+  // Peer membership comes from the seed's verified industry classes.
   const c = await companyLookupOrGuess(name, domain, { site: false, edgar: true, gleif: false, signals: false, budgetMs: 3000 }, typedInd.join(' '));
   const title = `Lookalike signals from ${e(c.name || name || c.domain)}`;
   const stop = stopped(T, title, c); if (stop) return stop;
@@ -885,79 +869,60 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const wdNames = (w?.industries || []);
   const isGenericAt = (i: number) => GENERIC_IND.has(wdIds[i]) || GENERIC_WORD.test(String(wdNames[i] || '').trim());
   const narrowIx = wdIds.map((_q, i) => i).filter(i => !isGenericAt(i));
-  // Round 6 (red team round 3): the industries the seller typed come first; the customer's own Wikidata industry is used only when
-  // none were typed or none of them matched; the homepage reading is used only when nothing was typed at all.
-  let inds: string[] = [], basis = '', broadOnly = false;
-  if (typedInd.length) { inds = await typedIdsP; broadOnly = !typedSpecific.length; basis = inds.length ? `the industries you typed (${typedInd.join(', ')}), matched to Wikidata items` : ''; }
-  if (!inds.length && wdIds.length) {
-    const ix = (narrowIx.length ? narrowIx : wdIds.map((_q, i) => i)).slice(0, 3);
-    inds = ix.map(i => wdIds[i]); broadOnly = !narrowIx.length;
-    basis = `its Wikidata industry (${ix.map(i => wdNames[i]).filter(Boolean).join(', ')})`;
-  }
-  let homeFam: string[] = [], homeWords = '';
-  const readHome = async () => { await siteP; const home = c.pages.find(p => p.kind === 'home'); homeWords = home ? [home.title, home.description].filter(Boolean).join('. ') : ''; homeFam = homeWords ? [...families(homeWords)] : []; };
-  // Round 8 (red team round 5, S9: Endava, "British IT Company", got FedEx and Korea Post from homepage words "logistics, ai"):
-  // homepage industry words are used only where they agree with what Wikidata says the customer is (its description and
-  // industry); words that disagree are dropped, and the answer says so.
-  const custFam = families([fact(c, 'description')?.value || '', wdNames.join(' ')].join(' '));
-  let homeDropped: string[] = [];
-  if (!inds.length && !typedInd.length) {
-    await readHome();
-    if (custFam.size && homeFam.length) { homeDropped = homeFam.filter(f => !custFam.has(f)); homeFam = homeFam.filter(f => custFam.has(f)); }
-    if (homeFam.length) { inds = [...new Set((await Promise.all(homeFam.slice(0, 2).map(wdSearch))).flat())].slice(0, 4); basis = inds.length ? `the industry its own homepage names (${homeFam.slice(0, 2).join(', ')}), matched to Wikidata items` : ''; }
-  }
-  // A broad industry alone needs at least 2 shared industries; with a single broad one there is nothing specific to match on.
-  const tooBroad = broadOnly && inds.length < 2;
-  if (tooBroad) inds = [];
+  const ix = (narrowIx.length ? narrowIx : wdIds.map((_q, i) => i)).slice(0, 3);
+  const inds = ix.map(i => wdIds[i]);
+  // A broad class is still evidence of membership; buyer/vendor checks refine it.
   // Round 6: a typed location wins over the customer's own country, and then only companies in that country are listed.
   // Round 7 (red team round 4, R6 dropped Germany): every typed location is used, and a region word stands for its countries.
   const locQs = [...new Set(typedLoc.flatMap(locationQs))];
   const locKnown = typedLoc.filter(l => locationQs(l).length);
-  const locUnknown = typedLoc.filter(l => !locationQs(l).length);
   if (locKnown.length) lines.push(`- **Location expansion used:** ${locKnown.map(l => `${e(l)}: ${e(locationCountries(l).join(', '))}`).join('; ')}.`);
   const locQ = locQs.length ? locQs : undefined;
   const country: string | string[] | undefined = locQ || w?.countryIds[0];
   const queryMs = Math.max(0, Math.min(3000, deadline - Date.now()));
-  const queryP = inds.length ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), queryMs) : Promise.resolve({ rows: [], ok: true, why: '' }), sparqlRows(lookQuery(inds, w?.id || ''), queryMs)]) : undefined;
+  const emptyQuery = { rows: [] as Candidate[], ok: true, why: '' };
+  const queryP = inds.length && !(typedLoc.length && !locQs.length) ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), queryMs) : Promise.resolve(emptyQuery), typedLoc.length ? Promise.resolve(emptyQuery) : sparqlRows(lookQuery(inds, w?.id || ''), queryMs)]) : undefined;
   const peerP = siteP.then(() => typedLoc.length && !locQs.length
     ? { rows: [], dropped: ['Additional public evidence: required location could not be expanded to countries'] }
     : evidencePeers(c, deadline, locQs, locationQs));
-  await readHome();
+  await siteP;
   if (w?.industries.length) lines.push(line(`Industry: **${e(w.industries.join(', '))}**`, fact(c, 'industry')));
   if (w?.countries.length) lines.push(line(`Country: **${e(w.countries.join(', '))}**`, fact(c, 'country')));
   if (w?.employees) lines.push(w.employeesDated ? line(`Size: **${e(w.employees)}** employees; look for a similar size band`, fact(c, 'employees')) : line(`Size: MISSING (Wikidata has only ${e(w.employees)}; not used)`, fact(c, 'employees')));
-  const home = c.pages.find(p => p.kind === 'home');
-  if (!w?.industries.length && homeFam.length && home) lines.push(line(`Its homepage describes it as "${e(homeWords.slice(0, 160))}" (reads as ${e(homeFam.join(', '))})`, pageRef(home)));
   if (c.tech.length) lines.push(line(`Technology seen on its homepage: **${e(c.tech.map(t => t.value).join(', '))}**`, c.tech[0]));
   const filingSector = fact(c, 'SEC industry code');
   if (filingSector) lines.push(line(`Filings sector: **${e(filingSector.value)}**`, filingSector));
   if (!lines.length) lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
   let looks = '', extra = 0;
   const listedDomains = new Set<string>();
-  if (tooBroad) {
-    looks = `\n**Real lookalike companies:** MISSING (${typedSpecific.length ? `the industries you typed (${e(typedSpecific.join(', '))}) match no Wikidata item, and ` : ''}the only industry to match on is a broad one (${e(typedInd.length && !typedSpecific.length ? typedInd.join(', ') : wdNames.join(', '))}), and companies that share only that are not lookalikes. Type a narrower industry in icp_firmographics.industries, for example "buy now pay later" or "restaurant point of sale").\n`;
-    c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'only a broad industry to match on', at });
-  } else if (!inds.length) {
-    looks = `\n**Real lookalike companies:** MISSING (${w ? 'the customer has no industry on Wikidata' : 'the customer is not on Wikidata'}${typedInd.length ? ', and the industries you typed in icp_firmographics.industries match no Wikidata item' : ', no industries were typed in icp_firmographics.industries'}${homeFam.length ? '' : homeDropped.length ? `, and the industry words on its homepage (${e(homeDropped.join(', '))}) do not agree with what Wikidata says it is (${e(fact(c, 'description')?.value || wdNames.join(', '))}), so they were not used` : ', and its homepage names no industry'}).\n`;
-    c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'no industry to query', at });
+  if (!queryP) {
+    looks = `\n**Real lookalike companies:** 0 candidates passed: ${typedLoc.length && !locQs.length ? 'the asked region could not be expanded to countries' : 'no evidence: the seed needs a verified industry class'}.\n`;
+    c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'missing verified industry class or asked country', at });
   } else {
     const [local, world] = await queryP!;
     const candidates = [...local.rows, ...world.rows.filter(r => !local.rows.some(l => l.id === r.id))].filter(r => hostOnly(r.site) !== c.domain).slice(0, 12);
-    const kept: { label: string; url: string; outside: boolean; reasons: string }[] = [];
+    const kept: { label: string; url: string; reasons: string }[] = [];
     const dropped: string[] = [];
     await withinBudget(Promise.all(candidates.map(async r => {
+      if (!r.businessIds.some(q => BUSINESS.has(q)) || !safeUrl(r.site)) { dropped.push(`${e(r.label)}: company instance and official website required`); return; }
+      if (typedLoc.length && !r.countryIds.some(q => locQs.includes(q))) { dropped.push(`${e(r.label)}: outside the asked region or country not verified`); return; }
+      const sharedIds = r.industryIds.filter(q => wdIds.includes(q));
+      const industries = sharedIds.map(q => wdNames[wdIds.indexOf(q)]).filter(Boolean);
+      if (!industries.length) { dropped.push(`${e(r.label)}: no shared industry class`); return; }
       const live = await liveSite(r.site);
-      if (!live.ok || !live.page) { dropped.push(`${e(r.label)}: website not confirmed`); return; }
-      const peer: Company = { query: r.label, name: r.label, domain: hostOnly(r.site), facts: [], pages: [live.page], news: [], tech: [], sources: [], ties: { how: [] } };
+      if (!live.ok) { dropped.push(`${e(r.label)}: website not confirmed`); return; }
+      const url = `https://www.wikidata.org/wiki/${r.id}`;
+      const evidence = (field: string, value: string): Fact => ({field, value, source: 'Wikidata', url, fetched_at: at});
+      const countries = r.countryIds.map(q => COUNTRY_LABELS.get(q)).filter(Boolean) as string[];
+      const peer: Company = { query: r.label, name: r.label, domain: hostOnly(r.site), facts: [evidence('industry', industries.join(', ')), evidence('instance of', 'company'), evidence('official website', r.site), evidence('description', r.desc), evidence('country', countries.join(', '))].filter(f => f.value), pages: live.page ? [live.page] : [], news: [], tech: [], sources: [], ties: { wikidata: r.id, how: [] }, wikidata: { id: r.id, instanceIds: r.businessIds, industryIds: sharedIds, industries, countryIds: r.countryIds, countries, website: r.site, listed: [], parent: [], subsidiaries: [], employeesDated: false } };
       const gate = peerGate(c, peer);
       if (!gate.verified) { dropped.push(`${e(r.label)}: ${gate.reason}`); return; }
-      const outside = !!country && !local.rows.some(l => l.id === r.id);
-      kept.push({ label: r.label, url: live.url, outside, reasons: `${e(gate.shared)}; ${gate.facts.map(f => `${e(f.value)} (${cite(f)})`).join('; ')}` });
+      kept.push({ label: r.label, url: live.url, reasons: `${e(gate.shared)}; ${gate.facts.filter(f => !namesPerson(f.value)).map(f => `${e(f.value)} (${cite(f)})`).join('; ')}` });
     })), Math.max(0, deadline - Date.now()), []);
-    const rows = kept.sort((a, b) => Number(a.outside) - Number(b.outside) || a.label.localeCompare(b.label)).slice(0, want);
+    const rows = kept.sort((a, b) => a.label.localeCompare(b.label)).slice(0, want);
     rows.forEach(r => listedDomains.add(hostOnly(r.url)));
     extra = rows.length;
-    looks = `\n**Real lookalike companies:** ${rows.length} of ${candidates.length} candidates passed the evidence gate (${want} requested).\n${rows.map(r => `- ${e(r.label)}: [${hostOnly(r.url)}](${safeUrl(r.url)}); ${r.outside ? 'outside the asked region; ' : ''}${r.reasons}`).join('\n')}\n${dropped.length ? `Candidates left out: ${dropped.join('; ')}.\n` : ''}`;
+    looks = `\n**Real lookalike companies:** ${rows.length} of ${candidates.length} candidates passed the evidence gate (${want} requested).\n${rows.map(r => `- ${e(r.label)}: [${hostOnly(r.url)}](${safeUrl(r.url)}); ${r.reasons}`).join('\n')}\n${dropped.length ? `Candidates left out: ${dropped.join('; ')}.\n` : ''}`;
     c.sources.push({ source: 'Wikidata lookalike query', status: rows.length ? 'found' : local.ok || world.ok ? 'not found' : 'unavailable', detail: `${rows.length} candidates passed`, at });
   }
 

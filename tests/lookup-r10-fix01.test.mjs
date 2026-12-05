@@ -46,7 +46,7 @@ test('R10 fix 01: domain-only Wikidata searches the homepage company name and ti
     if (u.hostname === 'query.wikidata.org') return json({ results: { bindings: [] } });
     if (u.searchParams.get('action') === 'wbsearchentities') { search = u.searchParams.get('search'); return json({ search: [{ id: 'Q900001' }] }); }
     if (u.searchParams.get('props') === 'labels') return json({ entities: {} });
-    return json({ entities: { Q900001: { id: 'Q900001', labels: { en: { value: 'Velvet Orbit' } }, claims: { P856: [{ mainsnak: { datavalue: { value: 'https://shortbrand-fixture.com/' } } }] } } } });
+    return json({ entities: { Q900001: { id: 'Q900001', labels: { en: { value: 'Velvet Orbit' } }, claims: { P31: [{ mainsnak: { datavalue: { value: { id: 'Q783794' } } } }], P856: [{ mainsnak: { datavalue: { value: 'https://shortbrand-fixture.com/' } } }] } } } });
   }, async () => {
     const c = await L.companyLookup(undefined, 'shortbrand-fixture.com', { signals: false, edgar: false, gleif: false, budgetMs: 500 });
     assert.equal(search, 'Velvet Orbit'); assert.equal(c.ties.wikidata, 'Q900001');
@@ -58,7 +58,7 @@ test('R10 fix 01: slow official-site query cannot block a successful name search
     const u = new URL(url);
     if (u.hostname === 'query.wikidata.org') return new Promise(() => {});
     if (u.searchParams.get('action') === 'wbsearchentities') return json({ search: [{ id: 'Q900009' }] });
-    return json({ entities: { Q900009: { id: 'Q900009', labels: { en: { value: 'Velvet Orbit' } }, claims: { P856: [{ mainsnak: { datavalue: { value: 'https://wd-fast-fixture.com/' } } }] } } } });
+    return json({ entities: { Q900009: { id: 'Q900009', labels: { en: { value: 'Velvet Orbit' } }, claims: { P31: [{ mainsnak: { datavalue: { value: { id: 'Q783794' } } } }], P856: [{ mainsnak: { datavalue: { value: 'https://wd-fast-fixture.com/' } } }] } } } });
   }, async () => {
     const c = { query: 'Velvet Orbit', name: 'Velvet Orbit', domain: 'wd-fast-fixture.com', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] } };
     const start = Date.now(); await L.wikidata(c, c.name, c.domain);

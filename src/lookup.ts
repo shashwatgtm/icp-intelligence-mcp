@@ -8,6 +8,8 @@ import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
 import { COUNTRY_ISO as ISO2, countryName, locationCountries as countriesForLocation } from './country-evidence.ts';
 import { currentScope } from './evidence-gate.ts';
 import { observeOwnership, setOwnership, infoboxOwner } from './ownership.ts';
+import { BUSINESS } from './company-types.ts';
+export { BUSINESS } from './company-types.ts';
 
 export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string; kind?: import('./evidence-gate.ts').FactKind };
 export function canonicalNewsUrl(raw: string): string {
@@ -53,7 +55,7 @@ export type Company = {
   guessRefused?: { domain: string; why: string };
   otc?: boolean;
   refused?: string;
-  wikidata?: { id: string; legalName?: string; industries: string[]; industryIds: string[]; countries: string[]; countryIds: string[]; listed: string[]; usTicker?: string; lei?: string; cik?: string; parent: string[]; subsidiaries: string[]; employees?: string; employeesDated: boolean; inception?: string; website?: string };
+  wikidata?: { id: string; instanceIds?: string[]; legalName?: string; industries: string[]; industryIds: string[]; countries: string[]; countryIds: string[]; listed: string[]; usTicker?: string; lei?: string; cik?: string; parent: string[]; subsidiaries: string[]; employees?: string; employeesDated: boolean; inception?: string; website?: string };
 };
 
 const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';
@@ -495,7 +497,6 @@ export async function website(domain: string, want: string[], c: Company, maxPag
 
 // ------------------------------------------------------------------------------------------------------------ wikidata
 const WD = 'https://www.wikidata.org/w/api.php';
-export const BUSINESS = new Set(['Q4830453', 'Q783794', 'Q6881511', 'Q891723', 'Q1058914', 'Q18388277', 'Q161726', 'Q1589009', 'Q167037', 'Q219577', 'Q2659904', 'Q22687', 'Q658255', 'Q15911314', 'Q1331793', 'Q1320047', 'Q210167']);
 function claimIds(e: any, p: string): string[] { return (e?.claims?.[p] || []).map((c: any) => c?.mainsnak?.datavalue?.value?.id).filter(Boolean); }
 function claimStr(e: any, p: string): string[] { return (e?.claims?.[p] || []).map((c: any) => c?.mainsnak?.datavalue?.value).filter((v: any) => typeof v === 'string'); }
 const count1 = (xs: string[]) => { const m = new Map<string, number>(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; };
@@ -661,7 +662,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const empYear = emp?.t ? Number(String(emp.t).slice(1, 5)) : undefined;
   const thisYear = new Date().getUTCFullYear();
   const w = c.wikidata = {
-    id, legalName: pick.claims?.P1448?.map((cl: any) => cl?.mainsnak?.datavalue?.value?.text).find((v: unknown) => typeof v === 'string' && !!v), industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: [...new Set([...lab('P17'), ...hqCountries])], countryIds: claimIds(pick, 'P17'),
+    id, instanceIds: claimIds(pick, 'P31'), legalName: pick.claims?.P1448?.map((cl: any) => cl?.mainsnak?.datavalue?.value?.text).find((v: unknown) => typeof v === 'string' && !!v), industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: [...new Set([...lab('P17'), ...hqCountries])], countryIds: claimIds(pick, 'P17'),
     listed, usTicker: usTicker ? String(usTicker).toUpperCase() : undefined, lei: claimStr(pick, 'P1278')[0], cik: claimStr(pick, 'P5531')[0],
     parent: lab('P749'), subsidiaries: lab('P355'),
     employees: emp ? `${Number(String(emp.n).replace('+', '')).toLocaleString('en-US')} ${empYear ? `(as of ${empYear}${thisYear - empYear >= 3 ? '; likely out of date' : ''})` : '(no date in Wikidata; may be out of date)'}` : undefined,

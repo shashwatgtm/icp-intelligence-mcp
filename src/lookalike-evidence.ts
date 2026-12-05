@@ -26,7 +26,7 @@ export function compareLookalikeEvidence(a: Company, b: Company): { strong: bool
   const shared = ac.filter(x => bc.some(y => key(x.value) === key(y.value)));
   const ab = boardFacts(a), bb = boardFacts(b), board = ab.find(x => bb.some(y => y.value === x.value));
   const sa = sector(a), sb = sector(b), sameSector = !!sa && !!sb && sa.value.slice(0, 4) === sb.value.slice(0, 4);
-  const reasons: string[] = [`${gate.shared}; ${gate.facts.map(f => `${e(f.value)} (${cite(f)})`).join('; ')}`];
+  const reasons: string[] = [`${gate.shared}; ${gate.facts.filter(f => !namesPerson(f.value)).map(f => `${e(f.value)} (${cite(f)})`).join('; ')}`];
   if (shared.length) reasons.push(`shared named customers: ${shared.map(f => e(f.value)).join(', ')} (${cite(shared[0])}; ${cite(bc.find(f => key(f.value) === key(shared[0].value))!)})`);
   if (board) reasons.push(`same job board stack: ${e(board.value)} (${cite(board)}; ${cite(bb.find(f => f.value === board.value)!)})`);
   if (sameSector) reasons.push(`same filings sector: ${e(sa!.value.slice(0, 4))} (${cite(sa!)}; ${cite(sb!)})`);
@@ -67,7 +67,7 @@ export async function evidencePeers(reference: Company, deadline: number, locati
     if (!peer.pages.some(p => p.kind === 'customers')) await withinBudget(website(peer.domain!, ['customers'], peer, 1), remaining(1600), '');
     if (locations.length) {
       const countries = peer.wikidata?.countries || peer.facts.filter(f => f.field === 'country').flatMap(f => f.value.split(/[,;]/));
-      if (!countries.some(c => locationIds(c).some(q => locations.includes(q)))) { dropped.push(`${e(peer.name || peer.domain)}: required country not verified`); return; }
+      if (!peer.wikidata?.countryIds.some(q => locations.includes(q)) && !countries.some(c => locationIds(c).some(q => locations.includes(q)))) { dropped.push(`${e(peer.name || peer.domain)}: required country not verified`); return; }
     }
     const match = compareLookalikeEvidence(reference, peer);
     if (!match.strong) { dropped.push(`${e(peer.name || peer.domain)}: ${match.why}`); return; }

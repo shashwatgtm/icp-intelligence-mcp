@@ -78,6 +78,79 @@ BG|Bulgaria||Sofia;Plovdiv;Varna|
 RS|Serbia||Belgrade;Beograd;Novi Sad|
 CY|Cyprus||Nicosia;Limassol;Larnaca|
 MT|Malta||Valletta;Sliema;Birkirkara;Saint Julians|
+ET|Ethiopia||Addis Ababa;Dire Dawa;Mekelle|
+TZ|Tanzania||Dodoma;Dar es Salaam;Arusha;Mwanza|
+UG|Uganda||Kampala;Entebbe;Jinja|
+SN|Senegal||Dakar;Thies;Saint Louis|
+CI|Cote d'Ivoire|Ivory Coast;Côte d’Ivoire|Yamoussoukro;Abidjan;Bouake|
+DZ|Algeria||Algiers;Oran;Constantine|
+TN|Tunisia||Tunis;Sfax;Sousse|
+AO|Angola||Luanda;Huambo;Lobito|
+BJ|Benin||Porto Novo;Cotonou;Parakou|
+BW|Botswana||Gaborone;Francistown;Maun|
+BF|Burkina Faso||Ouagadougou;Bobo Dioulasso|
+BI|Burundi||Gitega;Bujumbura|
+CV|Cabo Verde|Cape Verde|Praia;Mindelo|
+CM|Cameroon||Yaounde;Douala;Bamenda|
+CF|Central African Republic||Bangui;Bimbo|
+TD|Chad||N'Djamena;Moundou|
+KM|Comoros||Moroni;Mutsamudu|
+CG|Republic of the Congo|Congo Brazzaville|Brazzaville;Pointe Noire|
+CD|Democratic Republic of the Congo|DR Congo;Congo Kinshasa|Kinshasa;Lubumbashi;Goma|
+DJ|Djibouti||Djibouti City;Ali Sabieh|
+GQ|Equatorial Guinea||Malabo;Bata|
+ER|Eritrea||Asmara;Massawa|
+SZ|Eswatini|Swaziland|Mbabane;Lobamba;Manzini|
+GA|Gabon||Libreville;Port Gentil|
+GM|Gambia|The Gambia|Banjul;Serekunda|
+GN|Guinea||Conakry;Kankan|
+GW|Guinea-Bissau||Bissau;Bafata|
+LS|Lesotho||Maseru;Teyateyaneng|
+LR|Liberia||Monrovia;Gbarnga|
+LY|Libya||Tripoli;Benghazi;Misrata|
+MG|Madagascar||Antananarivo;Toamasina;Antsirabe|
+MW|Malawi||Lilongwe;Blantyre;Mzuzu|
+ML|Mali||Bamako;Sikasso|
+MR|Mauritania||Nouakchott;Nouadhibou|
+MU|Mauritius||Port Louis;Ebene;Curepipe|
+MZ|Mozambique||Maputo;Beira;Nampula|
+NA|Namibia||Windhoek;Walvis Bay;Swakopmund|
+NE|Niger||Niamey;Zinder|
+ST|Sao Tome and Principe|São Tomé and Príncipe|Sao Tome;Santo Antonio|
+SC|Seychelles||Victoria;Anse Boileau|Mahe
+SL|Sierra Leone||Freetown;Bo;Kenema|
+SO|Somalia||Mogadishu;Hargeisa;Kismayo|
+SS|South Sudan||Juba;Wau;Malakal|
+SD|Sudan||Khartoum;Omdurman;Port Sudan|
+TG|Togo||Lome;Sokode|
+ZM|Zambia||Lusaka;Ndola;Kitwe|
+ZW|Zimbabwe||Harare;Bulawayo;Mutare|
+AL|Albania||Tirana;Durres|
+ME|Montenegro||Podgorica;Niksic|
+MK|North Macedonia||Skopje;Bitola|
+BA|Bosnia and Herzegovina||Sarajevo;Banja Luka;Mostar|
+MD|Moldova||Chisinau;Balti|
+BY|Belarus||Minsk;Gomel;Brest|
+RU|Russia|Russian Federation|Moscow;Saint Petersburg;Novosibirsk;Kazan|
+AD|Andorra||Andorra la Vella;Escaldes Engordany|
+MC|Monaco||Monaco;Monte Carlo|
+LI|Liechtenstein||Vaduz;Schaan|
+SM|San Marino||San Marino;Serravalle|
+VA|Vatican City|Holy See|Vatican City|
+GE|Georgia||Tbilisi;Batumi;Kutaisi|
+AM|Armenia||Yerevan;Gyumri|
+AZ|Azerbaijan||Baku;Ganja;Sumqayit|
+LB|Lebanon||Beirut;Sidon;Byblos|
+SY|Syria|Syrian Arab Republic|Damascus;Aleppo;Homs|
+IQ|Iraq||Baghdad;Basra;Erbil|
+IR|Iran|Islamic Republic of Iran|Tehran;Isfahan;Mashhad;Shiraz|
+YE|Yemen||Sanaa;Sana'a;Aden;Taiz|
+PS|Palestine|State of Palestine|Ramallah;Gaza;Bethlehem|
+BN|Brunei||Bandar Seri Begawan;Kuala Belait|
+KH|Cambodia||Phnom Penh;Siem Reap;Battambang|
+LA|Laos|Lao People's Democratic Republic|Vientiane;Luang Prabang;Pakse|
+MM|Myanmar|Burma|Naypyidaw;Yangon;Mandalay|
+TL|Timor-Leste|East Timor|Dili;Baucau|
 `;
 export const COUNTRIES = rows.trim().split('\n').map(row => { const [code, name, aliases, cities, regions] = row.split('|'); return { code, name, aliases: aliases.split(';').filter(Boolean), cities: cities.split(';').filter(Boolean), regions: regions.split(';').filter(Boolean) }; });
 const key = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
