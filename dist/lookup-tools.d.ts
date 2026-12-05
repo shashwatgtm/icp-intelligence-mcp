@@ -1,4 +1,5 @@
 import type { Company, Fact } from './lookup.ts';
+export { locationQs, locationCountries } from './identity-regions.ts';
 export { compareLookalikeEvidence } from './lookalike-evidence.ts';
 export declare const lookupsEnabled: () => boolean;
 export declare const LOOKUP_TOOLS: readonly ["buyer_group_analyzer", "icp_deep_dive", "icp_scoring_model", "account_prioritization", "lookalike_signal_generator", "icp_gap_analysis"];
@@ -83,8 +84,6 @@ type Trig = {
 };
 export declare function triggersOf(c: Company): Trig[];
 export declare const lookQuery: (inds: string[], self: string, country?: string | string[]) => string;
-export declare function locationQs(l: string): string[];
-export declare const locationCountries: (l: string) => string[];
 export declare function lookupSection(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null>;
 export declare function overLongField(v: unknown, path?: string): string | null;
 export declare function tidyProse(text: string): string;

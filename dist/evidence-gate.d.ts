@@ -35,6 +35,7 @@ export type SellerScope = {
     product: string;
     role?: string;
     text: string;
+    identityLocations: string[];
 };
 export declare function sellerScope(input: unknown, now?: Date): SellerScope;
 export declare const currentScope: () => SellerScope;

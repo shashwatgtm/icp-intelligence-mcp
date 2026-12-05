@@ -50,7 +50,17 @@ export type Company = {
         source: string;
         countries: string[];
         websites: string[];
+        name?: string;
+        exactOnly?: boolean;
+        dependsOn?: string;
     }[];
+    identityHits?: {
+        source: string;
+        name: string;
+        count: number;
+    }[];
+    derivedDomain?: boolean;
+    identityUnresolved?: boolean;
     query: string;
     domain?: string;
     name?: string;
@@ -183,7 +193,7 @@ export declare function website(domain: string, want: string[], c: Company, maxP
 export declare function hostOf(u: string): string;
 export declare function officialSiteIds(domain: string): Promise<string[]>;
 export declare function homepageName(c: Company): string | undefined;
-export declare function identityCountries(c: Company): string[];
+export declare const identityCountries: (c: Company) => string[];
 export declare const identityCountryNames: (c: Company) => string[];
 export declare function sameBrandDomain(a: string, b: string): boolean;
 export declare function identityConflict(c: Company, source: string, countries: string[], websites: string[]): boolean;

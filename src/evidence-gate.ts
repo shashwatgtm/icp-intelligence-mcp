@@ -67,11 +67,13 @@ export function claimFor(criterion: string, values: string[] = []): ClaimKind {
   return 'other';
 }
 
-export type SellerScope = { from: string; to: string; label: string; explicit: boolean; product: string; role?: string; text: string };
+export type SellerScope = { from: string; to: string; label: string; explicit: boolean; product: string; role?: string; text: string; identityLocations: string[] };
 const scopes = new AsyncLocalStorage<SellerScope>();
 const strings = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
 export function sellerScope(input: unknown, now = new Date()): SellerScope {
   const a = (input || {}) as Record<string, unknown>, text = strings(input).join(' '), to = now.toISOString().slice(0, 10);
+  const locations = (v: unknown): string[] => Array.isArray(v) ? v.flatMap(locations) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => /country|countries|region|location|headquarter|geograph/i.test(k) ? strings(x) : k === 'values' && /country|region|location|headquarter|geograph/i.test(String((v as any).criterion || '')) ? strings(x) : locations(x)) : [];
+  const identityLocations = [...locations(input), ...[...text.matchAll(/\b(?:country|countries|region|headquarters|based in|located in)\s*[:=]?\s+([^.;\n]+)/gi)].map(m => m[1])];
   let from = new Date(now.getTime() - 90 * 86400000).toISOString().slice(0, 10), label = 'default 90 days', explicit = false;
   const ago = text.match(/\b(?:last|past|previous)\s+(\d+)\s+(days?|weeks?|months?|years?)\b/i);
   const year = text.match(/\bin\s+(20\d{2})\b/i), since = text.match(/\bsince\s+([a-z]+)(?:\s+(20\d{2}))?\b/i);
@@ -80,7 +82,7 @@ export function sellerScope(input: unknown, now = new Date()): SellerScope {
   else if (/\bthis year\b/i.test(text)) { from = `${now.getUTCFullYear()}-01-01`; label = 'this year'; explicit = true; }
   else if (since && ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].includes(since[1].slice(0,3).toLowerCase())) { const mo = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(since[1].slice(0,3).toLowerCase()); from = new Date(Date.UTC(Number(since[2] || now.getUTCFullYear()), mo, 1)).toISOString().slice(0,10); label = since[0]; explicit = true; }
   else if (year) { from = `${year[1]}-01-01`; end = `${year[1]}-12-31` < to ? `${year[1]}-12-31` : to; label = year[0]; explicit = true; }
-  return { from, to: end, label, explicit, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : text.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim(), text };
+  return { from, to: end, label, explicit, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : text.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim(), text, identityLocations };
 }
 export const currentScope = () => scopes.getStore() || sellerScope({});
 export const withSellerScope = <T>(input: unknown, work: () => T): T => scopes.run(sellerScope(input), work);
