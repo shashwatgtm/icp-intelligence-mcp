@@ -9,6 +9,7 @@ import { COUNTRY_ISO as ISO2, countryName, locationCountries as countriesForLoca
 import { currentScope } from './evidence-gate.ts';
 import { observeOwnership, setOwnership, infoboxOwner } from './ownership.ts';
 import { BUSINESS } from './company-types.ts';
+import { eventEvidence } from './event-reader.ts';
 import { locationCountries as regionCountries, COUNTRY_LABELS } from './identity-regions.ts';
 export { BUSINESS } from './company-types.ts';
 
@@ -37,6 +38,7 @@ export type Page = { url: string; kind: string; title: string; description: stri
 export type Candidate = { label: string; description: string; source: string; url: string; website?: string };
 export type FundingRound = { stage: string; text: string; date: string; url: string; source: string; at: string };
 export type Company = {
+  aliases?: string[];
   ownership?: import('./ownership.ts').Ownership;
   identityMatches?: { source: string; countries: string[]; websites: string[]; name?: string; exactOnly?: boolean; dependsOn?: string }[];
   identityHits?: { source: string; name: string; count: number }[];
@@ -254,9 +256,16 @@ const PERSON: RegExp[] = [
   /\b(?:says|said|explains|explained|according to|told by|quoted)\s+[A-Z][a-z]{2,}/,
   new RegExp(`\\b${ROLE}\\b[^.;:]{0,30}?\\b[A-Z][a-z]+\\s+[A-Z][a-z'-]+`),
   new RegExp(`\\b[A-Z][a-z]+\\s+[A-Z][a-z'-]+,?\\s+(?:(?:our|the|its|their)\\s+)?(?:[A-Za-z]+\\s+)?${ROLE}\\b`),
+  /\b(?:funding|investment|round|raised)[^.;]{0,90}\b(?:from|backed by)\s+[A-Z][a-z]/,
   /\b(?:led by|founded by|co-?founded by|joined by|meet)\s+[A-Z][a-z]/i,
 ];
-export const namesPerson = (t: string) => PERSON.some(re => re.test(t));
+export const namesPerson = (t: string) => {
+  // Named investment organisations and explicitly versioned product titles are
+  // not personal attributions. Keep the role/name and honorific guards intact.
+  const text = t.replace(/\b(?:led by|backed by|from)\s+[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3}\s+(?:Ventures|Capital|Partners|Investments|Holdings|Fund)\b/g, 'institutional investor')
+    .replace(/\b[Mm]eet\s+[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3}\s+v\d+(?:\.\d+)+\b/g, 'versioned product');
+  return PERSON.some(re => re.test(text));
+};
 export function namesPersonUrl(raw: string): boolean {
   try {
     const u = new URL(raw), path = decodeURIComponent(u.pathname);
@@ -496,7 +505,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
       r.dates.sort().reverse();
       for (const it of its.filter(x => x.date >= from).slice(0, 6)) {
         if (c.news.some(n => n.value.includes(`"${it.title}"`))) continue;
-        c.news.push({ field: triggerOf(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
+        c.news.push({ field: triggerOf(it.title, c), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
       }
     }
     c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}), ...(kind === 'customers' ? { customers: customerNamesFromHtml(got.text) } : {}) });
@@ -739,6 +748,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   };
   rememberIdentity(c, 'Wikidata', w.countries, claimStr(pick, 'P856'), {name:tie === 'exact name' ? term : pick.labels?.en?.value || term, exactOnly:tie === 'exact name', dependsOn});
   c.ties.wikidata = id;
+  c.aliases = [...new Set([...(c.aliases || []), ...entityNames(pick)])];
   if (w.lei) c.ties.lei = w.lei;
   if (w.cik) c.ties.cik = w.cik;
   c.name = name ? c.name || pick.labels?.en?.value : pick.labels?.en?.value || c.name;
@@ -941,21 +951,10 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
 }
 
 // --------------------------------------------------------------------------------------------------------------- GDELT
-const TRIGGERS: [string, RegExp][] = [
-  ['funding', /\b(raises?|raised|round|series [a-h]|investment led by)\b/i], ['acquisition', /\b(acquires?|acquired|buys|completes? (?:an? )?(?:acquisition|merger))\b/i],
-  ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
-  // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
-  ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with|(?:becomes?|became|joins?|joined|named|listed|certified|recognized|recognised)\b[^.]{0,100}\bpartners?|(?:listed|certified) partners?)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
-  ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|incident|compromised|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
-  // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
-  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|(?:plans?|products?|editions?) (?:is|are) (?:now )?here|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
-];
-// Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
-// content piece is not a launch of the company's own product.
-const CONTENT_PIECE = /\b(info ?brief|report|white ?paper|e-?book|webinar|guide|survey|study|analyst|whitepaper|podcast|case study|playbook|checklist|template)s?\b/i;
-export const triggerOf = (t: string) => {
-  const k = (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
-  return k === 'product launch' && CONTENT_PIECE.test(t) ? 'news' : k;
+// Compatibility entry point: classification also requires the account identity.
+export const triggerOf = (text: string, company?: Company) => {
+  const event = company ? eventEvidence(company, text) : undefined;
+  return event?.kind && event.kind !== 'company post' ? event.kind : 'news';
 };
 // A publication timestamp does not override an event date stated in the text.
 export function statedEventDate(text: string): string | undefined {
@@ -992,7 +991,7 @@ export async function gdelt(c: Company, name: string | undefined): Promise<void>
   const arts = (r.data.articles || []).filter((a: any) => String(a.title || '').toLowerCase().includes(low)).slice(0, 6);
   for (const a of arts) {
     const d = String(a.seendate || '');
-    c.news.push({ field: triggerOf(a.title), value: `${String(a.title).slice(0, 200)} (${a.domain || hostOf(a.url)}, ${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)})`, source: 'GDELT', url: a.url, fetched_at: at });
+    c.news.push({ field: triggerOf(a.title, c), value: `${String(a.title).slice(0, 200)} (${a.domain || hostOf(a.url)}, ${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)})`, source: 'GDELT', url: a.url, fetched_at: at });
   }
   c.sources.push({ source: 'GDELT news (90 days)', status: arts.length ? 'found' : 'not found', detail: `${arts.length} article${arts.length === 1 ? '' : 's'} naming ${name}`, url: 'https://www.gdeltproject.org/', at });
 }

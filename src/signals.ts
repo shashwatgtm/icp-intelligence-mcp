@@ -1,3 +1,4 @@
+import { eventEvidence } from './event-reader.ts';
 // Uniqueness round 4 (4 Dec 2026, ICP red team round 2: "most tasks are private companies with almost no free data"): keyless
 // public sources that cover private companies. Every value is a dated company fact with its link; nothing is estimated.
 // - Public job board APIs (Greenhouse, Lever, Ashby, Workable): open roles by team and location, and how many were first
@@ -217,13 +218,13 @@ export function parseFeed(xml: string): FeedItem[] {
   return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 // A funding stage only from a post title on the company's own feed or a page address on its own site that says it raised.
-const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
-export const fundingStage = (t: string) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
+const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-z])\b|\b(pre-?seed|seed|series [a-z])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
+export const fundingStage = (t: string) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-z])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
 export function latestFunding(c: Company): Company['funding'] {
   const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : [])]
     .filter(r => (/^20\d{2}$/.test(r.date) || fullDate(r.date) === r.date) && r.date <= today());
   const latest = rounds.sort((a, b) => b.date.localeCompare(a.date))[0];
-  const rank = (stage: string) => /series ([a-h])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
+  const rank = (stage: string) => /series ([a-z])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
   if (latest && (c.undatedFunding || []).some(r => rank(r.stage) > rank(latest.stage))) return undefined;
   return latest;
 }
@@ -231,18 +232,19 @@ export function fundingIsOld(date: string): boolean {
   const cutoff = new Date(); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
   return (date.length === 4 ? `${date}-12-31` : date) < cutoff.toISOString().slice(0, 10);
 }
-export function observeFunding(c: Company, text: string, url: string, source: string, at: string): void {
+export function observeFunding(c: Company, text: string, url: string, source: string, at: string, publicationDate?: string): void {
   if (namesPerson(text) || namesPersonUrl(url)) return;
-  const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-h])\b/gi) || []).map(x => x.toLowerCase()))];
+  const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-z])\b/gi) || []).map(x => x.toLowerCase()))];
   const documentDate = stages.length === 1 ? statedEventDate(text) : undefined;
   const statements = text.split(/(?<=[.;])\s+|\n/).flatMap(statement => {
-    const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-h])\b/gi)];
+    const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-z])\b/gi)];
     if (mentions.length <= 1 || !fundingStage(statement)) return [statement];
     return mentions.map((m, i) => `${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
   });
   for (const statement of statements) {
-    const stage = fundingStage(statement); if (!stage) continue;
-    const date = statedEventDate(statement) || documentDate;
+    const event = eventEvidence(c, statement);
+    const stage = event.kind === 'funding' ? fundingStage(statement) : undefined; if (!stage) continue;
+    const date = statedEventDate(statement) || documentDate || publicationDate;
     if (!date) {
       if (!(c.undatedFunding || []).some(r => r.stage === stage && r.url === url)) (c.undatedFunding ||= []).push({ stage, text: statement, url });
       continue;
@@ -288,12 +290,12 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
   if (fg) {
     const items = parseFeed(fg.text);
     const recent = items.filter(i => i.date >= from90);
-    for (const i of items.filter(i => safeText(i.title))) observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+    for (const i of items.filter(i => safeText(i.title))) observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at, i.date);
     for (const i of items.filter(i => safeText(i.title) && !namesPersonUrl(i.link || fg.url)).slice(0, 5)) {
       seenLinks.add(canonicalNewsUrl(i.link));
       if (c.news.some(n => n.value.includes(`"${i.title}"`))) continue; // already read from its newsroom page
-      c.news.push({ field: triggerOf(`${i.title}. ${i.summary || ''}`), event_date: statedEventDate(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
-      observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+      c.news.push({ field: triggerOf(`${i.title}. ${i.summary || ''}`, c), event_date: statedEventDate(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
+      observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at, i.date);
     }
     // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
     const capped = items.length >= 10 && recent.length === items.length;
@@ -340,11 +342,11 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
       if (namesPerson(rawTitle)) return;
       const read = readPage(g.text);
       const body = [read.description, ...read.blocks].filter(Boolean).join('. ');
-      const kind = triggerOf(read.title) !== 'news' ? triggerOf(read.title) : triggerOf(body);
+      const kind = triggerOf(read.title, c) !== 'news' ? triggerOf(read.title, c) : triggerOf(body, c);
       const title = read.title || read.description || read.blocks[0];
       if (!title || !safeText(title)) return;
       const pub = g?.ok ? pageDates(g.text).filter(d => d <= today()).sort().pop() : undefined;
-      observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at);
+      observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at, pub);
       if (pub) {
         c.news.push({ field: kind, event_date: statedEventDate(`${title}. ${body}`), value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
 

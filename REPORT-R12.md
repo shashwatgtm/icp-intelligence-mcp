@@ -25,7 +25,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 |---|---|---|
 | 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; final commit named R12 fix 0 |
 | 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; commit R12 fix 1 |
-| 2. Events from completed actions | Not started | Pending |
+| 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; commit R12 fix 2 |
 | 3. Seller time window | Not started | Pending |
 | 4. Filings and status before scoring | Not started | Pending |
 | 5. Reuse same-call facts | Not started | Pending |
@@ -301,3 +301,15 @@ Fix 0 validation complete: fix0-confirm passed 24/24 R9 tests and 10/10 R11 gate
 Added the seventh lookup tool and four optional inputs; company count is optional, annual USD contract value remains required. Added a conservative built-in classification map, exact employee-band coverage, small bounded success caches, parallel official-count/named-account work, and deadline-bound Nomis CSV, Eurostat JSON-stat and Census SUSB national Range readers. Unsupported countries ask for a seller figure; missing counts are never invented. Census rejects a server ignoring Range and stops at the end of the requested national NAICS block. Counts, official classification/year/source links, supplied figures, default 30% and 3% assumptions and all TAM/SAM/SOM arithmetic are printed. Named lists are deduplicated and checked only while time remains. Existing typed-count offline arithmetic remains unchanged.
 
 Validation: TypeScript compilation clean; fix1-final 8/8 tests, including source fixtures, exact-band refusal, national FIRM rather than ESTB, unsupported country, unmapped industry, zero seller count, named-account verification, slow source under 8 seconds and complete handler/list schema. Source-format research notes are retained locally; tests contain only synthetic values. Next: event reader (Fix 2).
+
+## Fix 2 ? events from account actions
+
+Added a single event reader for completed account-subject/object actions. It requires an item date, account/legal-name/recorded-alias tie and same-sentence funding amount, round or named investor; a contemporaneous tied funding filing can support a funding sentence. It removes quoted/versioned/product names, rejects negation and future wording, and leaves non-events as zero-point company posts. Funding-stage observation uses the same account grammar and an item publication date where supplied. Removed the keyword trigger table and generic kind-to-points dispatch; SEC metadata is interpreted separately by the event reader. Funding advice quotes the amount/round or requests verification. Personal attribution guards retain their role/name protection while recognizing investment organisations and explicit versioned products.
+
+Validation: TypeScript clean; fix2-final 18/18 (eight new adversarial/positive event tests and ten existing shared gate tests). The other legacy trigger-contract fixtures will be reconciled against the final event/filing behavior before final suite validation. Next: Fix 3 seller windows.
+
+## Additional intended contract changes
+
+| File | Test | Decision | Reason |
+|---|---|---|---|
+| tests/lookup-r11-gate.test.mjs | R11 d: last six months applies to source collection and trigger scoring, with default labelled | Intended contract change | Fixture now says raised rather than raises so the time-window test still protects six-month collection and scoring under the new completed-action rule. |

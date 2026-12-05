@@ -1,0 +1,43 @@
+{
+  "label": "fix2-first",
+  "started": "2026-12-05T12:34:51.207Z",
+  "files": [
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 1,
+      "tests": 7,
+      "pass": 4,
+      "fail": 3,
+      "skipped": 0,
+      "failing": [
+        "R12 events: release and webinar names containing funding words never score",
+        "R12 events: dated completed funding requires the account and same-sentence evidence",
+        "R12 events: a partner funding or customer acquisition on the account blog is not the account event"
+      ],
+      "ms": 794
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:34:52.005Z",
+  "totals": {
+    "files": 1,
+    "tests": 7,
+    "pass": 4,
+    "fail": 3,
+    "failedFiles": 1
+  }
+}

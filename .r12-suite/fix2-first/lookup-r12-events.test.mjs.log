@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: R12 events: release and webinar names containing funding words never score
+not ok 1 - R12 events: release and webinar names containing funding words never score
+  ---
+  duration_ms: 24.6052
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-events.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'points')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-events.test.mjs:9:58)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: R12 events: dated completed funding requires the account and same-sentence evidence
+not ok 2 - R12 events: dated completed funding requires the account and same-sentence evidence
+  ---
+  duration_ms: 3.9491
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-events.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cedar Systems raised $12M in a Series A led by Example Ventures
+    + actual - expected
+    
+    + []
+    - [
+    -   [
+    -     'funding',
+    -     20
+    -   ]
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'funding'
+      1: 20
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-events.test.mjs:16:221)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: R12 events: a partner funding or customer acquisition on the account blog is not the account event
+not ok 3 - R12 events: a partner funding or customer acquisition on the account blog is not the account event
+  ---
+  duration_ms: 0.7018
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-events.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'points')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-events.test.mjs:21:346)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R12 events: recorded legal names and aliases are accepted; account substrings are not
+ok 4 - R12 events: recorded legal names and aliases are accepted; account substrings are not
+  ---
+  duration_ms: 3.1259
+  type: 'test'
+  ...
+# Subtest: R12 events: dated leadership, office opening and actual launch use completed actions
+ok 5 - R12 events: dated leadership, office opening and actual launch use completed actions
+  ---
+  duration_ms: 2.4404
+  type: 'test'
+  ...
+# Subtest: R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+ok 6 - R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+  ---
+  duration_ms: 37.939
+  type: 'test'
+  ...
+# Subtest: R12 events: funding-stage observation also rejects partner and product language
+ok 7 - R12 events: funding-stage observation also rejects partner and product language
+  ---
+  duration_ms: 5.2275
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 473.7223

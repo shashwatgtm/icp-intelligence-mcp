@@ -34,7 +34,7 @@ test('R11 c: compliance notices and unproved event labels score zero for an unre
 });
 test('R11 d: last six months applies to source collection and trigger scoring, with default labelled', async () => {
   const date = new Date(); date.setUTCMonth(date.getUTCMonth()-4); const old = date.toISOString().slice(0,10);
-  await network(async url => url.endsWith('/feed') ? new Response(`<rss><item><title>Velvet Orbit raises Series B funding on ${old}</title><link>https://velvet-orbit.test/round</link><pubDate>${old}</pubDate></item></rss>`) : json({},404), async () => {
+  await network(async url => url.endsWith('/feed') ? new Response(`<rss><item><title>Velvet Orbit raised Series B funding on ${old}</title><link>https://velvet-orbit.test/round</link><pubDate>${old}</pubDate></item></rss>`) : json({},404), async () => {
     const c = co({ hints: { feeds:['https://velvet-orbit.test/feed'], boards:[] } });
     await G.withSellerScope({product_category:'sales software', notes:'Use last 6 months'}, async () => { await S.siteActivity(c,c.domain); assert.equal(T.triggersOf(c)[0].points,20); assert.match(G.windowLabel(),/last 6 months/); });
     assert.equal(T.triggersOf(c).length,0); assert.match(G.windowLabel(),/default 90 days/);

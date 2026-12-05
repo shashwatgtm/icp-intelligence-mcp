@@ -1,5 +1,6 @@
 import { buyerRolesFor } from './buyer-roles.ts';
 import { marketSizing } from './market-sizing.ts';
+import { readEvent } from './event-reader.ts';
 import { ownershipNotice } from './ownership.ts';
 import { evidenceGate, claimFor, companyDescriptions, verifiedHeadline, withSellerScope, currentScope, insideWindow, windowLabel, peerGate, suppliedScore } from './evidence-gate.ts';
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
@@ -747,7 +748,6 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
 type Trig = { kind: string; text: string; date: string; points: number; source: string; url: string };
 // Round 7 (red team round 4, I08: a late filing notice was ranked first with no line on what it signals).
 const LATE_NOTE = 'a late filing notice (SEC Form 12b-25, filed as NT 10-K, NT 10-Q or NT 20-F) tells the SEC a periodic report will miss its deadline; companies file it for reasons from audit timing to an accounting review, so it signals finance and audit work in progress and a likely delay in approvals, not distress on its own';
-const KIND_POINTS: Record<string, number> = { funding: 20, acquisition: 15, deregistration: 15, 'securities offering': 15, 'leadership change': 10, 'material agreement': 10, layoffs: 10, 'late filing notice': 10, expansion: 10, 'outage or breach': 10, partnership: 5, 'product launch': 5, regulation: 5 };
 export function triggersOf(c: Company): Trig[] {
   const from = currentScope().from, to = currentScope().to;
   const out: Trig[] = [];
@@ -755,17 +755,16 @@ export function triggersOf(c: Company): Trig[] {
     if (namesPerson(n.value) || namesPersonUrl(n.url)) continue;
     const date = newsDate(n);
     if (date && (date < from || date > to)) continue;
-    const kind = n.source === 'SEC EDGAR' || n.field === 'hiring' ? n.field : triggerOf(n.value);
+    const event = readEvent(c, n, date);
+    const kind = n.field === 'hiring' ? n.field : event.kind;
     const f = { ...n, event_date: date };
     const gate = evidenceGate('trigger', [f], x => insideWindow(x.event_date || ''));
     const compliance = /late filing|NT 10-[KQ]|penalt|delayed approval|regulat|compliance notice/i.test(`${kind} ${n.value}`);
     const relevantCompliance = /compliance|regulat|audit|filing|reporting obligations/i.test(currentScope().product.split(/\s+for\s+/i)[0]);
-    const proved = kind === triggerOf(n.value) || n.source === 'SEC EDGAR' && /acquisition|merger|tender offer|chief|\bC(?:EO|FO|TO|OO|ISO|MO|RO|PO|HRO)\b|president|material definitive agreement/i.test(n.value);
-    const buying = ['funding', 'acquisition', 'leadership change', 'expansion', 'product launch', 'partnership', 'material agreement'].includes(kind);
-    let points = gate.verified && proved && buying ? KIND_POINTS[kind] || 0 : 0;
+    let points = gate.verified ? event.points : 0;
     if (kind === 'leadership change' && !/chief|\bCEO\b|\bCFO\b|\bCTO\b|\bCOO\b|president/i.test(n.value)) points = 0;
     if (c.ownership && kind === 'funding') points = 0;
-    if (compliance) points = gate.verified && relevantCompliance ? 10 : 0;
+    if (compliance) points = n.source === 'SEC EDGAR' && gate.verified && relevantCompliance ? 10 : 0;
     if (n.field === 'hiring') {
       const teams = buyerTeams(currentScope().product);
       const count = c.hiring?.recentTeams.filter(([team]) => teams.includes(team)).reduce((sum, [, n]) => sum + n, 0) || 0;
@@ -778,9 +777,12 @@ export function triggersOf(c: Company): Trig[] {
 // One next step from the top trigger, worded from its kind and its own text only.
 function nextStep(t: Trig): string {
   if (t.kind === 'hiring') return `Its dated job postings show ${e(t.text)}. First contact: ${e(buyerRolesFor(currentScope().product).champion)}, the seller's buyer role.`;
-  if (t.kind === 'funding') return `Its own post reads "${e(t.text.replace(/^"|" \(.*$/g, ''))}": contact the budget owner while the plans for the new money are set.`;
-  if (t.kind === 'leadership change') return 'The Item 5.02 filing names a chief officer or president role: verify the change before you map budget authority.';
-  if (t.kind === 'acquisition') return 'Check which business the acquisition or merger filing covers before the first call.';
+  if (t.kind === 'funding') {
+    const proof = t.text.match(/(?:[$€£]\s*\d[\d,.]*(?:\s*(?:billion|million|bn|[MBK]))?|\bSeries\s+[A-Z]\b|\b(?:pre[- ]seed|seed|angel|growth)\s+round\b)/i)?.[0];
+    return proof ? `Its dated funding event states "${e(proof)}". Ask ${e(buyerRolesFor(currentScope().product).champion)} which plans that round supports.` : 'A dated funding event names an investor. Verify the amount or round before proposing a budget discussion.';
+  }
+  if (t.kind === 'leadership change') return 'The dated event reports a chief officer or president change: verify its scope before mapping budget authority.';
+  if (t.kind === 'acquisition') return 'Check which business the acquisition or merger event covers before the first call.';
   return `Read it first: ${e(t.text)}.`;
 }
 

@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: R11 a: unrelated facts cannot fill business/product criteria; precise missing kinds and zero points
+ok 1 - R11 a: unrelated facts cannot fill business/product criteria; precise missing kinds and zero points
+  ---
+  duration_ms: 36.0013
+  type: 'test'
+  ...
+# Subtest: R11 gate: B2B model requires buyer-side evidence; an announcement cannot stand in for job postings
+ok 2 - R11 gate: B2B model requires buyer-side evidence; an announcement cannot stand in for job postings
+  ---
+  duration_ms: 33.742
+  type: 'test'
+  ...
+# Subtest: R11 b: one of four verified criteria suppresses total; unknowns never inflate denominator
+ok 3 - R11 b: one of four verified criteria suppresses total; unknowns never inflate denominator
+  ---
+  duration_ms: 1.1919
+  type: 'test'
+  ...
+# Subtest: R11 c: compliance notices and unproved event labels score zero for an unrelated seller
+ok 4 - R11 c: compliance notices and unproved event labels score zero for an unrelated seller
+  ---
+  duration_ms: 14.2356
+  type: 'test'
+  ...
+# Subtest: R11 d: last six months applies to source collection and trigger scoring, with default labelled
+not ok 5 - R11 d: last six months applies to source collection and trigger scoring, with default labelled
+  ---
+  duration_ms: 169.9996
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r11-gate.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 20
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 20
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r11-gate.test.mjs:39:148
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r11-gate.test.mjs:39:5
+    async network (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/r10-fixtures.mjs:16:16)
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r11-gate.test.mjs:37:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R11 e: industry vendor and consumer service fail the shared peer gate
+ok 6 - R11 e: industry vendor and consumer service fail the shared peer gate
+  ---
+  duration_ms: 6.1094
+  type: 'test'
+  ...
+# Subtest: R11 f: role and hiring triggers follow seller buyer, never dental clinic customers or busiest team
+ok 7 - R11 f: role and hiring triggers follow seller buyer, never dental clinic customers or busiest team
+  ---
+  duration_ms: 4.4672
+  type: 'test'
+  ...
+# Subtest: R11 hiring: undated board entries cannot inflate a criterion; explicit role in notes overrides default
+ok 8 - R11 hiring: undated board entries cannot inflate a criterion; explicit role in notes overrides default
+  ---
+  duration_ms: 13.8645
+  type: 'test'
+  ...
+# Subtest: R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted
+ok 9 - R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted
+  ---
+  duration_ms: 28.4715
+  type: 'test'
+  ...
+# Subtest: R11 integration: live scoring prints not scored with one of four verified and source fact beside points
+ok 10 - R11 integration: live scoring prints not scored with one of four verified and source fact beside points
+  ---
+  duration_ms: 107.1629
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3058.039

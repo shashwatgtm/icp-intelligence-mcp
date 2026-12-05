@@ -1,0 +1,51 @@
+{
+  "label": "fix2-second",
+  "started": "2026-12-05T12:40:40.681Z",
+  "files": [
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 1,
+      "tests": 10,
+      "pass": 9,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R11 d: last six months applies to source collection and trigger scoring, with default labelled"
+      ],
+      "ms": 3438
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2526
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:40:46.650Z",
+  "totals": {
+    "files": 2,
+    "tests": 18,
+    "pass": 17,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}
