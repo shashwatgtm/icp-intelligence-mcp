@@ -343,7 +343,7 @@ test('round 5, changed in round 6 (C0): a 403 site is left out with the reason, 
     assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
     assert.doesNotMatch(r.text, /- Blockedpay:/);
     assert.doesNotMatch(r.text, /Not confirmed live/);
-    assert.match(r.text, /Left out \(website not live\):[^\n]*Blockedpay \(answers HTTP 403 to automated checks, so not confirmed live\)/);
+    assert.match(r.text, /Left out \(could not check\):[^\n]*Blockedpay \(answers HTTP 403 to automated checks, so not confirmed live\)/);
   } finally { globalThis.fetch = realFetch; }
 });
 

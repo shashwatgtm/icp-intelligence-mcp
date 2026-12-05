@@ -387,6 +387,7 @@ export async function liveSite(site: string): Promise<{ ok: boolean; url: string
   const tryOne = async (href: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> => {
     const g = await getText(href, { timeoutMs: 2200, maxBytes: 150_000 });
     if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503)) return { ok: false, unconfirmed: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
+    if (!g.ok && (!g.status || g.status >= 500)) return { ok: false, unconfirmed: true, url: href, why: `could not check: ${g.error || `HTTP ${g.status}`}` };
     if (!g.ok) return { ok: false, url: href, why: g.error || `HTTP ${g.status}` };
     let fin: URL; try { fin = new URL(g.url); } catch { return { ok: false, url: href, why: 'bad redirect' }; }
     const base = (h: string) => h.replace(/^www\./, '').split('.').slice(-2).join('.');

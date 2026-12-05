@@ -125,3 +125,21 @@ test('R9 fix 5: fictional personal names in titles or URL slugs are excluded', (
   assert.equal(L.namesPersonUrl('https://amber.test/news/ceo-zorven-pellix'), true);
   assert.equal(L.namesPersonUrl('https://amber.test/news/new-billing-console'), false);
 });
+
+test('R9 fix 6: timeout means could not check, never website not live', async () => {
+  const get = L.getText, lookup = L.companyLookupOrGuess, web = L.website;
+  L.getText = async url => ({ ok: false, status: 0, text: '', url, error: 'timed out' });
+  try {
+    const live = await S.liveSite('https://basalt.test/');
+    assert.equal(live.unconfirmed, true);
+    assert.match(live.why, /could not check.*timed out/);
+    L.companyLookupOrGuess = async () => co({ wikidata: { id: 'Q900101', industries: ['workflow orchestration'], industryIds: ['Q900102'], countryIds: [], countries: [] } });
+    L.website = async () => '';
+    L.getText = async url => String(url).includes('query.wikidata.org')
+      ? { ok: true, status: 200, url, text: JSON.stringify({ results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q900103' }, itemLabel: { value: 'Basalt Systems' }, site: { value: 'https://basalt.test/' }, n: { value: '1' } }] } }) }
+      : { ok: false, status: 0, url, text: '', error: 'timed out' };
+    const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
+    assert.match(answer.text, /could not check/i);
+    assert.doesNotMatch(answer.text, /website not live|have no live website/);
+  } finally { L.getText = get; L.companyLookupOrGuess = lookup; L.website = web; }
+});

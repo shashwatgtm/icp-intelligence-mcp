@@ -844,18 +844,22 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
     // Round 6: the liveness wait is what is left of a 7.5 second deadline (at most 2.8 s, at least 1 s).
     const liveWait = Math.max(1000, Math.min(2800, 7500 - (Date.now() - t0)));
     await Promise.race([Promise.all(pool.map(async (r, i) => { done[i] = await liveSite(r.site); })), new Promise(res => setTimeout(res, liveWait))]);
-    const checked = pool.map((r, i) => ({ r, live: done[i] || { ok: false, url: r.site, why: 'not checked in time' } }));
+    const checked = pool.map((r, i) => ({ r, live: done[i] || { ok: false, url: r.site, why: 'could not check within the time budget', unconfirmed: true } }));
     const rows = checked.filter(x => x.live.ok).slice(0, want);
     // Round 6 (red team round 3, C0): a site that is not confirmed live is left out with the rest, not listed on a line of its own.
     const unconf = checked.filter(x => !x.live.ok && x.live.unconfirmed);
     const dropped = checked.filter(x => !x.live.ok).map(x => x.live.unconfirmed ? { ...x, live: { ...x.live, why: `${x.live.why}, so not confirmed live` } } : x);
+    const excluded = [
+      { label: 'could not check', rows: dropped.filter(x => x.live.unconfirmed) },
+      { label: 'website not live', rows: dropped.filter(x => !x.live.unconfirmed) },
+    ].filter(g => g.rows.length).map(g => `\nLeft out (${g.label}): ${g.rows.slice(0, 6).map(({ r, live }) => `${e(r.label)} (${e(live.why)})`).join('; ')}.\n`).join('');
     const unconfLine = nearLine;
     const ok = local.ok || world.ok;
     c.sources.push({ source: 'Wikidata lookalike query', status: ok ? (rows.length ? 'found' : 'not found') : 'unavailable', detail: ok ? `${pool.length === 1 ? "1 company" : `${pool.length} companies`} sharing ${basis}${useLocal ? ` in ${countryName}` : ' (worldwide)'}; ${rows.length} with a live website listed, ${dropped.length} left out${unconf.length ? ` (${unconf.length} not confirmed live)` : ''}` : `${world.why || local.why} within 5 seconds`, at });
     extra = rows.length;
     const nInd = inds.length;
-    looks = rows.length ? `\n**Real lookalike companies** (${rows.length}${rows.length < want ? ` of the ${want} asked for` : ''}; sharing ${e(basis)}${useLocal ? `, in ${e(String(countryName))}` : ', worldwide'}; most shared industries first; each website checked live ${at.slice(0, 16).replace('T', ' ')} UTC):\n${rows.map(({ r, live }) => { let h = ''; try { h = new URL(live.url).hostname.replace(/^www\./, ''); } catch { /* none */ } return `- ${e(r.label)}: ${h && safeUrl(live.url) ? `[${h}](${safeUrl(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${e(live.why)})` : ''}`; }).join('\n')}\n${dropped.length ? `\nLeft out (website not live): ${dropped.slice(0, 6).map(({ r, live }) => `${e(r.label)} (${e(live.why)})`).join('; ')}.\n` : ''}${unconfLine}`
-      : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${e(basis)} have no live website: ${dropped.slice(0, 4).map(({ r, live }) => `${e(r.label)} (${e(live.why)})`).join('; ')}` : `Wikidata has no other company with ${e(basis)}${useLocal ? ` in ${e(String(countryName))}` : ''} that fits and has an official website`) : `the Wikidata query did not answer within 5 seconds (${e(world.why || local.why)})`}).\n${unconfLine}`;
+    looks = rows.length ? `\n**Real lookalike companies** (${rows.length}${rows.length < want ? ` of the ${want} asked for` : ''}; sharing ${e(basis)}${useLocal ? `, in ${e(String(countryName))}` : ', worldwide'}; most shared industries first; each website checked live ${at.slice(0, 16).replace('T', ' ')} UTC):\n${rows.map(({ r, live }) => { let h = ''; try { h = new URL(live.url).hostname.replace(/^www\./, ''); } catch { /* none */ } return `- ${e(r.label)}: ${h && safeUrl(live.url) ? `[${h}](${safeUrl(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${e(live.why)})` : ''}`; }).join('\n')}\n${excluded}${unconfLine}`
+      : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${e(basis)} could not be listed after website checks: ${dropped.slice(0, 4).map(({ r, live }) => `${e(r.label)} (${e(live.why)})`).join('; ')}` : `Wikidata has no other company with ${e(basis)}${useLocal ? ` in ${e(String(countryName))}` : ''} that fits and has an official website`) : `the Wikidata query did not answer within 5 seconds (${e(world.why || local.why)})`}).\n${excluded}${unconfLine}`;
   }
   const text = `${head(title, [c])}${assumedLine(c)}\n${lines.join('\n')}\n${looks}`;
   return result(T, text, [c], extra);
