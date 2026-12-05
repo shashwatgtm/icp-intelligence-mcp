@@ -8,7 +8,7 @@
 // - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
-import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate, fullDate } from './lookup.ts';
+import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate, fullDate, cleanPageQuote } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
@@ -216,10 +216,10 @@ export function parseFeed(xml: string): FeedItem[] {
   const items: FeedItem[] = [];
   for (const m of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
     const x = m[0];
-    const title = clean((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+    const title = cleanPageQuote((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
     const link = clean((x.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '') || ((x.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || '');
     const date = isoDay(clean((x.match(/<(pubDate|published|dc:date|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || ''));
-    const summary = clean(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
+    const summary = cleanPageQuote(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
     if (title && date) items.push({ title, link, date, ...(summary && !namesPerson(summary) ? { summary } : {}) });
     if (items.length >= 60) break;
   }

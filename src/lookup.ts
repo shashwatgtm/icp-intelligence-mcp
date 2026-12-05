@@ -65,7 +65,6 @@ export function recentPublicCompanies(): Company[] {
 }
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)\s?\d{3,4}[\s-]\d{3,4}|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{5}\s\d{5}\b)/;
-const COOKIE = /cookie|consent|privacy preference|accept all/i;
 
 // ---------------------------------------------------------------------------------------------------------------- http
 type Got = { ok: boolean; status: number; url: string; text: string; error?: string };
@@ -199,6 +198,34 @@ function decode(s: string): string {
     .replace(/&#(\d+);/g, (_, n) => { const c = Number(n); return c > 31 && c < 65536 ? String.fromCharCode(c) : ' '; });
 }
 const strip = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+// Remove interface subtrees before flattening them into evidence text. Same-tag nesting keeps
+// an inner banner div from exposing the rest of its consent dialog as article content.
+function withoutPageClutter(html: string): string {
+  const input = html.replace(/<(script|style|noscript)\b[^]*?<\/\1>/gi, ' ').replace(/<!--[^]*?-->/g, ' ');
+  const tokens = /<(\/?)([a-z][\w:-]*)\b([^>]*)>/gi;
+  const marker = /\b(?:cookie[-_ ]?(?:banner|notice|consent|popup|bar|preferences)|consent[-_ ]?(?:banner|dialog|notice|popup)|privacy[-_ ]?(?:choices|preferences)|onetrust|ot-sdk|cc-window|browser[-_ ]?(?:warning|upgrade|outdated|unsupported)|outdated[-_ ]?browser|(?:main|site)[-_ ]?(?:nav|menu)|navigation|breadcrumbs?)\b/i;
+  let out = '', end = 0, blocked = '', depth = 0;
+  for (const m of input.matchAll(tokens)) {
+    if (!depth) out += input.slice(end, m.index);
+    const tag = m[2].toLowerCase(), closing = !!m[1], empty = /\/\s*$/.test(m[3]) || /^(br|hr|img|input|meta|link|source|wbr)$/.test(tag);
+    if (depth) { if (tag === blocked) { if (closing) depth--; else if (!empty) depth++; } }
+    else if (!closing && (/^(nav|footer|form|button|select|template|iframe|svg)$/.test(tag) || /\brole\s*=\s*["']?(?:navigation|menubar|menu)\b/i.test(m[3]) || marker.test(m[3]))) {
+      if (!empty) { blocked = tag; depth = 1; }
+      out += ' ';
+    } else out += m[0];
+    end = m.index! + m[0].length;
+  }
+  return out + (depth ? '' : input.slice(end));
+}
+const UI_LABEL = /^(?:home|menu|products?|solutions?|pricing|careers|contact(?: us)?|about(?: us)?|support|sign in|log in|login|skip to (?:main )?content|learn more|read more|accept(?: all)?(?: cookies)?|reject(?: all)?(?: cookies)?|allow all(?: cookies)?|manage (?:cookie )?preferences|cookie (?:settings|policy)|privacy (?:policy|preferences|choices)|consent preferences|do not sell or share my personal information|agree and continue)[.!:]?$/i;
+const UI_SENTENCE = /^(?:(?:please\s+)?(?:upgrade|update)\s+(?:your|the)\s+browser\b|(?:your|this|the)?\s*browser\s+(?:is\s+)?(?:outdated|out of date|unsupported|not supported|no longer supported)\b|you(?:'re| are) using (?:an? )?(?:outdated|unsupported|old) browser\b|(?:we|this (?:site|website)|our (?:site|website))\s+(?:use|uses)\s+(?:essential |necessary |optional )?cookies\b|we (?:respect|value) your privacy\b|by (?:clicking|continuing|using)\b[^.]*\b(?:cookies|consent)\b)/i;
+export function cleanPageQuote(value: string): string {
+  const html = decode(value.replace(/<!\[CDATA\[|\]\]>/g, ''));
+  const plain = withoutPageClutter(html).replace(/<\/(?:p|div|section|article|li|h[1-6]|span|a)>/gi, '\n').replace(/<[^>]+>/g, ' ');
+  const pieces = plain.split(/\n+|\s*\|\s*|(?<=[.!?])\s+/).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const kept = pieces.filter(t => !UI_LABEL.test(t) && !UI_SENTENCE.test(t));
+  return (kept.length === pieces.length ? plain : kept.join(' ')).replace(/\s+/g, ' ').trim();
+}
 // Company facts only: text that names a person (an honorific, a quote attribution, or a role next to a capitalised name)
 // is dropped, from page text and headlines alike.
 const ROLE = '(?:CEO|CFO|CTO|COO|CMO|CRO|CISO|CPO|CHRO|[Ff]ounder|[Cc]o-?[Ff]ounder|[Cc]hief [A-Z][a-z]+ [Oo]fficer|[Pp]resident|[Cc]hair(?:man|woman|person)?|VP|[Vv]ice [Pp]resident|[Hh]ead of|[Dd]irector|[Mm]anaging [Pp]artner|[Mm]anaging [Dd]irector|[Pp]rincipal|[Ff]ellow)';
@@ -256,14 +283,14 @@ export function pageDates(html: string): string[] {
 export function newsItems(html: string): { title: string; date: string }[] {
   const out: { title: string; date: string }[] = []; const seen = new Set<string>();
   const push = (t: string, d: string) => {
-    const date = fullDate(d); const title = decode(strip(t)).replace(/\s+/g, ' ').trim();
+    const date = fullDate(d); const title = cleanPageQuote(t);
     if (!date || title.length < 8 || title.length > 200 || /^https?:/i.test(title) || namesPerson(title) || quoteIfInstruction(title) !== title || seen.has(title.toLowerCase())) return;
     seen.add(title.toLowerCase()); out.push({ title, date });
   };
   const un = html.length < 3_000_000 ? html.replace(/\\"/g, '"') : html;
   for (const m of un.matchAll(new RegExp(`"title"\\s*:\\s*"([^"]{8,200})"[^{}]{0,600}?"${JSON_DATE_KEYS}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2}[^"]{0,30})"`, 'g'))) { push(m[1], m[2]); if (out.length > 60) break; }
   for (const m of un.matchAll(new RegExp(`"${JSON_DATE_KEYS}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2}[^"]{0,30})"[^{}]{0,600}?"title"\\s*:\\s*"([^"]{8,200})"`, 'g'))) { push(m[2], m[1]); if (out.length > 60) break; }
-  for (const m of html.matchAll(/<(article|li)\b[^>]*>([\s\S]{0,3000}?)<\/\1>/gi)) {
+  for (const m of withoutPageClutter(html).matchAll(/<(article|li)\b[^>]*>([\s\S]{0,3000}?)<\/\1>/gi)) {
     const b = m[2]; const t = b.match(/<time[^>]+datetime=["']([^"']+)["']/i);
     const h = b.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i) || b.match(/<a\b[^>]*>([^<]{8,200})<\/a>/i);
     if (t && h) push(h[1], t[1]);
@@ -296,17 +323,20 @@ export function customerNamesFromHtml(html: string): string[] {
   return [...names.values()].slice(0, 30);
 }
 export function readPage(html: string): { title: string; description: string; blocks: string[]; dates: string[]; links: string[] } {
-  let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
+  const content = withoutPageClutter(html);
+  let title = cleanPageQuote((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')
+    || cleanPageQuote(content.match(/<h1\b[^>]*>([^]*?)<\/h1>/i)?.[1] || '');
+  title = title.slice(0, 200);
   if (namesPerson(title) || quoteIfInstruction(title) !== title) title = '';
   const md = html.match(/<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]*>/i);
-  let description = md ? decode((md[0].match(/content=["']([^"']*)["']/i) || [])[1] || '').trim().slice(0, 300) : '';
+  let description = md ? cleanPageQuote((md[0].match(/content=["']([^"']*)["']/i) || [])[1] || '').slice(0, 300) : '';
   if (EMAIL.test(description) || PHONE.test(description) || namesPerson(description) || quoteIfInstruction(description) !== description) description = '';
-  const body = html.replace(/<(script|style|noscript|svg|nav|footer|header|form|template|iframe|button|select)\b[\s\S]*?<\/\1>/gi, ' ');
+  const body = content;
   const blocks: string[] = [];
   const seen = new Set<string>();
   for (const m of body.matchAll(/<(h1|h2|h3|p|li|td|blockquote|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    const t = strip(m[2]);
-    if (t.length < 30 || t.length > 280 || seen.has(t) || COOKIE.test(t) || EMAIL.test(t) || PHONE.test(t) || namesPerson(t) || quoteIfInstruction(t) !== t) continue;
+    const t = cleanPageQuote(m[2]);
+    if (t.length < 30 || t.length > 280 || seen.has(t) || EMAIL.test(t) || PHONE.test(t) || namesPerson(t) || quoteIfInstruction(t) !== t) continue;
     seen.add(t); blocks.push(t);
     if (blocks.length >= 40) break;
   }
@@ -797,7 +827,8 @@ export function filingTrigger(x: { form: string; date: string; items: string; de
     if (has('2.02')) items.sort((a, b) => Number(b === '2.02') - Number(a === '2.02'));
     return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}${role ? `; filing text names the ${role} role` : ''}` };
   }
-  const desc = x.desc && !/^(form )?6-K$/i.test(x.desc.trim()) ? `: "${x.desc.trim().slice(0, 80)}" (the filer's own description)` : '';
+  const description = cleanPageQuote(x.desc || '');
+  const desc = description && !/^(form )?6-K$/i.test(description) ? `: "${description.slice(0, 80)}" (the filer's own description)` : '';
   if (f === '6-K') return { field: 'foreign issuer report', value: `SEC 6-K filed ${x.date}${desc}` };
   if (/^NT /.test(f)) return { field: 'late filing notice', value: `SEC ${f} filed ${x.date} (notification of late filing)` };
   if (/^(10-K|20-F|40-F)$/.test(f)) return { field: 'results', value: `SEC ${f} annual report filed ${x.date}` };
