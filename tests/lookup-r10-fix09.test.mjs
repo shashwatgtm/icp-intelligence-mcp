@@ -14,5 +14,5 @@ test('R10 fix 09: matching explicit absence or need scores full; missing technol
     assert.match(T.scoreCriterion(co(), { criterion: condition, values: ['yes'] }).missing, /no explicit/);
   }
   const lookup = L.companyLookup; L.companyLookup = async () => co({ pages: [page('home', 'Velvet Orbit', 'Our operations team needs CRM.')] });
-  try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'Needs CRM', values: ['yes'] }] }); assert.match(answer.text, /Needs CRM; Rule: seller-listed matches score full weight/); } finally { L.companyLookup = lookup; }
+  try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'Needs CRM', values: ['yes'] }] }); assert.match(answer.text, /Needs CRM[^\n]+Rule: seller-listed matches score full weight/); } finally { L.companyLookup = lookup; }
 });

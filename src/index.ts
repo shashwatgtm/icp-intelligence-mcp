@@ -1273,9 +1273,9 @@ ${EXAMPLES} Every point value and band below is an example.
 
 ### Scoring Matrix
 
-| Criterion | Weight | Scoring Values |
-|-----------|--------|----------------|
-${criteria.map(c => `| **${c.criterion}**${userGiven ? `; Rule: ${escapePiece(kindOf(c).rule)}` : ''} | ${c.weight} pts | ${c.values.length ? escapePiece(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} |`).join('\n')}
+| Criterion | Weight | Scoring Values | Rule |
+|-----------|--------|----------------|------|
+${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${c.values.length ? escapePiece(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} | ${userGiven ? escapePiece(kindOf(c).rule) : 'example model'} |`).join('\n')}
 ${pointsExplained ? `\n${pointsExplained} All of these points are examples to adjust.\n` : ''}${longValues.length ? `\n**Full wording of the long values**:\n${longValues.map(x => `- ${x.criterion}: ${x.value}`).join('\n')}\n` : ''}
 **Maximum Score**: ${maxScore} points ${EXAMPLE}
 

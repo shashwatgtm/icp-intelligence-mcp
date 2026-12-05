@@ -382,19 +382,31 @@ function signalTopic(k: Criterion): [string, RegExp] | undefined {
   const text = [k.criterion, ...(k.values || [])].join(' ');
   return /invest|spend|budget|commit|adopt|initiativ|deploy|partner|capacity|readiness/i.test(text) ? SIGNAL_TOPIC.find(([, re]) => re.test(text)) : undefined;
 }
-function datedSignal(c: Company, cell: Cell, vals: string[], topic: [string, RegExp], pts: (i: number) => number): Cell {
-  const pool = [...(c.news || []), ...c.facts].filter(f => {
-    const date = f.value.match(/\b(?:filed|posted|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1];
-    return f.source !== 'Company sitemap' && date && inWindow(date);
-  });
-  for (const p of c.pages.filter(p => ['partners', 'investors'].includes(p.kind) && p.dates.length === 1 && inWindow(p.dates[0]))) {
-    pool.push({ field: 'dated initiative', value: `${[p.title, p.description, ...p.blocks].filter(Boolean).join('. ')} (published ${p.dates[0]})`, ...pageRef(p) });
+export function datedEvidence(c: Company): Fact[] {
+  const pool = [...c.news, ...c.facts];
+  for (const p of c.pages.filter(p => ['news', 'partners', 'investors', 'careers'].includes(p.kind) && p.dates.length === 1)) {
+    pool.push({ field: 'dated company statement', value: `${[p.title, p.description, ...p.blocks].filter(Boolean).join('. ')} (published ${p.dates[0]})`, ...pageRef(p) });
   }
+  return pool.filter(f => f.source !== 'Company sitemap' && inWindow(newsDate(f)) && !namesPerson(f.value) && !namesPersonUrl(f.url));
+}
+function hiringEvidence(c: Company, cell: Cell, vals: string[], pts: (i: number) => number): Cell | undefined {
+  const pool = datedEvidence(c).filter(f => /\b(?:hiring|roles|positions|jobs)\b/i.test(f.value) && /\b(?:burst|new|opened|published|hiring|recruiting)\b/i.test(f.value) && !/\b(?:no|not|cancelled|canceled)\b/i.test(f.value));
+  for (let i = 0; i < vals.length; i++) {
+    const v = vals[i];
+    const f = pool.find(f => {
+      const count = Number(f.value.match(/\b(\d+) (?:[a-z]+ )?(?:roles|positions|jobs)\b/i)?.[1]);
+      return nums(v).length ? Number.isFinite(count) && (sizeFits(count, v) || nums(v).length === 1 && count >= nums(v)[0]) : /\b(?:yes|hiring|active|burst|growing)\b/i.test(v);
+    });
+    if (f) { cell.fact = f; cell.shown = f.value; cell.points = pts(i); cell.matched = v; return cell; }
+  }
+  return undefined;
+}
+function datedSignal(c: Company, cell: Cell, vals: string[], topic: [string, RegExp], pts: (i: number) => number): Cell {
+  const pool = datedEvidence(c);
   const supports = pool.filter(f => topic[1].test(f.value) && /invest|commit|funding|budget|spend|deploy|build|launch|partner|roles first published/i.test(f.value) && !/\b(no|not|never|without|cancelled|canceled)\b/i.test(f.value) && !namesPerson(f.value) && !namesPersonUrl(f.url));
   for (let i = 0; i < vals.length; i++) {
     const v = vals[i];
-    if (DISQUALIFY.test(v)) continue;
-    const f = supports.find(f => /^(yes|active|present|confirmed|investing)$/i.test(v.trim()) || topic[1].test(v) && industrySupports(f.value, v) > 0);
+    const f = supports.find(f => /^(yes|active|present|confirmed|investing)$/i.test(v.trim()) || topic[1].test(v) && (/invest|partner|adopt|deploy|initiative|capacity|readiness/i.test(v) || industrySupports(f.value, v) > 0));
     if (f) { cell.fact = f; cell.shown = f.value; cell.points = pts(i); cell.matched = v; return cell; }
   }
   cell.missing = `no evidence of the requested ${topic[0]} initiative in dated public facts within 90 days`;
@@ -494,7 +506,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   }
   if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
     const h = c.hiring, f = fact(c, 'open roles');
-    if (!h) { cell.missing = 'no Greenhouse, Lever, Ashby or Workable board tied to this company'; return cell; }
+    if (!h) { const dated = hiringEvidence(c, cell, vals, pts); if (dated) return dated; cell.missing = 'no dated hiring evidence or Greenhouse, Lever, Ashby or Workable board tied to this company'; return cell; }
     cell.fact = f || { field: 'open roles', value: String(h.total), source: `${h.board} job board`, url: h.url, fetched_at: h.at };
     cell.shown = `${h.total} open roles (${h.teams.slice(0, 3).map(([k, x]) => `${k} ${x}`).join(', ') || 'none'}); ${h.recent30} first published in 30 days`;
     pick(v => { const t = v.toLowerCase(); const team = h.teams.find(([k]) => t.includes(k.toLowerCase().split(' ')[0])); const ns = nums(v);
@@ -660,12 +672,12 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
     const got = filled.reduce((s, x) => s + (x.points || 0), 0), max = filled.reduce((s, x) => s + x.weight, 0);
     const cover = total ? max / total : 0, pct = max ? Math.round(100 * got / max) : 0;
     const tier = cover < 0.6 ? 'no tier' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 40 ? 'C' : 'D';
-    const rows = cells.map(x => `| ${e(x.criterion)}; Rule: ${e(x.rule || '')} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
+    const rows = cells.map(x => `| ${e(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} | Rule: ${e(x.rule || '')} |`);
     const verdict = !max ? `**No score:** none of the ${cells.length} criteria has a public fact, so ${label} cannot be scored from public data. Score it from discovery.`
       : cover < 0.6 ? `**Partial score: ${got} of ${max}** on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight). No tier: facts cover less than 60% of the weight, and MISSING is not 0.`
       : `**Score: ${got} of ${max} (${pct}%), tier ${tier}**, on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight)${filled.length < cells.length ? '; the rest are MISSING and left out, not scored 0' : ''}.`;
     if (max) ranked.push({ label, pct, got, max, tier, cover });
-    blocks.push(`**${label}**\n\n| Criterion | Weight | Public fact | Points |\n|---|---|---|---|\n${rows.join('\n')}\n\n${verdict}`);
+    blocks.push(`**${label}**\n\n| Criterion | Weight | Public fact | Points | Rule |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${verdict}`);
   }
   const order = ranked.length > 1 ? `\n**Ranking from public facts:** ${ranked.sort((x, y) => y.got / y.max - x.got / x.max || y.cover - x.cover).map((r, i) => `${i + 1}. ${r.label} (${r.got} of ${r.max}, ${r.pct}%, ${r.tier === 'no tier' ? 'no tier' : `tier ${r.tier}`}; facts cover ${Math.round(r.cover * 100)}% of the weight)`).join('; ')}. Ranked by fit on known criteria; coverage breaks equal scores. A partial fit still needs discovery on the unknown criteria before qualification.\n` : '';
   const expansions = [...new Set(crit.filter(k => /region|countr|geo|location|headquarter|footprint|\bhq\b/i.test(k.criterion || '')).flatMap(k => k.values || []).filter(v => locationQs(v).length))];
