@@ -14,6 +14,8 @@ Fix 3: rank by the exact score on known criteria, with coverage beside it and as
 
 Fix 2: route pricing and downstream customer industry criteria from the name and values together; request relevant website pages. Proof: `R9 fix 2: name and values route credit and usage based pricing to pricing evidence`; `R9 fix 2: who they sell to uses customer evidence and requests customer pages`. TypeScript clean; 72/72 relevant tests passed (5 R9 + 67 existing).
 
+Fix 4: deduplicate scored and buying-role triggers by canonical URL and normalized title across feeds, listings and article pages. Listing pages retain separate titled events. Proof: `R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page`. Corrected an old independent-filing fixture to give each filing its own URL; points expectations unchanged. TypeScript clean; 73/73 relevant tests passed.
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -22,4 +24,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fixes 4–11 pending. Final build and full-suite receipt pending.
+Fixes 5–11 pending. Final build and full-suite receipt pending.

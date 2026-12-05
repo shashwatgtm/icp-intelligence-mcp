@@ -266,7 +266,8 @@ test('round 4: a guessed job board for a short common name is not used (wrong co
 
 test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)', () => {
   const at = new Date().toISOString();
-  const n = (field, value, source = 'SEC EDGAR') => ({ field, value, source, url: 'https://www.sec.gov/x', fetched_at: at });
+  let document = 0;
+  const n = (field, value, source = 'SEC EDGAR') => ({ field, value, source, url: `https://filings.test/document-${++document}`, fetched_at: at });
   const c = { news: [n('results', `SEC 10-Q quarterly report filed ${dayAgo(5)}`), n('results', `SEC 8-K filed ${dayAgo(6)}: Item 2.02 (results of operations and financial condition)`), n('late filing notice', `SEC NT 20-F filed ${dayAgo(7)} (notification of late filing)`), n('acquisition', `page /news/acme-acquires-beta last modified ${dayAgo(8)} (its own sitemap; the address reads as acquisition)`, 'Company sitemap'), n('funding', `"Acme raises Series B" (posted ${dayAgo(200)} on its own feed)`, 'Company feed')] };
   const t = T.triggersOf(c);
   assert.deepEqual(t.map(x => x.points), [0, 0, 10, 0], 'the 200 day old post is outside the window and left out');

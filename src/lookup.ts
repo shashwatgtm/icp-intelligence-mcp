@@ -5,7 +5,26 @@ import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers } from './signals.ts';
 
-export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string };
+export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean };
+export function canonicalNewsUrl(raw: string): string {
+  try {
+    const u = new URL(raw);
+    for (const key of [...u.searchParams.keys()]) if (/^(utm_|gclid$|fbclid$|mc_cid$|mc_eid$)/i.test(key)) u.searchParams.delete(key);
+    u.searchParams.sort();
+    return u.hostname.toLowerCase().replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + u.search;
+  } catch { return ''; }
+}
+export function uniqueNews(news: Fact[]): Fact[] {
+  const urls = new Set<string>(), titles = new Set<string>();
+  return [...news].sort((a, b) => Number(a.source === 'Company sitemap') - Number(b.source === 'Company sitemap')).filter(n => {
+    const url = n.listing ? '' : canonicalNewsUrl(n.url);
+    const title = (n.value.match(/^"([^"]+)"/)?.[1] || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const duplicate = !!((url && urls.has(url)) || (title && titles.has(title)));
+    if (url) urls.add(url);
+    if (title) titles.add(title);
+    return !duplicate;
+  });
+}
 export type SourceStatus = { source: string; status: 'found' | 'not found' | 'unavailable' | 'skipped'; detail: string; url?: string; at: string };
 export type Page = { url: string; kind: string; title: string; description: string; blocks: string[]; dates: string[]; fetched_at: string; items?: number };
 export type Candidate = { label: string; description: string; source: string; url: string; website?: string };
@@ -374,7 +393,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
       r.dates.sort().reverse();
       for (const it of its.filter(x => x.date >= from).slice(0, 6)) {
         if (c.news.some(n => n.value.includes(`"${it.title}"`))) continue;
-        c.news.push({ field: triggerOf(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat });
+        c.news.push({ field: triggerOf(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
       }
     }
     c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}) });
