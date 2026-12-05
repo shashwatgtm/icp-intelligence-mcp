@@ -3,7 +3,7 @@
 // printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
 // Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;
 // Relationship is never read from public data, it is asked from the seller.
-import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews, listingFact } from './lookup.ts';
+import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews, listingFact, triggerOf, newsDate, olderNews } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
 import { pointsFor } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
@@ -205,7 +205,7 @@ export function heartRead(c: Company, product: string): string {
   const sig: Record<string, Sig[]> = { H: [], E: [], T: [], A: [] };
   const ref = (f: Fact) => ({ source: f.source, url: f.url, fetched_at: f.fetched_at });
   for (const n of uniqueNews(c.news)) {
-    if (namesPerson(n.value) || namesPersonUrl(n.url)) continue;
+    if (namesPerson(n.value) || namesPersonUrl(n.url) || !inWindow(newsDate(n))) continue;
     if (['acquisition', 'results'].includes(n.field)) sig.H.push({ text: n.value, ref: ref(n) });
     if (['acquisition', 'layoffs'].includes(n.field)) sig.A.push({ text: n.value, ref: ref(n) });
     if (['leadership change', 'late filing notice', 'funding'].includes(n.field)) sig.E.push({ text: n.value, ref: ref(n) });
@@ -678,6 +678,7 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
     const unread = news && (news.items || 0) >= 6 && news.dates.length < (news.items || 0) / 2 && !news.dates.some(inWindow);
     const older = [...(news && unread ? [`${nl}: lists ${news.items} items, but a full date could be read for only ${news.dates.length}; could not read whether any is inside the window [page](${safeUrl(news.url)})`]
       : news && news.dates.length && !news.dates.some(inWindow) ? [`${nl}: latest full date ${e(news.dates[0])}, before the window [page](${safeUrl(news.url)})`] : []),
+      ...olderNews(c).map(f => `older dated fact (${newsDate(f)}): ${e(f.value)} [source](${safeUrl(f.url)})`),
       ...c.facts.filter(f => ['latest annual report', 'listing (SEC EDGAR)', 'listing status', 'open roles', 'GitHub organisation'].includes(f.field)).map(f => `${e(f.field)}: ${e(f.value)} [source](${safeUrl(f.url)})`)];
     return { label, pts, fit, prio: fit !== undefined ? fit + pts : pts, latest: scored.map(t => t.date).sort().reverse()[0] || '', top: scored.sort((x, y) => y.points - x.points || y.date.localeCompare(x.date))[0],
       cells: scored.length ? scored.slice(0, 5).map(t => `+${t.points} ${e(t.kind)}: ${e(t.text)} [${e(t.source)}](${safeUrl(t.url)})`).join('<br>') : 'none in the window',
@@ -703,13 +704,14 @@ export function triggersOf(c: Company): Trig[] {
   const out: Trig[] = [];
   for (const n of uniqueNews(c.news)) {
     if (namesPerson(n.value) || namesPersonUrl(n.url)) continue;
-    const date = n.value.match(/(?:filed|posted|modified|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
+    const date = newsDate(n);
     if (date && (date < from || date > to)) continue;
-    let points = KIND_POINTS[n.field] ?? 0;
+    const kind = n.source === 'SEC EDGAR' || n.field === 'hiring' ? n.field : triggerOf(n.value);
+    let points = KIND_POINTS[kind] ?? 0;
     if (n.field === 'hiring') points = c.hiring && c.hiring.recent30 >= 10 ? 15 : 8;
     // Round 5: a sitemap lastmod alone is not a publication date, so it scores 0 (a page with its own date is "Company page").
-    if (n.source === 'Company sitemap') points = 0;
-    out.push({ kind: n.field === 'filing' || n.field === 'results' || n.field === 'foreign issuer report' || n.field === 'news' ? 'routine' : n.field, text: n.value, date, points, source: n.source, url: n.url });
+    if (n.source === 'Company sitemap' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) points = 0;
+    out.push({ kind: kind === 'news' ? 'company post' : ['filing', 'results', 'foreign issuer report'].includes(kind) ? 'routine' : kind, text: n.value, date, points, source: n.source, url: n.url });
   }
   return out;
 }

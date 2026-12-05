@@ -6,7 +6,7 @@ import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers } from './signals.ts';
 import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
 
-export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean };
+export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string };
 export function canonicalNewsUrl(raw: string): string {
   try {
     const u = new URL(raw);
@@ -666,13 +666,13 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
 
 // --------------------------------------------------------------------------------------------------------------- GDELT
 const TRIGGERS: [string, RegExp][] = [
-  ['funding', /\b(raises?|raised|funding|series [a-f]|investment round|valuation)\b/i], ['acquisition', /\b(acquires?|acquired|acquisition|merger|buys)\b/i],
+  ['funding', /\b(raises?|raised|round|series [a-h]|investment led by)\b/i], ['acquisition', /\b(acquires?|acquired|buys|completes? (?:an? )?(?:acquisition|merger))\b/i],
   ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
   // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
   ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
-  ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
+  ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|incident|compromised|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
   // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
-  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?|self[- ]?serve|new (?:plans?|pricing|tiers?|editions?|products?)|(?:free|team|starter|pro|growth|business|enterprise|self[- ]?serve) (?:plans?|tiers?|editions?))\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
+  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
 ];
 // Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
 // content piece is not a launch of the company's own product.
@@ -681,6 +681,29 @@ export const triggerOf = (t: string) => {
   const k = (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
   return k === 'product launch' && CONTENT_PIECE.test(t) ? 'news' : k;
 };
+// A publication timestamp does not override an event date stated in the text.
+export function statedEventDate(text: string): string | undefined {
+  const body = text.replace(/\((?:posted|published|filed|last modified) \d{4}-\d{2}-\d{2}[^)]*\)/gi, '');
+  const event = /\b(?:raise[sd]?|round|series [a-h]|clos(?:ed|es)|secur(?:ed|es)|acquir(?:ed|es)|launch(?:ed|es)|introduc(?:ed|es)|breach|incident|outage|compromised|partnership|partner(?:ed|s) with)\b/i;
+  const pattern = new RegExp(`\\b(?:\\d{4}-\\d{2}-\\d{2}|${MON}\\.?\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+${MON}\\s+\\d{4}|(?:in|during|since)\\s+(?:20\\d{2}))\\b`, 'gi');
+  for (const m of body.matchAll(pattern)) {
+    const start = m.index || 0;
+    const context = body.slice(Math.max(0, start - 180), Math.min(body.length, start + m[0].length + 80));
+    if (!event.test(context)) continue;
+    const exact = fullDate(m[0]);
+    if (exact) return exact;
+    const year = m[0].match(/(?:in|during|since)\s+(20\d{2})/i)?.[1];
+    if (year && Number(year) <= new Date().getUTCFullYear()) return year;
+  }
+  return undefined;
+}
+export function newsDate(f: Fact): string {
+  return f.event_date || (f.source !== 'SEC EDGAR' ? statedEventDate(f.value) : undefined)
+    || f.value.match(/(?:filed|posted|published|newest|modified) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
+}
+export function olderNews(c: Company): Fact[] {
+  return uniqueNews(c.news).filter(f => { const date = newsDate(f); return !!date && (date.length === 4 ? Number(date) < Number(windowStart().slice(0, 4)) : date < windowStart()); });
+}
 export async function gdelt(c: Company, name: string | undefined): Promise<void> {
   const at = now();
   if (!name) { c.sources.push({ source: 'GDELT news (90 days)', status: 'skipped', detail: 'no company name', at }); return; }

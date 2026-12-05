@@ -8,7 +8,7 @@
 // - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
-import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl } from './lookup.ts';
+import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
@@ -194,7 +194,7 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
 }
 
 // ------------------------------------------------------------------------------------------------- own feed and sitemap
-export type FeedItem = { title: string; link: string; date: string };
+export type FeedItem = { title: string; link: string; date: string; summary?: string };
 export function parseFeed(xml: string): FeedItem[] {
   const items: FeedItem[] = [];
   for (const m of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
@@ -202,7 +202,8 @@ export function parseFeed(xml: string): FeedItem[] {
     const title = clean((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
     const link = clean((x.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '') || ((x.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || '');
     const date = isoDay(clean((x.match(/<(pubDate|published|dc:date|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || ''));
-    if (title && date) items.push({ title, link, date });
+    const summary = clean(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
+    if (title && date) items.push({ title, link, date, ...(summary && !namesPerson(summary) ? { summary } : {}) });
     if (items.length >= 60) break;
   }
   return items.sort((a, b) => b.date.localeCompare(a.date));
@@ -246,7 +247,7 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
     for (const i of recent.filter(i => safeText(i.title) && !namesPersonUrl(i.link || fg.url)).slice(0, 5)) {
       seenLinks.add(canonicalNewsUrl(i.link));
       if (c.news.some(n => n.value.includes(`"${i.title}"`))) continue; // already read from its newsroom page
-      c.news.push({ field: triggerOf(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
+      c.news.push({ field: triggerOf(`${i.title}. ${i.summary || ''}`), event_date: statedEventDate(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
       const st = fundingStage(i.title); if (st && !c.funding) c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
     }
     // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
@@ -300,7 +301,7 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
       const pub = g?.ok ? pageDates(g.text).filter(d => d <= today()).sort().pop() : undefined;
       if (pub && pub < from90) return;
       if (pub) {
-        c.news.push({ field: kind, value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
+        c.news.push({ field: kind, event_date: statedEventDate(`${title}. ${body}`), value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
         const st = fundingStage([read.title, body].join('. ')); if (st && !c.funding) c.funding = { stage: st, text: title, date: pub, url: g.url, source: 'Company page (publication date on the page)', at };
       } else c.news.push({ field: kind, value: `"${title}" last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: g.url, fetched_at: at });
     });
