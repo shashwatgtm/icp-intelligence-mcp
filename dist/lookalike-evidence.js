@@ -7,6 +7,7 @@ exports.evidencePeers = evidencePeers;
 // company lookups, never caller-written customer lists. Cold discovery uses SEC SIC.
 const lookup_ts_1 = require("./lookup.js");
 const evidence_gate_ts_1 = require("./evidence-gate.js");
+const lookup_budget_ts_1 = require("./lookup-budget.js");
 const signals_ts_1 = require("./signals.js");
 async function withinBudget(work, ms, fallback) {
     let timer;
@@ -50,11 +51,13 @@ function compareLookalikeEvidence(a, b) {
         why: strong ? '' : board && !shared.length && !sameSector ? 'a shared job board alone is too weak' : sameSector ? 'a shared filing sector alone is too weak' : shared.length ? 'one shared customer without corroboration is too weak' : 'no shared named customers, job board or filing sector was verified' };
 }
 async function evidencePeers(reference, deadline, locations, locationIds) {
-    const remaining = (cap) => Math.max(0, Math.min(cap, deadline - Date.now()));
+    const remaining = (cap) => (0, lookup_budget_ts_1.remainingLookupMs)(Math.max(0, Math.min(cap, deadline - Date.now())));
     const pool = (0, lookup_ts_1.recentPublicCompanies)().filter(c => c.domain !== reference.domain && compareLookalikeEvidence(reference, c).reasons.length).slice(0, 8);
     const dropped = [];
     const sic = sector(reference);
-    if (sic && remaining(1000) > 0) {
+    if (sic && remaining(1000) < 1000)
+        dropped.push('Additional sector candidates skipped: less than one second of lookup budget remains');
+    if (sic && remaining(1000) >= 1000) {
         const url = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=${sic.value.slice(0, 4)}&owner=exclude&count=20`;
         const directory = await withinBudget((0, lookup_ts_1.getText)(url, { timeoutMs: remaining(1000), maxBytes: 250_000 }), remaining(1000), undefined);
         const seeds = [];
@@ -68,24 +71,28 @@ async function evidencePeers(reference, deadline, locations, locationIds) {
                 if (seeds.length >= 4)
                     break;
             }
-        for (const seed of seeds) {
-            if (remaining(1200) <= 0)
-                break;
+        await Promise.all(seeds.map(async (seed) => {
+            if (remaining(1200) < 1000) {
+                dropped.push(`${(0, lookup_ts_1.e)(seed.name)}: extra candidate skipped: less than one second of lookup budget remains`);
+                return;
+            }
             const peer = await withinBudget((0, lookup_ts_1.companyLookupOrGuess)(seed.name, undefined, { site: false, edgar: false, gleif: false, signals: false, budgetMs: remaining(1200) }), remaining(1200), undefined);
             if (!peer?.domain || Number(peer.wikidata?.cik || peer.ties.cik) !== Number(seed.cik)) {
                 dropped.push(`${(0, lookup_ts_1.e)(seed.name)}: could not tie the sector record to an official website`);
-                continue;
+                return;
             }
             if (peer.domain === reference.domain || pool.some(c => c.domain === peer.domain))
-                continue;
+                return;
             peer.facts.push({ field: 'SEC industry code', value: sic.value, source: 'SEC same-sector directory', url, fetched_at: new Date().toISOString() });
             pool.push(peer);
-        }
+        }));
     }
     const rows = [];
     await withinBudget(Promise.all(pool.slice(0, 6).map(async (peer) => {
-        if (remaining(1600) <= 0)
+        if (remaining(1600) < 1000) {
+            dropped.push(`${(0, lookup_ts_1.e)(peer.name || peer.domain)}: extra candidate skipped: less than one second of lookup budget remains`);
             return;
+        }
         if (!peer.pages.some(p => p.kind === 'customers'))
             await withinBudget((0, lookup_ts_1.website)(peer.domain, ['customers'], peer, 1), remaining(1600), '');
         if (locations.length) {
@@ -100,7 +107,7 @@ async function evidencePeers(reference, deadline, locations, locationIds) {
             dropped.push(`${(0, lookup_ts_1.e)(peer.name || peer.domain)}: ${match.why}`);
             return;
         }
-        if ((0, lookup_ts_1.namesPersonUrl)(`https://${peer.domain}/`) || remaining(1500) <= 0) {
+        if ((0, lookup_ts_1.namesPersonUrl)(`https://${peer.domain}/`) || remaining(1500) < 1000) {
             dropped.push(`${(0, lookup_ts_1.e)(peer.name || peer.domain)}: could not check within the time budget`);
             return;
         }

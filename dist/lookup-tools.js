@@ -1105,7 +1105,7 @@ async function lookalike(a) {
     const country = locQ || w?.countryIds[0];
     const queryMs = Math.max(0, Math.min(3000, deadline - Date.now()));
     const emptyQuery = { rows: [], ok: true, why: '' };
-    const queryP = inds.length && !(typedLoc.length && !locQs.length) ? Promise.all([country ? sparqlRows((0, exports.lookQuery)(inds, w?.id || '', country), queryMs) : Promise.resolve(emptyQuery), typedLoc.length ? Promise.resolve(emptyQuery) : sparqlRows((0, exports.lookQuery)(inds, w?.id || ''), queryMs)]) : undefined;
+    const queryP = (0, lookup_budget_ts_1.remainingLookupMs)(1000) >= 1000 && inds.length && !(typedLoc.length && !locQs.length) ? Promise.all([country ? sparqlRows((0, exports.lookQuery)(inds, w?.id || '', country), queryMs) : Promise.resolve(emptyQuery), typedLoc.length ? Promise.resolve(emptyQuery) : sparqlRows((0, exports.lookQuery)(inds, w?.id || ''), queryMs)]) : undefined;
     const peerP = siteP.then(() => typedLoc.length && !locQs.length
         ? { rows: [], dropped: ['Additional public evidence: required location could not be expanded to countries'] }
         : (0, lookalike_evidence_ts_1.evidencePeers)(c, deadline, locQs, identity_regions_ts_1.locationQs));
@@ -1125,6 +1125,8 @@ async function lookalike(a) {
         lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
     let looks = '', extra = 0;
     const listedDomains = new Set();
+    if (!queryP && (0, lookup_budget_ts_1.remainingLookupMs)(1000) < 1000)
+        c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'extra candidates skipped: less than one second of lookup budget remains', at });
     if (!queryP) {
         looks = `\n**Real lookalike companies:** 0 candidates passed: ${typedLoc.length && !locQs.length ? 'the asked region could not be expanded to countries' : 'no evidence: the seed needs a verified industry class'}.\n`;
         c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'missing verified industry class or asked country', at });
@@ -1135,6 +1137,10 @@ async function lookalike(a) {
         const kept = [];
         const dropped = [];
         await (0, lookalike_evidence_ts_1.withinBudget)(Promise.all(candidates.map(async (r) => {
+            if ((0, lookup_budget_ts_1.remainingLookupMs)(1000) < 1000) {
+                dropped.push(`${(0, lookup_ts_1.e)(r.label)}: extra candidate skipped: less than one second of lookup budget remains`);
+                return;
+            }
             if (!r.businessIds.some(q => company_types_ts_1.BUSINESS.has(q)) || !(0, lookup_ts_1.safeUrl)(r.site)) {
                 dropped.push(`${(0, lookup_ts_1.e)(r.label)}: company instance and official website required`);
                 return;
@@ -1190,7 +1196,7 @@ async function lookalike(a) {
     return result(T, text, [c], extra);
 }
 async function lookupSection(tool, args) {
-    return (0, evidence_gate_ts_1.withSellerScope)(args, () => (0, lookup_budget_ts_1.runWithinLookupBudget)(7500, () => lookupSectionWork(tool, args), () => ({ text: '## Lookup\n\nCould not check all public evidence within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n', found: 0, companies: 1 })));
+    return (0, evidence_gate_ts_1.withSellerScope)(args, () => (0, lookup_budget_ts_1.runWithinLookupBudget)(7500, () => lookupSectionWork(tool, args), () => ({ text: '## Lookup\n\nCompany website, Wikidata, Wikipedia, GLEIF, SEC EDGAR and job boards: unavailable within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n', found: 0, companies: 1 })));
 }
 async function lookupSectionWork(tool, args) {
     const a = args || {};

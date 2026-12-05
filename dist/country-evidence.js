@@ -160,20 +160,24 @@ TL|Timor-Leste|East Timor|Dili;Baucau|
 exports.COUNTRIES = rows.trim().split('\n').map(row => { const [code, name, aliases, cities, regions] = row.split('|'); return { code, name, aliases: aliases.split(';').filter(Boolean), cities: cities.split(';').filter(Boolean), regions: regions.split(';').filter(Boolean) }; });
 const key = (s) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 exports.COUNTRY_ISO = Object.fromEntries(exports.COUNTRIES.flatMap(c => [c.name, ...c.aliases].map(n => [n, c.code])));
-const countryCode = (text) => exports.COUNTRIES.find(c => c.code === text.trim().toUpperCase() || [c.name, ...c.aliases].some(n => key(n) === key(text)))?.code;
+const byCode = new Map(exports.COUNTRIES.map(c => [c.code, c.name]));
+const byName = new Map(exports.COUNTRIES.flatMap(c => [c.name, ...c.aliases].map(n => [key(n), c.code])));
+const countryCode = (text) => byCode.has(text.trim().toUpperCase()) ? text.trim().toUpperCase() : byName.get(key(text));
 exports.countryCode = countryCode;
-const countryName = (text) => exports.COUNTRIES.find(c => c.code === (0, exports.countryCode)(text))?.name;
+const countryName = (text) => byCode.get((0, exports.countryCode)(text) || '');
 exports.countryName = countryName;
+const terms = (words) => exports.COUNTRIES.map(c => ({ name: c.name, words: words(c).map(key).filter(w => w.length > 2).map(w => ` ${w} `) }));
+const countryTerms = terms(c => [c.name, ...c.aliases]), placeTerms = terms(c => [...c.cities, ...c.regions]);
 function locationCountries(text) {
     const exact = (0, exports.countryName)(text);
     if (exact)
         return [exact];
     const normalized = ` ${key(text)} `;
-    const hits = (words) => exports.COUNTRIES.filter(c => words(c).some(w => key(w).length > 2 && normalized.includes(` ${key(w)} `))).map(c => c.name);
-    const explicit = hits(c => [c.name, ...c.aliases]);
+    const hits = (entries) => entries.filter(c => c.words.some(w => normalized.includes(w))).map(c => c.name);
+    const explicit = hits(countryTerms);
     if (explicit.length)
         return explicit;
-    const places = hits(c => [...c.cities, ...c.regions]);
+    const places = hits(placeTerms);
     if (places.length)
         return places;
     // Uppercase codes in separated location components; the word "in" is never India.

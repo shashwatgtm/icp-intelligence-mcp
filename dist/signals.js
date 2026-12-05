@@ -106,15 +106,18 @@ async function boardPageName(url) {
     const title = (0, lookup_ts_1.readPage)(r.text).title.replace(/^(?:jobs|careers) at\s+/i, '').replace(/\s*[-|:]\s*(?:careers|jobs|job openings|open positions).*$/i, '').trim();
     return site && !/^(lever|ashby)$/i.test(site.trim()) ? site.trim() : title || undefined;
 }
-async function fetchBoard(board, slug) {
+async function fetchBoard(board, slug, unavailable) {
     const s = encodeURIComponent(slug);
     if (board === 'Greenhouse') {
         const [r, metadata] = await Promise.all([
             (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}/departments`, { timeoutMs: 1200, maxBytes: 6_000_000 }),
             (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}`, { timeoutMs: 900, maxBytes: 100_000 }),
         ]);
-        if (!r.data?.departments)
+        if (!r.data?.departments) {
+            if (!r.got.ok && r.got.status !== 404)
+                unavailable();
             return undefined;
+        }
         const seen = new Set();
         const jobs = [];
         let name;
@@ -131,23 +134,32 @@ async function fetchBoard(board, slug) {
     if (board === 'Lever') {
         const r = await (0, lookup_ts_1.getJson)(`https://api.lever.co/v0/postings/${s}?mode=json&limit=100`, { timeoutMs: 3000, maxBytes: 8_000_000 });
         const postings = Array.isArray(r.data) ? r.data : r.data?.postings;
-        if (!Array.isArray(postings))
+        if (!Array.isArray(postings)) {
+            if (!r.got.ok && r.got.status !== 404)
+                unavailable();
             return undefined;
+        }
         const jobs = postings.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: (0, country_evidence_ts_1.postingLocation)(j.categories?.location, j.categories?.country, j.country), date: isoDay(Number(j.createdAt)) }));
         return { jobs, metadataName: organizationName(r.data) || postings.slice(0, 5).map(organizationName).find(Boolean), text: postings.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.description)).join(' '), url: `https://jobs.lever.co/${s}`, capped: postings.length >= 100 };
     }
     if (board === 'Ashby') {
         const r = await (0, lookup_ts_1.getJson)(`https://api.ashbyhq.com/posting-api/job-board/${s}?includeCompensation=false`, { timeoutMs: 3000, maxBytes: 10_000_000 });
-        if (!Array.isArray(r.data?.jobs))
+        if (!Array.isArray(r.data?.jobs)) {
+            if (!r.got.ok && r.got.status !== 404)
+                unavailable();
             return undefined;
+        }
         const live = r.data.jobs.filter((j) => j.isListed !== false);
         const jobs = live.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: (0, country_evidence_ts_1.postingLocation)(j.location, j.address, j.country), date: isoDay(j.publishedAt) }));
         return { jobs, metadataName: organizationName(r.data) || live.slice(0, 5).map(organizationName).find(Boolean), text: live.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.descriptionHtml)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
     }
     if (board === 'Workable') {
         const r = await (0, lookup_ts_1.getJson)(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
-        if (!Array.isArray(r.data?.jobs))
+        if (!Array.isArray(r.data?.jobs)) {
+            if (!r.got.ok && r.got.status !== 404)
+                unavailable();
             return undefined;
+        }
         const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: (0, country_evidence_ts_1.postingLocation)(j.city, j.country, j.region), date: isoDay(j.published_on || j.created_at) }));
         return { jobs, name: r.data.name, metadataName: r.data.name, text: r.data.jobs.slice(0, 20).map((j) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
     }
@@ -178,7 +190,7 @@ async function jobBoards(c, domain, name) {
     const label = domain.split('.')[0];
     let hints = c.hints?.boards || [];
     // The careers page often holds the board link when the homepage does not.
-    if (!hints.length && c.hints?.careers) {
+    if (!hints.length && c.hints?.careers && (0, lookup_ts_2.optionalLookupAllowed)(c, 'Job boards', 'careers page')) {
         try {
             const u = new URL(c.hints.careers);
             const allowed = await (0, lookup_ts_1.robotsAllows)(u.hostname.replace(/^www\./, ''));
@@ -195,7 +207,8 @@ async function jobBoards(c, domain, name) {
     const slugs = [...new Set([companyName.toLowerCase().replace(/[^a-z0-9]+/g, ''), companyName.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label, label.replace(/-/g, '')].filter(x => x.length >= 2))].slice(0, 4);
     const guesses = ['Greenhouse', 'Lever', 'Ashby', 'Workable'].flatMap(board => slugs.map(slug => ({ board, slug, linked: false })));
     const tries = [...hints.map(h => ({ ...h, linked: true })), ...guesses].filter((t, i, all) => all.findIndex(x => x.board === t.board && x.slug === t.slug) === i);
-    const got = await Promise.all(tries.map(async (t) => ({ t, b: await (0, lookup_budget_ts_1.runWithinLookupBudget)(1800, () => fetchBoard(t.board, t.slug), () => undefined) })));
+    let unavailable = false;
+    const got = await Promise.all(tries.map(async (t) => ({ t, b: await (0, lookup_budget_ts_1.runWithinLookupBudget)(1800, () => fetchBoard(t.board, t.slug, () => { unavailable = true; }), () => { unavailable = true; return undefined; }) })));
     const named = (n) => typeof n === 'string' && brands.some(b => squash(n.replace(/\b(?:inc|ltd|limited|llc|corp|corporation)\.?$/i, '').trim()) === squash(b));
     const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const domainInText = (txt) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
@@ -209,6 +222,8 @@ async function jobBoards(c, domain, name) {
     // Lever already carry it), so the domain test sees what the postings say.
     if (!got.some(x => x.b && x.b.jobs.length && tie(x))) {
         await Promise.all(got.filter(x => x.b && !tie(x)).map(async (x) => {
+            if (!(0, lookup_ts_2.optionalLookupAllowed)(c, 'Job boards', 'extra board metadata'))
+                return;
             if (x.t.board === 'Greenhouse' && x.b.jobs.length && !x.b.text)
                 x.b.text = await greenhouseText(x.t.slug);
             if (['Lever', 'Ashby'].includes(x.t.board) && !x.b.metadataName)
@@ -219,7 +234,7 @@ async function jobBoards(c, domain, name) {
     if (!pick || !pick.b) {
         const empty = got.find(x => x.b && !x.b.jobs.length && tie(x));
         const untied = got.find(x => x.b && x.b.jobs.length && nameTie(x.b));
-        c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
+        c.sources.push({ source: 'Job boards', status: unavailable && !got.some(x => x.b) ? 'unavailable' : 'not found', detail: unavailable && !got.some(x => x.b) ? 'boards unavailable within the lookup budget' : empty ? `${empty.t.board} board found with no open roles`
                 : untied ? `a ${untied.t.board} board under this name exists, but the board was not tied to ${domain}: missing a domain, careers link or matching posting country as the second tie; no count printed`
                     : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
         if (empty?.b)
@@ -446,7 +461,7 @@ async function siteActivity(c, domain) {
         c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
     }
     else
-        c.sources.push({ source: 'Company sitemap', status: 'not found', detail: 'no sitemap.xml answered', at });
+        c.sources.push({ source: 'Company sitemap', status: smGot.some(g => !g.ok && g.status !== 404) ? 'unavailable' : 'not found', detail: smGot.some(g => !g.ok && g.status !== 404) ? 'sitemap unavailable within the lookup budget' : 'no sitemap.xml answered', at });
 }
 // ------------------------------------------------------------------------------------------------------------- GitHub
 async function githubOrg(c, domain) {

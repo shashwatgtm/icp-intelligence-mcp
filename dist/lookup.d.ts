@@ -156,6 +156,7 @@ export declare function getText(url: string, opts?: {
     timeoutMs?: number;
     maxBytes?: number;
     headers?: Record<string, string>;
+    retry?: boolean;
 }): Promise<Got>;
 export declare function getJson(url: string, opts?: Parameters<typeof getText>[1]): Promise<{
     data?: any;
@@ -198,6 +199,7 @@ export declare const identityCountryNames: (c: Company) => string[];
 export declare function sameBrandDomain(a: string, b: string): boolean;
 export declare function identityConflict(c: Company, source: string, countries: string[], websites: string[]): boolean;
 export declare function reconcileIdentity(c: Company): void;
+export declare function optionalLookupAllowed(c: Company, source: string, purpose: string): boolean;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void>;
 export declare function wikipediaListing(c: Company, title: string): Promise<void>;
 export declare function listingFact(c: Company): Fact | undefined;

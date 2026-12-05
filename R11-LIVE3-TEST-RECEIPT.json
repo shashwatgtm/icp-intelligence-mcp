@@ -1,0 +1,183 @@
+{
+  "id": "r11-live3-final",
+  "started": "2026-12-05T08:46:52.849Z",
+  "results": [
+    {
+      "file": "tests/lookup-r11-live3-budget.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live3-tickers.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 1,
+        "failed": 0,
+        "passed": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 1,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live3-direct.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 15,
+        "failed": 0,
+        "passed": 15,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 15,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live-identity-amendment.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 24,
+        "failed": 0,
+        "passed": 24,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 24,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live01.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 6,
+        "failed": 0,
+        "passed": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 6,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-identity.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 5,
+        "failed": 0,
+        "passed": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 5,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix02.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix01.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live02.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 7,
+        "failed": 0,
+        "passed": 7,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 7,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live03.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 6,
+        "failed": 0,
+        "passed": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 6,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-live04.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 7,
+        "failed": 0,
+        "passed": 7,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 7,
+        "suites": 0
+      },
+      "failures": []
+    }
+  ],
+  "typecheck": 0,
+  "emit": 0,
+  "finished": "2026-12-05T08:47:28.472Z",
+  "scope": "R11 live fix pass 3: selected files only, serial offline fixtures; no full suite or live probes",
+  "fix_commits": [
+    "bbb7fb3",
+    "8daa12c"
+  ],
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0
+  }
+}
