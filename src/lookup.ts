@@ -7,7 +7,7 @@ import { boardHints, jobBoards, siteActivity, githubOrg, registers, observeFundi
 import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
 import { COUNTRY_ISO as ISO2, countryName, locationCountries as countriesForLocation } from './country-evidence.ts';
 import { currentScope } from './evidence-gate.ts';
-import { observeOwnership, setOwnership } from './ownership.ts';
+import { observeOwnership, setOwnership, infoboxOwner } from './ownership.ts';
 
 export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string; kind?: import('./evidence-gate.ts').FactKind };
 export function canonicalNewsUrl(raw: string): string {
@@ -702,7 +702,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
   if (pick.sitelinks?.enwiki?.title) c.wikipediaTitle = String(pick.sitelinks.enwiki.title);
-  if (!listed.length && c.wikipediaTitle) await wikipediaListing(c, c.wikipediaTitle);
+  if (c.wikipediaTitle) await wikipediaListing(c, c.wikipediaTitle);
 }
 
 // A Wikipedia infobox must be tied by its website or the already-resolved Wikidata entity.
@@ -744,6 +744,22 @@ export async function wikipediaListing(c: Company, title: string): Promise<void>
   }
   const industry = plain(field(item.text, 'industry'));
   if (industry && !namesPerson(industry)) c.facts.push({ field: 'infobox industry', value: industry, source, url, fetched_at: at });
+  for (const key of ['parent', 'owner', 'successor']) {
+    const owner = infoboxOwner(field(item.text, key), key);
+    if (!owner) continue;
+    let corporate = owner.corporate;
+    if (!corporate) {
+      const search = await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(owner.parent)}&language=en&type=item&limit=3&format=json`, { timeoutMs: 600 });
+      const ids = (search.data?.search || []).map((x: any) => x.id).filter((id: string) => /^Q\d+$/.test(id));
+      if (ids.length) {
+        const records = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels&languages=en&format=json`, { timeoutMs: 600 });
+        corporate = Object.values<any>(records.data?.entities || {}).some(e => norm(e.labels?.en?.value || '') === norm(owner.parent) && claimIds(e, 'P31').some(q => BUSINESS.has(q)) && !claimIds(e, 'P31').includes('Q5'));
+      }
+    }
+    if (!corporate) continue;
+    setOwnership(c, { parent: owner.parent, date: owner.date, status: owner.status, fact: { field: 'ownership', value: `Wikipedia infobox ${key}: ${owner.parent}${owner.date ? ` (${owner.date})` : ''}`, source, url, fetched_at: at } });
+    break;
+  }
   c.sources.push({ source, status: 'found', detail: 'infobox tied by website, brand domain or exact name and country', url, at });
 }
 export function listingFact(c: Company): Fact | undefined {
