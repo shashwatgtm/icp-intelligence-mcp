@@ -1,0 +1,1 @@
+{"version":3,"file":"company-status.d.ts","sourceRoot":"","sources":["../src/company-status.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAC,OAAO,EAAC,IAAI,EAAC,MAAM,aAAa,CAAC;AAC9C,MAAM,MAAM,aAAa,GAAC;IAAC,MAAM,EAAC,MAAM,CAAC;IAAA,IAAI,EAAC,IAAI,CAAA;CAAC,CAAC;AAEpD,wBAAgB,aAAa,CAAC,CAAC,EAAC,OAAO,GAAE,aAAa,GAAC,SAAS,CA2B/D"}

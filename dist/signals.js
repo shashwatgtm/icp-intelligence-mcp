@@ -16,6 +16,8 @@ exports.siteActivity = siteActivity;
 exports.githubOrg = githubOrg;
 exports.registers = registers;
 exports.liveSite = liveSite;
+const event_reader_ts_1 = require("./event-reader.js");
+const reused_facts_ts_1 = require("./reused-facts.js");
 // Uniqueness round 4 (4 Dec 2026, ICP red team round 2: "most tasks are private companies with almost no free data"): keyless
 // public sources that cover private companies. Every value is a dated company fact with its link; nothing is estimated.
 // - Public job board APIs (Greenhouse, Lever, Ashby, Workable): open roles by team and location, and how many were first
@@ -277,14 +279,14 @@ function parseFeed(xml) {
     return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 // A funding stage only from a post title on the company's own feed or a page address on its own site that says it raised.
-const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
-const fundingStage = (t) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
+const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-z])\b|\b(pre-?seed|seed|series [a-z])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
+const fundingStage = (t) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-z])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
 exports.fundingStage = fundingStage;
 function latestFunding(c) {
-    const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : [])]
+    const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : []), ...(0, reused_facts_ts_1.fundingFacts)(c)]
         .filter(r => (/^20\d{2}$/.test(r.date) || (0, lookup_ts_1.fullDate)(r.date) === r.date) && r.date <= today());
     const latest = rounds.sort((a, b) => b.date.localeCompare(a.date))[0];
-    const rank = (stage) => /series ([a-h])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
+    const rank = (stage) => /series ([a-z])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
     if (latest && (c.undatedFunding || []).some(r => rank(r.stage) > rank(latest.stage)))
         return undefined;
     return latest;
@@ -294,22 +296,26 @@ function fundingIsOld(date) {
     cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
     return (date.length === 4 ? `${date}-12-31` : date) < cutoff.toISOString().slice(0, 10);
 }
-function observeFunding(c, text, url, source, at) {
+function observeFunding(c, text, url, source, at, publicationDate) {
     if ((0, lookup_ts_1.namesPerson)(text) || (0, lookup_ts_1.namesPersonUrl)(url))
         return;
-    const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-h])\b/gi) || []).map(x => x.toLowerCase()))];
+    const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-z])\b/gi) || []).map(x => x.toLowerCase()))];
     const documentDate = stages.length === 1 ? (0, lookup_ts_1.statedEventDate)(text) : undefined;
     const statements = text.split(/(?<=[.;])\s+|\n/).flatMap(statement => {
-        const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-h])\b/gi)];
+        const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-z])\b/gi)];
         if (mentions.length <= 1 || !(0, exports.fundingStage)(statement))
             return [statement];
-        return mentions.map((m, i) => `${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
+        if ((0, event_reader_ts_1.eventEvidence)(c, statement).kind !== 'funding' || [...statement.matchAll(/\b(?:raised|closed|secured)\b/gi)].length !== 1 || mentions.slice(1).some((m, i) => !/\b(?:and|then|followed by)\s*$/.test(statement.slice(mentions[i].index, m.index))))
+            return [statement];
+        const prefix = statement.slice(0, mentions[0].index);
+        return mentions.map((m, i) => `${prefix}${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
     });
     for (const statement of statements) {
-        const stage = (0, exports.fundingStage)(statement);
+        const event = (0, event_reader_ts_1.eventEvidence)(c, statement);
+        const stage = event.kind === 'funding' ? (0, exports.fundingStage)(statement) : undefined;
         if (!stage)
             continue;
-        const date = (0, lookup_ts_1.statedEventDate)(statement) || documentDate;
+        const date = (0, lookup_ts_1.statedEventDate)(statement) || documentDate || publicationDate;
         if (!date) {
             if (!(c.undatedFunding || []).some(r => r.stage === stage && r.url === url))
                 (c.undatedFunding ||= []).push({ stage, text: statement, url });
@@ -369,13 +375,13 @@ async function siteActivity(c, domain) {
         const items = parseFeed(fg.text);
         const recent = items.filter(i => i.date >= from90);
         for (const i of items.filter(i => safeText(i.title)))
-            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at, i.date);
         for (const i of items.filter(i => safeText(i.title) && !(0, lookup_ts_1.namesPersonUrl)(i.link || fg.url)).slice(0, 5)) {
             seenLinks.add((0, lookup_ts_1.canonicalNewsUrl)(i.link));
             if (c.news.some(n => n.value.includes(`"${i.title}"`)))
                 continue; // already read from its newsroom page
-            c.news.push({ field: (0, lookup_ts_1.triggerOf)(`${i.title}. ${i.summary || ''}`), event_date: (0, lookup_ts_1.statedEventDate)(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
-            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+            c.news.push({ field: (0, lookup_ts_1.triggerOf)(`${i.title}. ${i.summary || ''}`, c), event_date: (0, lookup_ts_1.statedEventDate)(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
+            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at, i.date);
         }
         // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
         const capped = items.length >= 10 && recent.length === items.length;
@@ -446,12 +452,12 @@ async function siteActivity(c, domain) {
                 return;
             const read = (0, lookup_ts_1.readPage)(g.text);
             const body = [read.description, ...read.blocks].filter(Boolean).join('. ');
-            const kind = (0, lookup_ts_1.triggerOf)(read.title) !== 'news' ? (0, lookup_ts_1.triggerOf)(read.title) : (0, lookup_ts_1.triggerOf)(body);
+            const kind = (0, lookup_ts_1.triggerOf)(read.title, c) !== 'news' ? (0, lookup_ts_1.triggerOf)(read.title, c) : (0, lookup_ts_1.triggerOf)(body, c);
             const title = read.title || read.description || read.blocks[0];
             if (!title || !safeText(title))
                 return;
             const pub = g?.ok ? (0, lookup_ts_1.pageDates)(g.text).filter(d => d <= today()).sort().pop() : undefined;
-            observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at);
+            observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at, pub);
             if (pub) {
                 c.news.push({ field: kind, event_date: (0, lookup_ts_1.statedEventDate)(`${title}. ${body}`), value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
             }

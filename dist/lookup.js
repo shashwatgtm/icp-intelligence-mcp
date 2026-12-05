@@ -32,6 +32,7 @@ exports.optionalLookupAllowed = optionalLookupAllowed;
 exports.wikidata = wikidata;
 exports.wikipediaListing = wikipediaListing;
 exports.listingFact = listingFact;
+exports.exchangeCheckNotice = exchangeCheckNotice;
 exports.reconcileSources = reconcileSources;
 exports.gleifParents = gleifParents;
 exports.nameOnSite = nameOnSite;
@@ -41,6 +42,7 @@ exports.newsDate = newsDate;
 exports.olderNews = olderNews;
 exports.gdelt = gdelt;
 exports.filingTrigger = filingTrigger;
+exports.filingEvents = filingEvents;
 exports.edgar = edgar;
 exports.companyLookup = companyLookup;
 exports.contextFits = contextFits;
@@ -60,6 +62,8 @@ const country_evidence_ts_1 = require("./country-evidence.js");
 const evidence_gate_ts_1 = require("./evidence-gate.js");
 const ownership_ts_1 = require("./ownership.js");
 const company_types_ts_1 = require("./company-types.js");
+const event_reader_ts_1 = require("./event-reader.js");
+const reused_facts_ts_1 = require("./reused-facts.js");
 const identity_regions_ts_1 = require("./identity-regions.js");
 var company_types_ts_2 = require("./company-types.js");
 Object.defineProperty(exports, "BUSINESS", { enumerable: true, get: function () { return company_types_ts_2.BUSINESS; } });
@@ -79,7 +83,7 @@ function canonicalNewsUrl(raw) {
 function uniqueNews(news) {
     const urls = new Set(), titles = new Set();
     return [...news].sort((a, b) => Number(a.source === 'Company sitemap') - Number(b.source === 'Company sitemap')).filter(n => {
-        const url = n.listing ? '' : canonicalNewsUrl(n.url);
+        const url = n.listing ? '' : canonicalNewsUrl(n.url) + (n.source === 'SEC EDGAR' && n.event_code ? `#item-${n.event_code}` : '');
         const title = (n.value.match(/^"([^"]+)"/)?.[1] || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
         const duplicate = !!((url && urls.has(url)) || (title && titles.has(title)));
         if (url)
@@ -191,6 +195,13 @@ async function getTextOnce(url, opts) {
         }
         if (!res)
             return { ok: false, status: 0, url: at, text: '', error: 'too many redirects' };
+        if (opts.headers?.Range && res.status !== 206) {
+            try {
+                await res.body?.cancel();
+            }
+            catch { /* ignore */ }
+            return { ok: false, status: res.status, url: at, text: '', error: 'source did not honor HTTP Range' };
+        }
         const max = opts.maxBytes ?? 1_000_000;
         let text = '';
         if (res.body) {
@@ -214,7 +225,7 @@ async function getTextOnce(url, opts) {
                 }
             }
         }
-        return { ok: res.ok, status: res.status, url: at, text };
+        return { ok: res.ok, status: res.status, url: at, text, contentRange: res.headers.get('content-range') || undefined };
     }
     catch (e) {
         const msg = e instanceof Error ? (e.name === 'AbortError' ? 'timed out' : e.message) : 'error';
@@ -349,9 +360,16 @@ const PERSON = [
     /\b(?:says|said|explains|explained|according to|told by|quoted)\s+[A-Z][a-z]{2,}/,
     new RegExp(`\\b${ROLE}\\b[^.;:]{0,30}?\\b[A-Z][a-z]+\\s+[A-Z][a-z'-]+`),
     new RegExp(`\\b[A-Z][a-z]+\\s+[A-Z][a-z'-]+,?\\s+(?:(?:our|the|its|their)\\s+)?(?:[A-Za-z]+\\s+)?${ROLE}\\b`),
+    /\b(?:funding|investment|round|raised)[^.;]{0,90}\b(?:from|backed by)\s+[A-Z][a-z]/,
     /\b(?:led by|founded by|co-?founded by|joined by|meet)\s+[A-Z][a-z]/i,
 ];
-const namesPerson = (t) => PERSON.some(re => re.test(t));
+const namesPerson = (t) => {
+    // Named investment organisations and explicitly versioned product titles are
+    // not personal attributions. Keep the role/name and honorific guards intact.
+    const text = t.replace(/\b(?:led by|backed by|from)\s+[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3}\s+(?:Ventures|Capital|Partners|Investments|Holdings|Fund)\b/g, 'institutional investor')
+        .replace(/\b[Mm]eet\s+[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3}\s+v\d+(?:\.\d+)+\b/g, 'versioned product');
+    return PERSON.some(re => re.test(text));
+};
 exports.namesPerson = namesPerson;
 function namesPersonUrl(raw) {
     try {
@@ -723,7 +741,7 @@ async function website(domain, want, c, maxPages = 3, homeReady) {
             for (const it of its.filter(x => x.date >= from).slice(0, 6)) {
                 if (c.news.some(n => n.value.includes(`"${it.title}"`)))
                     continue;
-                c.news.push({ field: (0, exports.triggerOf)(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
+                c.news.push({ field: (0, exports.triggerOf)(it.title, c), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
             }
         }
         c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}), ...(kind === 'customers' ? { customers: customerNamesFromHtml(got.text) } : {}) });
@@ -791,6 +809,10 @@ const withoutIdentitySource = (c, source) => {
     return { ...c, facts: c.facts.filter(f => !excluded.has(f.source)), identityMatches: c.identityMatches?.filter(r => !excluded.has(r.source)), wikidata: excluded.has('Wikidata') ? undefined : c.wikidata, secCountry: excluded.has('SEC EDGAR') ? undefined : c.secCountry };
 };
 function identityConflict(c, source, countries, websites) {
+    // A typed domain matching the record's official website is direct identity
+    // evidence; a different country can describe a global parent or registration.
+    if (!c.derivedDomain && c.domain && websites.some(w => (hostOf(w) || cleanDomain(w) || '').replace(/^www\./, '') === c.domain.replace(/^www\./, '')))
+        return false;
     const copy = withoutIdentitySource(c, source), expected = identityCountryGroups(copy), actual = countries.map(x => country_evidence_ts_1.COUNTRY_ISO[x] || x).filter(Boolean);
     const sites = [!c.derivedDomain && c.domain, ...(copy.identityMatches || []).flatMap(x => x.websites)].filter(Boolean);
     return !!(actual.length && expected.some(group => !actual.some(x => group.includes(x))))
@@ -864,6 +886,10 @@ function reconcileIdentity(c) {
             publicCompanies.delete(c.domain);
     }
     for (const r of rejected) {
+        if (c.aliasesBySource)
+            delete c.aliasesBySource[r.source];
+        if (c.listingChecks && r.source in c.listingChecks)
+            delete c.listingChecks[r.source];
         const conflict = identityConflict(c, r.source, r.countries, r.websites);
         c.facts = c.facts.filter(f => f.source !== r.source);
         c.news = c.news.filter(f => f.source !== r.source);
@@ -882,8 +908,12 @@ function reconcileIdentity(c) {
             delete c.wikidata;
             delete c.ties.wikidata;
             delete c.wikipediaTitle;
-            c.facts = c.facts.filter(f => f.source !== 'Wikipedia');
-            c.sources = c.sources.filter(s => s.source !== 'Wikipedia');
+            if (!c.identityMatches?.some(x => x.source === 'Wikipedia' && !rejected.includes(x))) {
+                c.facts = c.facts.filter(f => f.source !== 'Wikipedia');
+                c.sources = c.sources.filter(s => s.source !== 'Wikipedia');
+                if (c.listingChecks)
+                    delete c.listingChecks.Wikipedia;
+            }
             if (c.ownership?.fact.source === 'Wikipedia')
                 delete c.ownership;
             if (c.derivedDomain) {
@@ -971,7 +1001,7 @@ async function wikidataWork(c, name, domain, identity) {
     // on another top level domain (backmarket.fr for backmarket.com) counts only with that name match.
     const entityNames = (e) => [e.labels?.en?.value, ...(e.aliases?.en || []).map((x) => x.value), ...['P1448', 'P1449'].flatMap(p => (e.claims?.[p] || []).map((x) => x.mainsnak?.datavalue?.value?.text))].filter(Boolean);
     const named = (e) => !!term && entityNames(e).some(l => norm(l) === norm(term));
-    const geoIds = [...new Set(ents.flatMap(e => ['P17', 'P159', 'P31', 'P452', 'P414', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(e, p))))].slice(0, 50);
+    const geoIds = [...new Set(ents.flatMap(e => ['P17', 'P159', 'P31', 'P452', 'P793', 'P414', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(e, p))))].slice(0, 50);
     const geo = geoIds.length ? await getJson(`${WD}?action=wbgetentities&ids=${geoIds.join('|')}&props=labels&languages=en&format=json`, { timeoutMs: 700 }) : undefined;
     const label = (q) => geo?.data?.entities?.[q]?.labels?.en?.value || identity_regions_ts_1.COUNTRY_LABELS.get(q) || '';
     const hqIds = [...new Set(ents.filter(e => !claimIds(e, 'P17').length).flatMap(e => claimIds(e, 'P159')))].filter(q => !(0, country_evidence_ts_1.locationCountries)(label(q)).length);
@@ -984,7 +1014,7 @@ async function wikidataWork(c, name, domain, identity) {
     const prefer = (a, b) => activeListings(b).length - activeListings(a).length || statements(b) - statements(a);
     const exact = ents.filter(e => named(e) && isBiz(e));
     registerNameHits(c, 'Wikidata', term, exact.length);
-    const onSite = domain ? ents.filter(e => isBiz(e) && claimStr(e, 'P856').some(u => sameSite(hostOf(u), domain)) && !identityConflict(c, 'Wikidata', countryOf(e), claimStr(e, 'P856'))) : [];
+    const onSite = domain ? ents.filter(e => !claimIds(e, 'P31').some(q => ['Q5', 'Q7397', 'Q341', 'Q1130645'].includes(q)) && claimStr(e, 'P856').some(u => sameSite(hostOf(u), domain)) && !identityConflict(c, 'Wikidata', countryOf(e), claimStr(e, 'P856'))) : [];
     const tiedIdentifier = (e) => !!c.ties.lei && claimStr(e, 'P1278').includes(c.ties.lei) || !!c.ties.cik && claimStr(e, 'P5531').some(n => Number(n) === Number(c.ties.cik));
     const eligible = preferDirect(ents.filter(e => isBiz(e) && (exact.includes(e) || tiedIdentifier(e))).map(e => ({ e, tie: identityTie(c, 'Wikidata', term, exact.length, countryOf(e), claimStr(e, 'P856'), tiedIdentifier(e), e.labels?.en?.value || term) })).filter(x => x.tie));
     if (onSite.length) {
@@ -1012,7 +1042,7 @@ async function wikidataWork(c, name, domain, identity) {
     const id = pick.id, url = `https://www.wikidata.org/wiki/${id}`;
     if (!listingEntities.length)
         listingEntities = [pick];
-    const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P17', 'P159', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
+    const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P793', 'P17', 'P159', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
     const labels = Object.fromEntries(Object.entries(geo?.data?.entities || {}).map(([q, e]) => [q, e?.labels?.en?.value || q]));
     const missingRefs = refs.filter(q => !labels[q]);
     if (missingRefs.length) {
@@ -1042,6 +1072,14 @@ async function wikidataWork(c, name, domain, identity) {
     };
     rememberIdentity(c, 'Wikidata', w.countries, claimStr(pick, 'P856'), { name: tie === 'exact name' ? term : pick.labels?.en?.value || term, exactOnly: tie === 'exact name', dependsOn });
     c.ties.wikidata = id;
+    (c.aliasesBySource ||= {}).Wikidata = entityNames(pick);
+    (c.listingChecks ||= {}).Wikidata = true;
+    const dissolved = (pick.claims?.P576 || []).filter((cl) => cl.rank !== 'deprecated').map((cl) => cl.mainsnak?.datavalue?.value?.time).find(Boolean);
+    if (dissolved)
+        c.facts.push({ field: 'company status', value: 'dissolved (Wikidata P576)', event_date: String(dissolved).replace(/^\+/, '').slice(0, 10), source: 'Wikidata', url, fetched_at: at });
+    const replaced = (pick.claims?.P1366 || []).find((cl) => cl.rank !== 'deprecated' && !cl.qualifiers?.P582);
+    if (replaced)
+        c.facts.push({ field: 'company status', value: 'replaced (Wikidata P1366)', event_date: replaced.qualifiers?.P580?.[0]?.datavalue?.value?.time?.replace(/^\+/, '').slice(0, 10), source: 'Wikidata', url, fetched_at: at });
     if (w.lei)
         c.ties.lei = w.lei;
     if (w.cik)
@@ -1057,6 +1095,15 @@ async function wikidataWork(c, name, domain, identity) {
     add('headquarters', lab('P159', 2).join(', '));
     add('employees', w.employees);
     add('founded', w.inception);
+    const employeeFact = c.facts.find(f => f.field === 'employees' && f.source === 'Wikidata');
+    if (employeeFact && empYear)
+        employeeFact.event_date = String(empYear);
+    for (const claim of pick.claims?.P793 || []) {
+        const label = labels[claim.mainsnak?.datavalue?.value?.id], stage = label && (0, reused_facts_ts_1.structuredFundingStage)(label);
+        const date = claim.qualifiers?.P585?.[0]?.datavalue?.value?.time?.replace(/^\+/, '').slice(0, 10);
+        if (claim.rank !== 'deprecated' && stage && date)
+            c.facts.push({ field: 'funding round', value: `${stage} (Wikidata significant event P793)`, source: 'Wikidata', url, fetched_at: at, event_date: date.replace(/-00-00$/, '') });
+    }
     for (const entity of listingEntities) {
         const values = activeListings(entity).map(cl => { const q = cl?.mainsnak?.datavalue?.value?.id, ticker = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return labels[q] && labels[q] !== q ? `${labels[q]}${ticker ? ` (${ticker})` : ''}` : ''; }).filter(Boolean);
         if (values.length)
@@ -1108,7 +1155,8 @@ async function wikipediaListing(c, title) {
         const countryOK = !!actual && expected.includes(actual), conflict = identityConflict(c, 'Wikipedia', actual ? [actual] : [], site ? [site] : []);
         const names = [item.title, plain(field(item.text, 'name|company_name')), ...plain(field(item.text, 'former_names|former_name')).split(/;|,/)].map(norm);
         const exact = [c.name, title, c.wikidata?.legalName].filter(Boolean).some(n => names.includes(norm(n)));
-        return { ok: !conflict && (!!c.domain && !!site && (sameSite(site, c.domain) || sameBrandDomain(site, c.domain)) || exact && countryOK || !!c.ties.wikidata && c.wikipediaTitle === item.title), site };
+        const direct = !!c.domain && !!site && (sameSite(site, c.domain) || sameBrandDomain(site, c.domain));
+        return { ok: !conflict && (direct || exact && countryOK || !!c.ties.wikidata && c.wikipediaTitle === item.title), site, country, dependsOn: direct || exact && countryOK ? undefined : 'Wikidata' };
     };
     let item = await get(title), match = tie(item);
     if (!match.ok && optionalLookupAllowed(c, source, 'title search')) {
@@ -1123,12 +1171,19 @@ async function wikipediaListing(c, title) {
             }
         }
     }
+    if (/\{\{\s*infobox (?:person|biography)|\|\s*birth_date\s*=/i.test(item.text)) {
+        c.sources.push({ source, status: 'not found', detail: 'person article excluded', at });
+        return;
+    }
     if (!match.ok) {
         c.sources.push({ source, status: item.r.got.ok ? 'not found' : 'unavailable', detail: 'no infobox tied by website, brand domain or exact name and country', at });
         return;
     }
     const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g, '_'))}`;
     recordDomain(c, match.site, source, url, at);
+    rememberIdentity(c, source, match.country ? [match.country] : [], match.site ? [match.site] : [], { name: item.title, dependsOn: match.dependsOn });
+    if (/\{\{\s*infobox/i.test(item.text))
+        (c.listingChecks ||= {}).Wikipedia = true;
     const traded = field(item.text, 'traded_as');
     if (traded && !/formerly|delisted|defunct|OTC|private/i.test(traded)) {
         const value = plain(traded);
@@ -1138,6 +1193,16 @@ async function wikipediaListing(c, title) {
     const industry = plain(field(item.text, 'industry'));
     if (industry && !(0, exports.namesPerson)(industry))
         c.facts.push({ field: 'infobox industry', value: industry, source, url, fetched_at: at });
+    const employees = plain(field(item.text, 'num_employees|number_of_employees|employees'));
+    const employeeYear = plain(field(item.text, 'num_employees_year|employees_year')).match(/20\d{2}/)?.[0] || employees.match(/(?:as of|in|\()\s*((?:19|20)\d{2})/)?.[1];
+    const employeeCount = employees.replace(/(?:as of|in)\s+(?:19|20)\d{2}|\((?:19|20)\d{2}\)/gi, '').match(/\b\d[\d,]*/)?.[0];
+    if (employeeCount && employeeYear)
+        c.facts.push({ field: 'employees (Wikipedia infobox)', value: `${employeeCount} (as of ${employeeYear})`, source, url, fetched_at: at, event_date: employeeYear });
+    const funding = plain(field(item.text, 'funding_round|funding_stage|funding')), stage = (0, reused_facts_ts_1.structuredFundingStage)(funding);
+    const fundingDateText = plain(field(item.text, 'funding_round_date|funding_date')) || funding;
+    const fundingDate = fullDate(fundingDateText.match(/\d{4}-\d{2}-\d{2}/)?.[0] || fundingDateText) || fundingDateText.match(/\b20\d{2}\b/)?.[0];
+    if (stage && fundingDate)
+        c.facts.push({ field: 'funding round', value: `${stage} (Wikipedia infobox)`, source, url, fetched_at: at, event_date: fundingDate });
     for (const key of ['parent', 'owner', 'successor']) {
         const owner = (0, ownership_ts_1.infoboxOwner)(field(item.text, key), key);
         if (!owner)
@@ -1166,6 +1231,10 @@ function listingFact(c) {
     return c.facts.find(f => /^(listing(?: \(|$)|stock exchange|traded_as|regulated market)/i.test(f.field)
         && !/no longer|not listed|unlisted|over the counter|\bOTC\b|formerly|delisted|debt only/i.test(f.value)
         && f.field !== 'listing status');
+}
+function exchangeCheckNotice(c) {
+    return !listingFact(c) && !c.facts.some(f => /listing|stock exchange|traded_as|regulated market/i.test(f.field)) && ['Wikidata', 'Wikipedia', 'SEC EDGAR'].every(source => c.listingChecks?.[source])
+        ? 'No exchange record: Wikidata P414, Wikipedia infobox traded_as and SEC submissions were checked and returned none. This does not establish private ownership.' : '';
 }
 // One source status per call. An observed fact outranks an earlier miss or timeout.
 function reconcileSources(c) {
@@ -1203,6 +1272,10 @@ async function gleifFacts(c, rec, at, how, dependsOn) {
     rememberIdentity(c, 'GLEIF', [e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean), [e.website || rec.attributes.website].filter(Boolean), { name: how.startsWith('tied by exact name') ? c.name || e.legalName.name : e.legalName.name, exactOnly: how.startsWith('tied by exact name'), dependsOn: how.includes('LEI on its Wikidata') ? 'Wikidata' : dependsOn });
     const lei = rec.attributes.lei, url = `https://search.gleif.org/#/record/${lei}`;
     c.facts.push({ field: 'legal entity', value: `${e.legalName.name}, LEI ${lei}, registered in ${e.jurisdiction || e.legalAddress?.country || 'MISSING'}, status ${e.status}`, source: 'GLEIF', url, fetched_at: at });
+    for (const [kind, status, date] of [['entity', e.status, e.expiration?.date], ['registration', rec.attributes.registration?.status, rec.attributes.registration?.lastUpdateDate]]) {
+        if (status)
+            c.facts.push({ field: 'company status', value: `GLEIF ${kind} ${status}`, source: 'GLEIF', url, fetched_at: at, event_date: typeof date === 'string' ? date.slice(0, 10) : undefined });
+    }
     if (e.legalAddress?.country)
         c.facts.push({ field: 'country', value: Object.entries(country_evidence_ts_1.COUNTRY_ISO).find(([, iso]) => iso === e.legalAddress.country)?.[0] || e.legalAddress.country, source: 'GLEIF', url, fetched_at: at });
     const recordSite = cleanDomain(e.website || rec.attributes.website);
@@ -1288,12 +1361,13 @@ async function gleif(c, name, identity) {
         if (!a || seen.has(a.lei))
             return false;
         seen.add(a.lei);
-        return a.entity?.status === 'ACTIVE' && !/DUPLICATE|ANNULLED|RETIRED|MERGED/.test(String(a.registration?.status || ''));
+        return !/DUPLICATE/.test(String(a.registration?.status || ''));
     });
     const legal = (x) => String(x?.attributes?.entity?.legalName?.name || '');
     const aliases = (x) => [legal(x), ...(x?.attributes?.entity?.otherNames || []).map((n) => n.name), ...(x?.attributes?.entity?.transliteratedOtherNames || []).map((n) => n.name)].filter(Boolean);
     const brand = (x) => aliases(x).some(n => norm(n) === want);
-    const exact = live.filter(x => brand(x) && !/FUND|SOLE_PROPRIETOR|INTERNATIONAL_ORGANIZATION/i.test(x.attributes.entity.category || ''));
+    const current = live.filter(x => x.attributes.entity?.status === 'ACTIVE' && !/ANNULLED|RETIRED|MERGED/.test(x.attributes.registration?.status || ''));
+    const exact = live.filter(x => brand(x) && !/FUND|SOLE_PROPRIETOR|INTERNATIONAL_ORGANIZATION/i.test(x.attributes.entity.category || '') && (current.includes(x) || !current.some(y => norm(legal(y)) === norm(legal(x)) && ctry(y).join() === ctry(x).join())));
     registerNameHits(c, 'GLEIF', name, exact.length);
     const matches = preferDirect(exact.map(x => ({ x, tie: identityTie(c, 'GLEIF', name, exact.length, ctry(x), [x.attributes.entity.website || x.attributes.website].filter(Boolean), !!c.wikidata?.lei && c.wikidata.lei === x.attributes.lei, legal(x)) })).filter(x => x.tie));
     if (matches.length === 1) {
@@ -1303,21 +1377,10 @@ async function gleif(c, name, identity) {
     identityNotFound(c, 'GLEIF', at);
 }
 // --------------------------------------------------------------------------------------------------------------- GDELT
-const TRIGGERS = [
-    ['funding', /\b(raises?|raised|round|series [a-h]|investment led by)\b/i], ['acquisition', /\b(acquires?|acquired|buys|completes? (?:an? )?(?:acquisition|merger))\b/i],
-    ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
-    // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
-    ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with|(?:becomes?|became|joins?|joined|named|listed|certified|recognized|recognised)\b[^.]{0,100}\bpartners?|(?:listed|certified) partners?)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
-    ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|incident|compromised|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
-    // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
-    ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|(?:plans?|products?|editions?) (?:is|are) (?:now )?here|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
-];
-// Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
-// content piece is not a launch of the company's own product.
-const CONTENT_PIECE = /\b(info ?brief|report|white ?paper|e-?book|webinar|guide|survey|study|analyst|whitepaper|podcast|case study|playbook|checklist|template)s?\b/i;
-const triggerOf = (t) => {
-    const k = (TRIGGERS.find(([, re]) => re.test(t)) || ['news'])[0];
-    return k === 'product launch' && CONTENT_PIECE.test(t) ? 'news' : k;
+// Compatibility entry point: classification also requires the account identity.
+const triggerOf = (text, company) => {
+    const event = company ? (0, event_reader_ts_1.eventEvidence)(company, text) : undefined;
+    return event?.kind && event.kind !== 'company post' ? event.kind : 'news';
 };
 exports.triggerOf = triggerOf;
 // A publication timestamp does not override an event date stated in the text.
@@ -1365,7 +1428,7 @@ async function gdelt(c, name) {
     const arts = (r.data.articles || []).filter((a) => String(a.title || '').toLowerCase().includes(low)).slice(0, 6);
     for (const a of arts) {
         const d = String(a.seendate || '');
-        c.news.push({ field: (0, exports.triggerOf)(a.title), value: `${String(a.title).slice(0, 200)} (${a.domain || hostOf(a.url)}, ${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)})`, source: 'GDELT', url: a.url, fetched_at: at });
+        c.news.push({ field: (0, exports.triggerOf)(a.title, c), value: `${String(a.title).slice(0, 200)} (${a.domain || hostOf(a.url)}, ${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)})`, source: 'GDELT', url: a.url, fetched_at: at });
     }
     c.sources.push({ source: 'GDELT news (90 days)', status: arts.length ? 'found' : 'not found', detail: `${arts.length} article${arts.length === 1 ? '' : 's'} naming ${name}`, url: 'https://www.gdeltproject.org/', at });
 }
@@ -1391,7 +1454,7 @@ const SEC_COUNTRY = { X0: 'United Kingdom', K3: 'Hong Kong', U0: 'Singapore', L2
 const secCountry = (st) => US_STATES.has(st) ? 'United States' : SEC_COUNTRY[st];
 const secBusinessCountry = (sub) => secCountry(String(sub?.addresses?.business?.stateOrCountry || '')) || (0, country_evidence_ts_1.countryName)(String(sub?.addresses?.business?.stateOrCountryDescription || sub?.addresses?.business?.country || ''));
 // The SEC's own 8-K item titles, shortened.
-const ITEM = { '1.01': 'entry into a material definitive agreement', '1.02': 'termination of a material definitive agreement', '2.01': 'completion of acquisition or disposition of assets', '2.02': 'results of operations and financial condition', '2.03': 'creation of a direct financial obligation', '2.05': 'costs associated with exit or disposal activities', '2.06': 'material impairments', '3.01': 'notice of delisting or failure to satisfy a listing rule', '4.01': 'change in certifying accountant', '5.02': 'departure or election of directors or certain officers', '5.03': 'amendments to articles or bylaws', '5.07': 'submission of matters to a vote of security holders', '7.01': 'Regulation FD disclosure', '8.01': 'other events', '9.01': 'financial statements and exhibits' };
+const ITEM = { '1.01': 'entry into a material definitive agreement', '1.02': 'termination of a material definitive agreement', '2.01': 'completion of acquisition or disposition of assets', '2.02': 'results of operations and financial condition', '2.03': 'creation of a direct financial obligation', '2.05': 'costs associated with exit or disposal activities', '2.06': 'material impairments', '3.01': 'notice of delisting or failure to satisfy a listing rule', '4.01': 'change in certifying accountant', '4.02': 'non-reliance on prior financial statements; accounting problem', '5.02': 'departure or election of directors or certain officers', '5.03': 'amendments to articles or bylaws', '5.07': 'submission of matters to a vote of security holders', '7.01': 'Regulation FD disclosure', '8.01': 'other events', '9.01': 'financial statements and exhibits' };
 exports.DAY = 86_400_000;
 const windowStart = () => (0, evidence_gate_ts_1.currentScope)().from;
 exports.windowStart = windowStart;
@@ -1422,13 +1485,15 @@ function filingTrigger(x) {
         const items = x.items.split(',').map(i => i.trim()).filter(Boolean);
         const has = (i) => items.includes(i);
         const role = has('5.02') && !has('2.02') ? chiefRole(x.text || '') : undefined;
-        const field = has('2.02') ? 'results' : has('5.02') ? role ? 'leadership change' : 'governance' : has('2.01') ? 'acquisition' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
+        const field = has('4.02') ? 'accounting risk flag' : has('3.01') ? 'listing risk flag' : has('5.02') ? 'leadership change' : has('2.01') ? 'acquisition' : has('1.01') ? 'material agreement' : has('4.01') ? 'auditor change' : has('2.02') ? 'results' : has('2.05') ? 'layoffs' : 'filing';
         if (has('2.02'))
             items.sort((a, b) => Number(b === '2.02') - Number(a === '2.02'));
         return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}${role ? `; filing text names the ${role} role` : ''}` };
     }
     const description = cleanPageQuote(x.desc || '');
     const desc = description && !/^(form )?6-K$/i.test(description) ? `: "${description.slice(0, 80)}" (the filer's own description)` : '';
+    if (f === 'D')
+        return { field: 'funding', value: `SEC Form D filed ${x.date} (notice of securities offering)` };
     if (f === '6-K')
         return { field: 'foreign issuer report', value: `SEC 6-K filed ${x.date}${desc}` };
     if (/^NT /.test(f))
@@ -1437,7 +1502,7 @@ function filingTrigger(x) {
         return { field: 'results', value: `SEC ${f} annual report filed ${x.date}` };
     if (f === '10-Q')
         return { field: 'results', value: `SEC 10-Q quarterly report filed ${x.date}` };
-    if (/^15-/.test(f))
+    if (/^15(?:-|$)/.test(f))
         return { field: 'deregistration', value: `SEC ${f} filed ${x.date} (certification of termination of registration)` };
     if (/^25/.test(f))
         return { field: 'deregistration', value: `SEC ${f} filed ${x.date} (notification of removal from listing)` };
@@ -1452,6 +1517,13 @@ function filingTrigger(x) {
     if (f === 'SC 14D9')
         return { field: 'acquisition', value: `SEC ${f} filed ${x.date} (solicitation or recommendation statement)` };
     return null;
+}
+function filingEvents(x) {
+    const codes = x.form.replace(/\/A$/, '') === '8-K' ? x.items.split(',').map(s => s.trim()).filter(Boolean) : [];
+    if (codes.length)
+        return codes.map(code => ({ ...filingTrigger({ ...x, items: code }), code }));
+    const event = filingTrigger(x);
+    return event ? [{ ...event, code: x.form }] : [];
 }
 // An SEC record is printed only when tied to this company: the CIK on its Wikidata entity, its US ticker on Wikidata, or one
 // registrant on the SEC ticker list whose name is the company's name (or starts with it) and whose business address is in the
@@ -1527,6 +1599,9 @@ async function edgar(c, name, datedEvidence = false) {
     }
     const url = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik.padStart(10, '0')}`;
     rememberIdentity(c, 'SEC EDGAR', [secBusinessCountry(sub) || ''].filter(Boolean), [cleanDomain(sub?.website) || ''].filter(Boolean), { name: sub.name, exactOnly: how.startsWith('tied by exact name'), dependsOn: /on (?:its )?Wikidata/.test(how) ? 'Wikidata' : dependency });
+    (c.aliasesBySource ||= {})['SEC EDGAR'] = [sub.name].filter(Boolean);
+    if (Array.isArray(sub.tickers) && Array.isArray(sub.exchanges))
+        (c.listingChecks ||= {})['SEC EDGAR'] = true;
     const rs = reports(sub);
     const periodic = rs.find((x) => PERIODIC.test(x.form));
     const annual = rs.find((x) => /^(10-K|20-F|40-F)$/.test(x.form));
@@ -1578,27 +1653,25 @@ async function edgar(c, name, datedEvidence = false) {
         add('latest annual report', `${annual.form} filed ${annual.date}`);
     const from = (0, exports.windowStart)();
     let documentsRead = 0;
-    for (const x of rs.filter((x) => x.date >= from)) {
-        let tr = filingTrigger(x);
-        if (!tr)
+    const filings = rs.filter((x) => x.date >= from).sort((a, b) => Number(/3\.01|4\.02/.test(b.items)) - Number(/3\.01|4\.02/.test(a.items)) || b.date.localeCompare(a.date)).slice(0, 6);
+    for (const x of filings) {
+        const events = filingEvents(x);
+        if (!events.length)
             continue;
         const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
-            ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
-        const needsRole = tr.field === 'governance';
-        if ((datedEvidence || needsRole) && optionalLookupAllowed(c, 'SEC EDGAR', 'filing detail') && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
+            ? 'https://www.sec.gov/Archives/edgar/data/' + Number(cik) + '/' + x.acc.replace(/-/g, '') + '/' + x.doc : url;
+        let body = '';
+        if (datedEvidence && optionalLookupAllowed(c, 'SEC EDGAR', 'filing detail') && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
             documentsRead++;
-            const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
+            const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400000 });
             if (document.ok) {
-                if (needsRole)
-                    tr = filingTrigger({ ...x, text: document.text });
-                const body = datedEvidence ? readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2) : [];
-                if (body.length)
-                    tr.value += `: ${body.join('; ')}`;
+                const read = readPage(document.text);
+                (0, signals_ts_1.observeFunding)(c, [read.title, read.description, ...read.blocks].join('. '), documentUrl, 'SEC EDGAR', at, x.date);
+                body = read.blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security|funding|financing|series [a-z])\b/i.test(t)).slice(0, 2).join('; ');
             }
         }
-        c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url: documentUrl, fetched_at: at, ...(documentUrl === url ? { listing: true } : {}) });
-        if (c.news.filter(n => n.source === 'SEC EDGAR').length >= 6)
-            break;
+        for (const tr of events)
+            c.news.push({ field: tr.field, event_code: tr.code, event_date: x.date, value: tr.value + (body ? ': ' + body : ''), source: 'SEC EDGAR', url: documentUrl, fetched_at: at, ...(documentUrl === url ? { listing: true } : {}) });
     }
     // Several 6-K reports with no description from the filer are one line with their dates.
     const sixK = c.news.filter(n => n.source === 'SEC EDGAR' && n.value.startsWith('SEC 6-K filed ') && !n.value.includes('"'));

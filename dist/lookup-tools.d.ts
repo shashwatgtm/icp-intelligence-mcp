@@ -2,7 +2,7 @@ import type { Company, Fact } from './lookup.ts';
 export { locationQs, locationCountries } from './identity-regions.ts';
 export { compareLookalikeEvidence } from './lookalike-evidence.ts';
 export declare const lookupsEnabled: () => boolean;
-export declare const LOOKUP_TOOLS: readonly ["buyer_group_analyzer", "icp_deep_dive", "icp_scoring_model", "account_prioritization", "lookalike_signal_generator", "icp_gap_analysis"];
+export declare const LOOKUP_TOOLS: readonly ["buyer_group_analyzer", "icp_deep_dive", "icp_scoring_model", "account_prioritization", "lookalike_signal_generator", "icp_gap_analysis", "tam_sam_som_calculator"];
 export declare const LOOKUP_INPUTS: Record<string, Record<string, unknown>>;
 export declare const ACCOUNT_DOMAIN: {
     type: string;
@@ -16,7 +16,7 @@ export declare const FIT_SCORE: {
     description: string;
 };
 export declare const DESCRIPTION_FIXES: Record<string, [string, string][]>;
-export declare const LOOKUP_INSTRUCTIONS = "Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.";
+export declare const LOOKUP_INSTRUCTIONS = "Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Six tools need a real company; tam_sam_som_calculator instead accepts an annual USD contract value and a seller count or official industry/country/size lookup (ONS Nomis, Eurostat SBS, Census SUSB): buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.";
 export declare const LOOKUP_DESCRIPTIONS: Record<string, string>;
 export type LookupMeta = {
     tool: string;
@@ -47,6 +47,7 @@ export type LookupResult = {
     found: number;
     companies: number;
     meta?: LookupMeta;
+    omitTemplate?: boolean;
 };
 export declare function assumedLine(c: Company): string;
 export declare const hostOnly: (w: string) => string;

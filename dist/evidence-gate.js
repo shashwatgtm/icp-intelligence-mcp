@@ -11,21 +11,22 @@ exports.peerGate = peerGate;
 exports.suppliedScore = suppliedScore;
 const node_async_hooks_1 = require("node:async_hooks");
 const company_types_ts_1 = require("./company-types.js");
+const time_window_ts_1 = require("./time-window.js");
 // The single claim-to-fact contract. Source labels alone never establish relevance.
 exports.CLAIM_FACTS = {
     business: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
     product: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
     industry: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
-    customer: ['homepage description', 'pricing page', 'customer statement'],
+    customer: ['homepage description', 'pricing page', 'customer statement', 'industry record'],
     pricing: ['homepage description', 'pricing page'],
     stage: ['dated funding round'],
     listing: ['exchange record'],
     hiring: ['dated job postings'],
     region: ['registered country'],
-    employees: ['employee count'],
+    employees: ['employee count', 'company employee statement', 'dated Wikidata headcount', 'dated Wikipedia headcount'],
     founded: ['founding date'],
     technology: ['observed technology', 'explicit condition'],
-    initiative: ['dated event'],
+    initiative: ['dated event', 'dated job postings'],
     trigger: ['dated event', 'dated job postings'],
     role: ['seller buyer function', 'seller role'],
     supplied: ['seller supplied score'],
@@ -51,8 +52,14 @@ function factKind(f) {
         return 'dated funding round';
     if (/^country$|^headquarters$|registered country/.test(n) && /Wikidata|GLEIF|register|Companies House|SEC/i.test(f.source))
         return 'registered country';
-    if (/^employees/.test(n))
-        return 'employee count';
+    if (/^employees/.test(n)) {
+        const dated = !!f.event_date || /\b(?:as of|in) 20\d{2}\b/.test(f.value);
+        if (f.source === 'Wikidata')
+            return dated ? 'dated Wikidata headcount' : undefined;
+        if (f.source === 'Wikipedia')
+            return dated ? 'dated Wikipedia headcount' : undefined;
+        return f.source === 'Company website' ? 'company employee statement' : 'employee count';
+    }
     if (n === 'founded')
         return 'founding date';
     if (/technology|job board in use/.test(n))
@@ -72,12 +79,18 @@ function evidenceGate(claim, facts, supports = () => true) {
 }
 function claimFor(criterion, values = []) {
     const n = criterion.toLowerCase();
+    if (/\b(?:credit|usage|consumption)[- ]based\b|pay[- ]as[- ]you[- ]go/i.test(values.join(' ')) && /business model|pricing|billing|moneti[sz]/.test(n))
+        return 'pricing';
+    if (!/headquarter|\bhq\b|registered|based in/.test(n) && /where (?:it|they) hire|hir(?:e|es|ing) (?:mostly |mainly |primarily )?(?:in|from|across)|hiring (?:footprint|location)/i.test([n, ...values].join(' ')))
+        return 'hiring';
     if (/\b(?:investment|initiative|readiness|partnership|adoption)\b/.test(n))
         return 'initiative';
     if (/listed|listing|public|ipo|exchange/.test(n) || values.some(v => /(?:listed|public) company/i.test(v)))
         return 'listing';
-    if (/customer industr|industries served|who .*sell|their customers|its customers/.test(n))
+    if (/customer type|type of customer|buyer type|customer industr|industries served|who (?!we).*sell|their customers|its customers/.test(n))
         return 'customer';
+    if (values.some(v => /\b(?:software|IT services?|IT compan(?:y|ies)|logistics|manufacturing|retail|fintech|telecom|healthcare)\b/i.test(v)) && /^(?:company focus|who we sell to|market)$/.test(n))
+        return 'industry';
     if (/pricing|billing|moneti[sz]|usage.based|credit.based/.test(n))
         return 'pricing';
     if (/business model|company type|type of (?:company|business)/.test(n))
@@ -100,6 +113,8 @@ function claimFor(criterion, values = []) {
         return 'initiative';
     if (/tech|stack|using|uses|crm|erp/.test(n))
         return 'technology';
+    if (values.some(v => /\b(?:software|IT services?|IT compan(?:y|ies)|logistics|manufacturing|retail|fintech|telecom|healthcare)\b/i.test(v)))
+        return 'industry';
     return 'other';
 }
 const scopes = new node_async_hooks_1.AsyncLocalStorage();
@@ -108,41 +123,8 @@ function sellerScope(input, now = new Date()) {
     const a = (input || {}), text = strings(input).join(' '), to = now.toISOString().slice(0, 10);
     const locations = (v) => Array.isArray(v) ? v.flatMap(locations) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => /country|countries|region|location|headquarter|geograph/i.test(k) ? strings(x) : k === 'values' && /country|region|location|headquarter|geograph/i.test(String(v.criterion || '')) ? strings(x) : locations(x)) : [];
     const identityLocations = [...locations(input), ...[...text.matchAll(/\b(?:country|countries|region|headquarters|based in|located in)\s*[:=]?\s+([^.;\n]+)/gi)].map(m => m[1])];
-    let from = new Date(now.getTime() - 90 * 86400000).toISOString().slice(0, 10), label = 'default 90 days', explicit = false;
-    const ago = text.match(/\b(?:last|past|previous)\s+(\d+)\s+(days?|weeks?|months?|years?)\b/i);
-    const year = text.match(/\bin\s+(20\d{2})\b/i), since = text.match(/\bsince\s+([a-z]+)(?:\s+(20\d{2}))?\b/i);
-    let end = to;
-    if (ago) {
-        const d = new Date(now);
-        const n = Number(ago[1]);
-        if (/month/i.test(ago[2]))
-            d.setUTCMonth(d.getUTCMonth() - n);
-        else if (/year/i.test(ago[2]))
-            d.setUTCFullYear(d.getUTCFullYear() - n);
-        else
-            d.setUTCDate(d.getUTCDate() - n * (/week/i.test(ago[2]) ? 7 : 1));
-        from = d.toISOString().slice(0, 10);
-        label = ago[0];
-        explicit = true;
-    }
-    else if (/\bthis year\b/i.test(text)) {
-        from = `${now.getUTCFullYear()}-01-01`;
-        label = 'this year';
-        explicit = true;
-    }
-    else if (since && ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].includes(since[1].slice(0, 3).toLowerCase())) {
-        const mo = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(since[1].slice(0, 3).toLowerCase());
-        from = new Date(Date.UTC(Number(since[2] || now.getUTCFullYear()), mo, 1)).toISOString().slice(0, 10);
-        label = since[0];
-        explicit = true;
-    }
-    else if (year) {
-        from = `${year[1]}-01-01`;
-        end = `${year[1]}-12-31` < to ? `${year[1]}-12-31` : to;
-        label = year[0];
-        explicit = true;
-    }
-    return { from, to: end, label, explicit, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : text.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim(), text, identityLocations };
+    const window = (0, time_window_ts_1.sellerTimeWindow)(a.time_window, strings({ ...a, time_window: undefined }).join(' '), now);
+    return { ...window, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : strings(input).map(s => s.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim()).find(Boolean), text, identityLocations };
 }
 const currentScope = () => scopes.getStore() || sellerScope({});
 exports.currentScope = currentScope;
@@ -150,7 +132,7 @@ const withSellerScope = (input, work) => scopes.run(sellerScope(input), work);
 exports.withSellerScope = withSellerScope;
 const insideWindow = (d, scope = (0, exports.currentScope)()) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= scope.from && d <= scope.to;
 exports.insideWindow = insideWindow;
-const windowLabel = () => `${(0, exports.currentScope)().label} (${(0, exports.currentScope)().from} to ${(0, exports.currentScope)().to})`;
+const windowLabel = () => `${(0, exports.currentScope)().label} (${(0, exports.currentScope)().from} to ${(0, exports.currentScope)().to}; source: ${(0, exports.currentScope)().origin})`;
 exports.windowLabel = windowLabel;
 function verifiedHeadline(cells, criteria) {
     const filled = cells.filter(x => x.verified && !x.missing), critical = cells.filter((_, i) => criteria[i]?.importance !== 'nice_to_have');

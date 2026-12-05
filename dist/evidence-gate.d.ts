@@ -1,18 +1,19 @@
 import type { Company, Fact } from './lookup.ts';
+import { type TimeWindow } from './time-window.ts';
 export declare const CLAIM_FACTS: {
     readonly business: readonly ["homepage description", "pricing page", "Wikidata instance", "industry record"];
     readonly product: readonly ["homepage description", "pricing page", "Wikidata instance", "industry record"];
     readonly industry: readonly ["homepage description", "pricing page", "Wikidata instance", "industry record"];
-    readonly customer: readonly ["homepage description", "pricing page", "customer statement"];
+    readonly customer: readonly ["homepage description", "pricing page", "customer statement", "industry record"];
     readonly pricing: readonly ["homepage description", "pricing page"];
     readonly stage: readonly ["dated funding round"];
     readonly listing: readonly ["exchange record"];
     readonly hiring: readonly ["dated job postings"];
     readonly region: readonly ["registered country"];
-    readonly employees: readonly ["employee count"];
+    readonly employees: readonly ["employee count", "company employee statement", "dated Wikidata headcount", "dated Wikipedia headcount"];
     readonly founded: readonly ["founding date"];
     readonly technology: readonly ["observed technology", "explicit condition"];
-    readonly initiative: readonly ["dated event"];
+    readonly initiative: readonly ["dated event", "dated job postings"];
     readonly trigger: readonly ["dated event", "dated job postings"];
     readonly role: readonly ["seller buyer function", "seller role"];
     readonly supplied: readonly ["seller supplied score"];
@@ -27,11 +28,7 @@ export declare function evidenceGate(claim: ClaimKind, facts: Fact[], supports?:
     reason: string;
 };
 export declare function claimFor(criterion: string, values?: string[]): ClaimKind;
-export type SellerScope = {
-    from: string;
-    to: string;
-    label: string;
-    explicit: boolean;
+export type SellerScope = TimeWindow & {
     product: string;
     role?: string;
     text: string;

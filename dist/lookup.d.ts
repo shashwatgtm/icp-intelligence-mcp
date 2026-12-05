@@ -7,6 +7,7 @@ export type Fact = {
     fetched_at: string;
     listing?: boolean;
     event_date?: string;
+    event_code?: string;
     kind?: import('./evidence-gate.ts').FactKind;
 };
 export declare function canonicalNewsUrl(raw: string): string;
@@ -45,6 +46,9 @@ export type FundingRound = {
     at: string;
 };
 export type Company = {
+    aliases?: string[];
+    aliasesBySource?: Record<string, string[]>;
+    listingChecks?: Partial<Record<'Wikidata' | 'Wikipedia' | 'SEC EDGAR', boolean>>;
     ownership?: import('./ownership.ts').Ownership;
     identityMatches?: {
         source: string;
@@ -150,6 +154,7 @@ type Got = {
     url: string;
     text: string;
     error?: string;
+    contentRange?: string;
 };
 export declare function privateAddress(ip: string): boolean;
 export declare function getText(url: string, opts?: {
@@ -203,12 +208,13 @@ export declare function optionalLookupAllowed(c: Company, source: string, purpos
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void>;
 export declare function wikipediaListing(c: Company, title: string): Promise<void>;
 export declare function listingFact(c: Company): Fact | undefined;
+export declare function exchangeCheckNotice(c: Company): string;
 export declare function reconcileSources(c: Company): void;
 export declare function gleifParents(c: Company, lei: string): Promise<void>;
 export declare const flat: (s: string) => string;
 export declare function nameOnSite(c: Company, legal: string): boolean;
 export declare function gleif(c: Company, name: string | undefined, identity?: Promise<void>): Promise<void>;
-export declare const triggerOf: (t: string) => string;
+export declare const triggerOf: (text: string, company?: Company) => string;
 export declare function statedEventDate(text: string): string | undefined;
 export declare function newsDate(f: Fact): string;
 export declare function olderNews(c: Company): Fact[];
@@ -226,6 +232,11 @@ export declare function filingTrigger(x: {
     field: string;
     value: string;
 } | null;
+export declare function filingEvents(x: Parameters<typeof filingTrigger>[0]): {
+    code: string;
+    field: string;
+    value: string;
+}[];
 export declare function edgar(c: Company, name: string | undefined, datedEvidence?: boolean): Promise<void>;
 export type LookupPlan = {
     pages?: string[];
