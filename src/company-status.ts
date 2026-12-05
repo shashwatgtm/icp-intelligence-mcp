@@ -13,7 +13,7 @@ export function companyStatus(c:Company):CompanyStatus|undefined {
       const status=f.value.match(/status\s+(INACTIVE|LAPSED|RETIRED|MERGED|ANNULLED)\b/i)?.[1];if(status)return {status,fact:f};
     }
   }
-  const names=[c.name,c.wikidata?.legalName,...(c.aliases||[])].filter((x):x is string=>!!x);
+  const names=[c.name,c.wikidata?.legalName,...(c.aliases||[]),...Object.values(c.aliasesBySource||{}).flat()].filter((x):x is string=>!!x);
   const who=names.length?`(?:we|our company|${names.map(escape).join('|')})`:'(?:we|our company)';
   const action='(winding down|wind down|ceased operations|shutting down|in administration|in liquidation|acquired by\\s+[A-Z][\\w& -]{1,70})';
   const self=new RegExp(`(?:^|\\b)${who}(?:\\s+(?:is|are|has|have|was|were|now|being))*(?:\\s*[-–—:]\\s*|\\s+)${action}`,'i');

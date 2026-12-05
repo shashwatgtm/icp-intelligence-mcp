@@ -19,7 +19,7 @@ function productFree(c:Company,raw:string):string {
 // Reads the event grammar; callers must separately require an item/event date.
 // Account aliases come only from typed identity or an accepted source record.
 export function eventEvidence(c:Company,raw:string,filingSupport=false):ReadEvent {
-  const aliases=[...new Set([c.name,c.wikidata?.legalName,...(c.aliases||[]),c.query&&!c.query.includes('.')?c.query:undefined,c.domain].filter((x):x is string=>!!x&&x.length>=2))];
+  const aliases=[...new Set([c.name,c.wikidata?.legalName,...(c.aliases||[]),...Object.values(c.aliasesBySource||{}).flat(),c.query&&!c.query.includes('.')?c.query:undefined,c.domain].filter((x):x is string=>!!x&&x.length>=2))];
   if(!aliases.length)return post();
   const who=`(?:${aliases.map(escape).join('|')})`;
   const subject=new RegExp(`\\b${who}\\b(?:\\s*,[^,]{0,70},)?\\s+(?:(?:has|have)\\s+)?(?:(?:just|recently|successfully)\\s+)?`,'i');

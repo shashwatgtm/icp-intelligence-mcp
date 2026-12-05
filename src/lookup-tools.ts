@@ -1,3 +1,5 @@
+import { employeeFacts } from './reused-facts.ts';
+import { exchangeCheckNotice } from './lookup.ts';
 import { buyerRolesFor } from './buyer-roles.ts';
 import { marketSizing } from './market-sizing.ts';
 import { readEvent } from './event-reader.ts';
@@ -69,7 +71,7 @@ export const LOOKUP_DESCRIPTIONS: Record<string, string> = {
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 const statusNotice = (c:Company) => {const status=companyStatus(c);return status?`**${e(c.name||c.domain||c.query)} — not scored: company status ${e(status.status)}** (${cite(status.fact)}; ${status.fact.event_date?'status dated '+status.fact.event_date:'observed '+status.fact.fetched_at.slice(0,10)}). Do not pursue this entity until its status is qualified; qualify the successor or acquirer if applicable.\n`:'';};
 const riskNotice = (c:Company) => triggersOf(c).filter(t=>/risk flag/.test(t.kind)).map(t=>`**Risk flag — ${e(c.name||c.domain)}:** ${e(t.text)} (0 points; [${e(t.source)}](${safeUrl(t.url)})).\n`).join('');
-const head = (title: string, cs: Company[]) => `${cs.map(statusNotice).join('')}${cs.map(riskNotice).join('')}${cs.map(ownershipNotice).filter(Boolean).join('\n')}## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
+const head = (title: string, cs: Company[]) => `${cs.map(statusNotice).join('')}${cs.map(riskNotice).join('')}${cs.map(ownershipNotice).filter(Boolean).join('\n')}${cs.map(c=>exchangeCheckNotice(c)?e(c.name||c.domain)+': '+exchangeCheckNotice(c)+'\n':'').join('')}## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
 const has = (c: Company, kind: string) => c.pages.find(p => p.kind === kind);
 const fact = (c: Company, field: string) => c.facts.find(f => f.field === field || f.field.startsWith(field + ' ('));
 const line = (text: string, f: Fact | { source: string; url: string; fetched_at: string } | undefined) => `- ${text}${f ? ` (${cite(f)})` : ''}`;
@@ -491,7 +493,7 @@ function scoreCriterionRaw(c: Company, k: Criterion): Cell {
   const pf = pointsFor(criterion, offered, weight, true);
   cell.rule = pf.rule;
   const pts = (i: number) => pf.points[i] ?? 0;
-  if (['business', 'product', 'industry'].includes(claimFor(criterion, vals))) {
+  if (['business', 'product', 'industry'].includes(claimFor(criterion, vals)) || /customer type|type of customer|buyer type/i.test(criterion)) {
     return industryCell(c, cell, vals, test => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } });
   }
   const polarity = polarityCell(c, cell, vals, pts);
@@ -604,15 +606,13 @@ function scoreCriterionRaw(c: Company, k: Criterion): Cell {
     return cell;
   }
   if (/size|employee|headcount|staff|people/.test(n)) {
-    const wf = fact(c, 'employees');
-    const rf = c.regEmployees ? c.facts.find(x => x.field.startsWith('employees (register')) : undefined;
-    // Round 7 (red team round 4): an undated or older Wikidata count is still used when nothing newer exists, and is labelled so.
-    const f = wf && c.wikidata?.employeesDated ? wf : rf || wf;
-    if (!f) { cell.missing = 'no employee count on Wikidata or a national register'; return cell; }
-    if (!vals.some(v => nums(v).length)) { cell.missing = 'the values you listed give no number to compare'; return cell; }
-    const count = f === rf ? c.regEmployees!.low : nums(f.value)[0]; cell.fact = f;
-    cell.shown = `employees ${f.value}${f === wf && !c.wikidata?.employeesDated ? ' (not a current count: check before you rely on it)' : ''}`;
-    const actual = f === rf ? sizeBounds(c.regEmployees!.text) || [count, Infinity] : [count, count];
+    const f=employeeFacts(c)[0];
+    const rf=c.regEmployees&&f?.field.startsWith('employees (register')?f:undefined;
+    if(!f){cell.missing='no dated Wikidata/Wikipedia count or company employee statement found';return cell;}
+    if(!vals.some(v=>nums(v).length)){cell.missing='the values you listed give no number to compare';return cell;}
+    const count=f===rf?c.regEmployees!.low:nums(f.value)[0];cell.fact=f;cell.shown='employees '+f.value;
+    const range=f.value.match(/^(\d[\d,]*)\s*(?:to|[-??])\s*(\d[\d,]*)/);
+    const actual=f===rf?sizeBounds(c.regEmployees!.text)||[count,Infinity]:range?[Number(range[1].replace(/,/g,'')),Number(range[2].replace(/,/g,''))]:[count,count];
     const bounds = vals.map(sizeBounds);
     pick(v => { const b = sizeBounds(v); return !!b && actual[0] >= b[0] && actual[1] <= b[1]; }, bounds.every(b => !!b && (actual[1] < b[0] || actual[0] > b[1])));
     return cell;
@@ -663,7 +663,7 @@ function industryCell(c: Company, cell: Cell, vals: string[], pick: (test: (v: s
   const pool: Fact[] = evidenceGate(claimFor(cell.criterion, vals), [...core, ...(homeFact ? [homeFact] : []), ...pricing]).evidence;
   if (!pool.length || !pool.some(f => families(f.value).size || vals.some(v => industrySupports(f.value, v)))) { cell.missing = 'no industry on Wikidata or EDGAR, and neither its Wikidata description nor its homepage title and description names one'; return cell; }
   if (!vals.some(v => families(v).size || pool.some(f => industrySupports(f.value, v)))) { cell.missing = 'the values you listed name no industry this tool can compare'; return cell; }
-  const label = (f: Fact) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its ${f.field === 'pricing page' ? 'pricing page' : 'homepage'} says "${f.value.slice(0, 160)}"`;
+  const label = (f: Fact) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'infobox industry' ? `${f.source} infobox industry: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its ${f.field === 'pricing page' ? 'pricing page' : 'homepage'} says "${f.value.slice(0, 160)}"`;
   let support: Fact | undefined;
   pick(v => { const f = pool.find(x => industrySupports(x.value, v) === 2 && buyerModelFits(x.value, v)) || pool.find(x => industrySupports(x.value, v) > 0 && buyerModelFits(x.value, v)); if (f) support = f; return !!f; });
   if (!support) { delete cell.points; cell.missing = 'no evidence supporting or contradicting the industry values you listed'; }
@@ -681,7 +681,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
   // and a name that cannot be tied to one company is reported as such, never left blank.
   const ctx = [a.product_category, a.product_description].map(x => typeof x === 'string' ? x : '').join(' ').slice(0, 200);
   const sb = doms.length >= 3 ? 4500 : 6000; // Round 8: the same shorter budget when 3 or more companies are scored.
-  const datedEvidence = crit.some(k => !!signalTopic(k));
+  const datedEvidence = crit.some(k => !!signalTopic(k) || claimFor(k.criterion||'',k.values)==='stage');
   const pages = [...new Set(crit.flatMap(k => criterionKind(k) === 'pricing' ? ['pricing'] : criterionKind(k) === 'customer industry' ? ['customers', 'industries', 'solutions'] : signalTopic(k) ? ['news', 'partners', 'investors'] : []))];
   const options = { pages, maxPages: Math.min(3, pages.length), budgetMs: sb, datedEvidence };
   const cs = await Promise.all(doms.map(d => /\./.test(d) ? companyLookup(undefined, d, options) : companyLookupOrGuess(d, undefined, options, ctx)));

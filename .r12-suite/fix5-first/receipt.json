@@ -1,0 +1,71 @@
+{
+  "label": "fix5-first",
+  "started": "2026-12-05T13:09:10.929Z",
+  "files": [
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1107
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1180
+    },
+    {
+      "file": "lookup-r12-reuse.test.mjs",
+      "code": 1,
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R12 reuse: a Wikipedia official-site tie precedes article-name and country rules"
+      ],
+      "ms": 970
+    },
+    {
+      "file": "lookup-r12-status.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3479
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:09:17.671Z",
+  "totals": {
+    "files": 4,
+    "tests": 33,
+    "pass": 32,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}

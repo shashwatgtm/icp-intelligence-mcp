@@ -327,3 +327,11 @@ SEC submissions items now produce separate dated facts for material agreements, 
 GLEIF entity/registration status, Wikidata P576/P1366 and first-party closure statements now block scoring and triggers. Tied inactive GLEIF records are retained; a newer active record can supersede an obsolete duplicate in name searches. The status, source and date are printed first with do-not-pursue/successor qualification advice. Full handler lookup now precedes template scoring, and closed-account responses suppress the legacy buying plan.
 
 Validation: clean TypeScript; fix4-final gate 10/10 and events 8/8; fix4-confirm status 8/8 including real reader fixtures and full-handler template suppression. The initial handler fixture used reserved .test and was correctly rejected by the domain guard; the final synthetic .com fixture is entirely stubbed. Next: Fix 5 same-call evidence and identity.
+
+## Fix 5 ? reuse facts already read
+
+The claim gate now accepts fetched Wikipedia/SEC/Wikidata industry records for industry and customer-type criteria, dated Wikidata/Wikipedia headcounts, and explicit employee statements on company pages. Approximate and open-ended employee counts are not treated as exact bands. Dated structured funding rounds from Wikidata significant events, Wikipedia infoboxes and filings can satisfy funding stage. Customer-industry claims still need evidence about the company's customers.
+
+Official website matches precede name/country heuristics, with source-scoped aliases and dependencies removed if identity is rejected. Exchange absence is printed only after all three listing sources were checked with no record. Existing exact-name/same-country GLEIF and SEC ties remain accepted.
+
+Validation: clean TypeScript; fix5-final 7/7 new tests, with fix5-first existing events 8/8, status 8/8 and gate 10/10. The initial Wikipedia test exposed bare-host normalization in reconciliation; corrected and rerun successfully. Next: Fix 6 shared purchase roles, then contract reconciliation and the final serial suite.

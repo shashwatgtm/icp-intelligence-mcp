@@ -1,4 +1,5 @@
 import { eventEvidence } from './event-reader.ts';
+import { fundingFacts } from './reused-facts.ts';
 // Uniqueness round 4 (4 Dec 2026, ICP red team round 2: "most tasks are private companies with almost no free data"): keyless
 // public sources that cover private companies. Every value is a dated company fact with its link; nothing is estimated.
 // - Public job board APIs (Greenhouse, Lever, Ashby, Workable): open roles by team and location, and how many were first
@@ -221,7 +222,7 @@ export function parseFeed(xml: string): FeedItem[] {
 const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-z])\b|\b(pre-?seed|seed|series [a-z])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
 export const fundingStage = (t: string) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-z])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
 export function latestFunding(c: Company): Company['funding'] {
-  const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : [])]
+  const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : []), ...fundingFacts(c)]
     .filter(r => (/^20\d{2}$/.test(r.date) || fullDate(r.date) === r.date) && r.date <= today());
   const latest = rounds.sort((a, b) => b.date.localeCompare(a.date))[0];
   const rank = (stage: string) => /series ([a-z])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);

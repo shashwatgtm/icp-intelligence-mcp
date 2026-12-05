@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: R12 reuse: infobox and SEC industry facts answer industry and customer-type criteria
+ok 1 - R12 reuse: infobox and SEC industry facts answer industry and customer-type criteria
+  ---
+  duration_ms: 22.5265
+  type: 'test'
+  ...
+# Subtest: R12 reuse: an employee statement already read on the company page fills headcount
+ok 2 - R12 reuse: an employee statement already read on the company page fills headcount
+  ---
+  duration_ms: 9.6046
+  type: 'test'
+  ...
+# Subtest: R12 reuse: undated Wikidata headcount is not a dated count
+ok 3 - R12 reuse: undated Wikidata headcount is not a dated count
+  ---
+  duration_ms: 1.837
+  type: 'test'
+  ...
+# Subtest: R12 reuse: a Wikipedia official-site tie precedes article-name and country rules
+ok 4 - R12 reuse: a Wikipedia official-site tie precedes article-name and country rules
+  ---
+  duration_ms: 85.3538
+  type: 'test'
+  ...
+# Subtest: R12 reuse: Wikidata website identity and dated employee/funding claims survive differing typed context
+ok 5 - R12 reuse: Wikidata website identity and dated employee/funding claims survive differing typed context
+  ---
+  duration_ms: 53.9997
+  type: 'test'
+  ...
+# Subtest: R12 reuse: no exchange record requires all three completed source checks
+ok 6 - R12 reuse: no exchange record requires all three completed source checks
+  ---
+  duration_ms: 0.6903
+  type: 'test'
+  ...
+# Subtest: R12 reuse: a dated round already in a filing fact can supply funding stage
+ok 7 - R12 reuse: a dated round already in a filing fact can supply funding stage
+  ---
+  duration_ms: 0.865
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.3116

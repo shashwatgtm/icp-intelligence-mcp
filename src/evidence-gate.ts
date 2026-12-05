@@ -8,13 +8,13 @@ export const CLAIM_FACTS = {
   business: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
   product: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
   industry: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
-  customer: ['homepage description', 'pricing page', 'customer statement'],
+  customer: ['homepage description', 'pricing page', 'customer statement', 'industry record'],
   pricing: ['homepage description', 'pricing page'],
   stage: ['dated funding round'],
   listing: ['exchange record'],
   hiring: ['dated job postings'],
   region: ['registered country'],
-  employees: ['employee count'],
+  employees: ['employee count', 'company employee statement', 'dated Wikidata headcount', 'dated Wikipedia headcount'],
   founded: ['founding date'],
   technology: ['observed technology', 'explicit condition'],
   initiative: ['dated event', 'dated job postings'],
@@ -36,7 +36,12 @@ export function factKind(f: Fact): FactKind | undefined {
   if (/stock exchange|^listing|regulated market|traded_as/.test(n)) return 'exchange record';
   if (/funding stage|funding round/.test(n) && f.event_date) return 'dated funding round';
   if (/^country$|^headquarters$|registered country/.test(n) && /Wikidata|GLEIF|register|Companies House|SEC/i.test(f.source)) return 'registered country';
-  if (/^employees/.test(n)) return 'employee count';
+  if (/^employees/.test(n)) {
+    const dated = !!f.event_date || /\b(?:as of|in) 20\d{2}\b/.test(f.value);
+    if (f.source === 'Wikidata') return dated ? 'dated Wikidata headcount' : undefined;
+    if (f.source === 'Wikipedia') return dated ? 'dated Wikipedia headcount' : undefined;
+    return f.source === 'Company website' ? 'company employee statement' : 'employee count';
+  }
   if (n === 'founded') return 'founding date';
   if (/technology|job board in use/.test(n)) return 'observed technology';
   if (/stated company condition/.test(n)) return 'explicit condition';
@@ -55,7 +60,7 @@ export function claimFor(criterion: string, values: string[] = []): ClaimKind {
   if (!/headquarter|\bhq\b|registered|based in/.test(n) && /where (?:it|they) hire|hir(?:e|es|ing) (?:mostly |mainly |primarily )?(?:in|from|across)|hiring (?:footprint|location)/i.test([n, ...values].join(' '))) return 'hiring';
   if (/\b(?:investment|initiative|readiness|partnership|adoption)\b/.test(n)) return 'initiative';
   if (/listed|listing|public|ipo|exchange/.test(n) || values.some(v => /(?:listed|public) company/i.test(v))) return 'listing';
-  if (/customer industr|industries served|who (?!we).*sell|their customers|its customers/.test(n)) return 'customer';
+  if (/customer type|type of customer|buyer type|customer industr|industries served|who (?!we).*sell|their customers|its customers/.test(n)) return 'customer';
   if (values.some(v => /\b(?:software|IT services?|IT compan(?:y|ies)|logistics|manufacturing|retail|fintech|telecom|healthcare)\b/i.test(v)) && /^(?:company focus|who we sell to|market)$/.test(n)) return 'industry';
   if (/pricing|billing|moneti[sz]|usage.based|credit.based/.test(n)) return 'pricing';
   if (/business model|company type|type of (?:company|business)/.test(n)) return 'business';
