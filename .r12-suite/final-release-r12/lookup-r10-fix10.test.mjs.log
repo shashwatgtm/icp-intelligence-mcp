@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+ok 1 - R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+  ---
+  duration_ms: 86.6442
+  type: 'test'
+  ...
+# Subtest: R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+ok 2 - R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+  ---
+  duration_ms: 11.7117
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 496.2628

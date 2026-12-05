@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: M077 whole sector: We do not sell lending software in India. We sell warehouse management software to warehouse operators in Singapore.
+ok 1 - M077 whole sector: We do not sell lending software in India. We sell warehouse management software to warehouse operators in Singapore.
+  ---
+  duration_ms: 160.4515
+  type: 'test'
+  ...
+# Subtest: M077 whole sector: We sell warehouse management software to warehouse operators in Singapore. We do not sell lending software in India.
+ok 2 - M077 whole sector: We sell warehouse management software to warehouse operators in Singapore. We do not sell lending software in India.
+  ---
+  duration_ms: 3.9459
+  type: 'test'
+  ...
+# Subtest: M077 whole sector: We do not sell wealth management software in UAE. We sell payment gateway software in India.
+ok 3 - M077 whole sector: We do not sell wealth management software in UAE. We sell payment gateway software in India.
+  ---
+  duration_ms: 23.4527
+  type: 'test'
+  ...
+# Subtest: M077 whole sector: We do not sell managed SOC services in India. We sell lending software in Singapore.
+ok 4 - M077 whole sector: We do not sell managed SOC services in India. We sell lending software in Singapore.
+  ---
+  duration_ms: 3.4363
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 390.3461

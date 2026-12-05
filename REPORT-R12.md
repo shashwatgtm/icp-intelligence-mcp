@@ -15,7 +15,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 ## Validation
 
 - Baseline: COMPLETE at unchanged 1087a84; 134 files, 7,199 tests, 7,022 passed, 171 failed; raw logs and per-file receipt preserved under `.r12-suite/baseline-r12/`.
-- Second full suite: COMPLETE (141 files, 7,256 tests, 7,120 passed, 130 failed, 6 skipped). Final-tree rerun: IN PROGRESS at fc2b9a5 in .r12-suite/final-polish-r12/.
+- Second full suite: COMPLETE (141 files, 7,256 tests, 7,120 passed, 130 failed, 6 skipped). Third run complete: 141 files, 7257 tests, 7125 passed, 126 failed, 6 skipped. Final-tree run IN PROGRESS at be52638 in .r12-suite/final-release-r12/.
 - NOT RUN in both full suites: `wave4-fix5-sector-icp-intelligence-mcp.test.mjs`, `ph3-faults.test.mjs`, `ph3b-sector.test.mjs` (owner-directed RAM exclusions).
 - `ph3-local.mjs` is a harness and must never be run as a test. Two names in the supplied 66-name list belong to it; their underlying coverage will be addressed without executing this harness as a test file.
 
@@ -28,7 +28,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 | 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; 34e1028; capitalization follow-up 25f83dc (18/18) |
 | 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; 95b4c73 |
 | 4. Filings and status before scoring | Complete | status 8/8; events 8/8; R11 gate 10/10; a3f6185 |
-| 5. Reuse same-call facts | Complete | lookup-r12-reuse 7/7; 71e5dc6; employment-units follow-up 25/25 |
+| 5. Reuse same-call facts | Complete | lookup-r12-reuse 7/7; 71e5dc6; employment-units follow-up be52638 (25/25) |
 | 6. Shared roles path | Complete | lookup-r12-roles 4/4; dd49183; cleanup fc2b9a5 |
 
 ## 66-name triage
@@ -432,4 +432,8 @@ The new fixture reproduced a false funding event (20 points, expected 0) for Our
 
 ## Fix 5 follow-up: employee units
 
-A final audit reproduced a genuine regression: the company-page fallback accepted "We have 240 customers" as 240 employees. The headcount-red-r12 receipt records 6 passed and 1 failed test. The fallback now requires people, staff or employees after the count and explicit first-person employment wording. Added hand-written negative assertions for customers, offices and customer-team counts, plus positive staff/people assertions. The superseded final-verified-r12 receipt preserves 74 completed files and the interrupted file; it is not counted as a complete suite. Validation: headcount-green-r12 passed 25/25 across reuse, events and R11 gate tests. npx --no-install tsc --noEmit -p . and npm run build passed. Source and dist are included in the R12 wip fix 5 employment-units commit; next is the final-release-r12 complete serial suite.
+A final audit reproduced a genuine regression: the company-page fallback accepted "We have 240 customers" as 240 employees. The headcount-red-r12 receipt records 6 passed and 1 failed test. The fallback now requires people, staff or employees after the count and explicit first-person employment wording. Added hand-written negative assertions for customers, offices and customer-team counts, plus positive staff/people assertions. The superseded final-verified-r12 receipt preserves 74 completed files and the interrupted file; it is not counted as a complete suite. Validation: headcount-green-r12 passed 25/25 across reuse, events and R11 gate tests. npx --no-install tsc --noEmit -p . and npm run build passed. Source and dist are committed at be52638; the final-release-r12 complete serial suite is in progress.
+
+### Final release receipt checkpoint
+
+The be52638 serial run has completed 59 files (413 tests, 412 passed, one baseline failure). All seven new R12 files passed. Source and dist are frozen. Resume only final-release-r12 after an interruption; never resume the superseded final-verified-r12 receipt.

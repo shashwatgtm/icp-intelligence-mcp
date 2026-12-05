@@ -7,7 +7,7 @@ for (const label of labels.length ? labels : ['baseline-r12', 'final-r12']) {
   const receipt = JSON.parse(readFileSync(path, 'utf8'));
   const totals = receipt.files.reduce((a,r) => ({ files:a.files+1, tests:a.tests+r.tests, pass:a.pass+r.pass, fail:a.fail+r.fail, failedFiles:a.failedFiles+Number(r.code!==0) }), {files:0,tests:0,pass:0,fail:0,failedFiles:0});
   const names = receipt.files.flatMap(r => r.failing.map(n => `${r.file} :: ${n}`));
-  const text = `## ${label}\n\n${receipt.finished ? 'Completed' : 'In progress'}: ${totals.files} files; ${totals.tests} tests; ${totals.pass} passed; ${totals.fail} failed; ${totals.failedFiles} files exited nonzero.\n\nFailing names:\n\n${names.map(n => '- ' + n).join('\n') || '- None'}\n\nNOT RUN:\n\n${receipt.notRun.map(r => '- ' + r.file + ': ' + r.reason).join('\n')}\n`;
+  const text = `## ${label}\n\n${receipt.finished ? 'Completed' : receipt.status==='superseded' ? 'Superseded incomplete run' : 'In progress'}: ${totals.files} files; ${totals.tests} tests; ${totals.pass} passed; ${totals.fail} failed; ${totals.failedFiles} files exited nonzero.\n\nFailing names:\n\n${names.map(n => '- ' + n).join('\n') || '- None'}\n\nNOT RUN:\n\n${receipt.notRun.map(r => '- ' + r.file + ': ' + r.reason).join('\n')}\n`;
   writeFileSync(`.r12-suite/${label}/summary.md`, text);
   console.log(label, totals);
 }

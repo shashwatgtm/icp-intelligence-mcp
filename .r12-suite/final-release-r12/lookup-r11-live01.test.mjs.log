@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: R11 live 01: missing country and record website permit exact legal names in all three sources
+ok 1 - R11 live 01: missing country and record website permit exact legal names in all three sources
+  ---
+  duration_ms: 108.8297
+  type: 'test'
+  ...
+# Subtest: R11 live 01: explicit country conflict rejects exact names across sources
+ok 2 - R11 live 01: explicit country conflict rejects exact names across sources
+  ---
+  duration_ms: 27.617
+  type: 'test'
+  ...
+# Subtest: R11 live 01: explicit website conflict rejects exact names across sources
+ok 3 - R11 live 01: explicit website conflict rejects exact names across sources
+  ---
+  duration_ms: 14.8952
+  type: 'test'
+  ...
+# Subtest: R11 live 01: industry or headquarters does not turn a nonbusiness entity into a company
+ok 4 - R11 live 01: industry or headquarters does not turn a nonbusiness entity into a company
+  ---
+  duration_ms: 5.1559
+  type: 'test'
+  ...
+# Subtest: R11 live 01: refusing homepage still permits SEC exact name in the complete lookup
+ok 5 - R11 live 01: refusing homepage still permits SEC exact name in the complete lookup
+  ---
+  duration_ms: 69.6513
+  type: 'test'
+  ...
+# Subtest: R11 live 01: a later country fact in the same call invalidates an earlier exact-name tie
+ok 6 - R11 live 01: a later country fact in the same call invalidates an earlier exact-name tie
+  ---
+  duration_ms: 3.1489
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1340.6203

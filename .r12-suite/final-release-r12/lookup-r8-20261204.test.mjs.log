@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it
+ok 1 - round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it
+  ---
+  duration_ms: 550.5024
+  type: 'test'
+  ...
+# Subtest: round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called
+ok 2 - round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called
+  ---
+  duration_ms: 22.8833
+  type: 'test'
+  ...
+# Subtest: round 8 (R21 Figma): a value scores only when the fetched text supports it
+ok 3 - round 8 (R21 Figma): a value scores only when the fetched text supports it
+  ---
+  duration_ms: 4.7712
+  type: 'test'
+  ...
+# Subtest: round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited
+ok 4 - round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited
+  ---
+  duration_ms: 0.9002
+  type: 'test'
+  ...
+# Subtest: round 8 (fix 6): region words and phrases expand to their countries
+ok 5 - round 8 (fix 6): region words and phrases expand to their countries
+  ---
+  duration_ms: 2.9156
+  type: 'test'
+  ...
+# Subtest: round 8 (I03): posting text is read before a board is called not tied; the Lovable protection stays
+ok 6 - round 8 (I03): posting text is read before a board is called not tied; the Lovable protection stays
+  ---
+  duration_ms: 28.5622
+  type: 'test'
+  ...
+# Subtest: round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board
+ok 7 - round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board
+  ---
+  duration_ms: 8.6326
+  type: 'test'
+  ...
+# Subtest: round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails
+ok 8 - round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails
+  ---
+  duration_ms: 3.0678
+  type: 'test'
+  ...
+# Subtest: round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget
+ok 9 - round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget
+  ---
+  duration_ms: 2.619
+  type: 'test'
+  ...
+# Subtest: round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry's date
+ok 10 - round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry's date
+  ---
+  duration_ms: 95.7572
+  type: 'test'
+  ...
+# Subtest: round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names
+ok 11 - round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names
+  ---
+  duration_ms: 2.9929
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1537.6489
