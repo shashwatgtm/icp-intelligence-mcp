@@ -5,6 +5,7 @@ import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers, observeFunding } from './signals.ts';
 import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
+import { COUNTRY_ISO as ISO2, countryName, locationCountries as countriesForLocation } from './country-evidence.ts';
 import { currentScope } from './evidence-gate.ts';
 import { observeOwnership, setOwnership } from './ownership.ts';
 
@@ -523,9 +524,9 @@ export function homepageName(c: Company): string | undefined {
 // Country domains constrain identity lookup only; they are not registered-country facts.
 export function identityCountries(c: Company): string[] {
   const tld = c.domain?.split('.').pop()?.toUpperCase();
-  return [...new Set([...(c.wikidata?.countries || []), c.regCountry || '', c.secCountry || '', ...c.facts.filter(f => f.field === 'country').map(f => f.value), tld === 'UK' ? 'GB' : tld && Object.values(ISO2).includes(tld) ? tld : ''].filter(Boolean).map(s => ISO2[s] || s))];
+  return [...new Set([...(c.wikidata?.countries || []), c.regCountry || '', c.secCountry || '', ...c.facts.filter(f => /^(country|headquarters|legal entity headquarters)/.test(f.field)).flatMap(f => countriesForLocation(f.value)), tld === 'UK' ? 'GB' : tld && Object.values(ISO2).includes(tld) ? tld : ''].filter(Boolean).map(s => ISO2[s] || s))];
 }
-export const identityCountryNames = (c: Company) => identityCountries(c).map(code => Object.entries(ISO2).find(([, iso]) => iso === code)?.[0] || code);
+export const identityCountryNames = (c: Company) => identityCountries(c).map(code => countryName(code) || code);
 export function sameBrandDomain(a: string, b: string): boolean {
   const brand = (s: string) => (cleanDomain(s) || '').split('.')[0];
   return !!brand(a) && brand(a).length >= 3 && brand(a) === brand(b);
@@ -641,6 +642,15 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   // A referenced item with no English label is left out (never printed as a bare Q number).
   const lab = (p: string, max = 15) => claimIds(pick, p).filter(q => labels[q] && labels[q] !== q).slice(0, max).map(q => labels[q]);
+  const hqCountries = lab('P159').flatMap(countriesForLocation);
+  if (!claimIds(pick, 'P17').length && !hqCountries.length && claimIds(pick, 'P159').length) {
+    const hq = await getJson(`${WD}?action=wbgetentities&ids=${claimIds(pick, 'P159').join('|')}&props=claims|labels&languages=en&format=json`, { timeoutMs: 700 });
+    const countries = [...new Set(Object.values(hq.data?.entities || {}).flatMap(e => claimIds(e, 'P17')))];
+    if (countries.length) {
+      const names = await getJson(`${WD}?action=wbgetentities&ids=${countries.join('|')}&props=labels&languages=en&format=json`, { timeoutMs: 700 });
+      hqCountries.push(...Object.values<any>(names.data?.entities || {}).map(e => countryName(e.labels?.en?.value || '')).filter(Boolean) as string[]);
+    }
+  }
   const emp = (pick.claims?.P1128 || []).map((cl: any) => ({ n: cl?.mainsnak?.datavalue?.value?.amount, t: cl?.qualifiers?.P585?.[0]?.datavalue?.value?.time }))
     .filter((x: any) => x.n).sort((a: any, b: any) => String(b.t || '').localeCompare(String(a.t || '')))[0];
   const inc = pick.claims?.P571?.[0]?.mainsnak?.datavalue?.value?.time;
@@ -651,13 +661,14 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const empYear = emp?.t ? Number(String(emp.t).slice(1, 5)) : undefined;
   const thisYear = new Date().getUTCFullYear();
   const w = c.wikidata = {
-    id, legalName: pick.claims?.P1448?.map((cl: any) => cl?.mainsnak?.datavalue?.value?.text).find((v: unknown) => typeof v === 'string' && !!v), industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: lab('P17'), countryIds: claimIds(pick, 'P17'),
+    id, legalName: pick.claims?.P1448?.map((cl: any) => cl?.mainsnak?.datavalue?.value?.text).find((v: unknown) => typeof v === 'string' && !!v), industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: [...new Set([...lab('P17'), ...hqCountries])], countryIds: claimIds(pick, 'P17'),
     listed, usTicker: usTicker ? String(usTicker).toUpperCase() : undefined, lei: claimStr(pick, 'P1278')[0], cik: claimStr(pick, 'P5531')[0],
     parent: lab('P749'), subsidiaries: lab('P355'),
     employees: emp ? `${Number(String(emp.n).replace('+', '')).toLocaleString('en-US')} ${empYear ? `(as of ${empYear}${thisYear - empYear >= 3 ? '; likely out of date' : ''})` : '(no date in Wikidata; may be out of date)'}` : undefined,
     employeesDated: !!empYear && thisYear - empYear < 3,
     inception: inc ? String(inc).slice(1, 5) : undefined, website: claimStr(pick, 'P856')[0],
   };
+  rememberIdentity(c, 'Wikidata', w.countries, claimStr(pick, 'P856'));
   c.ties.wikidata = id;
   if (w.lei) c.ties.lei = w.lei;
   if (w.cik) c.ties.cik = w.cik;
@@ -760,12 +771,6 @@ export function reconcileSources(c: Company): void {
 // --------------------------------------------------------------------------------------------------------------- GLEIF
 const SUFFIX = /\b(inc|incorporated|ltd|limited|llc|plc|pvt|private|corp|corporation|co|company|gmbh|ag|sa|sas|bv|nv|pte|pty|ab|oy|spa|srl|kk|holdings?|group)\b\.?/g;
 const norm = (s: string) => s.toLowerCase().replace(/[.,'()&-]/g, ' ').replace(SUFFIX, ' ').replace(/\s+/g, ' ').trim();
-const ISO2: Record<string, string> = { 'India': 'IN', 'United States': 'US', 'United States of America': 'US', 'United Kingdom': 'GB', 'France': 'FR', 'Germany': 'DE', 'United Arab Emirates': 'AE',
-  'Saudi Arabia': 'SA', 'Singapore': 'SG', 'Ireland': 'IE', 'Netherlands': 'NL', 'Kingdom of the Netherlands': 'NL', 'Jordan': 'JO', 'Egypt': 'EG', 'Kuwait': 'KW', 'Indonesia': 'ID',
-  'Australia': 'AU', 'Canada': 'CA', 'Japan': 'JP', 'Spain': 'ES', 'Italy': 'IT', 'Sweden': 'SE', 'Switzerland': 'CH', 'Israel': 'IL', 'Brazil': 'BR', "People's Republic of China": 'CN',
-  'Hong Kong': 'HK', 'Malaysia': 'MY', 'Philippines': 'PH', 'Vietnam': 'VN', 'Thailand': 'TH', 'South Africa': 'ZA', 'Nigeria': 'NG', 'Kenya': 'KE', 'Mexico': 'MX', 'Belgium': 'BE',
-  'Denmark': 'DK', 'Norway': 'NO', 'Finland': 'FI', 'Poland': 'PL', 'Austria': 'AT', 'Portugal': 'PT', 'New Zealand': 'NZ', 'Qatar': 'QA', 'Bahrain': 'BH', 'Oman': 'OM',
-  'Turkey': 'TR', 'South Korea': 'KR', 'Luxembourg': 'LU', 'Estonia': 'EE', 'Czech Republic': 'CZ', 'Greece': 'GR', 'Pakistan': 'PK', 'Bangladesh': 'BD', 'Sri Lanka': 'LK', 'Argentina': 'AR', 'Chile': 'CL', 'Colombia': 'CO', 'Peru': 'PE', 'Uruguay': 'UY', 'Romania': 'RO', 'Ukraine': 'UA', 'Hungary': 'HU', 'Taiwan': 'TW', 'Cayman Islands': 'KY', 'Bermuda': 'BM', 'Ghana': 'GH', 'Rwanda': 'RW', 'Morocco': 'MA', 'Iceland': 'IS', 'Lithuania': 'LT', 'Latvia': 'LV', 'Croatia': 'HR', 'Slovakia': 'SK', 'Slovenia': 'SI', 'Bulgaria': 'BG', 'Serbia': 'RS', 'Cyprus': 'CY', 'Malta': 'MT' };
 async function gleifFacts(c: Company, rec: any, at: string, how: string): Promise<void> {
   const e = rec.attributes.entity;
   rememberIdentity(c, 'GLEIF', [e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean), [e.website || rec.attributes.website].filter(Boolean));
@@ -773,6 +778,7 @@ async function gleifFacts(c: Company, rec: any, at: string, how: string): Promis
   c.facts.push({ field: 'legal entity', value: `${e.legalName.name}, LEI ${lei}, registered in ${e.jurisdiction || e.legalAddress?.country || 'MISSING'}, status ${e.status}`, source: 'GLEIF', url, fetched_at: at });
   if (e.legalAddress?.country) c.facts.push({ field: 'country', value: Object.entries(ISO2).find(([, iso]) => iso === e.legalAddress.country)?.[0] || e.legalAddress.country, source: 'GLEIF', url, fetched_at: at });
   const recordSite = cleanDomain(e.website || rec.attributes.website); if (recordSite) recordDomain(c, recordSite, 'GLEIF', url, at);
+  if (e.headquartersAddress?.country) c.facts.push({ field: 'country (headquarters)', value: countryName(e.headquartersAddress.country) || e.headquartersAddress.country, source: 'GLEIF', url, fetched_at: at });
   if (e.headquartersAddress?.city) c.facts.push({ field: 'legal entity headquarters (city)', value: `${e.headquartersAddress.city}, ${e.headquartersAddress.country}`, source: 'GLEIF', url, fetched_at: at });
   c.ties.lei = lei; c.ties.how.push(how);
   c.sources.push({ source: 'GLEIF', status: 'found', detail: how, url, at });
