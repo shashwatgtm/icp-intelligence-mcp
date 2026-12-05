@@ -10,6 +10,8 @@ Local branch: `codex/icp-r9-20261205`. No push, PR, deployment or merge.
 
 ## Validation and constraints
 
+Fix 3: rank by the exact score on known criteria, with coverage beside it and as the tie-breaker. Proof: `R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account`. TypeScript clean; 70/70 relevant tests passed (3 R9 + 67 existing).
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -18,4 +20,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fixes 2–11 pending. Final build and full-suite receipt pending.
+Fixes 2 and 4–11 pending. Final build and full-suite receipt pending.

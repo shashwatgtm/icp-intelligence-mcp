@@ -34,3 +34,21 @@ test('R9 fix 1: no evidence contributes neither points nor weight nor tier', asy
     assert.match(answer.text, /Industry[^\n]+no evidence[^\n]+left out/);
   } finally { L.companyLookup = original; }
 });
+
+test('R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account', async () => {
+  const original = L.companyLookup;
+  L.companyLookup = async (_name, domain) => domain === 'amber.test'
+    ? co({ facts: [fact('industry', 'developer tools')] })
+    : co({ name: 'Basalt Systems', domain, facts: [fact('employees', '20'), fact('founded', '1980')], funding: { stage: 'Seed', text: 'Seed funding', date: day, url: 'https://basalt.test/news', source: 'Company feed', at } });
+  try {
+    const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['basalt.test', 'amber.test'], scoring_criteria: [
+      { criterion: 'Industry', importance: 'critical', values: ['developer tools'] },
+      { criterion: 'Employee count', importance: 'important', values: ['100-200'] },
+      { criterion: 'Founded', importance: 'important', values: ['after 2020'] },
+      { criterion: 'Funding', importance: 'important', values: ['Series B'] },
+    ] });
+    assert.match(answer.text, /Ranking from public facts:\*\* 1\. Amber Systems \(25 of 25, 100%/);
+    assert.match(answer.text, /facts cover 36% of the weight/);
+    assert.match(answer.text, /2\. Basalt Systems \(0 of 45, 0%, tier D/);
+  } finally { L.companyLookup = original; }
+});
