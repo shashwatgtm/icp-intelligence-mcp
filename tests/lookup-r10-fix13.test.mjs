@@ -32,3 +32,8 @@ test('R10 fix 13: a round date in the announcement summary belongs to its single
   const c = co(); record(c, 'Velvet Orbit raised Series B. The round closed on May 12, 2022.');
   assert.equal(c.funding?.date, '2022-05-12');
 });
+
+test('R10 fix 13: two rounds in one sentence keep their separate event dates', () => {
+  const c = co(); record(c, `Velvet Orbit raised Series B on May 12, 2022 and Series C on ${day}.`);
+  assert.equal(c.fundingRounds.length, 2); assert.equal(c.funding.stage, 'Series C'); assert.equal(c.funding.date, day);
+});

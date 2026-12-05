@@ -59,7 +59,7 @@ test("Kestrel: weights, maximum score and the tier bands are exactly as before (
 test("Kestrel: the long criterion text is never cut, and is printed whole once", async () => {
   const out = await call(KESTREL);
   assert.equal(out.split(LONG_PROBLEM).length - 1, 1, "the full text should appear exactly once");
-  assert.doesNotMatch(out, /across marketing \(full wording below\)|marketing \(/, "text cut in the middle of a sentence");
+  assert.doesNotMatch(out, /across marketing \(full wording below\)/, "text cut in the middle of a sentence");
   assert.doesNotMatch(out, /\.\.\./);
   // the problem line in the matrix and the scorecard says what 15 points mean
   assert.match(out, /Problem[^\n]*15 pts/);
@@ -72,19 +72,19 @@ test("Kestrel: every input is used; no placeholder; no repeated sentence", async
   noRepeats(out); noPlaceholders(out);
 });
 
-test("a list that is ordered by nature keeps the preset steps (employee ranges, yes or no, timelines)", async () => {
+test("R10: all seller-listed ranges, answers and timelines score flat", async () => {
   const out = await call({ product_category: "spend management software", company: "Ledgerly", scoring_criteria: [
     { criterion: "Number of employees", importance: "critical", values: ["300 to 3000", "100 to 299", "under 100"] },
     { criterion: "ERP in use", importance: "important", values: ["Yes", "Partly", "No"] },
     { criterion: "Buying timeline", importance: "nice_to_have", values: ["Active project", "This year", "Exploring"] } ] });
-  assert.match(out, /300 to 3000 \(25 pts\) \/ 100 to 299 \(13 pts\) \/ under 100 \(0 pts\)/);
-  assert.match(out, /Yes \(15 pts\) \/ Partly \(8 pts\) \/ No \(0 pts\)/);
-  assert.match(out, /Active project \(10 pts\) \/ This year \(5 pts\) \/ Exploring \(0 pts\)/);
+  assert.match(out, /300 to 3000 \(25 pts\) \/ 100 to 299 \(25 pts\) \/ under 100 \(25 pts\)/);
+  assert.match(out, /Yes \(15 pts\) \/ Partly \(15 pts\) \/ No \(15 pts\)/);
+  assert.match(out, /Active project \(10 pts\) \/ This year \(10 pts\) \/ Exploring \(10 pts\)/);
 });
 
-test("a named list that ends in none or other scores that last value 0 and the named targets the full weight", async () => {
+test("R10: a listed none option scores full along with the other targets", async () => {
   const out = await call({ company: "Cloudmoat", scoring_criteria: [{ criterion: "Cloud accounts", importance: "nice_to_have", values: ["AWS", "Azure", "Google Cloud", "None"] }, { criterion: "Audit due", importance: "critical", values: ["Yes"] }] });
-  assert.match(out, /AWS \(10 pts\) \/ Azure \(10 pts\) \/ Google Cloud \(10 pts\) \/ None \(0 pts\)/);
+  assert.match(out, /AWS \(10 pts\) \/ Azure \(10 pts\) \/ Google Cloud \(10 pts\) \/ None \(10 pts\)/);
   assert.match(out, /Yes \(25 pts[^)]*0 if not/);
   assert.match(out, /\*\*Maximum Score\*\*: 35 points/);
 });

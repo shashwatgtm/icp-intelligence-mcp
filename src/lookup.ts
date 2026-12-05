@@ -496,7 +496,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   // lists it): with a domain, the entities whose official website is exactly that site are asked for directly, alongside the
   // name search, so a common word name (mistral, the wind) cannot hide the company. Every tool resolves through this one lookup.
   const s = term ? await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 4000 }) : { data: undefined, got: { ok: false, status: 0, url: WD, text: '', error: 'no company name from the homepage' } };
-  const byUrl = await siteIds;
+  const byUrl = await runWithinLookupBudget(s.data?.search?.length ? 250 : 1500, () => siteIds, () => [] as string[]);
   if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
   const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
   if (!ids.length) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no entity for "${term}"`, at }); return; }
@@ -572,12 +572,15 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   if (!listed.length && pick.sitelinks?.enwiki?.title) await wikipediaListing(c, String(pick.sitelinks.enwiki.title));
 }
 
-// Only a Wikipedia page attached to the website-tied entity is read. No name search or prose inference.
+// A Wikipedia infobox must be tied by its website or the already-resolved Wikidata entity.
 export async function wikipediaListing(c: Company, title: string): Promise<void> {
-  if (!c.ties.wikidata) return;
   const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json`;
   const r = await getJson(url, { timeoutMs: 1000, maxBytes: 500_000 });
   const text = String(r.data?.parse?.wikitext?.['*'] || '');
+  const websiteField = text.match(/\|\s*website\s*=([^]*?)(?=\n\s*\|\s*[a-z_]+\s*=|\n}})/i)?.[1] || '';
+  const tiedWebsite = !!c.domain && (websiteField.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9.-]+\.[a-z]{2,}/gi) || []).some(u => cleanDomain(u) === c.domain);
+  if (!c.ties.wikidata && !tiedWebsite) { c.sources.push({ source: 'Wikipedia', status: r.got.ok ? 'not found' : 'unavailable', detail: 'no infobox tied to the company website', at: now() }); return; }
+  if (tiedWebsite) c.ties.how.push('Wikipedia infobox website matches the company domain');
   const traded = text.match(/\|\s*traded_as\s*=([^]*?)(?=\n\s*\|\s*[a-z_]+\s*=|\n}})/i)?.[1]?.trim();
   const at = now();
   if (traded && !/formerly|delisted|defunct|OTC|private/i.test(traded)) {
@@ -675,7 +678,7 @@ const TRIGGERS: [string, RegExp][] = [
   ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with|(?:becomes?|became|joins?|joined|named|listed|certified|recognized|recognised)\b[^.]{0,100}\bpartners?|(?:listed|certified) partners?)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
   ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|incident|compromised|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
   // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
-  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
+  ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|(?:plans?|products?|editions?) (?:is|are) (?:now )?here|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
 ];
 // Round 6 (red team round 3, I08: an IDC InfoBrief page scored as a product launch): a report, study, webinar or similar
 // content piece is not a launch of the company's own product.
@@ -928,6 +931,11 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     // Identity waits only for the first page, not its linked pages or another registry.
     const identity = domain ? runWithinLookupBudget(1800, () => home, () => undefined) : Promise.resolve();
     const wdP = plan.wikidata !== false ? source('Wikidata', () => wikidata(c, name, domain, identity)) : Promise.resolve();
+    const wikiP = plan.wikidata !== false ? source('Wikipedia', async () => {
+      if (!name) await identity;
+      const title = name || c.name || homepageName(c);
+      if (title) await wikipediaListing(c, title);
+    }, 2500) : Promise.resolve();
     const tickerP = plan.edgar !== false ? secTickers() : Promise.resolve(undefined);
     const secP = plan.edgar !== false ? source('SEC EDGAR', async () => {
       await tickerP;
@@ -944,7 +952,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       source('National registers', () => registers(c, d, c.name || name)),
     ];
     const signalPs = domain ? signals(domain) : [];
-    await Promise.all([siteP, wdP, secP, gleifP, ...signalPs]);
+    await Promise.all([siteP, wdP, wikiP, secP, gleifP, ...signalPs]);
     if (!domain && c.wikidata?.website) {
       domain = cleanDomain(c.wikidata.website); c.domain = domain;
       if (domain) await Promise.all([site(domain), ...signals(domain)]);

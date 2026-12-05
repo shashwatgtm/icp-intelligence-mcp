@@ -451,7 +451,7 @@ function polarityCell(c: Company, cell: Cell, vals: string[], pts: (i: number) =
     const f = pool.find(f => polarity(f.value) === polarity(value) && words.every(w => new RegExp(`\\b${w}\\b`, 'i').test(f.value)));
     if (f) { cell.fact = f; cell.shown = f.value; cell.points = pts(i); cell.matched = vals[i]; return cell; }
   }
-  if (target !== 'present') { cell.missing = 'no explicit public evidence of the seller-stated absence or need'; return cell; }
+  if (target !== 'present' || vals.some(v => polarity(v) !== 'present' && v.trim().split(/\s+/).length > 1)) { cell.missing = 'no explicit public evidence of the seller-stated absence or need'; return cell; }
   return undefined;
 }
 export function scoreCriterion(c: Company, k: { criterion?: string; importance?: string; values?: string[] }): Cell {

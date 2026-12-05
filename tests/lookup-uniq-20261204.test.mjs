@@ -166,21 +166,21 @@ test('round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K 
   assert.equal(L.filingTrigger({ form: '4', date: '2026-11-19', items: '' }), null);
 });
 
-test('round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; a competitor product scores 0', () => {
+test('round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full', () => {
   const at = '2026-12-04T00:00:00.000Z';
   const c = { query: 'x.com', domain: 'x.com', name: 'X', pages: [], news: [], sources: [], ties: { how: [] }, tech: [{ field: 'technology', value: 'HubSpot', source: 'Company website', url: 'https://x.com/', fetched_at: at }],
     facts: [{ field: 'country', value: 'India', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at }, { field: 'industry', value: 'logistics', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at }],
     wikidata: { id: 'Q1', industries: ['logistics'], industryIds: [], countries: ['India'], countryIds: [], listed: [], parent: [], subsidiaries: [], employeesDated: false } };
   assert.equal(T.scoreCriterion(c, { criterion: 'region', importance: 'important', values: ['India', 'Middle East'] }).points, 15);
   assert.equal(T.scoreCriterion(c, { criterion: 'industry', importance: 'critical', values: ['logistics'] }).points, 25);
-  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no funding announcement on its own feed or sitemap/);
+  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no funding round with its own date/);
   assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no employee count on Wikidata or a national register/);
   assert.equal(T.scoreCriterion(c, { criterion: 'uses HubSpot', importance: 'nice_to_have', values: ['HubSpot'] }).points, 10);
   assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /no public source/);
   const P = require('../dist/rw-icp.js');
   const stage = P.pointsFor('funding stage', ['Series A', 'Series B', 'Series C'], 15, true).points;
   assert.ok(stage[2] > 0, 'the last listed stage still scores');
-  assert.equal(P.pointsFor('own product exists', ['yes'], 15, true).points[0], 0);
+  assert.equal(P.pointsFor('own product exists', ['yes'], 15, true).points[0], 15);
 });
 
 test('round 3: the lookalike query has no company type filter and can run worldwide', () => {
@@ -274,10 +274,10 @@ test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K sco
   assert.equal(t[0].kind, 'routine');
 });
 
-test('round 4: a disqualifier criterion scores its good value above 0', () => {
+test('round 4: R10 explicit seller choices score full unless excluded', () => {
   const P = require('../dist/rw-icp.js');
-  assert.deepEqual(P.pointsFor('Own product', ['own product exists', 'no own product'], 15, true).points, [0, 15]);
-  assert.deepEqual(P.pointsFor('Uses a competing product', ['yes', 'no'], 10, true).points, [0, 10]);
+  assert.deepEqual(P.pointsFor('Own product', ['own product exists', 'no own product'], 15, true).points, [15, 15]);
+  assert.deepEqual(P.pointsFor('Uses a competing product', ['yes', 'no'], 10, true).points, [10, 10]);
   assert.equal(P.pointsFor('Region', ['India'], 25, true).points[0], 25);
 });
 
@@ -386,7 +386,7 @@ test('round 5: a sitemap news page scores only with a publication date on the pa
     const c = { query: 'acme.io', domain: 'acme.io', name: 'Acme', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hints: { boards: [], feeds: [] } };
     await S.siteActivity(c, 'acme.io');
     assert.equal(c.funding, undefined, 'the funding page carries an old date, so no funding stage is read');
-    assert.ok(!c.news.some(n => /raises/.test(n.value)), 'a page dated before the window is dropped');
+    assert.ok(L.olderNews(c).some(n => /raises/.test(n.value)), 'R10: old events remain as dated facts, without trigger points');
     const t = T.triggersOf(c);
     const acq = t.find(x => x.kind === 'acquisition'); const part = t.find(x => x.kind === 'partnership');
     assert.equal(acq.points, 15); assert.equal(acq.date, recent); assert.equal(acq.source, 'Company page');

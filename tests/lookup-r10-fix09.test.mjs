@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { T, L, require, co, page } from './r10-fixtures.mjs';
+import { T, L, require, co, page, fact } from './r10-fixtures.mjs';
 const { pointsFor } = require('../dist/rw-icp.js');
 test('R10 fix 09: absence, need and competing products are not implicit exclusions', () => {
   for (const value of ['no CRM', 'without CRM', 'not yet using CRM', 'needs CRM', 'competing product', 'own platform']) assert.equal(pointsFor('Desired condition', [value], 25, true).points[0], 25);
@@ -15,4 +15,16 @@ test('R10 fix 09: matching explicit absence or need scores full; missing technol
   }
   const lookup = L.companyLookup; L.companyLookup = async () => co({ pages: [page('home', 'Velvet Orbit', 'Our operations team needs CRM.')] });
   try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'Needs CRM', values: ['yes'] }] }); assert.match(answer.text, /Needs CRM[^\n]+Rule: seller-listed matches score full weight/); } finally { L.companyLookup = lookup; }
+});
+
+test('R10 fix 09: observed technology cannot prove its stated absence', () => {
+  const c = co({ tech: [fact('technology seen on homepage', 'HubSpot')] });
+  assert.equal(T.scoreCriterion(c, { criterion: 'CRM', values: ['No HubSpot'] }).points, undefined);
+});
+
+test('R10 fix 09: seller absence options survive the complete input guard in any position', async () => {
+  const { default: handler } = await import('../netlify/functions/mcp.mjs');
+  const response = await handler(new Request('https://local.invalid/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'icp_scoring_model', arguments: { scoring_criteria: [{ criterion: 'CRM state', values: ['None', 'No CRM', 'Needs CRM'], importance: 'important' }] } } }) }));
+  const data = await response.json(); const text = data.result.content.map(c => c.text || '').join('\n');
+  assert.doesNotMatch(text, /Missing input:/); assert.match(text, /None \(15 pts\)/); assert.match(text, /No CRM \(15 pts\)/);
 });

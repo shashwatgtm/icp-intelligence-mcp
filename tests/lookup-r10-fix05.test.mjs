@@ -7,6 +7,7 @@ for (const board of ['Greenhouse', 'Lever', 'Ashby', 'Workable']) test(`R10 fix 
     seen.push(url);
     if (!url.includes('velvetorbit')) return json({}, 404);
     if (board === 'Greenhouse' && url.includes('greenhouse') && url.includes('/departments')) return json({ departments: [{ name: 'Engineering', jobs: [{ id: 1, title: 'Platform Engineer', company_name: 'Velvet Orbit', location: { name: 'Remote' }, first_published: day }] }] });
+    if (board === 'Greenhouse' && url.includes('greenhouse') && url.includes('/jobs?content=true')) return json({ jobs: [{ content: 'Velvet Orbit builds workflow software.' }] });
     if (board === 'Lever' && url.includes('api.lever')) return json([{ text: 'Platform Engineer', descriptionPlain: 'Velvet Orbit builds workflow tools.', categories: { location: 'Remote' }, createdAt: Date.now() }]);
     if (board === 'Ashby' && url.includes('api.ashbyhq')) return json({ jobs: [{ title: 'Platform Engineer', descriptionPlain: 'Velvet Orbit builds workflow tools.', location: 'Remote', publishedAt: day }] });
     if (board === 'Workable' && url.includes('workable')) return json({ jobs: [{ title: 'Platform Engineer', description: 'Velvet Orbit builds workflow tools.', published_on: day }] });

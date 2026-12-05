@@ -21,3 +21,11 @@ test('R10 fix 03: tied Wikipedia infobox listing becomes a scoring fact', async 
     assert.equal(T.scoreCriterion(c, { criterion: 'Ownership', values: ['public company'] }).points, 15);
   });
 });
+
+test('R10 fix 03: Wikipedia infobox website establishes identity without Wikidata', async () => {
+  await network(async () => json({ parse: { wikitext: { '*': '{{Infobox company\n| traded_as = {{Example Exchange|VORB}}\n| website = {{URL|velvet-orbit-fixture.com}}\n}}' } } }), async () => {
+    const c = co({ domain: 'velvet-orbit-fixture.com' }); await L.wikipediaListing(c, c.name);
+    assert.equal(T.scoreCriterion(c, { criterion: 'Company type', values: ['listed company'] }).points, 15);
+    const other = co({ domain: 'another-fixture.com' }); await L.wikipediaListing(other, other.name); assert.equal(L.listingFact(other), undefined);
+  });
+});

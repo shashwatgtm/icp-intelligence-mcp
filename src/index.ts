@@ -3268,8 +3268,14 @@ export function createServer(): Server {
     // given and never reported as "not supplied". The shared input guard (byte identical in six repositories) is unchanged:
     // it reads the arguments without those timings, and they are put back afterwards.
     const keptTimings = request.params.name === 'account_prioritization' ? keepListedTimings(typed) : [];
-    const inputEvidence = guardInputs(keptTimings.length ? withoutTimings(typed, keptTimings) : typed, tools[request.params.name as keyof typeof tools]?.inputSchema);
+    // Scoring options are seller-defined categories, not claims of known customer facts.
+    const scoringValues = request.params.name === 'icp_scoring_model' && Array.isArray(typed?.scoring_criteria)
+      ? typed.scoring_criteria.map((c: any) => c?.values) : [];
+    let evidenceInput = keptTimings.length ? withoutTimings(typed, keptTimings) : typed;
+    if (scoringValues.length && evidenceInput) evidenceInput = { ...evidenceInput, scoring_criteria: (evidenceInput.scoring_criteria as any[]).map(c => c && typeof c === 'object' ? { ...c, values: undefined } : c) };
+    const inputEvidence = guardInputs(evidenceInput, tools[request.params.name as keyof typeof tools]?.inputSchema);
     typed = (keptTimings.length ? restoreTimings(inputEvidence.args, keptTimings, typed) : inputEvidence.args) as typeof typed;
+    if (scoringValues.length && Array.isArray(typed?.scoring_criteria)) typed.scoring_criteria.forEach((c: any, i: number) => { if (c && typeof c === 'object' && scoringValues[i] !== undefined) c.values = scoringValues[i]; });
     const problem = checkRequiredInputs(request.params.name, typed);
     const safeArgs = escapeDeep(typed);
     if (problem || inputEvidence.stop) {

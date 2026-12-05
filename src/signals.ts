@@ -159,7 +159,7 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   const escape = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const domainInText = (txt?: string) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
   const nameInText = (txt?: string) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
-  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameInText(x.b.text) || named(x.b.name));
+  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameInText(x.b.text));
   // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
   // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
   // Lever already carry it), so the domain test sees what the postings say.
@@ -227,7 +227,12 @@ export function observeFunding(c: Company, text: string, url: string, source: st
   if (namesPerson(text) || namesPersonUrl(url)) return;
   const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-h])\b/gi) || []).map(x => x.toLowerCase()))];
   const documentDate = stages.length === 1 ? statedEventDate(text) : undefined;
-  for (const statement of text.split(/(?<=[.;])\s+|\n/)) {
+  const statements = text.split(/(?<=[.;])\s+|\n/).flatMap(statement => {
+    const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-h])\b/gi)];
+    if (mentions.length <= 1 || !fundingStage(statement)) return [statement];
+    return mentions.map((m, i) => `${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
+  });
+  for (const statement of statements) {
     const stage = fundingStage(statement); if (!stage) continue;
     const date = statedEventDate(statement) || documentDate;
     if (!date) {

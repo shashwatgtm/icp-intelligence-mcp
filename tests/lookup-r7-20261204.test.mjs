@@ -23,12 +23,12 @@ test('round 7 (I04 critical): a guessed board that carries the name but whose ro
     assert.equal(c.hiring, undefined, 'no count from a board tied on its name alone');
     assert.equal(c.facts.find(f => f.field === 'open roles'), undefined);
     assert.match(c.sources[0].detail, /not tied to lovable\.dev .*no count printed/);
-    // The same name with most roles in the company's own country is tied, and says how.
+    // R10: matching locations alone cannot replace posting content or a careers-page link.
     places = ['Stockholm', 'Stockholm', 'Remote', 'Stockholm'];
     const d = co({ query: 'lovable.dev', domain: 'lovable.dev', name: 'Lovable', wikidata: { countries: ['Sweden'] }, hints: { boards: [], feeds: [] } });
     await S.jobBoards(d, 'lovable.dev', 'Lovable');
-    assert.equal(d.hiring.total, 4);
-    assert.match(d.hiring.how, /most of its roles are in Sweden/);
+    assert.equal(d.hiring, undefined);
+    assert.match(d.sources[0].detail, /no count printed/);
   } finally { globalThis.fetch = realFetch; }
 });
 

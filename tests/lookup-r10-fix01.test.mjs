@@ -52,3 +52,16 @@ test('R10 fix 01: domain-only Wikidata searches the homepage company name and ti
     assert.equal(search, 'Velvet Orbit'); assert.equal(c.ties.wikidata, 'Q900001');
   });
 });
+
+test('R10 fix 01: slow official-site query cannot block a successful name search', async () => {
+  await network(async url => {
+    const u = new URL(url);
+    if (u.hostname === 'query.wikidata.org') return new Promise(() => {});
+    if (u.searchParams.get('action') === 'wbsearchentities') return json({ search: [{ id: 'Q900009' }] });
+    return json({ entities: { Q900009: { id: 'Q900009', labels: { en: { value: 'Velvet Orbit' } }, claims: { P856: [{ mainsnak: { datavalue: { value: 'https://wd-fast-fixture.com/' } } }] } } } });
+  }, async () => {
+    const c = { query: 'Velvet Orbit', name: 'Velvet Orbit', domain: 'wd-fast-fixture.com', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] } };
+    const start = Date.now(); await L.wikidata(c, c.name, c.domain);
+    assert.equal(c.ties.wikidata, 'Q900009'); assert.ok(Date.now() - start < 1000);
+  });
+});
