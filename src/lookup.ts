@@ -37,7 +37,7 @@ export type Company = {
   // Ties that prove a registry record is this company (never a name alone): Wikidata id, LEI, SEC CIK.
   ties: { wikidata?: string; lei?: string; cik?: string; how: string[] };
   // Several companies answer to the name and no domain picks one: list them and ask, print no facts.
-  secListed?: boolean; secCountry?: string; homeText?: string; ambiguous?: Candidate[];
+  secListed?: boolean; secCountry?: string; wikipediaTitle?: string; homeText?: string; ambiguous?: Candidate[];
   // Round 4: links found on the company's own pages (job boards, feeds, GitHub, careers), and the signals read from them.
   hints?: { boards: { board: string; slug: string }[]; feeds: string[]; github?: string; careers?: string };
   hiring?: import('./signals.ts').Hiring;
@@ -515,6 +515,22 @@ export function homepageName(c: Company): string | undefined {
   const candidate = parts.find(x => stem.length >= 3 && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(stem)) || parts[0];
   return candidate && !/^(home|welcome|access denied|forbidden|error|just a moment|please wait)(?:\s*[|:!-]|$)/i.test(candidate) && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
 }
+// Country domains constrain identity lookup only; they are not registered-country facts.
+export function identityCountries(c: Company): string[] {
+  const tld = c.domain?.split('.').pop()?.toUpperCase();
+  return [...new Set([...(c.wikidata?.countries || []), c.regCountry || '', c.secCountry || '', ...c.facts.filter(f => f.field === 'country').map(f => f.value), tld === 'UK' ? 'GB' : tld && Object.values(ISO2).includes(tld) ? tld : ''].filter(Boolean).map(s => ISO2[s] || s))];
+}
+export function sameBrandDomain(a: string, b: string): boolean {
+  const brand = (s: string) => (cleanDomain(s) || '').split('.')[0];
+  return !!brand(a) && brand(a).length >= 3 && brand(a) === brand(b);
+}
+function recordDomain(c: Company, domain: string, source: string, url: string, at: string): void {
+  if (c.domain && domain && domain !== c.domain) {
+    const value = `domain on record differs: ${domain}`;
+    c.ties.how.push(value);
+    c.facts.push({ field: 'record domain', value, source, url, fetched_at: at });
+  }
+}
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
   await runWithinLookupBudget(3000, () => wikidataWork(c, name, domain, identity), () => {
     c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
@@ -535,7 +551,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
   const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
   if (!ids.length) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no entity for "${term}"`, at }); return; }
-  const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|descriptions|sitelinks&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
+  const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|aliases|descriptions|sitelinks&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
   if (!g.data) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(g.got), at }); return; }
   const ents: any[] = ids.map(id => g.data.entities?.[id]).filter(Boolean);
   const isBiz = (e: any) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0 || claimIds(e, 'P414').length > 0;
@@ -546,17 +562,24 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   // on another top level domain (backmarket.fr for backmarket.com) counts only with that name match.
   const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const brand = domain ? domain.split('.')[0] : '';
-  const named = (e: any) => { const l = squash(e.labels?.en?.value || ''); return !!l && (l === squash(term) || l === squash(brand)); };
+  const entityNames = (e: any): string[] => [e.labels?.en?.value, ...(e.aliases?.en || []).map((x: any) => x.value), ...['P1448', 'P1449'].flatMap(p => (e.claims?.[p] || []).map((x: any) => x.mainsnak?.datavalue?.value?.text))].filter(Boolean);
+  const named = (e: any) => entityNames(e).some(l => norm(l) === norm(term) || squash(l) === squash(brand));
+  const knownCountries = identityCountries(c);
+  const countryIds = [...new Set(ents.flatMap(e => claimIds(e, 'P17')))];
+  const countryLabels = countryIds.length && knownCountries.length ? await getJson(`${WD}?action=wbgetentities&ids=${countryIds.join('|')}&props=labels&languages=en&format=json&origin=*`, { timeoutMs: 1000 }) : undefined;
+  const countryOf = (e: any) => claimIds(e, 'P17').map(q => countryLabels?.data?.entities?.[q]?.labels?.en?.value).filter(Boolean).map(x => ISO2[x] || x);
+  const countryAgrees = (e: any) => knownCountries.length > 0 && countryOf(e).some(x => knownCountries.includes(x));
+  const countryConflicts = (e: any) => knownCountries.length > 0 && countryOf(e).length > 0 && !countryAgrees(e);
   const activeListings = (e: any): any[] => (e.claims?.P414 || []).filter((cl: any) => !cl?.qualifiers?.P582 && cl?.rank !== 'deprecated');
   const statements = (e: any) => Object.values(e.claims || {}).reduce<number>((n, claims) => n + (Array.isArray(claims) ? claims.length : 0), 0);
   const listedSite = (e: any) => Number(claimStr(e, 'P856').length > 0 && activeListings(e).length > 0);
   const prefer = (a: any, b: any) => listedSite(b) - listedSite(a) || statements(b) - statements(a) || Number(isBiz(b)) - Number(isBiz(a));
   if (domain) {
-    const onSite = ents.filter(e => claimStr(e, 'P856').some(u => { const h = hostOf(u); return h && (h === domain || sameSite(h, domain)); }) && (isBiz(e) || named(e)));
+    const onSite = ents.filter(e => !countryConflicts(e) && claimStr(e, 'P856').some(u => { const h = hostOf(u); return h && (h === domain || sameSite(h, domain)); }) && (isBiz(e) || named(e)));
     listingEntities = onSite;
     pick = [...onSite].sort(prefer)[0]
-      || ents.find(e => named(e) && isBiz(e) && claimStr(e, 'P856').some(u => hostOf(u).split('.')[0] === brand));
-    if (pick) c.ties.how.push(`Wikidata official website is ${domain}`);
+      || ents.find(e => named(e) && isBiz(e) && !countryConflicts(e) && (countryAgrees(e) || claimStr(e, 'P856').some(u => sameBrandDomain(u, domain))));
+    if (pick) { const site = claimStr(pick, 'P856').map(hostOf).find(Boolean) || ''; c.ties.how.push(site === domain ? `Wikidata official website is ${domain}` : `Wikidata name and country or brand-domain tie`); recordDomain(c, site, 'Wikidata', `https://www.wikidata.org/wiki/${pick.id}`, at); }
   } else {
     // A name alone: one company entity with exactly that name, and no other company whose name starts with it. Otherwise
     // the candidates are listed and the seller is asked which one (no facts are printed for any of them).
@@ -609,7 +632,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   c.name = name ? c.name || pick.labels?.en?.value : pick.labels?.en?.value || c.name;
   const add = (field: string, value: string | undefined) => { if (value) c.facts.push({ field, value, source: 'Wikidata', url, fetched_at: at }); };
   add('name', pick.labels?.en?.value); add('description', pick.descriptions?.en?.value);
-  add('industry', w.industries.join(', ')); add('country', w.countries.join(', ')); add('headquarters', lab('P159', 2).join(', '));
+  add('instance of', lab('P31').join(', ')); add('industry', w.industries.join(', ')); add('country', w.countries.join(', ')); add('headquarters', lab('P159', 2).join(', '));
   add('employees', w.employees); add('founded', w.inception);
   for (const entity of listingEntities) {
     const values = activeListings(entity).map(cl => { const q = cl?.mainsnak?.datavalue?.value?.id, ticker = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return labels[q] && labels[q] !== q ? `${labels[q]}${ticker ? ` (${ticker})` : ''}` : ''; }).filter(Boolean);
@@ -617,25 +640,50 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   add('parent organisation', w.parent.join(', ')); add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
   c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
-  if (!listed.length && pick.sitelinks?.enwiki?.title) await wikipediaListing(c, String(pick.sitelinks.enwiki.title));
+  if (pick.sitelinks?.enwiki?.title) c.wikipediaTitle = String(pick.sitelinks.enwiki.title);
+  if (!listed.length && c.wikipediaTitle) await wikipediaListing(c, c.wikipediaTitle);
 }
 
 // A Wikipedia infobox must be tied by its website or the already-resolved Wikidata entity.
 export async function wikipediaListing(c: Company, title: string): Promise<void> {
-  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json`;
-  const r = await getJson(url, { timeoutMs: 1000, maxBytes: 500_000 });
-  const text = String(r.data?.parse?.wikitext?.['*'] || '');
-  const websiteField = text.match(/\|\s*website\s*=([^]*?)(?=\n\s*\|\s*[a-z_]+\s*=|\n}})/i)?.[1] || '';
-  const tiedWebsite = !!c.domain && (websiteField.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9.-]+\.[a-z]{2,}/gi) || []).some(u => cleanDomain(u) === c.domain);
-  if (!c.ties.wikidata && !tiedWebsite) { c.sources.push({ source: 'Wikipedia', status: r.got.ok ? 'not found' : 'unavailable', detail: 'no infobox tied to the company website', at: now() }); return; }
-  if (tiedWebsite) c.ties.how.push('Wikipedia infobox website matches the company domain');
-  const traded = text.match(/\|\s*traded_as\s*=([^]*?)(?=\n\s*\|\s*[a-z_]+\s*=|\n}})/i)?.[1]?.trim();
-  const at = now();
-  if (traded && !/formerly|delisted|defunct|OTC|private/i.test(traded)) {
-    const value = traded.replace(/<ref[^]*?<\/ref>|<ref[^>]*\/>/gi, '').replace(/[{}[\]]/g, '').replace(/\|/g, ': ').replace(/\s+/g, ' ').trim();
-    if (value && !namesPerson(value)) c.facts.push({ field: 'stock exchange (Wikipedia traded_as)', value, source: 'Wikipedia', url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`, fetched_at: at });
+  const at = now(), source = 'Wikipedia';
+  const get = async (name: string) => {
+    const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(name)}&prop=wikitext&format=json`;
+    const r = await getJson(url, { timeoutMs: 900, maxBytes: 500_000 });
+    return { r, url, title: name, text: String(r.data?.parse?.wikitext?.['*'] || '') };
+  };
+  const field = (text: string, key: string) => text.match(new RegExp('\\|\\s*(?:' + key + ')\\s*=([^]*?)(?=\\n\\s*\\|\\s*[a-z_]+\\s*=|\\n}})', 'i'))?.[1]?.trim() || '';
+  const plain = (s: string) => s.replace(/<ref[^]*?<\/ref>|<ref[^>]*\/>/gi, '').replace(/[{}[\]]/g, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim();
+  const tie = (item: Awaited<ReturnType<typeof get>>) => {
+    const site = (field(item.text, 'website').match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9.-]+\.[a-z]{2,}/gi) || []).map(cleanDomain).find(Boolean) || '';
+    const country = plain(field(item.text, 'location_country|hq_location_country|country'));
+    const expected = identityCountries(c), actual = ISO2[country] || country;
+    const countryOK = !!actual && expected.includes(actual), conflict = expected.length > 0 && !!actual && !countryOK;
+    const names = [item.title, plain(field(item.text, 'name|company_name')), ...plain(field(item.text, 'former_names|former_name')).split(/;|,/)].map(norm);
+    const exact = [c.name, title, c.wikidata?.legalName].filter(Boolean).some(n => names.includes(norm(n!)));
+    return { ok: !conflict && (!!c.domain && !!site && (sameSite(site, c.domain) || sameBrandDomain(site, c.domain)) || exact && countryOK || !!c.ties.wikidata && c.wikipediaTitle === item.title), site };
+  };
+  let item = await get(title), match = tie(item);
+  if (!match.ok) {
+    const country = identityCountries(c)[0] || '';
+    const search = await getJson(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(`${title} ${country}`)}&srlimit=3&format=json`, { timeoutMs: 900 });
+    for (const row of (search.data?.query?.search || []).slice(0, 3)) {
+      if (!row.title || row.title === title) continue;
+      const next = await get(String(row.title)), nextMatch = tie(next);
+      if (nextMatch.ok) { item = next; match = nextMatch; break; }
+    }
   }
-  c.sources.push({ source: 'Wikipedia', status: c.facts.some(f => f.source === 'Wikipedia') ? 'found' : r.got.ok ? 'not found' : 'unavailable', detail: 'listing from the infobox of the tied company page', url, at });
+  if (!match.ok) { c.sources.push({ source, status: item.r.got.ok ? 'not found' : 'unavailable', detail: 'no infobox tied by website, brand domain or exact name and country', at }); return; }
+  const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g, '_'))}`;
+  recordDomain(c, match.site, source, url, at);
+  const traded = field(item.text, 'traded_as');
+  if (traded && !/formerly|delisted|defunct|OTC|private/i.test(traded)) {
+    const value = plain(traded);
+    if (value && !namesPerson(value)) c.facts.push({ field: 'stock exchange (Wikipedia traded_as)', value, source, url, fetched_at: at });
+  }
+  const industry = plain(field(item.text, 'industry'));
+  if (industry && !namesPerson(industry)) c.facts.push({ field: 'infobox industry', value: industry, source, url, fetched_at: at });
+  c.sources.push({ source, status: 'found', detail: 'infobox tied by website, brand domain or exact name and country', url, at });
 }
 export function listingFact(c: Company): Fact | undefined {
   return c.facts.find(f => /^(listing(?: \(|$)|stock exchange|traded_as|regulated market)/i.test(f.field)
@@ -670,6 +718,8 @@ const ISO2: Record<string, string> = { 'India': 'IN', 'United States': 'US', 'Un
 function gleifFacts(c: Company, rec: any, at: string, how: string): void {
   const e = rec.attributes.entity, lei = rec.attributes.lei, url = `https://search.gleif.org/#/record/${lei}`;
   c.facts.push({ field: 'legal entity', value: `${e.legalName.name}, LEI ${lei}, registered in ${e.jurisdiction || e.legalAddress?.country || 'MISSING'}, status ${e.status}`, source: 'GLEIF', url, fetched_at: at });
+  if (e.legalAddress?.country) c.facts.push({ field: 'country', value: Object.entries(ISO2).find(([, iso]) => iso === e.legalAddress.country)?.[0] || e.legalAddress.country, source: 'GLEIF', url, fetched_at: at });
+  const recordSite = cleanDomain(e.website || rec.attributes.website); if (recordSite) recordDomain(c, recordSite, 'GLEIF', url, at);
   if (e.headquartersAddress?.city) c.facts.push({ field: 'legal entity headquarters (city)', value: `${e.headquartersAddress.city}, ${e.headquartersAddress.country}`, source: 'GLEIF', url, fetched_at: at });
   c.ties.lei = lei; c.ties.how.push(how);
   c.sources.push({ source: 'GLEIF', status: 'found', detail: how, url, at });
@@ -695,7 +745,7 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
     if (r.data?.data?.attributes) return gleifFacts(c, r.data.data, at, 'tied by the LEI on its Wikidata entity');
     c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at }); return;
   }
-  const iso = [...new Set([...(c.wikidata?.countries || []), c.secCountry || '', c.regCountry || ''].map(x => ISO2[x] || (/^[A-Z]{2}$/.test(x) ? x : '')).filter(Boolean))];
+  const iso = identityCountries(c).filter(x => /^[A-Z]{2}$/.test(x));
   if (!name) { c.sources.push({ source: 'GLEIF', status: 'skipped', detail: 'no company name to search', at }); return; }
   const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}${iso.length === 1 ? `&filter[entity.legalAddress.country]=${iso[0]}` : ''}&page[size]=20`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
   if (!r.data) { c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at }); return; }
@@ -708,12 +758,13 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
     return a.entity?.status === 'ACTIVE' && !/DUPLICATE|ANNULLED|RETIRED|MERGED/.test(String(a.registration?.status || ''));
   });
   const legal = (x: any) => String(x?.attributes?.entity?.legalName?.name || '');
-  const brand = (x: any) => { const n = norm(legal(x)); return n === want || n.startsWith(want + ' '); };
+  const aliases = (x: any): string[] => [legal(x), ...(x?.attributes?.entity?.otherNames || []).map((n: any) => n.name), ...(x?.attributes?.entity?.transliteratedOtherNames || []).map((n: any) => n.name)].filter(Boolean);
+  const brand = (x: any) => aliases(x).some(n => norm(n) === want);
   // Records that share one exact legal name are one candidate when only one of them sits in the company's country.
   const merge = (xs: any[]) => { const byName = new Map<string, any[]>(); for (const x of xs) { const k = flat(legal(x)); byName.set(k, [...(byName.get(k) || []), x]); } return [...byName.values()].map(g => g.length === 1 ? g[0] : (g.filter(x => ctry(x).some(k => iso.includes(k))).length === 1 ? g.find(x => ctry(x).some(k => iso.includes(k))) : null)).filter(Boolean); };
-  const onSite = merge(live.filter(x => brand(x) && nameOnSite(c, legal(x))));
+  const onSite = merge(live.filter(x => brand(x) && nameOnSite(c, legal(x)) && (!iso.length || ctry(x).some(k => iso.includes(k)))));
   if (onSite.length === 1) return gleifFacts(c, onSite[0], at, `tied by its legal name, ${legal(onSite[0])}, shown on its own homepage (${c.domain})`);
-  const recs = merge(live.filter(x => norm(legal(x)) === want && iso.length && ctry(x).some(k => iso.includes(k))));
+  const recs = merge(live.filter(x => brand(x) && (iso.length && ctry(x).some(k => iso.includes(k)) || !iso.length && c.domain && sameBrandDomain(x.attributes.entity.website || x.attributes.website || '', c.domain))));
   if (recs.length === 1) return gleifFacts(c, recs[0], at, `tied by exact legal name and country (${iso.join(', ')}, from ${c.wikidata?.countries.length ? 'Wikidata' : 'its SEC address'})`);
   c.sources.push({ source: 'GLEIF', status: 'not found', detail: onSite.length > 1 || recs.length > 1 ? 'several active records match: cannot tell which one signs' : `no active record tied by a legal name on its homepage${iso.length ? ` or an exact legal name in ${iso.join(', ')}` : ''}`, at });
 }
@@ -869,11 +920,14 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
       if (cands.length === 1) {
         const sb = await submissions(String(cands[0].cik_str));
         const website = cleanDomain(sb?.website);
-        const siteMatch = !!website && !!c.domain && sameSite(website, c.domain);
+        const expected = identityCountries(c), country = secCountry(String(sb?.addresses?.business?.stateOrCountry || ''));
+        const agrees = !!country && expected.includes(ISO2[country] || country), conflicts = !!country && expected.length > 0 && !agrees;
+        const siteMatch = !!website && !!c.domain && (sameSite(website, c.domain) || sameBrandDomain(website, c.domain));
         const exactName = !!sb?.name && names.includes(norm(String(sb.name)));
-        if (sb && (siteMatch || exactName)) {
+        if (sb && !conflicts && (siteMatch || exactName && agrees)) {
           cik = String(cands[0].cik_str); sub = sb;
-          how = siteMatch ? `tied by the website in SEC submissions (${website})` : `tied by exact registrant name (${sb.name})`;
+          how = siteMatch ? `tied by the website in SEC submissions (${website})` : `tied by exact registrant name and country (${sb.name})`;
+          recordDomain(c, website || '', 'SEC EDGAR', `https://data.sec.gov/submissions/CIK${String(cands[0].cik_str).padStart(10, '0')}.json`, at);
         }
       }
       const viaDomain = !!w && c.ties.how.some(h => h.startsWith('Wikidata official website'));
@@ -890,7 +944,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
         const files = reports(sb).some((x: any) => PERIODIC.test(x.form) || DEREG.test(x.form));
         // With no country on Wikidata, only an exact registrant name for the company found through its website counts (marked confirm).
         const noCountry = !w.countries.length && exact.length === 1 && viaDomain;
-        if (sb && files && (sameCountry || noCountry) && (viaDomain || exact.length === 1)) {
+        if (sb && files && sameCountry && (viaDomain || exact.length === 1)) {
           cik = String(cands[0].cik_str); sub = sb;
           how = `tied by registrant name (${sb.name})${sameCountry ? `, its business address in ${country} as on Wikidata` : ', an exact name match (Wikidata gives no country)'}${viaDomain ? `, and the Wikidata entity whose official website is ${c.domain}` : ''}; no CIK on Wikidata, so confirm`;
         }

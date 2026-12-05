@@ -16,7 +16,7 @@ test('R10 fix 03: one source status survives an earlier miss and timeout', () =>
 });
 test('R10 fix 03: tied Wikipedia infobox listing becomes a scoring fact', async () => {
   await network(async () => json({ parse: { wikitext: { '*': '{{Infobox company\n| traded_as = {{Example Exchange|VORB}}\n| industry = workflow software\n}}' } } }), async () => {
-    const c = co({ ties: { wikidata: 'Q900001', how: ['official website'] } });
+    const c = co({ wikipediaTitle:'Velvet Orbit', ties: { wikidata: 'Q900001', how: ['official website'] } });
     await L.wikipediaListing(c, 'Velvet Orbit');
     assert.equal(T.scoreCriterion(c, { criterion: 'Ownership', values: ['public company'] }).points, 15);
   });

@@ -15,7 +15,7 @@ for (const [suffix, homepage] of [['refused', null], ['nameless', '<title>Home</
    if (u.searchParams.get('props') === 'labels') return json({ entities: { Q30: { labels: { en: { value: 'United States' } } }, Q910002: { labels: { en: { value: 'Workflow software' } } } } });
    if (u.searchParams.get('action') === 'wbgetentities') return json({ entities: { Q910001: { id: 'Q910001', labels: { en: { value: 'Opal Meadow' } }, claims: { P31: [claim({ id: 'Q4830453' })], P856: [claim(`https://${domain}/`)], P17: [claim({ id: 'Q30' })], P452: [claim({ id: 'Q910002' })] } } } });
    if (u.pathname === '/files/company_tickers.json') return json({ 0: { cik_str: 91001, title: 'Opal Meadow Inc.', ticker: 'OPMD' } });
-   if (u.hostname === 'data.sec.gov') return json({ name: 'Opal Meadow Inc.', exchanges: ['Nasdaq'], tickers: ['OPMD'], filings: { recent: { form: ['10-K'], filingDate: [day] } } });
+   if (u.hostname === 'data.sec.gov') return json({ name: 'Opal Meadow Inc.', addresses: { business: { stateOrCountry: 'CA' } }, exchanges: ['Nasdaq'], tickers: ['OPMD'], filings: { recent: { form: ['10-K'], filingDate: [day] } } });
    if (u.hostname === 'api.gleif.org') { names.push(u.searchParams.get('filter[fulltext]')); return json({ data: [{ attributes: { lei: 'FAKEOPALMEADOW0000001', entity: { legalName: { name: 'Opal Meadow' }, status: 'ACTIVE', legalAddress: { country: 'US' } }, registration: { status: 'ISSUED' } } }] }); }
    if (u.hostname === 'api.lever.co' && u.pathname.endsWith('/opalmeadow')) return json([{ text: 'Platform Engineer', descriptionPlain: 'Opal Meadow builds workflow software.', categories: { team: 'Engineering' } }]);
    return new Response('', { status: 404 });

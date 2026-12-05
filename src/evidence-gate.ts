@@ -50,12 +50,12 @@ export function evidenceGate(claim: ClaimKind, facts: Fact[], supports: (f: Fact
 export function claimFor(criterion: string, values: string[] = []): ClaimKind {
   const n = criterion.toLowerCase();
   if (/\b(?:investment|initiative|readiness|partnership|adoption)\b/.test(n)) return 'initiative';
+  if (/listed|listing|public|ipo|exchange/.test(n) || values.some(v => /(?:listed|public) company/i.test(v))) return 'listing';
   if (/customer industr|industries served|who .*sell|their customers|its customers/.test(n)) return 'customer';
   if (/pricing|billing|moneti[sz]|usage.based|credit.based/.test(n)) return 'pricing';
   if (/business model|company type|type of (?:company|business)/.test(n)) return 'business';
   if (/product type|product model|what .*sell|what .*make/.test(n)) return 'product';
   if (/industry|industries|vertical|sector|segment|categor|niche/.test(n)) return 'industry';
-  if (/listed|listing|public|ipo|exchange/.test(n) || values.some(v => /(?:listed|public) company/i.test(v))) return 'listing';
   if (/fund|series|stage|raised|investor|valuation|maturity|vc.backed|venture/.test(n)) return 'stage';
   if (/hiring|hires? |open roles|positions|recruit|job |team growth|headcount growth|momentum|scaling/.test(n)) return 'hiring';
   if (/region|countr|geo|location|headquarter|\bhq\b|based|market|footprint/.test(n)) return 'region';
