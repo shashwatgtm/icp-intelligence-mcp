@@ -1,0 +1,78 @@
+TAP version 13
+# (node:2152) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R12 roles: typed function titles come first and arbitrary names remain excluded
+ok 1 - R12 roles: typed function titles come first and arbitrary names remain excluded
+  ---
+  duration_ms: 12.2935
+  type: 'test'
+  ...
+# Subtest: R12 roles: buyer, prioritization and scoring share the same stated first contact
+not ok 2 - R12 roles: buyer, prioritization and scoring share the same stated first contact
+  ---
+  duration_ms: 63.6428
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-roles.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /First contact: Head of RevOps \(role hypothesis; confirm purchase authority\)/. Input:
+    
+    '## Your model applied to real companies\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **Velvet Orbit** (velvet-orbit.test): Company website found (evidence read in this call)\n' +
+      '\n' +
+      'Weights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05; source: default 90 days).\n' +
+      '\n' +
+      'First contact: Sales Operations Lead (role hypothesis; confirm purchase authority).\n' +
+      '**Velvet Orbit**\n' +
+      '\n' +
+      '| Criterion | Weight | Public fact | Points | Rule |\n' +
+      '|---|---|---|---|---|\n' +
+      '| Industry | 15 | Company website industry: software ([Company website](https://velvet-orbit.test/news), fetched 2026-12-05 13:17 UTC) | 15 (matches "software") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+      '\n' +
+      '**Score: 15 of 15; 1 of 1 criteria verified** (100%), tier A.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Your model applied to real companies
+    
+    **Looked up at call time** (public company facts only):
+    - **Velvet Orbit** (velvet-orbit.test): Company website found (evidence read in this call)
+    
+    Weights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05; source: default 90 days).
+    
+    First contact: Sales Operations Lead (role hypothesis; confirm purchase authority).
+    **Velvet Orbit**
+    
+    | Criterion | Weight | Public fact | Points | Rule |
+    |---|---|---|---|---|
+    | Industry | 15 | Company website industry: software ([Company website](https://velvet-orbit.test/news), fetched 2026-12-05 13:17 UTC) | 15 (matches "software") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |
+    
+    **Score: 15 of 15; 1 of 1 criteria verified** (100%), tier A.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-roles.test.mjs:21:84)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R12 roles: full buying-group template keeps the typed champion and shared suggestions
+ok 3 - R12 roles: full buying-group template keeps the typed champion and shared suggestions
+  ---
+  duration_ms: 743.1727
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2419.0354

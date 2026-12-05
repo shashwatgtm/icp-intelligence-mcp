@@ -1,6 +1,6 @@
 import { employeeFacts } from './reused-facts.ts';
 import { exchangeCheckNotice } from './lookup.ts';
-import { buyerRolesFor } from './buyer-roles.ts';
+import { buyerRolesFor, firstContactFor } from './buyer-roles.ts';
 import { marketSizing } from './market-sizing.ts';
 import { readEvent } from './event-reader.ts';
 import { companyStatus } from './company-status.ts';
@@ -62,7 +62,7 @@ export const LOOKUP_DESCRIPTIONS: Record<string, string> = {
   tam_sam_som_calculator: ' When total_potential_companies is omitted, reads free official firm counts: ONS UK Business Counts via Nomis (SIC 2007), Eurostat Structural Business Statistics (NACE Rev. 2), or US Census SUSB national rows via HTTP Range (2017 NAICS, 2021 data). Uses no API keys. Unsupported countries need the seller’s figure. Every count, share and arithmetic assumption is labelled; no count is invented.',
   buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for).' + SOURCES_NOTE,
   icp_deep_dive: ' Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed.' + SOURCES_NOTE,
-  icp_scoring_model: ' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site says it raised; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no fact shows MISSING and is left out of the score, never scored as 0.' + SOURCES_NOTE,
+  icp_scoring_model: ' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata P452, Wikipedia infobox, SEC SIC or homepage title/meta description; headcount from dated Wikidata P1128, Wikipedia infobox or an explicit company-page statement; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a dated funding round from its own account-specific announcement, Wikidata significant event, Wikipedia infobox or SEC filing; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no relevant fact shows MISSING and contributes 0 to the full criterion denominator; too little verified evidence is not scored.' + SOURCES_NOTE,
   account_prioritization: ' For accounts given with a website domain, looks up dated public signals at call time (roles opened on its job board in 30 days; posts on its own feed and pages changed in its sitemap; SEC 8-K, 6-K and late filing notices in the last 90 days) and ranks the accounts on your fit_score plus points per trigger kind (funding 20; acquisition 15; leadership change, material agreement or expansion 10; a hiring burst 8 to 15; routine 10-Q, 10-K, 20-F and earnings filings 0), each trigger with its link and points.' + SOURCES_NOTE,
   lookalike_signal_generator: ' Looks up your best customer at call time (Wikidata industry, country and dated size; technology seen on its homepage) and lists real lookalike companies (count, default 10) from a Wikidata query on the same industries, most shared industries first (in its country or your typed location, or worldwide when that gives too few); each website is checked live and parked, dead or redirected sites are left out. With no industry on Wikidata, the industries in icp_firmographics.industries, or the industry its own homepage names, are matched to Wikidata first; when nothing matches the list shows MISSING with the reason.' + SOURCES_NOTE,
   icp_gap_analysis: ' Looks up your public customer evidence at call time (your website customers, case study, industries and solutions pages) and shows where the industries it names differ from the ICP you wrote.' + SOURCES_NOTE,
@@ -135,7 +135,7 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
   const title = `Buying group signals at ${e(c.name || name || c.domain)}`;
   const stop = stopped(T, title, c); if (stop) return stop;
   const w = c.wikidata;
-  const out: string[] = [], first: string[] = [];
+  const out: string[] = [], first: string[] = [firstContactFor()];
   const purchase = buyerRolesFor(str(a.product_category) || '', str(a.typical_champion));
   const champion = purchase.champion;
   out.push(`**Seller input:** ${e(str(a.product_category) || 'buyer function not provided')}. **Role hypotheses for this purchase at the target account:** Champion: ${e(champion && (!namesPerson(champion) || /^(?:Head|Director|VP) of (?:People Operations|Sales|Marketing|Engineering|Finance|Security|IT|Data)$/i.test(champion)) ? champion : purchase.champion)}; economic buyer: ${e(purchase.economic)}; technical evaluator: ${e(purchase.technical)}; end users: ${e(purchase.user)}. Derived from what you sell; validate authority with the account.`);
@@ -157,7 +157,7 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
     // What to do with it, from its stated item, form or its own words only (no reading of what a filing means).
     const lens = t.kind === 'leadership change' ? (sec ? 'the Item 5.02 filing names a chief officer or president role: verify the change and budget authority (HEART E)' : 'a leadership announcement: check who changed before you map the economic buyer (HEART E)')
       : t.kind === 'acquisition' ? 'an acquisition, disposal or merger: check which business it covers before the first call (HEART E)'
-      : t.kind === 'funding' ? 'a new funding round: ask the economic buyer how the plan for the new money is set, and get into it (HEART E)'
+      : t.kind === 'funding' ? nextStep(t)
       : t.kind === 'product launch' ? 'a launch: tie your first message to what it launched (HEART H, champion)'
       : t.kind === 'expansion' ? 'an expansion: ask the seller buyer role how the new market or office changes its purchase needs (HEART H)'
       : t.kind === 'partnership' ? 'a partnership: check whether the partner covers what you sell before you pitch'
@@ -178,7 +178,7 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
     // the growth advice names the team with the most new roles in 30 days, the same team the first step names.
     const buyers = buyerTeams(str(a.product_category) || ""); const top = h.recentTeams[0]?.[0] || h.teams[0][0];
     const advice = buyers.length && buyers.includes(top)
-      ? `${h.recentTeams[0] ? `The team with the most new roles in 30 days is ${e(top)}; that` : `${e(top)} has the most open roles; that`} is where a champion with a fresh mandate sits (HEART H): ask who leads ${e(top)}.`
+      ? `${h.recentTeams[0] ? `The team with the most new roles in 30 days is ${e(top)}` : `${e(top)} has the most open roles`}. ${e(firstContactFor())} Hiring is supporting context; it does not establish a champion mandate.`
       : `${h.recentTeams[0] ? 'Most new roles are' : 'Most hiring is'} in ${e(top)}, but ${e(str(a.product_category) || "")} is usually bought by ${e(buyers.join(' or '))}, so this growth is context for the first call, not your champion's mandate${t(buyers[0]) ? `; ${t(buyers[0])} ${e(buyers[0])} role${t(buyers[0]) > 1 ? 's are' : ' is'} open too` : `; ${e(buyers[0])} is not hiring on this board`}.`;
     out.push(line(`**Hiring:** ${h.capped ? 'at least ' : ''}${h.total} open roles on its ${e(h.board)} job board, most in ${e(h.teams.slice(0, 2).map(([k, x]) => `${k} ${x}`).join(' and '))}; ${h.recent30} first published in ${h.window || '30 days'}. ${advice}`, hf));
     if (t('Security')) out.push(line(`**${t('Security')} security role${t('Security') > 1 ? 's' : ''} open:** the security team that will review you is hiring; plan the review with the technical evaluator early (HEART T).`, hf));
@@ -707,7 +707,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
   const order = ranked.length > 1 ? `\n**Ranking from public facts:** ${ranked.sort((x, y) => y.got / y.max - x.got / x.max || y.cover - x.cover).map((r, i) => `${i + 1}. ${r.label} (${r.got} of ${r.max}, ${r.pct}%, ${r.tier === 'no tier' ? 'no tier' : `tier ${r.tier}`}; facts cover ${Math.round(r.cover * 100)}% of the weight)`).join('; ')}. Ranked by fit on known criteria; coverage breaks equal scores. A partial fit still needs discovery on the unknown criteria before qualification.\n` : '';
   const expansions = [...new Set(crit.filter(k => /region|countr|geo|location|headquarter|footprint|\bhq\b/i.test(k.criterion || '')).flatMap(k => k.values || []).filter(v => locationQs(v).length))];
   const expanded = expansions.length ? `\n**Region expansion used:** ${expansions.map(v => `${e(v)}: ${e(locationCountries(v).join(', '))}`).join('; ')}.\n` : '';
-  const text = `${head('Your model applied to real companies', cs)}\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: ${e(windowLabel())}.\n${expanded}\n${blocks.join('\n\n')}\n${order}`;
+  const text = `${head('Your model applied to real companies', cs)}\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: ${e(windowLabel())}.\n${expanded}\n${cs.some(c=>!companyStatus(c))?e(firstContactFor()):''}\n${blocks.join('\n\n')}\n${order}`;
   return result(T, text, cs);
 }
 
@@ -751,7 +751,7 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
   const lead = rankable[0];
   const why = !rankable.length ? `\n**No ranking:** no account has a scored trigger from ${from} to ${to}, and no fit_score was typed, so the public facts cannot order these accounts.\n`
     : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Verified triggers only: funding 20; acquisition 15; chief-level leadership change, material agreement or expansion 10; 10 or more dated roles in the seller's buyer function 15, 3 to 9 roles 8; a verified product launch 5. SEC Item 3.01 and 4.02 risk flags always score 0. Other regulatory and compliance notices score 0 unless the seller sells compliance or the relevant regulation; they never lead engagement. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
-  const text = `${head('Accounts ranked from public signals', cs)}\nTrigger window: ${e(windowLabel())}.\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}${rowsData.some(r => /\+10 late filing notice/.test(r.cells)) ? `\n**What a late filing notice means:** ${LATE_NOTE}. It scores 10 because it marks a busy finance calendar, not because the account is in trouble.\n` : ''}`;
+  const text = `${head('Accounts ranked from public signals', cs)}\nTrigger window: ${e(windowLabel())}.\n${cs.some(c=>!companyStatus(c))?e(firstContactFor()):''}\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}${rowsData.some(r => /\+10 late filing notice/.test(r.cells)) ? `\n**What a late filing notice means:** ${LATE_NOTE}. It scores 10 because it marks a busy finance calendar, not because the account is in trouble.\n` : ''}`;
   return result(T, text, cs);
 }
 // A dated trigger with the points its kind scores (round 4: a routine 10-Q is not a buying trigger and never outranks your fit).
@@ -786,10 +786,12 @@ export function triggersOf(c: Company): Trig[] {
 }
 // One next step from the top trigger, worded from its kind and its own text only.
 function nextStep(t: Trig): string {
-  if (t.kind === 'hiring') return `Its dated job postings show ${e(t.text)}. First contact: ${e(buyerRolesFor(currentScope().product).champion)}, the seller's buyer role.`;
+  const role=buyerRolesFor(currentScope().product).champion;
+  const contact=role.startsWith('no evidence') ? 'the buyer function (confirm it first)' : e(role);
+  if (t.kind === 'hiring') return `Its dated job postings show ${e(t.text)}. ${e(firstContactFor())}`;
   if (t.kind === 'funding') {
     const proof = t.text.match(/(?:[$€£]\s*\d[\d,.]*(?:\s*(?:billion|million|bn|[MBK]))?|\bSeries\s+[A-Z]\b|\b(?:pre[- ]seed|seed|angel|growth)\s+round\b)/i)?.[0];
-    return proof ? `Its dated funding event states "${e(proof)}". Ask ${e(buyerRolesFor(currentScope().product).champion)} which plans that round supports.` : 'A dated funding event names an investor. Verify the amount or round before proposing a budget discussion.';
+    return proof ? `Its dated funding event states "${e(proof)}". Ask ${contact} which plans that round supports.` : 'A dated funding event names an investor. Verify the amount or round before proposing a budget discussion.';
   }
   if (t.kind === 'leadership change') return 'The dated event reports a chief officer or president change: verify its scope before mapping budget authority.';
   if (t.kind === 'acquisition') return 'Check which business the acquisition or merger event covers before the first call.';

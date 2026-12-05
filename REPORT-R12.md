@@ -335,3 +335,9 @@ The claim gate now accepts fetched Wikipedia/SEC/Wikidata industry records for i
 Official website matches precede name/country heuristics, with source-scoped aliases and dependencies removed if identity is rejected. Exchange absence is printed only after all three listing sources were checked with no record. Existing exact-name/same-country GLEIF and SEC ties remain accepted.
 
 Validation: clean TypeScript; fix5-final 7/7 new tests, with fix5-first existing events 8/8, status 8/8 and gate 10/10. The initial Wikipedia test exposed bare-host normalization in reconciliation; corrected and rerun successfully. Next: Fix 6 shared purchase roles, then contract reconciliation and the final serial suite.
+
+## Fix 6 ? shared purchase roles
+
+Removed the separate buying-group seat table. Suggested role lists and committees in all templates now use buyer-roles.ts; sector data still supplies measures and concerns. The shared role list puts the typed champion first, and buyer-group, prioritization and scoring print the same first-contact hypothesis. Seller-supplied role text is parsed within its original field, preventing following criteria from becoming part of the title. Expanded legitimate function-title vocabulary while retaining the no-person-name guard. Funding advice quotes the amount/round and no longer uses an unsupported new-money phrase.
+
+Validation: clean TypeScript; fix6-final 16/16 (three role parity/title/handler tests, three Fix 0 regressions and ten gate tests). The first run caught null-sector handling and cross-field champion parsing; both corrected. Fix 5 commit: 71e5dc6. Next: reconcile older tests to the completed-event, dated-headcount, official-sizing and shared-role contracts; build and run the entire serial suite.

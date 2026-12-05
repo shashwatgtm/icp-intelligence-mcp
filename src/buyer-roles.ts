@@ -2,7 +2,7 @@
 export type PurchaseRoles = { economic: string; champion: string; technical: string; user: string; blocker: string; teams: string[] };
 import { evidenceGate, currentScope } from './evidence-gate.ts';
 // Only role vocabulary is accepted; arbitrary proper names are never echoed as titles.
-export const safeBuyerRole = (s?: string): string | undefined => s && /^(?:(?:head|director|vp|vice president|chief|manager|lead|owner|senior|global|regional|national|of|and|the|sales|revenue|marketing|engineering|engineer|architect|data|security|information|technology|finance|financial|controller|accounts|payable|treasury|operations|operating|people|human|resources|talent|customer|success|support|product|it|hr|officer|procurement|legal|compliance|clinical|cloud|devops|platform|infrastructure|network|qa|quality|assurance|portfolio|investment|research|risk|logistics|last|mile|fleet|distribution|merchant|acquiring|digital|supply|chain|test|testing|cfo|cto|cio|ciso|coo|cmo|cro|ceo)[\s,/-]*)+$/i.test(s.trim()) ? s.trim() : undefined;
+export const safeBuyerRole = (s?: string): string | undefined => s && /^(?:(?:head|director|vp|vice president|chief|manager|lead|owner|senior|executive|managing|general|business|unit|founder|president|svp|evp|global|regional|national|of|and|the|analytics|revops|experience|enablement|strategy|transformation|intelligence|insights|growth|audit|assurance|sourcing|merchandising|facilities|sustainability|environment|health|safety|sre|reliability|sales|revenue|marketing|engineering|engineer|architect|data|security|information|technology|finance|financial|controller|accounts|payable|treasury|operations|operating|people|human|resources|talent|customer|success|support|product|it|hr|officer|procurement|legal|compliance|clinical|cloud|devops|platform|infrastructure|network|qa|quality|assurance|portfolio|investment|research|risk|logistics|last|mile|fleet|distribution|merchant|acquiring|digital|supply|chain|test|testing|cfo|cto|cio|ciso|coo|cmo|cro|ceo)[\s,/-]*)+$/i.test(s.trim()) ? s.trim() : undefined;
 export function buyerRolesFor(product: string, statedRole = currentScope().role): PurchaseRoles {
   const purpose = product.split(/\s+(?:for|sold to|serving|used by)\s+/i)[0];
   const common = { technical: 'IT and security evaluator', blocker: 'Procurement and legal reviewer' };
@@ -30,4 +30,14 @@ export function buyerRolesFor(product: string, statedRole = currentScope().role)
   const role = safeBuyerRole(statedRole);
   const proof = evidenceGate('role', [{ field: 'seller buyer', kind: role ? 'seller role' : 'seller buyer function', value: role || (selected ? purpose : ''), source: 'Seller input', url: '', fetched_at: new Date().toISOString() }]);
   return proof.verified ? { ...common, ...(selected || { economic: 'Budget owner for this purchase', champion: role!, user: 'Team using this purchase', teams: [] }), ...(role ? { champion: role } : {}) } : { economic: 'no evidence: missing seller buyer function', champion: 'no evidence: missing seller buyer function', technical: 'no evidence: missing seller buyer function', user: 'no evidence: missing seller buyer function', blocker: 'no evidence: missing seller buyer function', teams: [] };
+}
+
+// Shared ordering for every suggested buying group. Seller champion comes first.
+export function buyerRoleList(product = currentScope().product, statedRole = currentScope().role): string[] {
+  const r=buyerRolesFor(product,statedRole);
+  return [...new Set([r.champion,r.economic,r.technical,r.user,r.blocker])].filter(x=>!x.startsWith('no evidence'));
+}
+export function firstContactFor(product = currentScope().product, statedRole = currentScope().role): string {
+  const r=buyerRolesFor(product,statedRole);
+  return r.champion.startsWith('no evidence') ? 'First contact: not established; supply the buyer function or champion role for this purchase.' : 'First contact: '+r.champion+' (role hypothesis; confirm purchase authority).';
 }

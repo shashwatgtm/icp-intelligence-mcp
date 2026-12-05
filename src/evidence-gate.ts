@@ -85,7 +85,7 @@ export function sellerScope(input: unknown, now = new Date()): SellerScope {
   const locations = (v: unknown): string[] => Array.isArray(v) ? v.flatMap(locations) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => /country|countries|region|location|headquarter|geograph/i.test(k) ? strings(x) : k === 'values' && /country|region|location|headquarter|geograph/i.test(String((v as any).criterion || '')) ? strings(x) : locations(x)) : [];
   const identityLocations = [...locations(input), ...[...text.matchAll(/\b(?:country|countries|region|headquarters|based in|located in)\s*[:=]?\s+([^.;\n]+)/gi)].map(m => m[1])];
   const window = sellerTimeWindow(a.time_window, strings({...a,time_window:undefined}).join(' '), now);
-  return { ...window, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : text.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim(), text, identityLocations };
+  return { ...window, product: [a.product_category, a.product_description, a.product].filter(x => typeof x === 'string').join(' '), role: typeof a.typical_champion === 'string' ? a.typical_champion : strings(input).map(s=>s.match(/(?:first contact|buyer role|champion|buyer)\s*[:=]\s*([^.;,]+)/i)?.[1]?.trim()).find(Boolean), text, identityLocations };
 }
 export const currentScope = () => scopes.getStore() || sellerScope({});
 export const withSellerScope = <T>(input: unknown, work: () => T): T => scopes.run(sellerScope(input), work);

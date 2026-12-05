@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { buyerRolesFor, safeBuyerRole } from './buyer-roles.ts';
+import { buyerRolesFor, buyerRoleList, firstContactFor, safeBuyerRole } from './buyer-roles.ts';
+import { withSellerScope, currentScope } from './evidence-gate.ts';
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
 import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, tidyProse, overLongField } from './lookup-tools.ts';
@@ -472,8 +473,8 @@ function sectorNotes(v: Vertical | null, what: Array<'committee' | 'roles' | 'me
   const generic = isHorizontal(v) && !label;
   for (const w of what) {
     if (generic && (w === 'metrics' || w === 'roles' || w === 'vocabulary' || w === 'proof')) continue;
-    if (w === 'committee') out.push(`- **Who usually decides:** ${v.committee}`);
-    if (w === 'roles') out.push(`- **Roles that usually buy and use it:** ${v.buyerRoles.join(', ')}.`);
+    if (w === 'committee') out.push(`- **Who usually decides:** ${buyerRoleList().length ? buyerRoleList().join("; ")+". Role hypotheses; confirm purchase authority." : "Supply the seller buyer function to map decision roles."}`);
+    if (w === 'roles') out.push(`- **Roles that usually buy and use it:** ${buyerRoleList().join(', ')}.`);
     if (w === 'metrics') out.push(`- **What this sector measures:** ${v.metrics.join(', ')}.`);
     if (w === 'objections') out.push(`- **Objections this sector often raises:** ${v.objections.map((o) => lowerCommonWords(o.objection)).join('; ')}.`);
     if (w === 'vocabulary') out.push(`- **Words this sector's buyers use:** ${v.vocabulary.join(', ')}.`);
@@ -870,10 +871,10 @@ const tools = {
           const out: string[] = [];
           for (const c of champs.slice(0, 3)) {
             // Blind test bug fix (4 Dec 2026): a title typed exactly as a listed role ("Head of QA") is that role; it was reported as not listed.
-            const m = sector.buyerRoles.find(r => r.trim().toLowerCase() === String(c).trim().toLowerCase()) || bestRole(aliasRole(c, sector), sector.buyerRoles);
-            out.push(m ? `- **Champion ${c}**: matches a role that ${sideName} deals usually involve (${m}).` : `- **Champion ${c}**: not among the roles listed for ${sideName} (${sector.buyerRoles.slice(0, 4).join(', ')}); check who signs the contract in your deals.`);
+            const m = buyerRoleList().find(r => r.trim().toLowerCase() === String(c).trim().toLowerCase()) || bestRole(aliasRole(c, sector), buyerRoleList());
+            out.push(m ? `- **Champion ${c}**: matches a role that ${sideName} deals usually involve (${m}).` : `- **Champion ${c}**: not among the roles listed for ${sideName} (${buyerRoleList().slice(0, 4).join(', ')}); check who signs the contract in your deals.`);
           }
-          const missing = sector.buyerRoles.filter(r => !champs.some(c => String(c).trim().toLowerCase() === r.trim().toLowerCase() || sameRole(aliasRole(c, sector), r))).slice(0, 4);
+          const missing = buyerRoleList().filter(r => !champs.some(c => String(c).trim().toLowerCase() === r.trim().toLowerCase() || sameRole(aliasRole(c, sector), r))).slice(0, 4);
           if (missing.length) out.push(`- **Roles your records do not name**: ${andList(missing)}. Add the people in these roles to the next records to see who signs and who evaluates.`);
           out.push(`- **What to compare across your customers**: ${andList(sector.metrics.slice(0, 3))}. Records that share an industry but differ on these show where the best fit is.`);
           return `### What ${sideName} add${/buyers$/.test(sideName) ? '' : 's'}\n${out.join('\n')}\n\n`;
@@ -968,7 +969,7 @@ ${gaps.length ? gaps.join('\n') : 'None: every field this analysis reads was sup
         const size = typedSizes.length ? andList(typedSizes) : sizeWord;
         const stageTyped = escapePiece([...new Set((text.match(/\bseries [a-d]\b/gi) || []).filter(x => hasSignal(text,new RegExp(x,'i'))).map(m => 'Series ' + m.slice(-1).toUpperCase()))].join(', '));
         const stage = stageTyped || (hasSignal(text, /public/i) ? 'Public companies' : 'not stated in your text');
-        const roles = (ctx.v ? ctx.v.buyerRoles : []).filter(r => hasSignal(text, new RegExp(r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')));
+        const roles = (ctx.v ? buyerRoleList() : []).filter(r => hasSignal(text, new RegExp(r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')));
         return `# ICP Pattern Analysis (from Description)
 
 - ${companyLine(args.company)}
@@ -992,7 +993,7 @@ ${customerIndustries.length ? `**${customerIndustries.join('; ')}** (named in yo
 
 ### What you sell
 **${ctx.v ? ctx.v.name : 'not clear from your text'}**${ctx.v ? ' (read from your product category)' : ''}
-${ctx.v ? `- Buyer roles this purchase usually involves: ${ctx.v.buyerRoles.join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
+${ctx.v ? `- Buyer roles this purchase usually involves: ${buyerRoleList().join(', ')}${roles.length ? ` (your text names: ${andList(roles)})` : ''}
 - Metrics to ask about: ${ctx.v.metrics.slice(0, 4).join(', ')}` : '- Name the industry or what you sell, for sector notes'}
 
 ### Likely Stage
@@ -1417,9 +1418,9 @@ ${SUGGESTED}
       const companySize = args.target_company_size ? args.target_company_size.trim() : 'not given (add target company size)';
       const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
       const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
-      const directPurchase = buyerRolesFor(args.product_category, args.typical_champion);
+      const directPurchase = buyerRolesFor(args.product_category, args.typical_champion || currentScope().role);
       const v = ctx.v;
-      const typedChampion = safeBuyerRole(args.typical_champion) || '';
+      const typedChampion = safeBuyerRole(args.typical_champion || currentScope().role) || '';
 
       // Run 20 round 1 (quality): the group is built from the champion and the stakeholders the user typed, then from the sector's own
       // roles (src/verticals.ts). No bracket placeholder is left: where the input cannot supply a line, the line says what to ask or what
@@ -1430,35 +1431,10 @@ ${SUGGESTED}
       const objectionFor = (re: RegExp) => (v ? v.objections.find(o => re.test(o.objection)) : undefined);
       const m3 = v ? andList(v.metrics.slice(0, 3)) : '';
       const m2 = v ? andList(v.metrics.slice(0, 2)) : '';
-      // Which seat a sector role fills (the roles are the sector's own list; the seat is read from its committee sentence).
-      const SEATS: Record<string, { economic: string; champion: string; technical: string; user: string; blocker: string }> = {
-        'logistics-tech': { economic: 'Chief Operating Officer', champion: 'Head of Last-Mile Operations', technical: 'Head of IT', user: 'Fleet Manager', blocker: 'Finance (checks the cost per delivery)' },
-        fintech: { economic: 'Chief Financial Officer', champion: 'Finance Controller', technical: 'Head of IT', user: 'Head of Accounts Payable', blocker: 'Internal Audit Lead' },
-        'vertical-saas': { economic: 'National Sales Head', champion: 'Head of Sales Operations', technical: 'CIO', user: 'Regional Sales Manager', blocker: 'Head of Distribution' },
-        'ai-native': { economic: 'Business owner of the process the AI changes', champion: 'Head of Data and AI', technical: 'Chief Technology Officer', user: 'The team that works with the AI every day', blocker: 'Head of Risk and Compliance' },
-        ites: { economic: 'Chief Information Officer', champion: 'VP IT Operations', technical: 'Security and access review (CISO or security lead)', user: 'Business Unit Head', blocker: 'Head of Procurement' },
-        telecom: { economic: 'Chief Information Officer', champion: 'Head of IT Infrastructure', technical: 'CISO', user: 'Network Manager', blocker: 'Head of Procurement' },
-        cybersecurity: { economic: 'CISO', champion: 'Cloud Security Lead', technical: 'Security Architect', user: 'Head of Security Operations', blocker: 'Head of Risk and Compliance' },
-        software: { economic: 'VP Engineering', champion: 'Platform Engineering Lead', technical: 'Engineering Manager', user: 'Developers', blocker: 'Security Lead' },
-        saas: { economic: 'Chief Financial Officer', champion: 'Head of Growth', technical: 'IT and security review', user: 'End users of the function', blocker: 'Finance (cost and renewal terms)' },
-      };
-      // Run 21b: the roles above were written for ONE kind of company per vertical (SEAT_KIND). They are used only when the sector read names that kind
-      // (v.subtype); every other company of the vertical gets the neutral roles below. The other verticals are unchanged.
-      const SEAT_KIND: Record<string, string> = { 'logistics-tech': 'last-mile', fintech: 'spend-expense', 'vertical-saas': 'fmcg-retail-execution', telecom: 'operators-connectivity', cybersecurity: 'cloud-security', software: 'developer-platform' };
-      const SEATS_GENERIC: Record<string, { economic: string; champion: string; technical: string; user: string; blocker: string }> = {
-        'logistics-tech': { economic: 'Chief Operating Officer', champion: 'Head of Logistics Operations', technical: 'Head of IT', user: 'Operations Manager', blocker: 'Finance (checks the cost of the change)' },
-        fintech: { economic: 'Chief Financial Officer', champion: 'Business owner of the process the product changes', technical: 'Head of IT', user: 'The team that uses it every day', blocker: 'Risk and Compliance Lead' },
-        'vertical-saas': { economic: 'Managing Director or business owner', champion: 'Head of Operations', technical: 'Head of IT', user: 'The team that uses it every day', blocker: 'Finance (checks the cost and the contract terms)' },
-        telecom: { economic: 'Chief Information Officer', champion: 'Head of IT', technical: 'CISO', user: 'The team that runs the service every day', blocker: 'Head of Procurement' },
-        cybersecurity: { economic: 'CISO', champion: 'Security Lead', technical: 'Security Architect', user: 'The security team that uses it every day', blocker: 'Head of Risk and Compliance' },
-        software: { economic: 'VP Engineering', champion: 'Engineering Lead', technical: 'Engineering Manager', user: 'The engineers who use it every day', blocker: 'Security Lead' },
-      };
-      const sectorSeats = (vv: Vertical) => (SEAT_KIND[vv.id] && vv.subtype !== SEAT_KIND[vv.id] ? SEATS_GENERIC[vv.id] : undefined) ?? SEATS[vv.id];
-      // AI native and SaaS sell into any function (an AI product can serve a contact centre or an investment desk), so their usual roles
-      // and yardsticks are not assumed for a seat the user did not name.
+      // Sector context supplies concerns; purchase roles have one shared path.
       const horizontal = isHorizontal(v);
-      const seat = v ? (/billing/i.test(v.name) ? { economic: 'Chief Financial Officer', champion: 'Revenue Operations Lead', technical: 'Head of Engineering', user: 'Billing or Finance Operations Manager', blocker: 'Finance Controller' } : /, investment management$/.test(v.name) ? { economic: 'Chief Investment Officer', champion: 'Head of Manager Research', technical: 'Head of Risk', user: 'Portfolio Manager', blocker: 'Compliance Officer' } : sectorSeats(v)) : undefined;
-      const pick = (k: 'economic' | 'champion' | 'technical' | 'user' | 'blocker', fallback: string) => (horizontal || !seat ? fallback : seat[k]);
+      const seat = v ? directPurchase : undefined;
+      const pick = (k: 'economic' | 'champion' | 'technical' | 'user' | 'blocker', _fallback: string) => directPurchase[k];
       const objTech = objectionFor(/integrat|tms|erp|dms|siem|migrat|scripts|systems|overlay|sync|fit our/i);
       const objUser = objectionFor(/use|app|adopt|alert|log into|another tool/i);
       const objBlock = objectionFor(/security|privacy|compliance|regulat|lock-in|transition|proof before|review/i);
@@ -1576,6 +1552,8 @@ ${strategy.map(x => `- ${x}`).join('\n')}
       const mapGroup = { economic: { role: mapRole(buyingGroup.economic.role) }, champion: { role: mapRole(buyingGroup.champion.role) }, technical: { role: mapRole(buyingGroup.technical.role) }, user: { role: mapRole(buyingGroup.user.role) }, blocker: { role: mapRole(buyingGroup.blocker.role) } };
 
       return `# Buyer Group Analysis
+
+${firstContactFor(args.product_category, typedChampion || undefined)}
 
 ## First unconfirmed decision role
 ${firstOpen === 'economic' ? 'Budget authority' : firstOpen === 'champion' ? 'Internal advocate' : 'Technical acceptance'}: ${roleQuestions[firstOpen]}
@@ -2125,7 +2103,7 @@ ${sectorLine(v, ctx.via)}
 - **Technologies**: ${tech ? tech.join(', ') : `Not supplied. Confirm the systems buyers run and the connections the product supports${sysList ? `; possible systems to confirm in ${v!.name}: ${sysList}` : ''}.`}
 - **Champion Titles**: ${titles.join(', ')}${groups.length ? ` (groups, not titles: ${groups.join(', ')})` : ''}
 - **Buying Triggers**: ${triggers ? triggers.join('; ') : 'not supplied (add buying triggers: the events that make a buyer start looking)'}
-${v && !isHorizontal(v) ? `- **Other roles in ${/^[aeiou]/i.test(v.name) ? 'an' : 'a'} ${v.name} buying group** (not in your input): ${v.buyerRoles.filter(r => !titles.some(t => sameRole(aliasRole(t, v), r))).join(', ')}\n` : ''}
+${v && !isHorizontal(v) ? `- **Other roles in ${/^[aeiou]/i.test(v.name) ? 'an' : 'a'} ${v.name} buying group** (not in your input): ${buyerRoleList().filter(r => !titles.some(t => sameRole(aliasRole(t, v), r))).join(', ')}\n` : ''}
 ${wanted.length ? `Sections shown: the platforms you asked for (${args.platforms!.join(', ')}).\n` : ''}
 ---
 
@@ -2314,7 +2292,7 @@ ${scoredAccounts.filter(a => a.tier === 'D').map(a => `- **${a.name}** (${a.tota
 
 ## Next Actions by Account
 
-${sv ? `How deals run in ${sv.name}: ${sv.salesMotion}\n${isHorizontal(sv) ? '' : `Roles to reach in these accounts: ${andList(sv.buyerRoles)}.\nWords their buyers use: ${sv.vocabulary.join(', ')}.\nA proof point that lands: ${sv.proofShape}\n`}` : ''}${scoredAccounts.slice(0, 5).map((a, i) => `
+${sv ? `How deals run in ${sv.name}: ${sv.salesMotion}\n${isHorizontal(sv) ? '' : `Roles to reach in these accounts: ${andList(buyerRoleList())}.\nWords their buyers use: ${sv.vocabulary.join(', ')}.\nA proof point that lands: ${sv.proofShape}\n`}` : ''}${scoredAccounts.slice(0, 5).map((a, i) => `
 ### ${i + 1}. ${a.name} (Tier ${a.tier})
 - **Why prioritized**: ${a.reason}
 - **Gap to address**: ${a.weakest[0] === 'fit' ? 'Validate fit' : a.weakest[0] === 'intent' ? 'Generate engagement' : a.weakest[0] === 'relationship' ? 'Build relationships' : 'Verify timing'}
@@ -2547,7 +2525,7 @@ ${SUGGESTED}
         companyLine: typeof args.company === 'string' && args.company.trim() ? `**Company**: ${args.company.trim()}` : '**Company**: not given',
         contextLine,
         sectorName: sectorV ? sideName : '',
-        sectorRoles: sectorV ? sectorV.buyerRoles : [],
+        sectorRoles: sectorV ? buyerRoleList() : [],
         sectorNotes: sectorNotesText,
         // an objection about seats or a trial is a software subscription objection: the plan leaves it out, because the business model can be read wrongly from the text
         sectorObjections: vv ? vv.objections.filter(o => !SAAS_ONLY.test(o.objection)).map(o => lowerCommonWords(o.objection)) : [],
@@ -2705,13 +2683,13 @@ ${SUGGESTED}
         metrics: rankByUserWords(v.metrics, (m) => m, `${args.recent_wins || ''}\n${args.recent_losses || ''}\n${args.market_changes || ''}\n${prof.problems.join('\n')}`, `${args.product_category || ''}\n${args.current_icp}`),
       } : null;
       const { bv: sideV, name: sideName } = buyerSide(v, prof.roles, args.current_icp, args.product_category);
-      const roleAdds = sideV ? sideV.buyerRoles.filter(r => ![...prof.roles].some(n => sameRole(aliasRole(n, sideV), r))).slice(0, 4) : [];
+      const roleAdds = sideV ? buyerRoleList().filter(r => ![...prof.roles].some(n => sameRole(aliasRole(n, sideV), r))).slice(0, 4) : [];
 
 
       // Run 42c: with no wins and no losses given, the review is a short plan for what to collect, from whom and which signals to tag, in the seller's own words and the sector's.
       const noDataPlan = (!wins.length && !losses.length) ? (() => {
         const what = args.product_category ? `what ${q(clauseHead(args.product_category, 80))} is bought for` : 'what you sell';
-        const from = [...(roles.length ? roles.slice(0, 2) : (sideV ? sideV.buyerRoles.slice(0, 2) : []))];
+        const from = [...(roles.length ? roles.slice(0, 2) : (sideV ? buyerRoleList().slice(0, 2) : []))];
         const sig = vRanked ? vRanked.metrics.slice(0, 3) : [];
         const tags = vRanked ? vRanked.objections.slice(0, 3).map(o => lowerCommonWords(o.objection)) : [];
         const segList = segs.length ? andList(segs.slice(0, 3)) : 'each customer group in your ICP';
@@ -3316,7 +3294,7 @@ export function createServer(): Server {
       // Uniqueness round 3: a kept tool called without a company or domain asks for one, instead of returning the old template.
       if (look && !look.companies) return { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } }, content: [{ type: 'text', text: (inputEvidence.notice ? inputEvidence.notice + '\n\n' : '') + look.text }] };
       if (look?.omitTemplate) return { _meta: { 'gtmhelix/lookup': look.meta }, content: [{type:'text',text:look.text}] };
-      const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));
+      const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, withSellerScope(safeArgs, () => tool.execute(safeArgs as any))));
       const answer = {
         ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
         // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.
