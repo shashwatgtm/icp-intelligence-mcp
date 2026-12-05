@@ -528,6 +528,7 @@ function industryCell(c: Company, cell: Cell, vals: string[], pick: (test: (v: s
   const label = (f: Fact) => f.field === 'industry' ? `Wikidata industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `Wikidata description: ${f.value}` : `its homepage says "${f.value.slice(0, 160)}"`;
   let support: Fact | undefined;
   pick(v => { const f = pool.find(x => industrySupports(x.value, v) === 2) || pool.find(x => industrySupports(x.value, v) > 0); if (f) support = f; return !!f; });
+  if (!support) { delete cell.points; cell.missing = 'no evidence supporting or contradicting the industry values you listed'; }
   const shown = support ? [support, ...pool.filter(f => f !== support)] : pool;
   cell.fact = shown[0]; cell.shown = shown.map(label).join('; ');
   return cell;

@@ -46,8 +46,8 @@ test('round 8 (I08 R14): an industry fact answers a criterion with industry valu
 test('round 8 (R21 Figma): a value scores only when the fetched text supports it', () => {
   const c = co({ facts: [wdFact('description', 'American software company')] });
   const narrow = T.scoreCriterion(c, { criterion: 'Industry', importance: 'critical', values: ['developer tools'] });
-  assert.equal(narrow.missing, undefined);
-  assert.equal(narrow.points, 0, '"software company" does not support "developer tools"');
+  assert.match(narrow.missing, /no evidence/i);
+  assert.equal(narrow.points, undefined, '"software company" does not support or contradict "developer tools"');
   const broad = T.scoreCriterion(c, { criterion: 'Industry', importance: 'critical', values: ['developer tools', 'software'] });
   assert.equal(broad.matched, 'software');
   assert.equal(T.industrySupports('American software company', 'developer tools'), 0);

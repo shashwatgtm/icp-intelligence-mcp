@@ -1,0 +1,21 @@
+# ICP Intelligence R9
+
+Local branch: `codex/icp-r9-20261205`. No push, PR, deployment or merge.
+
+## Completed fixes
+
+| Fix | Change | Proof | Gate |
+|---|---|---|---|
+| 1 | Unsupported industry values are no evidence, excluded from score and coverage; a contradictory employee count still scores zero. | `tests/lookup-r9.test.mjs`: `R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero`; `R9 fix 1: no evidence contributes neither points nor weight nor tier`. Updated the superseded R8 zero-score assertion. | TypeScript clean; 69/69 relevant tests passed (2 R9, 11 R8, 13 R7, 43 uniqueness). |
+
+## Validation and constraints
+
+Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
+
+The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
+
+No frozen ten-task set was present in `docs`. The existing lookup regression suites provide output and fixture checks.
+
+## Outstanding
+
+Fixes 2–11 pending. Final build and full-suite receipt pending.
