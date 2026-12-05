@@ -252,3 +252,53 @@ test('R9 fix 11: computed weights and points are labelled as calculations', () =
   assert.match(answer, /\| Industry \| 25 \| 25 \|/);
   assert.doesNotMatch(answer, /^## From your typed inputs/m);
 });
+
+test('R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak', () => {
+  const reference = co({ pages: [page('customers', '', { customers: ['Citrine Bank', 'Onyx Insurance'] })], tech: [fact('job board in use', 'Ashby')], facts: [{ ...fact('SEC industry code', '7372 Prepackaged software'), source: 'SEC EDGAR' }] });
+  const peer = co({ domain: 'basalt.test', name: 'Basalt Systems', pages: [page('customers', '', { url: 'https://basalt.test/customers', customers: ['Citrine Bank', 'Onyx Insurance'] })], tech: [fact('job board in use', 'Ashby', 'https://basalt.test/jobs')], facts: [{ ...fact('SEC industry code', '7372 Prepackaged software', 'https://filings.test/basalt'), source: 'SEC EDGAR' }] });
+  const match = T.compareLookalikeEvidence(reference, peer);
+  assert.equal(match.strong, true);
+  assert.match(match.reasons.join('\n'), /Citrine Bank.*Onyx Insurance/);
+  assert.match(match.reasons.join('\n'), /same job board stack: Ashby/);
+  assert.match(match.reasons.join('\n'), /same filings sector: 7372/);
+  assert.match(match.reasons.join('\n'), /https:\/\/basalt.test\/customers/);
+  const weak = T.compareLookalikeEvidence(reference, co({ tech: [fact('job board in use', 'Ashby')] }));
+  assert.equal(weak.strong, false);
+  assert.match(weak.why, /job board.*alone/i);
+});
+
+test('R9 fix 8: company customer logos provide named customer evidence', () => {
+  assert.deepEqual(L.customerNamesFromHtml('<img alt="Citrine Bank logo"><img alt="Onyx Insurance logo"><img alt="Logo"><img alt="Citrine Bank logo">'), ['Citrine Bank', 'Onyx Insurance']);
+});
+
+test('R9 fix 8: same-sector discovery returns a corroborated peer without industry tags', async () => {
+  const lookup = L.companyLookupOrGuess, web = L.website, get = L.getText, live = S.liveSite;
+  const ref = co({ facts: [{ ...fact('SEC industry code', '7372 Prepackaged software'), source: 'SEC EDGAR' }], tech: [fact('job board in use', 'Ashby')] });
+  const peer = co({ name: 'Basalt Systems', domain: 'basalt-r9.test', wikidata: { cik: '900222' }, tech: [fact('job board in use', 'Ashby', 'https://basalt-r9.test/jobs')], pages: [page('home', 'Workflow tools', { url: 'https://basalt-r9.test/' })] });
+  L.companyLookupOrGuess = async name => name === 'Basalt Systems' ? structuredClone(peer) : structuredClone(ref);
+  L.website = async () => '';
+  L.getText = async url => ({ ok: true, status: 200, url, text: String(url).includes('SIC=7372') ? '<table><tr><td><a href="/cgi-bin/browse-edgar?CIK=900222">0000900222</a></td><td>Basalt Systems</td></tr></table>' : '{}' });
+  S.liveSite = async url => ({ ok: true, url, why: '' });
+  try {
+    const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test', count: 3 });
+    assert.match(answer.text, /Basalt Systems: \[basalt-r9.test\]/);
+    assert.match(answer.text, /same filings sector: 7372/);
+    assert.match(answer.text, /same job board stack: Ashby/);
+    assert.doesNotMatch(answer.text, /Real lookalike companies:\*\* MISSING/);
+  } finally { L.companyLookupOrGuess = lookup; L.website = web; L.getText = get; S.liveSite = live; }
+});
+
+test('R9 fix 8: two shared named customers discover a peer from recent public lookups', async () => {
+  const lookup = L.companyLookupOrGuess, web = L.website, get = L.getText, live = S.liveSite;
+  const customers = ['Quartz Freight', 'Jasper Retail'];
+  L.rememberPublicCompany(co({ domain: 'slate-r9.test', name: 'Slate Systems', pages: [page('customers', '', { customers, url: 'https://slate-r9.test/customers' })] }));
+  L.companyLookupOrGuess = async () => co({ pages: [page('customers', '', { customers })] });
+  L.website = async () => '';
+  L.getText = async url => ({ ok: false, status: 404, url, text: '' });
+  S.liveSite = async url => ({ ok: true, url, why: '' });
+  try {
+    const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
+    assert.match(answer.text, /Slate Systems: \[slate-r9.test\]/);
+    assert.match(answer.text, /shared named customers: Quartz Freight, Jasper Retail/);
+  } finally { L.companyLookupOrGuess = lookup; L.website = web; L.getText = get; S.liveSite = live; }
+});

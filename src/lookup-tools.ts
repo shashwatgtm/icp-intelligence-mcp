@@ -7,6 +7,8 @@ import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable,
 import type { Company, Fact } from './lookup.ts';
 import { pointsFor } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
+import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
+export { compareLookalikeEvidence } from './lookalike-evidence.ts';
 
 // The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.
 export const lookupsEnabled = (): boolean => !(globalThis as { __HELIX_LOOKUP_OFF__?: boolean }).__HELIX_LOOKUP_OFF__;
@@ -778,16 +780,19 @@ const NATIONALITY: [RegExp, string][] = [[/\bamerican\b/i, 'Q30'], [/\b(british|
 // full text search is tried when it finds nothing; articles, books and disambiguation pages are never taken as an industry.
 const BAD_DESC = /scientific article|disambiguation|exhibition|book|film|album|song|episode|journal|thesis|painting|family name|given name/i;
 const wdSearch = async (t: string): Promise<string[]> => {
+  const deadline = Date.now() + 3000;
   const s = await getText(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(t)}&language=en&type=item&limit=5&format=json&origin=*`, { timeoutMs: 2000 });
   let ids: string[] = [];
   try { ids = (JSON.parse(s.text).search || []).filter((x: any) => !BAD_DESC.test(String(x.description || ''))).map((x: any) => String(x.id)).slice(0, 2); } catch { /* none */ }
   if (ids.length) return ids;
-  const s2 = await getText(`https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&srlimit=3&format=json&origin=*`, { timeoutMs: 2000 });
+  if (Date.now() >= deadline) return [];
+  const s2 = await getText(`https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(t)}&srlimit=3&format=json&origin=*`, { timeoutMs: Math.min(2000, deadline - Date.now()) });
   try { return (JSON.parse(s2.text).query?.search || []).filter((x: any) => !BAD_DESC.test(String(x.snippet || ''))).map((x: any) => String(x.title)).filter((x: string) => /^Q\d+$/.test(x)).slice(0, 1); } catch { return []; }
 };
 async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const T = 'lookalike_signal_generator';
   const t0 = Date.now(); // Round 6: one deadline for the whole lookalike (R5 took 9.18 s on the draft, too close to the 10 s limit).
+  const deadline = t0 + 7500;
   const name = str(a.best_customer_name), domain = str(a.best_customer_domain);
   if (!name && !domain) return { text: '## Which customer is your best one?\n\nThis tool finds real lookalike companies from public facts about your best customer, looked up at call time. Call again with best_customer_domain (for example "klarna.com") or best_customer_name.\n', found: 0, companies: 0 };
   // The schema field is icp_firmographics (round 2 red team: the fallback read a field the schema does not have).
@@ -802,11 +807,11 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const typedSpecific = typedInd.filter(t => !GENERIC_WORD.test(t.trim()));
   const typedIdsP = Promise.all((typedSpecific.length ? typedSpecific : typedInd).map(wdSearch)).then(xs => [...new Set(xs.flat())].slice(0, 4));
   // Wikidata first (fast), then the homepage read and the lookalike query run at the same time, to stay inside the time limit.
-  const c = await companyLookupOrGuess(name, domain, { site: false, edgar: false, gleif: false, signals: false, budgetMs: 3000 }, typedInd.join(' '));
+  const c = await companyLookupOrGuess(name, domain, { site: false, edgar: true, gleif: false, signals: false, budgetMs: 3000 }, typedInd.join(' '));
   const title = `Lookalike signals from ${e(c.name || name || c.domain)}`;
   const stop = stopped(T, title, c); if (stop) return stop;
   c.sources = c.sources.filter(s => s.source !== 'Company website');
-  const siteP = c.domain ? Promise.race([website(c.domain, [], c, 0).catch(() => ''), new Promise(res => setTimeout(res, 3500))]) : Promise.resolve('');
+  const siteP = c.domain ? withinBudget(website(c.domain, ['customers'], c, 1), Math.min(3500, deadline - Date.now()), '') : Promise.resolve('');
   const lines: string[] = [];
   const w = c.wikidata;
   const at = new Date().toISOString();
@@ -847,7 +852,11 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   if (locKnown.length) lines.push(`- **Location expansion used:** ${locKnown.map(l => `${e(l)}: ${e(locationCountries(l).join(', '))}`).join('; ')}.`);
   const locQ = locQs.length ? locQs : undefined;
   const country: string | string[] | undefined = locQ || w?.countryIds[0];
-  const queryP = inds.length ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), 5000) : Promise.resolve({ rows: [], ok: true, why: '' }), sparqlRows(lookQuery(inds, w?.id || ''), 5000)]) : undefined;
+  const queryMs = Math.max(0, Math.min(3000, deadline - Date.now()));
+  const queryP = inds.length ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), queryMs) : Promise.resolve({ rows: [], ok: true, why: '' }), sparqlRows(lookQuery(inds, w?.id || ''), queryMs)]) : undefined;
+  const peerP = siteP.then(() => typedLoc.length && !locQs.length
+    ? { rows: [], dropped: ['Additional public evidence: required location could not be expanded to countries'] }
+    : evidencePeers(c, deadline, locQs, locationQs));
   await readHome();
   if (w?.industries.length) lines.push(line(`Industry: **${e(w.industries.join(', '))}**`, fact(c, 'industry')));
   if (w?.countries.length) lines.push(line(`Country: **${e(w.countries.join(', '))}**`, fact(c, 'country')));
@@ -855,8 +864,11 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const home = c.pages.find(p => p.kind === 'home');
   if (!w?.industries.length && homeFam.length && home) lines.push(line(`Its homepage describes it as "${e(homeWords.slice(0, 160))}" (reads as ${e(homeFam.join(', '))})`, pageRef(home)));
   if (c.tech.length) lines.push(line(`Technology seen on its homepage: **${e(c.tech.map(t => t.value).join(', '))}**`, c.tech[0]));
+  const filingSector = fact(c, 'SEC industry code');
+  if (filingSector) lines.push(line(`Filings sector: **${e(filingSector.value)}**`, filingSector));
   if (!lines.length) lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
   let looks = '', extra = 0;
+  const listedDomains = new Set<string>();
   if (tooBroad) {
     looks = `\n**Real lookalike companies:** MISSING (${typedSpecific.length ? `the industries you typed (${e(typedSpecific.join(', '))}) match no Wikidata item, and ` : ''}the only industry to match on is a broad one (${e(typedInd.length && !typedSpecific.length ? typedInd.join(', ') : wdNames.join(', '))}), and companies that share only that are not lookalikes. Type a narrower industry in icp_firmographics.industries, for example "buy now pay later" or "restaurant point of sale").\n`;
     c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'only a broad industry to match on', at });
@@ -893,10 +905,11 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
     // Checks that finish inside 2.8 seconds count; a site not checked in time is left out (never listed unchecked).
     const done: ({ ok: boolean; url: string; why: string; unconfirmed?: boolean } | undefined)[] = pool.map(() => undefined);
     // Round 6: the liveness wait is what is left of a 7.5 second deadline (at most 2.8 s, at least 1 s).
-    const liveWait = Math.max(1000, Math.min(2800, 7500 - (Date.now() - t0)));
-    await Promise.race([Promise.all(pool.map(async (r, i) => { done[i] = await liveSite(r.site); })), new Promise(res => setTimeout(res, liveWait))]);
+    const liveWait = Math.max(0, Math.min(2800, deadline - Date.now()));
+    if (liveWait > 0) await withinBudget(Promise.all(pool.map(async (r, i) => { done[i] = await liveSite(r.site); })), liveWait, []);
     const checked = pool.map((r, i) => ({ r, live: done[i] || { ok: false, url: r.site, why: 'could not check within the time budget', unconfirmed: true } }));
     const rows = checked.filter(x => x.live.ok).slice(0, want);
+    for (const row of rows) { try { listedDomains.add(new URL(row.live.url).hostname.replace(/^www\./, '')); } catch { /* invalid URLs are not listed */ } }
     // Round 6 (red team round 3, C0): a site that is not confirmed live is left out with the rest, not listed on a line of its own.
     const unconf = checked.filter(x => !x.live.ok && x.live.unconfirmed);
     const dropped = checked.filter(x => !x.live.ok).map(x => x.live.unconfirmed ? { ...x, live: { ...x.live, why: `${x.live.why}, so not confirmed live` } } : x);
@@ -912,6 +925,19 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
     looks = rows.length ? `\n**Real lookalike companies** (${rows.length}${rows.length < want ? ` of the ${want} asked for` : ''}; sharing ${e(basis)}${useLocal ? `, in ${e(String(countryName))}` : ', worldwide'}; most shared industries first; each website checked live ${at.slice(0, 16).replace('T', ' ')} UTC):\n${rows.map(({ r, live }) => { let h = ''; try { h = new URL(live.url).hostname.replace(/^www\./, ''); } catch { /* none */ } return `- ${e(r.label)}: ${h && safeUrl(live.url) ? `[${h}](${safeUrl(live.url)})` : 'website not given'}; shares ${r.n} of ${nInd} industries ([Wikidata](https://www.wikidata.org/wiki/${r.id}))${live.why ? ` (${e(live.why)})` : ''}`; }).join('\n')}\n${excluded}${unconfLine}`
       : `\n**Real lookalike companies:** MISSING (${ok ? (pool.length ? `the ${pool.length} candidates sharing ${e(basis)} could not be listed after website checks: ${dropped.slice(0, 4).map(({ r, live }) => `${e(r.label)} (${e(live.why)})`).join('; ')}` : `Wikidata has no other company with ${e(basis)}${useLocal ? ` in ${e(String(countryName))}` : ''} that fits and has an official website`) : `the Wikidata query did not answer within 5 seconds (${e(world.why || local.why)})`}).\n${excluded}${unconfLine}`;
   }
+  const peers = await withinBudget(peerP, Math.max(0, deadline - Date.now()), { rows: [], dropped: ['Additional public evidence: could not check within the time budget'] });
+  const compatible = peers.rows.filter(r => {
+    if (!typedInd.length || typedInd.some(v => r.company.facts.filter(f => /industry|description/.test(f.field)).some(f => industrySupports(f.value, v) > 0))) return true;
+    peers.dropped.push(`${e(r.company.name || r.company.domain)}: the industry you typed was not verified`);
+    return false;
+  });
+  const additional = compatible.filter(r => !listedDomains.has(r.company.domain!)).slice(0, Math.max(0, want - extra));
+  if (additional.length) {
+    const peerText = `\n**${extra ? 'Additional lookalikes' : 'Real lookalike companies'} from corroborated public evidence** (${additional.length}; website checks completed at call time):\n${additional.map(r => `- ${e(r.company.name || r.company.domain)}: [${e(r.company.domain)}](${r.url}); ${r.reasons.join('; ')}`).join('\n')}\n`;
+    looks = extra ? looks + peerText : peerText;
+    extra += additional.length;
+  }
+  if (peers.dropped.length) looks += `\nAdditional candidates left out: ${peers.dropped.slice(0, 8).join('; ')}.\n`;
   const text = `${head(title, [c])}${assumedLine(c)}\n${lines.join('\n')}\n${looks}`;
   return result(T, text, [c], extra);
 }

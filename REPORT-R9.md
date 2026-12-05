@@ -28,6 +28,8 @@ Fix 10: every industry fact in a scoring cell has its own citation; source label
 
 Fix 11: computed scoring matrices appear under `Calculated scoring model`, with their preset-rule origin explained. Other derived sections are labelled as analysis. Proof: `R9 fix 11: computed weights and points are labelled as calculations`. Updated the old attribution assertion. TypeScript clean; 83/83 relevant tests passed.
 
+Fix 8: add discovery from tied SEC same-sector directory records and recent public company lookups, corroborated with named customer logos, job-board stack and filing sector. A job board or sector alone is rejected with a reason; retained peers cite both companies' evidence and pass a live-site check. Typed locations and industries still restrict the additional candidates. Four `R9 fix 8` tests cover comparison/rejection, customer extraction, a cold same-sector lookup without industry tags and two-customer overlap discovery. TypeScript clean; 87/87 relevant tests passed (20 R9 + 67 existing). The public pool expires after 30 minutes and holds at most 100 companies in memory. Cold private-company discovery still depends on available industry records or previously fetched public customer evidence; live source availability was not tested.
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -36,4 +38,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fix 8 pending. Final build and full-suite receipt pending.
+All eleven fixes have targeted coverage; the person-recognition and cold private-company discovery limitations above remain. Final build and full-suite receipt pending.

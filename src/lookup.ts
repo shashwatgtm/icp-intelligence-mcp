@@ -26,7 +26,7 @@ export function uniqueNews(news: Fact[]): Fact[] {
   });
 }
 export type SourceStatus = { source: string; status: 'found' | 'not found' | 'unavailable' | 'skipped'; detail: string; url?: string; at: string };
-export type Page = { url: string; kind: string; title: string; description: string; blocks: string[]; dates: string[]; fetched_at: string; items?: number };
+export type Page = { url: string; kind: string; title: string; description: string; blocks: string[]; dates: string[]; fetched_at: string; items?: number; customers?: string[] };
 export type Candidate = { label: string; description: string; source: string; url: string; website?: string };
 export type Company = {
   query: string; domain?: string; name?: string;
@@ -52,6 +52,15 @@ export type Company = {
 const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';
 const SEC_UA = 'Helix GTM Consulting research tools (https://gtmhelix.com)';
 const now = () => new Date().toISOString();
+const publicCompanies = new Map<string, { at: number; company: Company }>();
+export function rememberPublicCompany(c: Company): void {
+  if (!c.domain || c.refused || c.ambiguous?.length || !c.pages.length && !c.facts.length) return;
+  publicCompanies.set(c.domain, { at: Date.now(), company: structuredClone(c) });
+  if (publicCompanies.size > 100) publicCompanies.delete(publicCompanies.keys().next().value!);
+}
+export function recentPublicCompanies(): Company[] {
+  return [...publicCompanies.values()].filter(v => Date.now() - v.at < 1_800_000).map(v => structuredClone(v.company));
+}
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)\s?\d{3,4}[\s-]\d{3,4}|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{5}\s\d{5}\b)/;
 const COOKIE = /cookie|consent|privacy preference|accept all/i;
@@ -257,6 +266,16 @@ export function listedItems(html: string, pageUrl: string): number {
   return set.size;
 }
 export const newsLabel = (url: string) => /\/blog(\/|$)/i.test(url) ? 'blog' : /\/press/i.test(url) ? 'press page' : 'newsroom';
+export function customerNamesFromHtml(html: string): string[] {
+  const names = new Map<string, string>();
+  for (const m of html.matchAll(/<img\b[^>]*\balt=["']([^"']+)["'][^>]*>/gi)) {
+    if (!/\blogo\b/i.test(m[1])) continue;
+    const name = strip(m[1]).replace(/\blogo\b/gi, '').trim();
+    if (name.length < 4 || name.length > 80 || /^(our|customer|client|partner|company|brand|your)$/i.test(name) || namesPerson(name) || quoteIfInstruction(name) !== name) continue;
+    names.set(name.toLowerCase(), name);
+  }
+  return [...names.values()].slice(0, 30);
+}
 export function readPage(html: string): { title: string; description: string; blocks: string[]; dates: string[]; links: string[] } {
   let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
   if (namesPerson(title) || quoteIfInstruction(title) !== title) title = '';
@@ -406,10 +425,11 @@ export async function website(domain: string, want: string[], c: Company, maxPag
         c.news.push({ field: triggerOf(it.title), value: `"${it.title}" (published ${it.date} on its ${label})`, source: label === 'blog' ? 'Company blog' : 'Company newsroom', url: got.url, fetched_at: pat, listing: true });
       }
     }
-    c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}) });
+    c.pages.push({ url: got.url, kind, title: r.title, description: r.description, blocks: r.blocks.slice(0, 12), dates: r.dates.slice(0, 30), fetched_at: pat, ...(items !== undefined ? { items } : {}), ...(kind === 'customers' ? { customers: customerNamesFromHtml(got.text) } : {}) });
   }
   const kinds = c.pages.map(x => x.kind).join(', ');
   c.sources.push({ source: 'Company website', status: 'found', detail: `pages read: ${kinds}${want.length && !order.length ? '; none of the wanted pages linked from the homepage' : ''}`, url: home.url, at });
+  rememberPublicCompany(c);
   return home.text;
 }
 
@@ -821,6 +841,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `SEC registrant, ticker ${r.ticker}, ${exchangeLabel(r.exchange)}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
     if (!c.ambiguous.length) delete c.ambiguous;
   }
+  rememberPublicCompany(c);
   return c;
 }
 // Round 4 (red team: for an ambiguous name, state the assumption and still answer): a name with no domain that the registries
