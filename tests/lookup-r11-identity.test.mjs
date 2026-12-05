@@ -19,7 +19,7 @@ test('R11 identity: Wikipedia searches titles then accepts same brand ending and
 });
 test('R11 identity: GLEIF fulltext searches and accepts former legal name in the right country',async()=>{
   let term,country;
-  await network(async url=>{const u=new URL(url);term=u.searchParams.get('filter[fulltext]');country=u.searchParams.get('filter[entity.legalAddress.country]');return json({data:[{attributes:{lei:'FIXTUREORCHID00000001',entity:{legalName:{name:'Orchid Foundry Ltd'},otherNames:[{name:'Orchid Loom',type:'PREVIOUS_LEGAL_NAME'}],status:'ACTIVE',legalAddress:{country:'GB'},website:'https://orchidloom-fixture.com'}}}]});},async()=>{const c=company();await L.gleif(c,c.name);assert.equal(term,'Orchid Loom');assert.equal(country,'GB');assert.equal(c.ties.lei,'FIXTUREORCHID00000001');assert.ok(c.facts.some(f=>f.value==='domain on record differs: orchidloom-fixture.com'));});
+  await network(async url=>{if(!url.includes('filter[fulltext]'))return json({},404);const u=new URL(url);term=u.searchParams.get('filter[fulltext]');country=u.searchParams.get('filter[entity.legalAddress.country]');return json({data:[{attributes:{lei:'FIXTUREORCHID00000001',entity:{legalName:{name:'Orchid Foundry Ltd'},otherNames:[{name:'Orchid Loom',type:'PREVIOUS_LEGAL_NAME'}],status:'ACTIVE',legalAddress:{country:'GB'},website:'https://orchidloom-fixture.com'}}}]});},async()=>{const c=company();await L.gleif(c,c.name);assert.equal(term,'Orchid Loom');assert.equal(country,'GB');assert.equal(c.ties.lei,'FIXTUREORCHID00000001');assert.ok(c.facts.some(f=>f.value==='domain on record differs: orchidloom-fixture.com'));});
 });
 test('R11 identity: same names in another country rejected by all three registers',async()=>{
   await network(async url=>{

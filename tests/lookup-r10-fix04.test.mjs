@@ -12,7 +12,7 @@ test('R10 fix 04: known names are searched even when identity evidence is incomp
 });
 test('R10 fix 04: known country constrains lookup and a tied legal entity is retained', async () => {
   let country;
-  await network(async url => { country = new URL(url).searchParams.get('filter[entity.legalAddress.country]'); return json({ data: [{ attributes: { lei: 'FIXTURE00000000000001', entity: { legalName: { name: 'Velvet Orbit Ltd' }, status: 'ACTIVE', legalAddress: { country: 'GB' } } } }] }); }, async () => {
+  await network(async url => { if (!url.includes('filter[fulltext]')) return json({},404); country = new URL(url).searchParams.get('filter[entity.legalAddress.country]'); return json({ data: [{ attributes: { lei: 'FIXTURE00000000000001', entity: { legalName: { name: 'Velvet Orbit Ltd' }, status: 'ACTIVE', legalAddress: { country: 'GB' } } } }] }); }, async () => {
     const c = co({ regCountry: 'United Kingdom' }); await L.gleif(c, undefined);
     assert.equal(country, 'GB'); assert.equal(c.ties.lei, 'FIXTURE00000000000001');
   });

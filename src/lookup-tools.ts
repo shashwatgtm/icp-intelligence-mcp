@@ -1,4 +1,5 @@
 import { buyerRolesFor } from './buyer-roles.ts';
+import { ownershipNotice } from './ownership.ts';
 import { evidenceGate, claimFor, companyDescriptions, verifiedHeadline, withSellerScope, currentScope, insideWindow, windowLabel, peerGate, suppliedScore } from './evidence-gate.ts';
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
 // call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not
@@ -52,7 +53,7 @@ export const LOOKUP_DESCRIPTIONS: Record<string, string> = {
 };
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
-const head = (title: string, cs: Company[]) => `## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
+const head = (title: string, cs: Company[]) => `${cs.map(ownershipNotice).filter(Boolean).join('\n')}## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
 const has = (c: Company, kind: string) => c.pages.find(p => p.kind === kind);
 const fact = (c: Company, field: string) => c.facts.find(f => f.field === field || f.field.startsWith(field + ' ('));
 const line = (text: string, f: Fact | { source: string; url: string; fetched_at: string } | undefined) => `- ${text}${f ? ` (${cite(f)})` : ''}`;
@@ -455,6 +456,7 @@ function polarityCell(c: Company, cell: Cell, vals: string[], pts: (i: number) =
 }
 export function scoreCriterion(c: Company, k: Criterion): Cell {
   const kind = claimFor(k.criterion || '', k.values);
+  if (c.ownership && kind === 'stage') return { criterion: k.criterion || 'Stage', weight: WEIGHT[k.importance || 'important'] || 15, points: 0, verified: false, missing: 'no evidence: independent dated funding round is inapplicable to an acquired or parent-owned unit; qualify inside the parent' };
   const cell = scoreCriterionRaw(c, k);
   const gate = evidenceGate(kind, cell.fact ? [cell.fact] : [], f => kind !== 'stage' || !currentScope().explicit || insideWindow(f.event_date || ''));
   if (cell.missing || !gate.verified) return { ...cell, points: 0, verified: false, missing: gate.reason, fact: undefined, evidence: undefined, shown: 'no evidence', matched: undefined };
@@ -482,7 +484,7 @@ function scoreCriterionRaw(c: Company, k: Criterion): Cell {
   const pick = (test: (v: string) => boolean, contradiction = true) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else if (contradiction) cell.points = 0; else cell.missing = 'no evidence supporting or contradicting the values you listed'; };
   const techNamed = TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
   if (/listed|public|ipo|exchange/.test(n) || vals.some(v => /\b(?:listed|public) company\b/i.test(v))) {
-    const f = listingFact(c) || fact(c, 'listing status');
+    const f = listingFact(c) || (!c.ownership ? fact(c, 'listing status') : undefined);
     if (!f) { cell.missing = 'no listing record tied to this company'; return cell; }
     const listed = f.field !== 'listing status';
     cell.fact = f; cell.shown = listed ? `listed: ${f.value}` : f.value;
@@ -751,6 +753,7 @@ export function triggersOf(c: Company): Trig[] {
     const buying = ['funding', 'acquisition', 'leadership change', 'expansion', 'product launch', 'partnership', 'material agreement'].includes(kind);
     let points = gate.verified && proved && buying ? KIND_POINTS[kind] || 0 : 0;
     if (kind === 'leadership change' && !/chief|\bCEO\b|\bCFO\b|\bCTO\b|\bCOO\b|president/i.test(n.value)) points = 0;
+    if (c.ownership && kind === 'funding') points = 0;
     if (compliance) points = gate.verified && relevantCompliance ? 10 : 0;
     if (n.field === 'hiring') {
       const teams = buyerTeams(currentScope().product);
