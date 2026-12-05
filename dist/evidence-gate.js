@@ -10,6 +10,7 @@ exports.companyDescriptions = companyDescriptions;
 exports.peerGate = peerGate;
 exports.suppliedScore = suppliedScore;
 const node_async_hooks_1 = require("node:async_hooks");
+const company_types_ts_1 = require("./company-types.js");
 // The single claim-to-fact contract. Source labels alone never establish relevance.
 exports.CLAIM_FACTS = {
     business: ['homepage description', 'pricing page', 'Wikidata instance', 'industry record'],
@@ -162,11 +163,24 @@ function companyDescriptions(c) {
 const industryWords = ['software', 'dental', 'healthcare', 'logistics', 'banking', 'insurance', 'manufacturing', 'retail', 'telecom', 'education', 'restaurant', 'hospitality', 'energy', 'construction'];
 function peerGate(seed, peer) {
     const a = companyDescriptions(seed), b = companyDescriptions(peer);
-    const read = (fs) => { const text = fs.map(f => f.value).join(' ').toLowerCase(); const vendor = /\b(?:software|services|platform|tools|solutions)\b[^.;]{0,60}\b(?:for|serving|to)\b/.test(text); const industry = industryWords.filter(w => new RegExp(`\\b${w}\\b`).test(text)); const customers = text.match(/\b(?:for|serving|sells? to)\s+([^.;]+)/)?.[1] || ''; return { text, vendor, industry: vendor ? industry.filter(w => w === 'software') : industry, customers: industryWords.filter(w => customers.includes(w)), side: /\bb2c\b|consumers?|individuals|households|families|patients/.test(customers || text) ? 'consumer' : /\bb2b\b|businesses|enterprises|companies|clinics|operators|teams/.test(text) ? 'business' : '' }; };
-    const x = read(a), y = read(b);
-    const shared = x.industry.filter(w => y.industry.includes(w));
-    const pass = evidenceGate('industry', a).verified && evidenceGate('industry', b).verified && !!x.side && x.side === y.side && shared.length > 0 && (!x.customers.length || x.customers.every(w => y.customers.includes(w))) && !(y.vendor && !x.vendor);
-    return { verified: pass, facts: pass ? [...a, ...b] : [], shared: pass ? `${x.side} buyers; industry ${shared.join(', ')}${x.customers.length ? `; customer industry ${x.customers.join(', ')}` : ''}` : '', reason: 'no evidence: shared buyer side, customer industry and membership of the seed industry are required; vendors to that industry are not peers' };
+    const read = (c, fs) => {
+        const text = [...fs, ...c.facts.filter(f => f.field === 'description')].map(f => f.value).join('. ').toLowerCase();
+        const customers = [...text.matchAll(/\b(?:for|serving|sells? to)\s+([^.;]+)/g)].map(m => m[1]).join(' ');
+        const side = /\bb2c\b|\bpersonal\b|\bfor (?:drivers|consumers|shoppers)\b|\b(?:consumers?|individuals|households|families|patients)\b/.test(text) ? 'consumer' : /\bb2b\b|\b(?:businesses|enterprises|companies|clinics|teams)\b/.test(text) ? 'business' : '';
+        return { text, customers: industryWords.filter(w => new RegExp(`\\b${w}\\b`).test(customers)), side };
+    };
+    const x = read(seed, a), y = read(peer, b);
+    const sharedIds = seed.wikidata?.industryIds.filter(q => peer.wikidata?.industryIds.includes(q)) || [];
+    const shared = sharedIds.map(q => seed.wikidata.industries[seed.wikidata.industryIds.indexOf(q)]).filter(Boolean);
+    const industryTerms = [...new Set(shared.flatMap(s => [s.toLowerCase().replace(/\s+industry$/, ''), ...industryWords.filter(w => s.toLowerCase().includes(w))]))];
+    const vendor = [...y.text.matchAll(/\b(?:software|services|platform|tools|solutions)\b[^.;]{0,60}\b(?:for|serving|to)\s+([^.;]+)/g)].some(m => industryTerms.some(term => (` ${m[1]} `).includes(` ${term} `)));
+    const business = !!peer.wikidata?.instanceIds?.some(q => company_types_ts_1.BUSINESS.has(q)) && !!peer.wikidata?.website;
+    const sidesAgree = !x.side || !y.side || x.side === y.side;
+    const customersAgree = !x.customers.length || !y.customers.length || x.customers.some(w => y.customers.includes(w));
+    const pass = business && shared.length > 0 && evidenceGate('industry', a).verified && evidenceGate('industry', b).verified && sidesAgree && customersAgree && !vendor;
+    const side = x.side && y.side ? `${x.side} buyers` : 'buyer side not checked';
+    const reason = !business ? 'no evidence: company instance and official website required' : !shared.length ? 'no evidence: shared industry class required' : vendor ? 'vendor to the seed industry, not a peer' : !sidesAgree ? 'buyer side conflicts with the seed' : !customersAgree ? 'customer industry conflicts with the seed' : 'no evidence: cited industry facts required';
+    return { verified: pass, facts: pass ? [...a, ...b, ...peer.facts.filter(f => ['description', 'country', 'official website'].includes(f.field))] : [], shared: pass ? `${side}; shared industry class ${shared.join(', ')}` : '', reason };
 }
 function suppliedScore(value, label) {
     if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)

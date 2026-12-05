@@ -1,3 +1,4 @@
+export { BUSINESS } from './company-types.ts';
 export type Fact = {
     field: string;
     value: string;
@@ -45,6 +46,11 @@ export type FundingRound = {
 };
 export type Company = {
     ownership?: import('./ownership.ts').Ownership;
+    identityMatches?: {
+        source: string;
+        countries: string[];
+        websites: string[];
+    }[];
     query: string;
     domain?: string;
     name?: string;
@@ -108,6 +114,7 @@ export type Company = {
     refused?: string;
     wikidata?: {
         id: string;
+        instanceIds?: string[];
         legalName?: string;
         industries: string[];
         industryIds: string[];
@@ -179,6 +186,8 @@ export declare function homepageName(c: Company): string | undefined;
 export declare function identityCountries(c: Company): string[];
 export declare const identityCountryNames: (c: Company) => string[];
 export declare function sameBrandDomain(a: string, b: string): boolean;
+export declare function identityConflict(c: Company, source: string, countries: string[], websites: string[]): boolean;
+export declare function reconcileIdentity(c: Company): void;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void>;
 export declare function wikipediaListing(c: Company, title: string): Promise<void>;
 export declare function listingFact(c: Company): Fact | undefined;
@@ -230,5 +239,4 @@ export declare const cite: (f: {
 export declare function sourcesBlock(cs: Company[]): string;
 export declare function factsTable(c: Company, fields?: string[]): string;
 export declare function found(cs: Company[]): number;
-export {};
 //# sourceMappingURL=lookup.d.ts.map

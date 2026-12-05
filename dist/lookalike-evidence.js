@@ -38,7 +38,7 @@ function compareLookalikeEvidence(a, b) {
     const shared = ac.filter(x => bc.some(y => key(x.value) === key(y.value)));
     const ab = boardFacts(a), bb = boardFacts(b), board = ab.find(x => bb.some(y => y.value === x.value));
     const sa = sector(a), sb = sector(b), sameSector = !!sa && !!sb && sa.value.slice(0, 4) === sb.value.slice(0, 4);
-    const reasons = [`${gate.shared}; ${gate.facts.map(f => `${(0, lookup_ts_1.e)(f.value)} (${(0, lookup_ts_1.cite)(f)})`).join('; ')}`];
+    const reasons = [`${gate.shared}; ${gate.facts.filter(f => !(0, lookup_ts_1.namesPerson)(f.value)).map(f => `${(0, lookup_ts_1.e)(f.value)} (${(0, lookup_ts_1.cite)(f)})`).join('; ')}`];
     if (shared.length)
         reasons.push(`shared named customers: ${shared.map(f => (0, lookup_ts_1.e)(f.value)).join(', ')} (${(0, lookup_ts_1.cite)(shared[0])}; ${(0, lookup_ts_1.cite)(bc.find(f => key(f.value) === key(shared[0].value)))})`);
     if (board)
@@ -90,7 +90,7 @@ async function evidencePeers(reference, deadline, locations, locationIds) {
             await withinBudget((0, lookup_ts_1.website)(peer.domain, ['customers'], peer, 1), remaining(1600), '');
         if (locations.length) {
             const countries = peer.wikidata?.countries || peer.facts.filter(f => f.field === 'country').flatMap(f => f.value.split(/[,;]/));
-            if (!countries.some(c => locationIds(c).some(q => locations.includes(q)))) {
+            if (!peer.wikidata?.countryIds.some(q => locations.includes(q)) && !countries.some(c => locationIds(c).some(q => locations.includes(q)))) {
                 dropped.push(`${(0, lookup_ts_1.e)(peer.name || peer.domain)}: required country not verified`);
                 return;
             }

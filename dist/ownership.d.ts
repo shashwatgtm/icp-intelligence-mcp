@@ -7,6 +7,12 @@ export type Ownership = {
     parentListing?: Fact;
 };
 export declare function setOwnership(c: Company, ownership: Ownership): void;
+export declare function infoboxOwner(raw: string, field: string): {
+    parent: string;
+    date?: string;
+    corporate: boolean;
+    status: Ownership['status'];
+} | undefined;
 export declare function observeOwnership(c: Company, text: string, ref: Omit<Fact, 'field' | 'value'>): void;
 export declare function ownershipNotice(c: Company): string;
 //# sourceMappingURL=ownership.d.ts.map

@@ -29,38 +29,20 @@ exports.liveSite = liveSite;
 const lookup_ts_1 = require("./lookup.js");
 const lookup_budget_ts_1 = require("./lookup-budget.js");
 const evidence_gate_ts_1 = require("./evidence-gate.js");
+const country_evidence_ts_1 = require("./country-evidence.js");
 const lookup_ts_2 = require("./lookup.js");
 const escape_inputs_ts_1 = require("./escape-inputs.js");
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
 const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-// Round 7: country words and main cities, to test whether a guessed board's roles are in the company's own country.
-const COUNTRY_WORDS = {
-    'United States': ['united states', 'usa', 'u.s.', 'us', 'new york', 'san francisco', 'seattle', 'austin', 'boston', 'chicago', 'los angeles', 'denver', 'atlanta', 'miami', 'washington'],
-    'United Kingdom': ['united kingdom', 'uk', 'u.k.', 'london', 'manchester', 'edinburgh', 'england', 'scotland', 'bristol'],
-    Germany: ['germany', 'deutschland', 'berlin', 'munich', 'münchen', 'hamburg', 'frankfurt', 'cologne', 'köln'],
-    France: ['france', 'paris', 'lyon', 'marseille', 'toulouse', 'nantes'], Sweden: ['sweden', 'sverige', 'stockholm', 'gothenburg', 'göteborg', 'malmö'],
-    India: ['india', 'bengaluru', 'bangalore', 'mumbai', 'delhi', 'new delhi', 'hyderabad', 'pune', 'chennai', 'gurgaon', 'gurugram', 'noida'],
-    Netherlands: ['netherlands', 'amsterdam', 'rotterdam', 'utrecht'], Canada: ['canada', 'toronto', 'vancouver', 'montreal', 'ottawa'], Ireland: ['ireland', 'dublin', 'cork'],
-    Spain: ['spain', 'madrid', 'barcelona', 'valencia'], Italy: ['italy', 'italia', 'milan', 'milano', 'rome', 'roma', 'turin', 'torino'], Singapore: ['singapore'],
-    Australia: ['australia', 'sydney', 'melbourne', 'brisbane'], Israel: ['israel', 'tel aviv'], Brazil: ['brazil', 'brasil', 'são paulo', 'sao paulo', 'rio de janeiro'],
-    Poland: ['poland', 'warsaw', 'kraków', 'krakow', 'wrocław'], Denmark: ['denmark', 'copenhagen'], Norway: ['norway', 'oslo'], Finland: ['finland', 'helsinki'],
-    Switzerland: ['switzerland', 'zurich', 'zürich', 'geneva', 'lausanne'], Estonia: ['estonia', 'tallinn'], Portugal: ['portugal', 'lisbon', 'porto'],
-};
-// Round 7: the country a job place names (a country word or a large city), or undefined when it names none.
+// Country names, codes, national regions and cities share one offline vocabulary.
 function placeCountry(place) {
-    for (const [k, words] of Object.entries(COUNTRY_WORDS)) {
-        const re = new RegExp(`(^|[^a-zà-ÿ])(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})($|[^a-zà-ÿ])`, 'i');
-        if (re.test(place))
-            return k;
-    }
-    return undefined;
+    const countries = (0, country_evidence_ts_1.locationCountries)(place);
+    return countries.length === 1 ? countries[0] : undefined;
 }
 function placesAgree(places, country) {
-    const words = COUNTRY_WORDS[country] || [country.toLowerCase()];
-    const re = new RegExp(`(^|[^a-zà-ÿ])(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})($|[^a-zà-ÿ])`, 'i');
     const named = places.filter(Boolean);
-    return named.length > 0 && named.filter(p => re.test(p)).length / named.length >= 0.3;
+    return named.length > 0 && named.filter(p => (0, country_evidence_ts_1.locationCountries)(p).includes(country)).length / named.length >= 0.3;
 }
 const ago = (days) => new Date(Date.now() - days * lookup_ts_1.DAY).toISOString().slice(0, 10);
 // A date as YYYY-MM-DD, or undefined: ISO strings, RFC 822 dates (feeds), epoch milliseconds (Lever). Future dates are refused.
@@ -142,7 +124,7 @@ async function fetchBoard(board, slug) {
                     continue;
                 seen.add(j.id);
                 name ||= j.company_name;
-                jobs.push({ title: String(j.title || ''), team: (0, exports.teamOf)(String(d.name || ''), String(j.title || '')), place: String(j.location?.name || ''), date: isoDay(j.first_published) });
+                jobs.push({ title: String(j.title || ''), team: (0, exports.teamOf)(String(d.name || ''), String(j.title || '')), place: (0, country_evidence_ts_1.postingLocation)(j.location, j.country), date: isoDay(j.first_published) });
             }
         return { jobs, name, metadataName: typeof metadata.data?.name === 'string' ? metadata.data.name : undefined, url: `https://job-boards.greenhouse.io/${s}` };
     }
@@ -151,7 +133,7 @@ async function fetchBoard(board, slug) {
         const postings = Array.isArray(r.data) ? r.data : r.data?.postings;
         if (!Array.isArray(postings))
             return undefined;
-        const jobs = postings.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: String(j.categories?.location || ''), date: isoDay(Number(j.createdAt)) }));
+        const jobs = postings.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: (0, country_evidence_ts_1.postingLocation)(j.categories?.location, j.categories?.country, j.country), date: isoDay(Number(j.createdAt)) }));
         return { jobs, metadataName: organizationName(r.data) || postings.slice(0, 5).map(organizationName).find(Boolean), text: postings.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.description)).join(' '), url: `https://jobs.lever.co/${s}`, capped: postings.length >= 100 };
     }
     if (board === 'Ashby') {
@@ -159,14 +141,14 @@ async function fetchBoard(board, slug) {
         if (!Array.isArray(r.data?.jobs))
             return undefined;
         const live = r.data.jobs.filter((j) => j.isListed !== false);
-        const jobs = live.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: String(j.location || ''), date: isoDay(j.publishedAt) }));
+        const jobs = live.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: (0, country_evidence_ts_1.postingLocation)(j.location, j.address, j.country), date: isoDay(j.publishedAt) }));
         return { jobs, metadataName: organizationName(r.data) || live.slice(0, 5).map(organizationName).find(Boolean), text: live.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.descriptionHtml)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
     }
     if (board === 'Workable') {
         const r = await (0, lookup_ts_1.getJson)(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
         if (!Array.isArray(r.data?.jobs))
             return undefined;
-        const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: [j.city, j.country].filter(Boolean).join(', '), date: isoDay(j.published_on || j.created_at) }));
+        const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: (0, country_evidence_ts_1.postingLocation)(j.city, j.country, j.region), date: isoDay(j.published_on || j.created_at) }));
         return { jobs, name: r.data.name, metadataName: r.data.name, text: r.data.jobs.slice(0, 20).map((j) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
     }
     return undefined;
@@ -218,8 +200,8 @@ async function jobBoards(c, domain, name) {
     const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const domainInText = (txt) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
     const nameInText = (txt) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
-    const countries = (0, lookup_ts_2.identityCountryNames)(c);
-    const countryTie = (b) => countries.some(country => b.jobs.some(j => placeCountry(j.place) === country));
+    const countries = () => (0, lookup_ts_2.identityCountryNames)(c);
+    const countryTie = (b) => countries().some(country => b.jobs.some(j => (0, country_evidence_ts_1.locationCountries)(j.place).includes(country)));
     const nameTie = (b) => named(b.metadataName) || named(b.name) || nameInText(b.text);
     const tie = (x) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameTie(x.b) && countryTie(x.b));
     // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
@@ -245,7 +227,7 @@ async function jobBoards(c, domain, name) {
         return;
     }
     const { t, b } = pick;
-    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `${named(b.metadataName) ? `its board metadata names ${b.metadataName}` : `the board or its postings name ${b.name || companyName || label}`}; posting country agrees with ${countries.join(', ')}`;
+    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `${named(b.metadataName) ? `its board metadata names ${b.metadataName}` : `the board or its postings name ${b.name || companyName || label}`}; posting country agrees with ${countries().join(', ')}`;
     const from30 = (0, evidence_gate_ts_1.currentScope)().explicit ? (0, evidence_gate_ts_1.currentScope)().from : ago(30);
     const dated = b.jobs.filter(j => j.date && (!(0, evidence_gate_ts_1.currentScope)().explicit || j.date >= (0, evidence_gate_ts_1.currentScope)().from && j.date <= (0, evidence_gate_ts_1.currentScope)().to));
     const recent = b.jobs.filter(j => j.date && j.date >= from30 && j.date <= (0, evidence_gate_ts_1.currentScope)().to);
