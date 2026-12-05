@@ -669,7 +669,7 @@ const TRIGGERS: [string, RegExp][] = [
   ['funding', /\b(raises?|raised|round|series [a-h]|investment led by)\b/i], ['acquisition', /\b(acquires?|acquired|buys|completes? (?:an? )?(?:acquisition|merger))\b/i],
   ['leadership change', /\b(appoints?|appointed|names? new|new (ceo|cfo|cto|ciso|cro|cmo)|steps down|resigns?)\b/i], ['layoffs', /\b(layoffs?|job cuts|cuts jobs|redundanc)/i],
   // Round 6: partnership is read before expansion, so "expand strategic collaboration with AWS" is a partnership (5), not expansion (10).
-  ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
+  ['partnership', /\b(partners? with|partnership|alliance|strategic collaboration|collaboration with|(?:becomes?|became|joins?|joined|named|listed|certified|recognized|recognised)\b[^.]{0,100}\bpartners?|(?:listed|certified) partners?)\b/i], ['expansion', /\b(expands?|expansion|opens? (new|office)|launch(es|ed)? in|enters)\b/i],
   ['regulation', /\b(regulator|fined|penalty|sanctioned|sanctions)\b/i], ['outage or breach', /\b(outage|breach|incident|compromised|hack(ed)?|ransomware|cyberattack|data leak)\b/i],
   // Round 7 (red team round 4: a self serve plan launch scored 0): a new plan, tier or edition is a launch too.
   ['product launch', /\b(launch(es|ed|ing)?|unveil(s|ed|ing)?|introduc(es|ed|ing)|announc(es|ed|ing) new|now available|now generally available|general availability|now live|rolls? out|rolled out|debuts?)\b/i], ['results', /\b(results|revenue|profit|earnings|quarter)\b/i],
