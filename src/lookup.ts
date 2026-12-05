@@ -478,9 +478,10 @@ export function homepageName(c: Company): string | undefined {
   return candidate && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
 }
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
-  return runWithinLookupBudget(3500, () => wikidataWork(c, name, domain, identity), () => {
+  await runWithinLookupBudget(3000, () => wikidataWork(c, name, domain, identity), () => {
     c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
   });
+  for (const status of c.sources) if (status.source === 'Wikidata' && status.status === 'unavailable' && /budget|timed out/.test(status.detail)) status.detail = 'could not check within the 3 second Wikidata budget';
 }
 async function wikidataWork(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
   const at = now();

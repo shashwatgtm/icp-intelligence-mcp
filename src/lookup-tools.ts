@@ -412,7 +412,7 @@ function scopedEvidence(c: Company, cell: Cell, vals: string[], kind: 'pricing' 
   for (const p of c.pages) {
     const scoped = kind === 'pricing' ? p.kind === 'pricing' : ['customers', 'industries', 'solutions'].includes(p.kind);
     for (const text of [p.title, p.description, ...(scoped ? p.blocks : [])].filter(Boolean)) {
-      if (!scoped && !(p.kind === 'home' && (kind === 'pricing' ? /pricing|billing|pay[- ]as|credits? per/i.test(text) : /customers?|serv(?:e|es|ing)|sell(?:s)? to|built for|solutions? for/i.test(text)))) continue;
+      if (!scoped && !(p.kind === 'home' && (kind === 'pricing' ? /pricing|billing|pay[- ]as|credits? per|subscription|per seat|seat[- ]based|usage[- ]based|consumption[- ]based|freemium/i.test(text) : /customers?|serv(?:e|es|ing)|sell(?:s)? to|built for|solutions? for/i.test(text)))) continue;
       pool.push({ field: kind, value: text, ...pageRef(p) });
     }
   }
@@ -572,7 +572,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   cell.missing = 'no public source this tool reads for this criterion';
   return cell;
 }
-const INDUSTRY_CRIT = /industr|vertical|sector|categor|segment|business model|company type|type of (?:company|business)|\bspace\b|niche|what (?:it|they) (?:do|sell|make)/;
+const INDUSTRY_CRIT = /industr|vertical|sector|categor|segment|business model|company type|product type|product model|type of (?:company|business)|\bspace\b|niche|what (?:it|they) (?:do|sell|make)/;
 // Round 8 (red team round 5, R21: Figma "software company" scored as "developer tools"): a value scores only when the fetched
 // text supports it: its own words appear there, or both share an industry family and the value names that family only broadly
 // (for example "IT services firm" against "British IT Company"). A narrow value (developer tools) needs its own words.
@@ -599,11 +599,12 @@ function industryCell(c: Company, cell: Cell, vals: string[], pick: (test: (v: s
   const homeWords = home ? [home.title, home.description].filter(Boolean).join('. ') : '';
   const core = [fact(c, 'industry'), fact(c, 'SEC industry code'), fact(c, 'description')].filter(Boolean) as Fact[];
   const homeFact = homeWords ? { field: 'homepage', value: homeWords, ...pageRef(home!) } as Fact : undefined;
-  // The homepage's own words are read only when no registry fact names an industry family.
-  const pool = core.some(f => families(f.value).size) ? core : [...core, ...(homeFact && families(homeWords).size ? [homeFact] : [])].filter(f => families(f.value).size || f.field !== 'homepage');
+  // Use every already-read first-party description before declaring a criterion missing.
+  const pricing = c.pages.filter(p => p.kind === 'pricing').flatMap(p => [p.title, p.description, ...p.blocks].filter(Boolean).map(value => ({ field: 'pricing page', value, ...pageRef(p) })));
+  const pool: Fact[] = [...core, ...(homeFact ? [homeFact] : []), ...pricing];
   if (!pool.length || !pool.some(f => families(f.value).size || vals.some(v => industrySupports(f.value, v)))) { cell.missing = 'no industry on Wikidata or EDGAR, and neither its Wikidata description nor its homepage title and description names one'; return cell; }
   if (!vals.some(v => families(v).size || pool.some(f => industrySupports(f.value, v)))) { cell.missing = 'the values you listed name no industry this tool can compare'; return cell; }
-  const label = (f: Fact) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its homepage says "${f.value.slice(0, 160)}"`;
+  const label = (f: Fact) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its ${f.field === 'pricing page' ? 'pricing page' : 'homepage'} says "${f.value.slice(0, 160)}"`;
   let support: Fact | undefined;
   pick(v => { const f = pool.find(x => industrySupports(x.value, v) === 2) || pool.find(x => industrySupports(x.value, v) > 0); if (f) support = f; return !!f; });
   if (!support) { delete cell.points; cell.missing = 'no evidence supporting or contradicting the industry values you listed'; }
