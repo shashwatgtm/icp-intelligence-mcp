@@ -47,7 +47,7 @@ export type Company = {
   guessRefused?: { domain: string; why: string };
   otc?: boolean;
   refused?: string;
-  wikidata?: { id: string; industries: string[]; industryIds: string[]; countries: string[]; countryIds: string[]; listed: string[]; usTicker?: string; lei?: string; cik?: string; parent: string[]; subsidiaries: string[]; employees?: string; employeesDated: boolean; inception?: string; website?: string };
+  wikidata?: { id: string; legalName?: string; industries: string[]; industryIds: string[]; countries: string[]; countryIds: string[]; listed: string[]; usTicker?: string; lei?: string; cik?: string; parent: string[]; subsidiaries: string[]; employees?: string; employeesDated: boolean; inception?: string; website?: string };
 };
 
 const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';
@@ -548,7 +548,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const empYear = emp?.t ? Number(String(emp.t).slice(1, 5)) : undefined;
   const thisYear = new Date().getUTCFullYear();
   const w = c.wikidata = {
-    id, industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: lab('P17'), countryIds: claimIds(pick, 'P17'),
+    id, legalName: pick.claims?.P1448?.map((cl: any) => cl?.mainsnak?.datavalue?.value?.text).find((v: unknown) => typeof v === 'string' && !!v), industries: lab('P452'), industryIds: claimIds(pick, 'P452').filter(q => labels[q] && labels[q] !== q), countries: lab('P17'), countryIds: claimIds(pick, 'P17'),
     listed, usTicker: usTicker ? String(usTicker).toUpperCase() : undefined, lei: claimStr(pick, 'P1278')[0], cik: claimStr(pick, 'P5531')[0],
     parent: lab('P749'), subsidiaries: lab('P355'),
     employees: emp ? `${Number(String(emp.n).replace('+', '')).toLocaleString('en-US')} ${empYear ? `(as of ${empYear}${thisYear - empYear >= 3 ? '; likely out of date' : ''})` : '(no date in Wikidata; may be out of date)'}` : undefined,
@@ -630,19 +630,21 @@ export function nameOnSite(c: Company, legal: string): boolean {
 // whose exact legal name is shown on the company's own homepage (the domain confirms it); or one active record with exactly the
 // company's legal name in the same country as its Wikidata entity or SEC address. Duplicate records of one entity (the same LEI
 // returned twice, or a record GLEIF marks as a duplicate, retired or annulled) are merged first. A name alone is never enough.
-export async function gleif(c: Company, name: string | undefined): Promise<void> {
+export async function gleif(c: Company, name: string | undefined, identity?: Promise<void>): Promise<void> {
   const at = now();
+  name ||= c.name || c.wikidata?.legalName || homepageName(c);
+  if (!name && identity) { await identity; name = c.name || c.wikidata?.legalName || homepageName(c); }
   const lei = c.wikidata?.lei;
   if (lei) {
     const r = await getJson(`https://api.gleif.org/api/v1/lei-records/${encodeURIComponent(lei)}`, { timeoutMs: 4000, headers: { Accept: 'application/vnd.api+json' } });
     if (r.data?.data?.attributes) return gleifFacts(c, r.data.data, at, 'tied by the LEI on its Wikidata entity');
     c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at }); return;
   }
-  const iso = [...new Set([...(c.wikidata?.countries || []), c.secCountry || ''].map(x => ISO2[x]).filter(Boolean))];
+  const iso = [...new Set([...(c.wikidata?.countries || []), c.secCountry || '', c.regCountry || ''].map(x => ISO2[x] || (/^[A-Z]{2}$/.test(x) ? x : '')).filter(Boolean))];
   if (!name) { c.sources.push({ source: 'GLEIF', status: 'skipped', detail: 'no company name to search', at }); return; }
-  if (!iso.length && !c.homeText) { c.sources.push({ source: 'GLEIF', status: 'skipped', detail: c.wikidata ? 'no country on Wikidata and no homepage text to tie a legal record to' : 'no Wikidata entity or company homepage to tie a legal record to (a name alone is not enough)', at }); return; }
-  const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}&page[size]=20`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
+  const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}${iso.length === 1 ? `&filter[entity.legalAddress.country]=${iso[0]}` : ''}&page[size]=20`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
   if (!r.data) { c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at }); return; }
+  if (identity) await identity;
   const want = norm(name);
   const ctry = (x: any) => { const e = x?.attributes?.entity || {}; return [String(e.jurisdiction || '').slice(0, 2), e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean).map(String); };
   const seen = new Set<string>();
@@ -905,8 +907,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       await edgar(c, name || c.name || homepageName(c), plan.datedEvidence);
     }) : Promise.resolve();
     const gleifP = plan.gleif !== false ? source('GLEIF', async () => {
-      if (!name || !c.homeText) await identity;
-      await gleif(c, name || c.name || homepageName(c));
+      await gleif(c, name || c.name || homepageName(c), identity);
     }) : Promise.resolve();
     const signals = (d: string) => plan.signals === false ? [] : [
       source('Job boards', () => jobBoards(c, d, c.name || name)),
@@ -928,7 +929,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     };
     await Promise.all([
       plan.edgar !== false ? retry('SEC EDGAR', () => edgar(c, c.name || name, plan.datedEvidence)) : Promise.resolve(),
-      plan.gleif !== false ? retry('GLEIF', () => gleif(c, c.name || name || homepageName(c))) : Promise.resolve(),
+      plan.gleif !== false ? retry('GLEIF', () => gleif(c, c.wikidata?.legalName || c.name || name || homepageName(c))) : Promise.resolve(),
       ...(domain && plan.signals !== false ? [
         retry('Job boards', () => jobBoards(c, domain!, c.name || name)),
         retry('GitHub', () => githubOrg(c, domain!)),
