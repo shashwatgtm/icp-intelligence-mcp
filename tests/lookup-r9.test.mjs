@@ -324,3 +324,26 @@ test('R9 budget: whole tool returns could not check before eight seconds', async
     assert.match(answer.text, /could not check.*time budget/i);
   } finally { L.companyLookupOrGuess = original; }
 });
+
+test('R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence', () => {
+  const cases = [
+    [co({ funding: { stage: 'Seed', text: 'Seed funding', date: day, url: 'https://amber.test/news/seed', source: 'Company feed', at } }), 'Funding maturity', 'strategic investor backing'],
+    [co({ hiring: { total: 10, teams: [['Engineering', 10]], recent30: 5, url: 'https://jobs.test/amber', board: 'Ashby', at } }), 'Hiring diversity', 'international'],
+    [co({ facts: [fact('listing (SEC EDGAR)', 'Exchange: AMBR')] }), 'Public listing', 'liquid'],
+    [co({ tech: [fact('technology seen on homepage', 'HubSpot')] }), 'Uses HubSpot', 'mature deployment'],
+  ];
+  for (const [c, criterion, value] of cases) {
+    const cell = T.scoreCriterion(c, { criterion, values: [value] });
+    assert.equal(cell.points, undefined, criterion);
+    assert.match(cell.missing, /no evidence/i, criterion);
+  }
+});
+
+test('R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict', () => {
+  const c = co({ regEmployees: { low: 200, text: '200 to 499', year: 2026 }, facts: [fact('employees (register)', '200 to 499 (2026)')] });
+  const overlap = T.scoreCriterion(c, { criterion: 'Company size', values: ['300-600'] });
+  assert.equal(overlap.points, undefined);
+  assert.match(overlap.missing, /no evidence/i);
+  assert.equal(T.scoreCriterion(c, { criterion: 'Company size', values: ['500-1000'] }).points, 0);
+  assert.equal(T.scoreCriterion(c, { criterion: 'Company size', importance: 'critical', values: ['100-600'] }).points, 25);
+});

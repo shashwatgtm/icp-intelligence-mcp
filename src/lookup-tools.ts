@@ -356,6 +356,14 @@ function sizeFits(n: number, v: string): boolean {
   if (ns.length >= 2) return n >= ns[0] && n <= ns[1];
   return false;
 }
+function sizeBounds(v: string): [number, number] | undefined {
+  const ns = nums(v); if (!ns.length) return undefined;
+  if (/\+|or more|at least/i.test(v)) return [ns[0], Infinity];
+  if (/above|over|more than/i.test(v)) return [ns[0] + 1, Infinity];
+  if (/up to/i.test(v)) return [0, ns[0]];
+  if (/^\s*(<|under|below|less than|fewer than)/i.test(v)) return [0, ns[0] - 1];
+  return ns.length >= 2 ? [ns[0], ns[1]] : [ns[0], ns[0]];
+}
 type Cell = { criterion: string; weight: number; fact?: Fact; shown?: string; evidence?: { label: string; fact: Fact }[]; points?: number; matched?: string; missing?: string };
 function cellEvidence(cell: Cell): string {
   return cell.evidence?.length ? cell.evidence.map(x => `${e(x.label)} (${cite(x.fact)})`).join('; ')
@@ -433,7 +441,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   if (kind !== 'other') return scopedEvidence(c, cell, vals, kind, pts);
   const topic = signalTopic(k);
   if (topic) return datedSignal(c, cell, vals, topic, pts);
-  const pick = (test: (v: string) => boolean) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else cell.points = 0; };
+  const pick = (test: (v: string) => boolean, contradiction = true) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else if (contradiction) cell.points = 0; else cell.missing = 'no evidence supporting or contradicting the values you listed'; };
   const techNamed = TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
   if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
     // Round 4: a stage only from the company's own feed post title or page address that says it raised; never a database guess.
@@ -451,7 +459,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})`;
     const rank = (t: string) => { const m = t.toLowerCase().match(/pre-?seed|seed|series ([a-h])/); return !m ? -1 : /pre/.test(m[0]) ? 0 : m[0] === 'seed' ? 1 : 2 + m[1].charCodeAt(0) - 97; };
     const r = rank(fd.stage);
-    pick(v => { const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); });
+    pick(v => { const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
     return cell;
   }
   if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
@@ -461,14 +469,14 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     cell.shown = `${h.total} open roles (${h.teams.slice(0, 3).map(([k, x]) => `${k} ${x}`).join(', ') || 'none'}); ${h.recent30} first published in 30 days`;
     pick(v => { const t = v.toLowerCase(); const team = h.teams.find(([k]) => t.includes(k.toLowerCase().split(' ')[0])); const ns = nums(v);
       if (team) return team[1] > 0; if (ns.length) return /\+|or more|at least|over/.test(t) ? h.total >= ns[0] : ns.length >= 2 ? h.total >= ns[0] && h.total <= ns[1] : h.total >= ns[0];
-      if (/^(no|not|none)\b/.test(t)) return h.total === 0; return /\b(yes|hiring|active|growing)\b/.test(t) && h.total > 0; });
+      if (/^(no|not|none)\b/.test(t)) return h.total === 0; return /\b(yes|hiring|active|growing)\b/.test(t) && h.total > 0; }, !h.capped && vals.every(v => nums(v).length || /\b(yes|no|none|hiring|active|growing)\b/i.test(v) || h.teams.some(([team]) => v.toLowerCase().includes(team.toLowerCase().split(' ')[0]))));
     return cell;
   }
   if (techNamed.length) {
     const seen = c.tech.map(t => t.value).filter(t => techNamed.includes(t));
     if (!seen.length) { cell.missing = `${techNamed.join(', ')} not seen on the homepage (absence there is not proof)`; return cell; }
     cell.fact = c.tech.find(t => seen.includes(t.value)); cell.shown = `${seen.join(', ')} seen on the homepage`;
-    pick(v => seen.some(s => v.toLowerCase().includes(s.toLowerCase()))); if (!cell.matched && vals.length === 1 && !DISQUALIFY.test(vals[0])) { cell.points = weight; cell.matched = vals[0]; }
+    pick(v => seen.some(s => v.toLowerCase().includes(s.toLowerCase())) || /^(yes|in use|installed|present|active)$/i.test(v.trim()), false);
     return cell;
   }
   if (/region|countr|geo|location|headquarter|\bhq\b|based|market|footprint/.test(n) || HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
@@ -537,7 +545,9 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     if (!vals.some(v => nums(v).length)) { cell.missing = 'the values you listed give no number to compare'; return cell; }
     const count = f === rf ? c.regEmployees!.low : nums(f.value)[0]; cell.fact = f;
     cell.shown = `employees ${f.value}${f === wf && !c.wikidata?.employeesDated ? ' (not a current count: check before you rely on it)' : ''}`;
-    pick(v => count !== undefined && sizeFits(count, v));
+    const actual = f === rf ? sizeBounds(c.regEmployees!.text) || [count, Infinity] : [count, count];
+    const bounds = vals.map(sizeBounds);
+    pick(v => { const b = sizeBounds(v); return !!b && actual[0] >= b[0] && actual[1] <= b[1]; }, bounds.every(b => !!b && (actual[1] < b[0] || actual[0] > b[1])));
     return cell;
   }
   if (/listed|public|ipo|exchange/.test(n)) {
@@ -545,7 +555,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     if (!f) { cell.missing = 'no listing record tied to this company'; return cell; }
     const listed = f.field !== 'listing status';
     cell.fact = f; cell.shown = listed ? `listed: ${f.value}` : f.value;
-    pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v));
+    pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v), vals.every(v => /\b(listed|public|private|yes|no|ipo|unlisted)\b/i.test(v)));
     return cell;
   }
   if (/founded|age|years? old|inception/.test(n)) {
