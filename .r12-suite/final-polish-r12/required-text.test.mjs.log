@@ -1,0 +1,122 @@
+TAP version 13
+# (node:17424) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the tools with a required text field are counted for the built profile
+ok 1 - the tools with a required text field are counted for the built profile
+  ---
+  duration_ms: 3.7786
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: product_category sent empty gets the missing-input refusal
+ok 2 - buyer_group_analyzer: product_category sent empty gets the missing-input refusal
+  ---
+  duration_ms: 57.8771
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: product_category sent spaces gets the missing-input refusal
+ok 3 - buyer_group_analyzer: product_category sent spaces gets the missing-input refusal
+  ---
+  duration_ms: 12.4962
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: product_category sent tab and new line gets the missing-input refusal
+ok 4 - buyer_group_analyzer: product_category sent tab and new line gets the missing-input refusal
+  ---
+  duration_ms: 4.6418
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: product_category with real text inside spaces is not refused as missing
+ok 5 - buyer_group_analyzer: product_category with real text inside spaces is not refused as missing
+  ---
+  duration_ms: 2095.3158
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: current_customers sent empty gets the missing-input refusal
+ok 6 - icp_gap_analysis: current_customers sent empty gets the missing-input refusal
+  ---
+  duration_ms: 4.2026
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: current_customers sent spaces gets the missing-input refusal
+ok 7 - icp_gap_analysis: current_customers sent spaces gets the missing-input refusal
+  ---
+  duration_ms: 3.3677
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: current_customers sent tab and new line gets the missing-input refusal
+ok 8 - icp_gap_analysis: current_customers sent tab and new line gets the missing-input refusal
+  ---
+  duration_ms: 4.7266
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: current_customers with real text inside spaces is not refused as missing
+ok 9 - icp_gap_analysis: current_customers with real text inside spaces is not refused as missing
+  ---
+  duration_ms: 83.9624
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: ideal_icp sent empty gets the missing-input refusal
+ok 10 - icp_gap_analysis: ideal_icp sent empty gets the missing-input refusal
+  ---
+  duration_ms: 4.2797
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: ideal_icp sent spaces gets the missing-input refusal
+ok 11 - icp_gap_analysis: ideal_icp sent spaces gets the missing-input refusal
+  ---
+  duration_ms: 3.5799
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: ideal_icp sent tab and new line gets the missing-input refusal
+ok 12 - icp_gap_analysis: ideal_icp sent tab and new line gets the missing-input refusal
+  ---
+  duration_ms: 3.4811
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: ideal_icp with real text inside spaces is not refused as missing
+ok 13 - icp_gap_analysis: ideal_icp with real text inside spaces is not refused as missing
+  ---
+  duration_ms: 18.0794
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: current_icp sent empty gets the missing-input refusal
+ok 14 - icp_evolution_tracker: current_icp sent empty gets the missing-input refusal
+  ---
+  duration_ms: 3.3136
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: current_icp sent spaces gets the missing-input refusal
+ok 15 - icp_evolution_tracker: current_icp sent spaces gets the missing-input refusal
+  ---
+  duration_ms: 2.2069
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: current_icp sent tab and new line gets the missing-input refusal
+ok 16 - icp_evolution_tracker: current_icp sent tab and new line gets the missing-input refusal
+  ---
+  duration_ms: 2.8842
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: current_icp with real text inside spaces is not refused as missing
+ok 17 - icp_evolution_tracker: current_icp with real text inside spaces is not refused as missing
+  ---
+  duration_ms: 27.5989
+  type: 'test'
+  ...
+# Subtest: the browser form refuses a blank required box with a readable page
+ok 18 - the browser form refuses a blank required box with a readable page
+  ---
+  duration_ms: 45.4501
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5240.6306

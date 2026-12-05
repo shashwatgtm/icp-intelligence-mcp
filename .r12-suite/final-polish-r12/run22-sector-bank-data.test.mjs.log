@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a bank data network that also verifies income is not read as lending and credit data
+ok 1 - a bank data network that also verifies income is not read as lending and credit data
+  ---
+  duration_ms: 151.7723
+  type: 'test'
+  ...
+# Subtest: a bank data network without income words reads as payments and banking APIs
+ok 2 - a bank data network without income words reads as payments and banking APIs
+  ---
+  duration_ms: 31.5116
+  type: 'test'
+  ...
+# Subtest: bank account connection and ACH payments alone read as payments and banking APIs
+ok 3 - bank account connection and ACH payments alone read as payments and banking APIs
+  ---
+  duration_ms: 1.8357
+  type: 'test'
+  ...
+# Subtest: a lender that verifies income stays lending and credit data
+ok 4 - a lender that verifies income stays lending and credit data
+  ---
+  duration_ms: 3.1275
+  type: 'test'
+  ...
+# Subtest: a bank statement analysis tool for lenders stays lending and credit data
+ok 5 - a bank statement analysis tool for lenders stays lending and credit data
+  ---
+  duration_ms: 1.5814
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 419.7152

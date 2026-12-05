@@ -6,7 +6,7 @@ Resumed 5 December 2026 on `codex/icp-r12-20261205`, baseline `1087a84`.
 
 The preserved baseline run is `.r12-suite/baseline-r12/receipt.json`. Its first 65 test files ran against unchanged R11 source. The interrupted `ph3-local.mjs` harness is excluded from test totals. The runner now selects only `tests/*.test.mjs`, recovers failing names from saved Unicode or TAP logs, and resumes unfinished files serially. The three RAM exclusions are explicitly NOT RUN. `PH3_BASE` is set to the worktree specified in the brief. No test runs concurrently with another test file.
 
-The baseline and second full suite are complete. All 64 executable names in the supplied triage passed the second run; the two harness labels remain NOT RUN as instructed. Final source and dist are committed at fc2b9a5. TypeScript/build and focused cleanup tests passed. A third complete serial verification is running in .r12-suite/final-polish-r12/; resume with node scripts/r12-suite.mjs final-polish-r12 if interrupted.
+The baseline and second full suite are complete. All 64 executable names in the supplied triage passed the second run; the two harness labels remain NOT RUN as instructed. Final source and dist are committed at fc2b9a5. TypeScript/build and focused cleanup tests passed. The third full run completed (141 files, 7,257 tests, 7,125 passed, 126 failed, 6 skipped). The capitalization follow-up is being validated before the final full run in .r12-suite/final-verified-r12/.
 
 ## Scope
 
@@ -421,3 +421,11 @@ The final cleanup replaces empty role labels with a missing-function prompt and 
 | tests/run22-icp_gap_analysis-rewrite.test.mjs | round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled | Intended contract change | Fixture now uses Managing Director, which occurs within the shared construction role Managing Director or business owner; title matching, duplicate prevention and input preservation remain tested. |
 
 The cleanup type check and current-profile build passed. The first empty-label fixture omitted lookalike_signal_generator's existing required champion_titles; that fixture was corrected without changing the schema. Final raw second-run receipts and isolated timing pass are retained.
+
+### Final adversarial review follow-up
+
+A source review found that product declarations in event-reader.ts match lowercase our product is but not sentence-initial Our product is. This can leave a declared product named Series X in an account sentence containing raised, incorrectly satisfying round evidence. After the running full suite, add a hand-expected zero-point fixture for a capitalized product declaration, correct the declaration matcher, rebuild and run final verification. This is a real Fix 2 regression, not an expected-output change.
+
+### Fix 2 capitalization follow-up
+
+The new fixture reproduced a false funding event (20 points, expected 0) for Our product is Series X. The matcher now reads declaration phrases case-insensitively, then extracts the product name separately to preserve title-case boundaries. Hand-written fixtures cover Our product is, uppercase OUR PRODUCT IS, Product named and Announcing. This repairs the general product-name exclusion rule; no holdout material was read. The final type check and production build passed.

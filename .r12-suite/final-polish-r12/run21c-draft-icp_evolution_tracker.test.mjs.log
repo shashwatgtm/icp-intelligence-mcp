@@ -1,0 +1,50 @@
+TAP version 13
+# (node:22420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the answer ends with a draft ICP for the period, built from the user's own parts, wins, losses and changes
+ok 1 - the answer ends with a draft ICP for the period, built from the user's own parts, wins, losses and changes
+  ---
+  duration_ms: 1417.9805
+  type: 'test'
+  ...
+# Subtest: no generic framework left: no decision matrix of Yes and No cells, no '(to fill in)', no preset threshold table
+ok 2 - no generic framework left: no decision matrix of Yes and No cells, no '(to fill in)', no preset threshold table
+  ---
+  duration_ms: 55.3506
+  type: 'test'
+  ...
+# Subtest: words from the sentence around the list are not segments
+ok 3 - words from the sentence around the list are not segments
+  ---
+  duration_ms: 73.3939
+  type: 'test'
+  ...
+# Subtest: two different companies get drafts that differ line by line
+ok 4 - two different companies get drafts that differ line by line
+  ---
+  duration_ms: 416.7409
+  type: 'test'
+  ...
+# Subtest: with no wins, losses or changes the draft still reads, says what is missing once, and has no placeholder
+ok 5 - with no wins, losses or changes the draft still reads, says what is missing once, and has no placeholder
+  ---
+  duration_ms: 22.1619
+  type: 'test'
+  ...
+# Subtest: no long or short dashes in the answer
+ok 6 - no long or short dashes in the answer
+  ---
+  duration_ms: 30.834
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5252.2506

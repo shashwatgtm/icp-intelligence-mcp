@@ -1,0 +1,74 @@
+TAP version 13
+# (node:12872) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a marker before any character a tool cuts at is escaped; no digit tail backslash (unit)
+ok 1 - a marker before any character a tool cuts at is escaped; no digit tail backslash (unit)
+  ---
+  duration_ms: 81.3466
+  type: 'test'
+  ...
+# Subtest: escapePiece: a cut, a join or a case change never undoes an escape (unit)
+ok 2 - escapePiece: a cut, a join or a case change never undoes an escape (unit)
+  ---
+  duration_ms: 28.6065
+  type: 'test'
+  ...
+# Subtest: a table delimiter row the caller typed is never a delimiter row (unit)
+ok 3 - a table delimiter row the caller typed is never a delimiter row (unit)
+  ---
+  duration_ms: 1.9232
+  type: 'test'
+  ...
+# Subtest: every tool keeps its own structure: a value adds no list, heading, table row or emphasis its twin does not (MCP)
+ok 4 - every tool keeps its own structure: a value adds no list, heading, table row or emphasis its twin does not (MCP)
+  ---
+  duration_ms: 57058.2718
+  type: 'test'
+  ...
+# Subtest: a cut at a word cannot make a live address (MCP, every tool)
+ok 5 - a cut at a word cannot make a live address (MCP, every tool)
+  ---
+  duration_ms: 4097.0104
+  type: 'test'
+  ...
+# Subtest: every refusal repeats a made up tool name, field or parameter escaped, in the decoded text and the raw body (MCP)
+ok 6 - every refusal repeats a made up tool name, field or parameter escaped, in the decoded text and the raw body (MCP)
+  ---
+  duration_ms: 165.9643
+  type: 'test'
+  ...
+# Subtest: REST and JSON text: no caller text is live in the raw reply, refusals included
+ok 7 - REST and JSON text: no caller text is live in the raw reply, refusals included
+  ---
+  duration_ms: 7716.0465
+  type: 'test'
+  ...
+# Subtest: jsonInert: pairs counted, the tool's own markup kept, '@' and ':' after a JSON escape written as \\u escapes (unit)
+ok 8 - jsonInert: pairs counted, the tool's own markup kept, '@' and ':' after a JSON escape written as \\u escapes (unit)
+  ---
+  duration_ms: 2.1932
+  type: 'test'
+  ...
+# Subtest: fix round: lone CR, '@.', a combining mark before '@', an open reference, 'www' at the end or before '-' or '_' (unit)
+ok 9 - fix round: lone CR, '@.', a combining mark before '@', an open reference, 'www' at the end or before '-' or '_' (unit)
+  ---
+  duration_ms: 2.1992
+  type: 'test'
+  ...
+# Subtest: fix round: a refusal joins made up key names escaped as one name (hosted MCP)
+ok 10 - fix round: a refusal joins made up key names escaped as one name (hosted MCP)
+  ---
+  duration_ms: 2.4564
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73365.6444

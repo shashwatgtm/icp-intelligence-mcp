@@ -1,0 +1,68 @@
+TAP version 13
+# (node:16748) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D2 hosted refusal icp_deep_dive
+ok 1 - D2 hosted refusal icp_deep_dive
+  ---
+  duration_ms: 9.5711
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal icp_scoring_model
+ok 2 - D2 hosted refusal icp_scoring_model
+  ---
+  duration_ms: 1.7576
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal buyer_group_analyzer
+ok 3 - D2 hosted refusal buyer_group_analyzer
+  ---
+  duration_ms: 1.6564
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal tam_sam_som_calculator
+ok 4 - D2 hosted refusal tam_sam_som_calculator
+  ---
+  duration_ms: 71.0883
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal lookalike_signal_generator
+ok 5 - D2 hosted refusal lookalike_signal_generator
+  ---
+  duration_ms: 1.8329
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal account_prioritization
+ok 6 - D2 hosted refusal account_prioritization
+  ---
+  duration_ms: 1.1196
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal icp_gap_analysis
+ok 7 - D2 hosted refusal icp_gap_analysis
+  ---
+  duration_ms: 1.1689
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal icp_evolution_tracker
+ok 8 - D2 hosted refusal icp_evolution_tracker
+  ---
+  duration_ms: 1.2386
+  type: 'test'
+  ...
+# Subtest: D2 hosted refusal icp_interview_synthesizer
+ok 9 - D2 hosted refusal icp_interview_synthesizer
+  ---
+  duration_ms: 0.7914
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2103.7517

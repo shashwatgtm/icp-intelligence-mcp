@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: a mobile application security testing platform reads as its own kind of cybersecurity
+ok 1 - a mobile application security testing platform reads as its own kind of cybersecurity
+  ---
+  duration_ms: 125.8125
+  type: 'test'
+  ...
+# Subtest: the mobile application security notes talk about releases and findings, not attack surface or alerts
+ok 2 - the mobile application security notes talk about releases and findings, not attack surface or alerts
+  ---
+  duration_ms: 22.6935
+  type: 'test'
+  ...
+# Subtest: a code scanner for developers stays the application and developer security kind
+ok 3 - a code scanner for developers stays the application and developer security kind
+  ---
+  duration_ms: 5.7629
+  type: 'test'
+  ...
+# Subtest: a core banking platform reads as core banking, not payments APIs
+ok 4 - a core banking platform reads as core banking, not payments APIs
+  ---
+  duration_ms: 21.0652
+  type: 'test'
+  ...
+# Subtest: the core banking notes talk about migration and regulators, not payment success or chargebacks
+ok 5 - the core banking notes talk about migration and regulators, not payment success or chargebacks
+  ---
+  duration_ms: 9.0118
+  type: 'test'
+  ...
+# Subtest: a payment gateway is still the payments and banking kind
+ok 6 - a payment gateway is still the payments and banking kind
+  ---
+  duration_ms: 2.9822
+  type: 'test'
+  ...
+# Subtest: managed data infrastructure reads as its own kind of software
+ok 7 - managed data infrastructure reads as its own kind of software
+  ---
+  duration_ms: 1.8299
+  type: 'test'
+  ...
+# Subtest: the data infrastructure notes talk about operations hours and lock in, not release frequency or seats
+ok 8 - the data infrastructure notes talk about operations hours and lock in, not release frequency or seats
+  ---
+  duration_ms: 2.0572
+  type: 'test'
+  ...
+# Subtest: a build service for developers is not managed data infrastructure
+ok 9 - a build service for developers is not managed data infrastructure
+  ---
+  duration_ms: 2.1071
+  type: 'test'
+  ...
+# Subtest: the new kinds' text has no digit, long dash, health word or named company
+ok 10 - the new kinds' text has no digit, long dash, health word or named company
+  ---
+  duration_ms: 1.5951
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 429.6043

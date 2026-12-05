@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: H1 held-back failed Logistics tech
+ok 1 - H1 held-back failed Logistics tech
+  ---
+  duration_ms: 56.2858
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Logistics tech
+ok 2 - H1 held-back passed Logistics tech
+  ---
+  duration_ms: 841.6778
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Logistics tech
+ok 3 - H1 held-back invalid Logistics tech
+  ---
+  duration_ms: 3.029
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Logistics tech
+ok 4 - H1 held-back incomplete Logistics tech
+  ---
+  duration_ms: 2.8468
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed Fintech
+ok 5 - H1 held-back failed Fintech
+  ---
+  duration_ms: 2.8974
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Fintech
+ok 6 - H1 held-back passed Fintech
+  ---
+  duration_ms: 40.2859
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Fintech
+ok 7 - H1 held-back invalid Fintech
+  ---
+  duration_ms: 2.8039
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Fintech
+ok 8 - H1 held-back incomplete Fintech
+  ---
+  duration_ms: 2.1876
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed SaaS
+ok 9 - H1 held-back failed SaaS
+  ---
+  duration_ms: 2.6613
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed SaaS
+ok 10 - H1 held-back passed SaaS
+  ---
+  duration_ms: 27.7186
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid SaaS
+ok 11 - H1 held-back invalid SaaS
+  ---
+  duration_ms: 1.7182
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete SaaS
+ok 12 - H1 held-back incomplete SaaS
+  ---
+  duration_ms: 2.8757
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed Vertical SaaS
+ok 13 - H1 held-back failed Vertical SaaS
+  ---
+  duration_ms: 1.6983
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Vertical SaaS
+ok 14 - H1 held-back passed Vertical SaaS
+  ---
+  duration_ms: 22.3613
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Vertical SaaS
+ok 15 - H1 held-back invalid Vertical SaaS
+  ---
+  duration_ms: 1.4521
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Vertical SaaS
+ok 16 - H1 held-back incomplete Vertical SaaS
+  ---
+  duration_ms: 1.4291
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed AI native
+ok 17 - H1 held-back failed AI native
+  ---
+  duration_ms: 1.3285
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed AI native
+ok 18 - H1 held-back passed AI native
+  ---
+  duration_ms: 27.7178
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid AI native
+ok 19 - H1 held-back invalid AI native
+  ---
+  duration_ms: 1.8277
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete AI native
+ok 20 - H1 held-back incomplete AI native
+  ---
+  duration_ms: 1.5528
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed ITeS
+ok 21 - H1 held-back failed ITeS
+  ---
+  duration_ms: 1.3058
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed ITeS
+ok 22 - H1 held-back passed ITeS
+  ---
+  duration_ms: 23.3788
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid ITeS
+ok 23 - H1 held-back invalid ITeS
+  ---
+  duration_ms: 2.1623
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete ITeS
+ok 24 - H1 held-back incomplete ITeS
+  ---
+  duration_ms: 1.6269
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed Telecom
+ok 25 - H1 held-back failed Telecom
+  ---
+  duration_ms: 1.6501
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Telecom
+ok 26 - H1 held-back passed Telecom
+  ---
+  duration_ms: 25.9173
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Telecom
+ok 27 - H1 held-back invalid Telecom
+  ---
+  duration_ms: 4.4735
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Telecom
+ok 28 - H1 held-back incomplete Telecom
+  ---
+  duration_ms: 1.5836
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed Software
+ok 29 - H1 held-back failed Software
+  ---
+  duration_ms: 1.9646
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Software
+ok 30 - H1 held-back passed Software
+  ---
+  duration_ms: 22.1824
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Software
+ok 31 - H1 held-back invalid Software
+  ---
+  duration_ms: 1.542
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Software
+ok 32 - H1 held-back incomplete Software
+  ---
+  duration_ms: 1.282
+  type: 'test'
+  ...
+# Subtest: H1 held-back failed Cybersecurity
+ok 33 - H1 held-back failed Cybersecurity
+  ---
+  duration_ms: 1.7932
+  type: 'test'
+  ...
+# Subtest: H1 held-back passed Cybersecurity
+ok 34 - H1 held-back passed Cybersecurity
+  ---
+  duration_ms: 24.2769
+  type: 'test'
+  ...
+# Subtest: H1 held-back invalid Cybersecurity
+ok 35 - H1 held-back invalid Cybersecurity
+  ---
+  duration_ms: 1.5663
+  type: 'test'
+  ...
+# Subtest: H1 held-back incomplete Cybersecurity
+ok 36 - H1 held-back incomplete Cybersecurity
+  ---
+  duration_ms: 1.3409
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2055.4061

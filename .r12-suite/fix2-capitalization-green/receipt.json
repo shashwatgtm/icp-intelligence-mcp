@@ -1,0 +1,59 @@
+{
+  "label": "fix2-capitalization-green",
+  "started": "2026-12-05T14:13:35.013Z",
+  "files": [
+    {
+      "file": "lookup-r10-fix13.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 684
+    },
+    {
+      "file": "lookup-r10-live05.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1553
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 838
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T14:13:38.092Z",
+  "totals": {
+    "files": 3,
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "failedFiles": 0
+  }
+}

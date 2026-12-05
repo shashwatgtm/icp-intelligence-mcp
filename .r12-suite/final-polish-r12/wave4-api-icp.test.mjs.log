@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: API ICP Logistics tech seller claims and missing observations stay separate
+ok 1 - API ICP Logistics tech seller claims and missing observations stay separate
+  ---
+  duration_ms: 1344.9557
+  type: 'test'
+  ...
+# Subtest: API ICP Fintech seller claims and missing observations stay separate
+ok 2 - API ICP Fintech seller claims and missing observations stay separate
+  ---
+  duration_ms: 60.5324
+  type: 'test'
+  ...
+# Subtest: API ICP SaaS seller claims and missing observations stay separate
+ok 3 - API ICP SaaS seller claims and missing observations stay separate
+  ---
+  duration_ms: 48.0074
+  type: 'test'
+  ...
+# Subtest: API ICP Vertical SaaS seller claims and missing observations stay separate
+ok 4 - API ICP Vertical SaaS seller claims and missing observations stay separate
+  ---
+  duration_ms: 50.8298
+  type: 'test'
+  ...
+# Subtest: API ICP AI native seller claims and missing observations stay separate
+ok 5 - API ICP AI native seller claims and missing observations stay separate
+  ---
+  duration_ms: 57.1149
+  type: 'test'
+  ...
+# Subtest: API ICP ITeS seller claims and missing observations stay separate
+ok 6 - API ICP ITeS seller claims and missing observations stay separate
+  ---
+  duration_ms: 45.9789
+  type: 'test'
+  ...
+# Subtest: API ICP Telecom seller claims and missing observations stay separate
+ok 7 - API ICP Telecom seller claims and missing observations stay separate
+  ---
+  duration_ms: 52.3166
+  type: 'test'
+  ...
+# Subtest: API ICP Software seller claims and missing observations stay separate
+ok 8 - API ICP Software seller claims and missing observations stay separate
+  ---
+  duration_ms: 41.2187
+  type: 'test'
+  ...
+# Subtest: API ICP Cybersecurity seller claims and missing observations stay separate
+ok 9 - API ICP Cybersecurity seller claims and missing observations stay separate
+  ---
+  duration_ms: 43.497
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3085.4531

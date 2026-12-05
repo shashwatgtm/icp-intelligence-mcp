@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: R12 events: release and webinar names containing funding words never score
+not ok 1 - R12 events: release and webinar names containing funding words never score
+  ---
+  duration_ms: 28.8864
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-events.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Our product is Series X
+    
+    20 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 20
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-events.test.mjs:13:105)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: R12 events: dated completed funding requires the account and same-sentence evidence
+ok 2 - R12 events: dated completed funding requires the account and same-sentence evidence
+  ---
+  duration_ms: 6.1889
+  type: 'test'
+  ...
+# Subtest: R12 events: a partner funding or customer acquisition on the account blog is not the account event
+ok 3 - R12 events: a partner funding or customer acquisition on the account blog is not the account event
+  ---
+  duration_ms: 2.789
+  type: 'test'
+  ...
+# Subtest: R12 events: recorded legal names and aliases are accepted; account substrings are not
+ok 4 - R12 events: recorded legal names and aliases are accepted; account substrings are not
+  ---
+  duration_ms: 3.0535
+  type: 'test'
+  ...
+# Subtest: R12 events: dated leadership, office opening and actual launch use completed actions
+ok 5 - R12 events: dated leadership, office opening and actual launch use completed actions
+  ---
+  duration_ms: 3.5503
+  type: 'test'
+  ...
+# Subtest: R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+ok 6 - R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+  ---
+  duration_ms: 46.596
+  type: 'test'
+  ...
+# Subtest: R12 events: funding-stage observation also rejects partner and product language
+ok 7 - R12 events: funding-stage observation also rejects partner and product language
+  ---
+  duration_ms: 42.281
+  type: 'test'
+  ...
+# Subtest: R12 events: a contemporaneous tied funding filing can support the funding sentence
+ok 8 - R12 events: a contemporaneous tied funding filing can support the funding sentence
+  ---
+  duration_ms: 2.6014
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.4419

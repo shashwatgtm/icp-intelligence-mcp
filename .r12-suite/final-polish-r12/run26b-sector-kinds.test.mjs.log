@@ -1,0 +1,86 @@
+TAP version 13
+# (node:18360) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/verticals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: document AI: an AI-first document automation platform is AI native with document notes, not generic case notes
+ok 1 - document AI: an AI-first document automation platform is AI native with document notes, not generic case notes
+  ---
+  duration_ms: 170.1364
+  type: 'test'
+  ...
+# Subtest: AI video: an AI video and avatar platform is AI native with training video notes, never security or case notes
+ok 2 - AI video: an AI video and avatar platform is AI native with training video notes, never security or case notes
+  ---
+  duration_ms: 2.7236
+  type: 'test'
+  ...
+# Subtest: engineering talent: engineers placed into client teams are ITeS services, not AI native software
+ok 3 - engineering talent: engineers placed into client teams are ITeS services, not AI native software
+  ---
+  duration_ms: 6.1475
+  type: 'test'
+  ...
+# Subtest: product management: a product management platform is SaaS with product team notes, not AI native or sales notes
+ok 4 - product management: a product management platform is SaaS with product team notes, not AI native or sales notes
+  ---
+  duration_ms: 4.1861
+  type: 'test'
+  ...
+# Subtest: digital adoption: a digital adoption platform has its own notes, not the product growth notes
+ok 5 - digital adoption: a digital adoption platform has its own notes, not the product growth notes
+  ---
+  duration_ms: 6.245
+  type: 'test'
+  ...
+# Subtest: penetration testing: pentesting as a service is its own kind, not the code scanning kind
+ok 6 - penetration testing: pentesting as a service is its own kind, not the code scanning kind
+  ---
+  duration_ms: 3.1774
+  type: 'test'
+  ...
+# Subtest: attack surface and dynamic testing: an attack surface and DAST platform is its own kind, and a code scanner stays the code kind
+ok 7 - attack surface and dynamic testing: an attack surface and DAST platform is its own kind, and a code scanner stays the code kind
+  ---
+  duration_ms: 3.9308
+  type: 'test'
+  ...
+# Subtest: process orchestration: process orchestration software is software with process notes, also when only the agentic words come first
+ok 8 - process orchestration: process orchestration software is software with process notes, also when only the agentic words come first
+  ---
+  duration_ms: 3.8563
+  type: 'test'
+  ...
+# Subtest: open source support: free open source database software sold through support is software with support notes and a services model
+ok 9 - open source support: free open source database software sold through support is software with support notes and a services model
+  ---
+  duration_ms: 5.6653
+  type: 'test'
+  ...
+# Subtest: IoT connectivity: an IoT SIM platform is telecom with device notes, never branch networking
+ok 10 - IoT connectivity: an IoT SIM platform is telecom with device notes, never branch networking
+  ---
+  duration_ms: 4.174
+  type: 'test'
+  ...
+# Subtest: voice and messaging APIs: a carrier selling voice APIs and SIP trunking reads as the CPaaS kind, not as no kind
+ok 11 - voice and messaging APIs: a carrier selling voice APIs and SIP trunking reads as the CPaaS kind, not as no kind
+  ---
+  duration_ms: 2.7118
+  type: 'test'
+  ...
+# Subtest: trades software with an AI label: field service software for the trades is vertical SaaS with field service notes
+ok 12 - trades software with an AI label: field service software for the trades is vertical SaaS with field service notes
+  ---
+  duration_ms: 3.3411
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 681.6886

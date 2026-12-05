@@ -9,6 +9,9 @@ test('R12 events: release and webinar names containing funding words never score
    const t=T.triggersOf(account(text));assert.equal(t[0].points,0,text);assert.equal(t[0].kind,'company post');
   }
  }
+ for(const declaration of ['Our product is Series X','OUR PRODUCT IS Series X','Product named Series X','Announcing Series X']){
+  const c=account('Cedar Systems raised Series X',{pages:[page('home','Products',declaration)]});assert.equal(T.triggersOf(c)[0].points,0,declaration);
+ }
  assert.equal(T.triggersOf(account('Cedar Systems launched its Funding Friday webinar'))[0].points,0);
  assert.equal(T.triggersOf(account('Cedar Systems raised Seed Vault',{pages:[page('home','Products','Our product is Seed Vault')]}))[0].points,0);
 });

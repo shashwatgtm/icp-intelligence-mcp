@@ -10,7 +10,8 @@ function productFree(c, raw) {
     // Remove our storage wrapper before removing names quoted by the publisher.
     let text = raw.replace(/^"(.+)"(?=\s*(?:[?—]|\((?:posted|published)))/s, '$1');
     const pageText = (c.pages || []).flatMap(p => [p.title, p.description, ...p.blocks]).join('. ').slice(0, 40000);
-    const products = [...pageText.matchAll(/\b(?:product (?:called|named)|our product is|introducing|meet)\s+["“]?([A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3})/g)].map(m => m[1]);
+    const products = [...pageText.matchAll(/\b(?:product (?:called|named)|our product is|introducing|announcing|meet)\s+["\u201c]?/gi)]
+        .map(m => pageText.slice(m.index + m[0].length).match(/^[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3}/)?.[0]).filter((name) => !!name);
     for (const name of products)
         text = text.replace(new RegExp(escape(name), 'g'), ' ');
     return text.replace(/["“][^"”\n]+["”]|[‘'][^’'\n]+[’']/g, ' ')

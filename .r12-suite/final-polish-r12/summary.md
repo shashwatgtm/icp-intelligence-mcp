@@ -1,6 +1,6 @@
 ## final-polish-r12
 
-In progress: 74 files; 1183 tests; 1079 passed; 104 failed; 3 files exited nonzero.
+In progress: 136 files; 7167 tests; 7048 passed; 113 failed; 9 files exited nonzero.
 
 Failing names:
 
@@ -108,6 +108,15 @@ Failing names:
 - ph3c-heading.test.mjs :: PH3 3C C-cust fallback icp_evolution_tracker
 - ph3c-heading.test.mjs :: PH3 3C C-DD structured customers
 - ph3c-heading.test.mjs :: PH3 3C C-tools/list
+- release-contract.test.mjs :: complete tools/list bytes equal the pinned reviewed production contract over HTTP
+- release-contract.test.mjs :: complete tools/list bytes equal the pinned reviewed production contract over compiled stdio
+- round4-owner-quality.test.mjs :: Part 1d tam_sam_som_calculator unstated model
+- run16-zero-and-money.test.mjs :: D45: account scores given as 0 are used as 0, not 50 (default); omitted and null remain unknown
+- run20-percent-round.test.mjs :: A17-O24: the account_prioritization hints give the relationship and timing ranges
+- run20-r1b-quality.test.mjs :: the repo has one sector reader: src/verticals.ts (byte copy of the shared one) and no own sellerSector rule
+- run20-r1b-quality.test.mjs :: the seller's words decide the sector; the buyer's industry does not outrank them
+- run20-r2-quality.test.mjs :: tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it
+- run20-r2-quality.test.mjs :: account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it
 
 NOT RUN:
 

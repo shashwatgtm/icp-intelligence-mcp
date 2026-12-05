@@ -1,0 +1,806 @@
+TAP version 13
+# Subtest: F4 icp_deep_dive reads plain Software
+ok 1 - F4 icp_deep_dive reads plain Software
+  ---
+  duration_ms: 1143.1192
+  type: 'test'
+  ...
+# Subtest: F4 icp_deep_dive vendor trade survives buyer wording
+ok 2 - F4 icp_deep_dive vendor trade survives buyer wording
+  ---
+  duration_ms: 71.8863
+  type: 'test'
+  ...
+# Subtest: F4 icp_scoring_model reads plain Software
+ok 3 - F4 icp_scoring_model reads plain Software
+  ---
+  duration_ms: 66.4017
+  type: 'test'
+  ...
+# Subtest: F4 icp_scoring_model vendor trade survives buyer wording
+ok 4 - F4 icp_scoring_model vendor trade survives buyer wording
+  ---
+  duration_ms: 78.9229
+  type: 'test'
+  ...
+# Subtest: F4 buyer_group_analyzer reads plain Software
+ok 5 - F4 buyer_group_analyzer reads plain Software
+  ---
+  duration_ms: 32.4812
+  type: 'test'
+  ...
+# Subtest: F4 buyer_group_analyzer vendor trade survives buyer wording
+ok 6 - F4 buyer_group_analyzer vendor trade survives buyer wording
+  ---
+  duration_ms: 39.5837
+  type: 'test'
+  ...
+# Subtest: F4 tam_sam_som_calculator reads plain Software
+ok 7 - F4 tam_sam_som_calculator reads plain Software
+  ---
+  duration_ms: 22.6813
+  type: 'test'
+  ...
+# Subtest: F4 tam_sam_som_calculator vendor trade survives buyer wording
+ok 8 - F4 tam_sam_som_calculator vendor trade survives buyer wording
+  ---
+  duration_ms: 50.2792
+  type: 'test'
+  ...
+# Subtest: F4 icp_gap_analysis reads plain Software
+ok 9 - F4 icp_gap_analysis reads plain Software
+  ---
+  duration_ms: 96.2855
+  type: 'test'
+  ...
+# Subtest: F4 icp_gap_analysis vendor trade survives buyer wording
+ok 10 - F4 icp_gap_analysis vendor trade survives buyer wording
+  ---
+  duration_ms: 74.8701
+  type: 'test'
+  ...
+# Subtest: F4 icp_evolution_tracker reads plain Software
+ok 11 - F4 icp_evolution_tracker reads plain Software
+  ---
+  duration_ms: 140.3238
+  type: 'test'
+  ...
+# Subtest: F4 icp_evolution_tracker vendor trade survives buyer wording
+ok 12 - F4 icp_evolution_tracker vendor trade survives buyer wording
+  ---
+  duration_ms: 303.6504
+  type: 'test'
+  ...
+# Subtest: F4 icp_interview_synthesizer reads plain Software
+not ok 13 - F4 icp_interview_synthesizer reads plain Software
+  ---
+  duration_ms: 46.5351
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:11:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*software/i. Input:
+    
+    '# Customer Interview Synthesis\n' +
+      '\n' +
+      '## Interviews Analyzed\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '\n' +
+      '**Count**: 2 interviews\n' +
+      '**Roles Represented**: Operations lead\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      '**Read this first**:\n' +
+      '- All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Pattern Analysis\n' +
+      '\n' +
+      '### Top Pain Points (by frequency)\n' +
+      '1. **Missed handoffs**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Target customers experiencing these pain points\n' +
+      '\n' +
+      '### Top Buying Triggers\n' +
+      '1. **New process owner**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Time outreach around these events\n' +
+      '\n' +
+      '### Value Realized (Post-Purchase)\n' +
+      '1. **Clear ownership**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first\n' +
+      '\n' +
+      '### Interview Roles to Validate\n' +
+      '1. **Operations lead**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Key Quotes\n' +
+      '\n' +
+      '\n' +
+      '### Quote 1\n' +
+      '> "We lose the next action at handoff."\n' +
+      '> (Operations lead at Interview A)\n' +
+      '\n' +
+      '\n' +
+      '### Quote 2\n' +
+      '> "We need to know who owns the next step."\n' +
+      '> (Operations lead at Interview B)\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## ICP Refinements from Interviews\n' +
+      '\n' +
+      '### Add to ICP\n' +
+      'Based on patterns, your ideal customer:\n' +
+      '- Experiences: "Missed handoffs"\n' +
+      '- Is triggered by: New process owner\n' +
+      '- Interview role to validate: Operations lead\n' +
+      '- Seeks outcome: Clear ownership\n' +
+      '\n' +
+      '### Messaging Updates\n' +
+      'Based on customer language, update:\n' +
+      '- **Pain messaging**: "Missed handoffs"\n' +
+      '- **Value messaging**: "Clear ownership"\n' +
+      '\n' +
+      '### Discovery Questions to Add\n' +
+      '1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?\n' +
+      '\n' +
+      '### Sector questions (software)\n' +
+      '1. "How often do you release, and what slows a release down?"\n' +
+      '2. "Which tools are in the pipeline today, and which would this replace or join?"\n' +
+      '3. "Who feels the problem most, and how do they work around it today?"\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Interview Template for Next Round\n' +
+      '\n' +
+      'Based on gaps in this analysis, ask about:\n' +
+      '\n' +
+      '1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")\n' +
+      '2. **Trigger Events**: "What made you start looking for a solution?"\n' +
+      '3. **Value Measurement**: "How do you measure success?" In software, buyers usually measure release frequency, lead time for changes and build time.\n' +
+      '4. **Buying Process**: "Who else was involved in the decision?"\n' +
+      '5. **Alternatives Considered**: "What else did you evaluate?"\n' +
+      '\n' +
+      '**Next Step**: Conduct more interviews to strengthen pattern confidence\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.\n' +
+      '\n' +
+      'CEO: For software case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.\n' +
+      '\n' +
+      'CMO: For software case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.\n' +
+      '\n' +
+      'CRO: For software case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.\n' +
+      '\n' +
+      'Demand generation head: For software case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Customer Interview Synthesis
+    
+    ## Interviews Analyzed
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    
+    **Count**: 2 interviews
+    **Roles Represented**: Operations lead
+    
+    *What you sell: software (read from your product category).*
+    
+    **Read this first**:
+    - All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.
+    
+    ---
+    
+    ## Pattern Analysis
+    
+    ### Top Pain Points (by frequency)
+    1. **Missed handoffs**: in all 2 interviews
+    
+    **ICP Implication**: Target customers experiencing these pain points
+    
+    ### Top Buying Triggers
+    1. **New process owner**: in all 2 interviews
+    
+    **ICP Implication**: Time outreach around these events
+    
+    ### Value Realized (Post-Purchase)
+    1. **Clear ownership**: in all 2 interviews
+    
+    **ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first
+    
+    ### Interview Roles to Validate
+    1. **Operations lead**: in all 2 interviews
+    
+    **ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.
+    
+    ---
+    
+    ## Key Quotes
+    
+    
+    ### Quote 1
+    > "We lose the next action at handoff."
+    > (Operations lead at Interview A)
+    
+    
+    ### Quote 2
+    > "We need to know who owns the next step."
+    > (Operations lead at Interview B)
+    
+    
+    ---
+    
+    ## ICP Refinements from Interviews
+    
+    ### Add to ICP
+    Based on patterns, your ideal customer:
+    - Experiences: "Missed handoffs"
+    - Is triggered by: New process owner
+    - Interview role to validate: Operations lead
+    - Seeks outcome: Clear ownership
+    
+    ### Messaging Updates
+    Based on customer language, update:
+    - **Pain messaging**: "Missed handoffs"
+    - **Value messaging**: "Clear ownership"
+    
+    ### Discovery Questions to Add
+    1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?
+    
+    ### Sector questions (software)
+    1. "How often do you release, and what slows a release down?"
+    2. "Which tools are in the pipeline today, and which would this replace or join?"
+    3. "Who feels the problem most, and how do they work around it today?"
+    
+    ---
+    
+    ## Interview Template for Next Round
+    
+    Based on gaps in this analysis, ask about:
+    
+    1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")
+    2. **Trigger Events**: "What made you start looking for a solution?"
+    3. **Value Measurement**: "How do you measure success?" In software, buyers usually measure release frequency, lead time for changes and build time.
+    4. **Buying Process**: "Who else was involved in the decision?"
+    5. **Alternatives Considered**: "What else did you evaluate?"
+    
+    **Next Step**: Conduct more interviews to strengthen pattern confidence
+    
+    
+    ## Reading the answer
+    
+    For software case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.
+    
+    CEO: For software case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.
+    
+    CMO: For software case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.
+    
+    CRO: For software case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.
+    
+    Demand generation head: For software case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:11:212)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 icp_interview_synthesizer vendor trade survives buyer wording
+not ok 14 - F4 icp_interview_synthesizer vendor trade survives buyer wording
+  ---
+  duration_ms: 39.438
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:13:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*Cybersecurity/i. Input:
+    
+    '# Customer Interview Synthesis\n' +
+      '\n' +
+      '## Interviews Analyzed\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '\n' +
+      '**Count**: 2 interviews\n' +
+      '**Roles Represented**: Operations lead\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      '**Read this first**:\n' +
+      '- All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Pattern Analysis\n' +
+      '\n' +
+      '### Top Pain Points (by frequency)\n' +
+      '1. **Missed handoffs**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Target customers experiencing these pain points\n' +
+      '\n' +
+      '### Top Buying Triggers\n' +
+      '1. **New process owner**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Time outreach around these events\n' +
+      '\n' +
+      '### Value Realized (Post-Purchase)\n' +
+      '1. **Clear ownership**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first\n' +
+      '\n' +
+      '### Interview Roles to Validate\n' +
+      '1. **Operations lead**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Key Quotes\n' +
+      '\n' +
+      '\n' +
+      '### Quote 1\n' +
+      '> "We lose the next action at handoff."\n' +
+      '> (Operations lead at Interview A)\n' +
+      '\n' +
+      '\n' +
+      '### Quote 2\n' +
+      '> "We need to know who owns the next step."\n' +
+      '> (Operations lead at Interview B)\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## ICP Refinements from Interviews\n' +
+      '\n' +
+      '### Add to ICP\n' +
+      'Based on patterns, your ideal customer:\n' +
+      '- Experiences: "Missed handoffs"\n' +
+      '- Is triggered by: New process owner\n' +
+      '- Interview role to validate: Operations lead\n' +
+      '- Seeks outcome: Clear ownership\n' +
+      '\n' +
+      '### Messaging Updates\n' +
+      'Based on customer language, update:\n' +
+      '- **Pain messaging**: "Missed handoffs"\n' +
+      '- **Value messaging**: "Clear ownership"\n' +
+      '\n' +
+      '### Discovery Questions to Add\n' +
+      '1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?\n' +
+      '\n' +
+      '### Sector questions (cybersecurity)\n' +
+      '1. "What is in scope, and which part are you least sure about?"\n' +
+      '2. "What did the last audit or incident show?"\n' +
+      '3. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Interview Template for Next Round\n' +
+      '\n' +
+      'Based on gaps in this analysis, ask about:\n' +
+      '\n' +
+      '1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")\n' +
+      '2. **Trigger Events**: "What made you start looking for a solution?"\n' +
+      '3. **Value Measurement**: "How do you measure success?" In cybersecurity, buyers usually measure mean time to detect, mean time to respond and critical exposures open.\n' +
+      '4. **Buying Process**: "Who else was involved in the decision?"\n' +
+      '5. **Alternatives Considered**: "What else did you evaluate?"\n' +
+      '\n' +
+      '**Next Step**: Conduct more interviews to strengthen pattern confidence\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Customer Interview Synthesis
+    
+    ## Interviews Analyzed
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    
+    **Count**: 2 interviews
+    **Roles Represented**: Operations lead
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    **Read this first**:
+    - All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.
+    
+    ---
+    
+    ## Pattern Analysis
+    
+    ### Top Pain Points (by frequency)
+    1. **Missed handoffs**: in all 2 interviews
+    
+    **ICP Implication**: Target customers experiencing these pain points
+    
+    ### Top Buying Triggers
+    1. **New process owner**: in all 2 interviews
+    
+    **ICP Implication**: Time outreach around these events
+    
+    ### Value Realized (Post-Purchase)
+    1. **Clear ownership**: in all 2 interviews
+    
+    **ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first
+    
+    ### Interview Roles to Validate
+    1. **Operations lead**: in all 2 interviews
+    
+    **ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.
+    
+    ---
+    
+    ## Key Quotes
+    
+    
+    ### Quote 1
+    > "We lose the next action at handoff."
+    > (Operations lead at Interview A)
+    
+    
+    ### Quote 2
+    > "We need to know who owns the next step."
+    > (Operations lead at Interview B)
+    
+    
+    ---
+    
+    ## ICP Refinements from Interviews
+    
+    ### Add to ICP
+    Based on patterns, your ideal customer:
+    - Experiences: "Missed handoffs"
+    - Is triggered by: New process owner
+    - Interview role to validate: Operations lead
+    - Seeks outcome: Clear ownership
+    
+    ### Messaging Updates
+    Based on customer language, update:
+    - **Pain messaging**: "Missed handoffs"
+    - **Value messaging**: "Clear ownership"
+    
+    ### Discovery Questions to Add
+    1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?
+    
+    ### Sector questions (cybersecurity)
+    1. "What is in scope, and which part are you least sure about?"
+    2. "What did the last audit or incident show?"
+    3. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"
+    
+    ---
+    
+    ## Interview Template for Next Round
+    
+    Based on gaps in this analysis, ask about:
+    
+    1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")
+    2. **Trigger Events**: "What made you start looking for a solution?"
+    3. **Value Measurement**: "How do you measure success?" In cybersecurity, buyers usually measure mean time to detect, mean time to respond and critical exposures open.
+    4. **Buying Process**: "Who else was involved in the decision?"
+    5. **Alternatives Considered**: "What else did you evaluate?"
+    
+    **Next Step**: Conduct more interviews to strengthen pattern confidence
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.
+    
+    CEO: For cybersecurity case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.
+    
+    CMO: For cybersecurity case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.
+    
+    CRO: For cybersecurity case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.
+    
+    Demand generation head: For cybersecurity case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:13:319)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 lookalike_signal_generator reads plain Software
+ok 15 - F4 lookalike_signal_generator reads plain Software
+  ---
+  duration_ms: 58.4011
+  type: 'test'
+  ...
+# Subtest: F4 lookalike_signal_generator vendor trade survives buyer wording
+ok 16 - F4 lookalike_signal_generator vendor trade survives buyer wording
+  ---
+  duration_ms: 59.5281
+  type: 'test'
+  ...
+# Subtest: F4 account_prioritization reads plain Software
+not ok 17 - F4 account_prioritization reads plain Software
+  ---
+  duration_ms: 30.6196
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:11:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*software/i. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      'No weights supplied. These are illustrative defaults.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 40 | Default |\n' +
+      '| intent | 30 | Default |\n' +
+      '| relationship | 15 | Default |\n' +
+      '| timing | 15 | Default |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For software case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For software case, check whether intent signals exist for Software account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For software case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: software (read from your product category).*
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For software case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For software case, check whether intent signals exist for Software account record before campaign spend is split between them.
+    
+    CRO: For software case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:11:212)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 account_prioritization vendor trade survives buyer wording
+not ok 18 - F4 account_prioritization vendor trade survives buyer wording
+  ---
+  duration_ms: 25.462
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:13:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*Cybersecurity/i. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      'No weights supplied. These are illustrative defaults.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 40 | Default |\n' +
+      '| intent | 30 | Default |\n' +
+      '| relationship | 15 | Default |\n' +
+      '| timing | 15 | Default |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, check whether intent signals exist for Software account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For cybersecurity case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For cybersecurity case, check whether intent signals exist for Software account record before campaign spend is split between them.
+    
+    CRO: For cybersecurity case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:13:319)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 14
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3574.7791

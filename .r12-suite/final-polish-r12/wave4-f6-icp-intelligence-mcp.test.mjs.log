@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: D2 buyer_group_analyzer missing facts uses reader labels
+ok 1 - D2 buyer_group_analyzer missing facts uses reader labels
+  ---
+  duration_ms: 11.1969
+  type: 'test'
+  ...
+# Subtest: D2 tam_sam_som_calculator missing facts uses reader labels
+ok 2 - D2 tam_sam_som_calculator missing facts uses reader labels
+  ---
+  duration_ms: 1.7551
+  type: 'test'
+  ...
+# Subtest: D2 lookalike_signal_generator missing facts uses reader labels
+ok 3 - D2 lookalike_signal_generator missing facts uses reader labels
+  ---
+  duration_ms: 1.3628
+  type: 'test'
+  ...
+# Subtest: D2 icp_gap_analysis missing facts uses reader labels
+ok 4 - D2 icp_gap_analysis missing facts uses reader labels
+  ---
+  duration_ms: 1.6029
+  type: 'test'
+  ...
+# Subtest: D2 icp_evolution_tracker missing facts uses reader labels
+ok 5 - D2 icp_evolution_tracker missing facts uses reader labels
+  ---
+  duration_ms: 2.4263
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 01
+ok 6 - D1-D7 draft 01
+  ---
+  duration_ms: 772.3926
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 02
+ok 7 - D1-D7 draft 02
+  ---
+  duration_ms: 2.4538
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 03
+ok 8 - D1-D7 draft 03
+  ---
+  duration_ms: 20.4136
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 04
+ok 9 - D1-D7 draft 04
+  ---
+  duration_ms: 11.6887
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 05
+ok 10 - D1-D7 draft 05
+  ---
+  duration_ms: 1.461
+  type: 'test'
+  ...
+# Subtest: D1-D7 draft 06
+ok 11 - D1-D7 draft 06
+  ---
+  duration_ms: 10.5632
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Logistics tech
+ok 12 - F19 unconfirmed budget authority Logistics tech
+  ---
+  duration_ms: 31.7348
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Fintech
+ok 13 - F19 unconfirmed budget authority Fintech
+  ---
+  duration_ms: 18.5085
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority SaaS
+ok 14 - F19 unconfirmed budget authority SaaS
+  ---
+  duration_ms: 13.3826
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Vertical SaaS
+ok 15 - F19 unconfirmed budget authority Vertical SaaS
+  ---
+  duration_ms: 16.793
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority AI native
+ok 16 - F19 unconfirmed budget authority AI native
+  ---
+  duration_ms: 17.6483
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority ITeS
+ok 17 - F19 unconfirmed budget authority ITeS
+  ---
+  duration_ms: 17.5853
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Telecom
+ok 18 - F19 unconfirmed budget authority Telecom
+  ---
+  duration_ms: 16.3462
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Software
+ok 19 - F19 unconfirmed budget authority Software
+  ---
+  duration_ms: 17.3583
+  type: 'test'
+  ...
+# Subtest: F19 unconfirmed budget authority Cybersecurity
+ok 20 - F19 unconfirmed budget authority Cybersecurity
+  ---
+  duration_ms: 18.9535
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Logistics tech
+ok 21 - F19 order cannot choose budget authority Logistics tech
+  ---
+  duration_ms: 26.3459
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Fintech
+ok 22 - F19 order cannot choose budget authority Fintech
+  ---
+  duration_ms: 21.1569
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority SaaS
+ok 23 - F19 order cannot choose budget authority SaaS
+  ---
+  duration_ms: 21.1253
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Vertical SaaS
+ok 24 - F19 order cannot choose budget authority Vertical SaaS
+  ---
+  duration_ms: 17.827
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority AI native
+ok 25 - F19 order cannot choose budget authority AI native
+  ---
+  duration_ms: 28.1494
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority ITeS
+ok 26 - F19 order cannot choose budget authority ITeS
+  ---
+  duration_ms: 17.7468
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Telecom
+ok 27 - F19 order cannot choose budget authority Telecom
+  ---
+  duration_ms: 16.8968
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Software
+ok 28 - F19 order cannot choose budget authority Software
+  ---
+  duration_ms: 13.7745
+  type: 'test'
+  ...
+# Subtest: F19 order cannot choose budget authority Cybersecurity
+ok 29 - F19 order cannot choose budget authority Cybersecurity
+  ---
+  duration_ms: 17.3712
+  type: 'test'
+  ...
+# Subtest: F19 confirmed budget owner beats candidate order
+ok 30 - F19 confirmed budget owner beats candidate order
+  ---
+  duration_ms: 10.6451
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3357.1142

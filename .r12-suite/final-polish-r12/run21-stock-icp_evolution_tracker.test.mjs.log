@@ -1,0 +1,38 @@
+TAP version 13
+# (node:19604) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: logistics: a last mile company and a freight marketplace each see their own loss reason and measure first, and neither gets the other's
+ok 1 - logistics: a last mile company and a freight marketplace each see their own loss reason and measure first, and neither gets the other's
+  ---
+  duration_ms: 1163.6219
+  type: 'test'
+  ...
+# Subtest: fintech: a spend and expense company and a payments API company each see their own loss reason and measure first
+ok 2 - fintech: a spend and expense company and a payments API company each see their own loss reason and measure first
+  ---
+  duration_ms: 71.2255
+  type: 'test'
+  ...
+# Subtest: every objection and measure of the sector file is still listed, once, whatever the user typed (nothing dropped, nothing added)
+ok 3 - every objection and measure of the sector file is still listed, once, whatever the user typed (nothing dropped, nothing added)
+  ---
+  duration_ms: 43.8889
+  type: 'test'
+  ...
+# Subtest: no wins, losses or changes typed: the sector file's own order stands
+ok 4 - no wins, losses or changes typed: the sector file's own order stands
+  ---
+  duration_ms: 14.1156
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4280.5631

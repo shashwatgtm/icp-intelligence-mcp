@@ -1,0 +1,506 @@
+TAP version 13
+# (node:6868) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: nine field fixtures use distinct products, buyer roles, metrics, motions and objections
+ok 1 - nine field fixtures use distinct products, buyer roles, metrics, motions and objections
+  ---
+  duration_ms: 4.0351
+  type: 'test'
+  ...
+# Subtest: field facts saas: icp_deep_dive
+ok 2 - field facts saas: icp_deep_dive
+  ---
+  duration_ms: 1228.3691
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: icp_deep_dive
+ok 3 - field facts vertical-saas: icp_deep_dive
+  ---
+  duration_ms: 38.1251
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: icp_deep_dive
+ok 4 - field facts ai-native: icp_deep_dive
+  ---
+  duration_ms: 66.4976
+  type: 'test'
+  ...
+# Subtest: field facts ites: icp_deep_dive
+ok 5 - field facts ites: icp_deep_dive
+  ---
+  duration_ms: 47.1516
+  type: 'test'
+  ...
+# Subtest: field facts telecom: icp_deep_dive
+ok 6 - field facts telecom: icp_deep_dive
+  ---
+  duration_ms: 43.6584
+  type: 'test'
+  ...
+# Subtest: field facts software: icp_deep_dive
+ok 7 - field facts software: icp_deep_dive
+  ---
+  duration_ms: 44.8915
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: icp_deep_dive
+ok 8 - field facts cybersecurity: icp_deep_dive
+  ---
+  duration_ms: 47.4547
+  type: 'test'
+  ...
+# Subtest: field facts fintech: icp_deep_dive
+ok 9 - field facts fintech: icp_deep_dive
+  ---
+  duration_ms: 32.2929
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: icp_deep_dive
+ok 10 - field facts logistics-tech: icp_deep_dive
+  ---
+  duration_ms: 25.8067
+  type: 'test'
+  ...
+# Subtest: field facts saas: icp_scoring_model
+ok 11 - field facts saas: icp_scoring_model
+  ---
+  duration_ms: 43.2989
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: icp_scoring_model
+ok 12 - field facts vertical-saas: icp_scoring_model
+  ---
+  duration_ms: 28.2652
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: icp_scoring_model
+ok 13 - field facts ai-native: icp_scoring_model
+  ---
+  duration_ms: 29.6247
+  type: 'test'
+  ...
+# Subtest: field facts ites: icp_scoring_model
+ok 14 - field facts ites: icp_scoring_model
+  ---
+  duration_ms: 29.4335
+  type: 'test'
+  ...
+# Subtest: field facts telecom: icp_scoring_model
+ok 15 - field facts telecom: icp_scoring_model
+  ---
+  duration_ms: 36.9528
+  type: 'test'
+  ...
+# Subtest: field facts software: icp_scoring_model
+ok 16 - field facts software: icp_scoring_model
+  ---
+  duration_ms: 47.5115
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: icp_scoring_model
+ok 17 - field facts cybersecurity: icp_scoring_model
+  ---
+  duration_ms: 39.9714
+  type: 'test'
+  ...
+# Subtest: field facts fintech: icp_scoring_model
+ok 18 - field facts fintech: icp_scoring_model
+  ---
+  duration_ms: 36.5057
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: icp_scoring_model
+ok 19 - field facts logistics-tech: icp_scoring_model
+  ---
+  duration_ms: 36.4381
+  type: 'test'
+  ...
+# Subtest: field facts saas: buyer_group_analyzer
+ok 20 - field facts saas: buyer_group_analyzer
+  ---
+  duration_ms: 33.1189
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: buyer_group_analyzer
+ok 21 - field facts vertical-saas: buyer_group_analyzer
+  ---
+  duration_ms: 23.7733
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: buyer_group_analyzer
+ok 22 - field facts ai-native: buyer_group_analyzer
+  ---
+  duration_ms: 21.0616
+  type: 'test'
+  ...
+# Subtest: field facts ites: buyer_group_analyzer
+ok 23 - field facts ites: buyer_group_analyzer
+  ---
+  duration_ms: 20.8942
+  type: 'test'
+  ...
+# Subtest: field facts telecom: buyer_group_analyzer
+ok 24 - field facts telecom: buyer_group_analyzer
+  ---
+  duration_ms: 21.8579
+  type: 'test'
+  ...
+# Subtest: field facts software: buyer_group_analyzer
+ok 25 - field facts software: buyer_group_analyzer
+  ---
+  duration_ms: 18.2809
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: buyer_group_analyzer
+ok 26 - field facts cybersecurity: buyer_group_analyzer
+  ---
+  duration_ms: 20.5233
+  type: 'test'
+  ...
+# Subtest: field facts fintech: buyer_group_analyzer
+ok 27 - field facts fintech: buyer_group_analyzer
+  ---
+  duration_ms: 25.4932
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: buyer_group_analyzer
+ok 28 - field facts logistics-tech: buyer_group_analyzer
+  ---
+  duration_ms: 29.9864
+  type: 'test'
+  ...
+# Subtest: field facts saas: tam_sam_som_calculator
+ok 29 - field facts saas: tam_sam_som_calculator
+  ---
+  duration_ms: 20.2891
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: tam_sam_som_calculator
+ok 30 - field facts vertical-saas: tam_sam_som_calculator
+  ---
+  duration_ms: 15.4509
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: tam_sam_som_calculator
+ok 31 - field facts ai-native: tam_sam_som_calculator
+  ---
+  duration_ms: 15.6922
+  type: 'test'
+  ...
+# Subtest: field facts ites: tam_sam_som_calculator
+ok 32 - field facts ites: tam_sam_som_calculator
+  ---
+  duration_ms: 22.0518
+  type: 'test'
+  ...
+# Subtest: field facts telecom: tam_sam_som_calculator
+ok 33 - field facts telecom: tam_sam_som_calculator
+  ---
+  duration_ms: 19.9836
+  type: 'test'
+  ...
+# Subtest: field facts software: tam_sam_som_calculator
+ok 34 - field facts software: tam_sam_som_calculator
+  ---
+  duration_ms: 21.6997
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: tam_sam_som_calculator
+ok 35 - field facts cybersecurity: tam_sam_som_calculator
+  ---
+  duration_ms: 16.7156
+  type: 'test'
+  ...
+# Subtest: field facts fintech: tam_sam_som_calculator
+ok 36 - field facts fintech: tam_sam_som_calculator
+  ---
+  duration_ms: 15.5454
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: tam_sam_som_calculator
+ok 37 - field facts logistics-tech: tam_sam_som_calculator
+  ---
+  duration_ms: 17.7428
+  type: 'test'
+  ...
+# Subtest: field facts saas: lookalike_signal_generator
+ok 38 - field facts saas: lookalike_signal_generator
+  ---
+  duration_ms: 26.6594
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: lookalike_signal_generator
+ok 39 - field facts vertical-saas: lookalike_signal_generator
+  ---
+  duration_ms: 20.5944
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: lookalike_signal_generator
+ok 40 - field facts ai-native: lookalike_signal_generator
+  ---
+  duration_ms: 20.8864
+  type: 'test'
+  ...
+# Subtest: field facts ites: lookalike_signal_generator
+ok 41 - field facts ites: lookalike_signal_generator
+  ---
+  duration_ms: 23.6885
+  type: 'test'
+  ...
+# Subtest: field facts telecom: lookalike_signal_generator
+ok 42 - field facts telecom: lookalike_signal_generator
+  ---
+  duration_ms: 19.4155
+  type: 'test'
+  ...
+# Subtest: field facts software: lookalike_signal_generator
+ok 43 - field facts software: lookalike_signal_generator
+  ---
+  duration_ms: 18.7657
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: lookalike_signal_generator
+ok 44 - field facts cybersecurity: lookalike_signal_generator
+  ---
+  duration_ms: 21.1817
+  type: 'test'
+  ...
+# Subtest: field facts fintech: lookalike_signal_generator
+ok 45 - field facts fintech: lookalike_signal_generator
+  ---
+  duration_ms: 17.9279
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: lookalike_signal_generator
+ok 46 - field facts logistics-tech: lookalike_signal_generator
+  ---
+  duration_ms: 21.5598
+  type: 'test'
+  ...
+# Subtest: field facts saas: account_prioritization
+ok 47 - field facts saas: account_prioritization
+  ---
+  duration_ms: 30.7034
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: account_prioritization
+ok 48 - field facts vertical-saas: account_prioritization
+  ---
+  duration_ms: 24.9951
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: account_prioritization
+ok 49 - field facts ai-native: account_prioritization
+  ---
+  duration_ms: 26.1532
+  type: 'test'
+  ...
+# Subtest: field facts ites: account_prioritization
+ok 50 - field facts ites: account_prioritization
+  ---
+  duration_ms: 21.1431
+  type: 'test'
+  ...
+# Subtest: field facts telecom: account_prioritization
+ok 51 - field facts telecom: account_prioritization
+  ---
+  duration_ms: 18.9154
+  type: 'test'
+  ...
+# Subtest: field facts software: account_prioritization
+ok 52 - field facts software: account_prioritization
+  ---
+  duration_ms: 23.2906
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: account_prioritization
+ok 53 - field facts cybersecurity: account_prioritization
+  ---
+  duration_ms: 20.851
+  type: 'test'
+  ...
+# Subtest: field facts fintech: account_prioritization
+ok 54 - field facts fintech: account_prioritization
+  ---
+  duration_ms: 27.6577
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: account_prioritization
+ok 55 - field facts logistics-tech: account_prioritization
+  ---
+  duration_ms: 25.3315
+  type: 'test'
+  ...
+# Subtest: field facts saas: icp_gap_analysis
+ok 56 - field facts saas: icp_gap_analysis
+  ---
+  duration_ms: 67.4426
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: icp_gap_analysis
+ok 57 - field facts vertical-saas: icp_gap_analysis
+  ---
+  duration_ms: 24.3691
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: icp_gap_analysis
+ok 58 - field facts ai-native: icp_gap_analysis
+  ---
+  duration_ms: 26.1057
+  type: 'test'
+  ...
+# Subtest: field facts ites: icp_gap_analysis
+ok 59 - field facts ites: icp_gap_analysis
+  ---
+  duration_ms: 21.2299
+  type: 'test'
+  ...
+# Subtest: field facts telecom: icp_gap_analysis
+ok 60 - field facts telecom: icp_gap_analysis
+  ---
+  duration_ms: 21.8607
+  type: 'test'
+  ...
+# Subtest: field facts software: icp_gap_analysis
+ok 61 - field facts software: icp_gap_analysis
+  ---
+  duration_ms: 24.8593
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: icp_gap_analysis
+ok 62 - field facts cybersecurity: icp_gap_analysis
+  ---
+  duration_ms: 21.2425
+  type: 'test'
+  ...
+# Subtest: field facts fintech: icp_gap_analysis
+ok 63 - field facts fintech: icp_gap_analysis
+  ---
+  duration_ms: 28.7861
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: icp_gap_analysis
+ok 64 - field facts logistics-tech: icp_gap_analysis
+  ---
+  duration_ms: 31.9224
+  type: 'test'
+  ...
+# Subtest: field facts saas: icp_evolution_tracker
+ok 65 - field facts saas: icp_evolution_tracker
+  ---
+  duration_ms: 42.3073
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: icp_evolution_tracker
+ok 66 - field facts vertical-saas: icp_evolution_tracker
+  ---
+  duration_ms: 31.6404
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: icp_evolution_tracker
+ok 67 - field facts ai-native: icp_evolution_tracker
+  ---
+  duration_ms: 27.0914
+  type: 'test'
+  ...
+# Subtest: field facts ites: icp_evolution_tracker
+ok 68 - field facts ites: icp_evolution_tracker
+  ---
+  duration_ms: 28.3019
+  type: 'test'
+  ...
+# Subtest: field facts telecom: icp_evolution_tracker
+ok 69 - field facts telecom: icp_evolution_tracker
+  ---
+  duration_ms: 21.9985
+  type: 'test'
+  ...
+# Subtest: field facts software: icp_evolution_tracker
+ok 70 - field facts software: icp_evolution_tracker
+  ---
+  duration_ms: 24.8756
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: icp_evolution_tracker
+ok 71 - field facts cybersecurity: icp_evolution_tracker
+  ---
+  duration_ms: 21.7386
+  type: 'test'
+  ...
+# Subtest: field facts fintech: icp_evolution_tracker
+ok 72 - field facts fintech: icp_evolution_tracker
+  ---
+  duration_ms: 24.2961
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: icp_evolution_tracker
+ok 73 - field facts logistics-tech: icp_evolution_tracker
+  ---
+  duration_ms: 22.3596
+  type: 'test'
+  ...
+# Subtest: field facts saas: icp_interview_synthesizer
+ok 74 - field facts saas: icp_interview_synthesizer
+  ---
+  duration_ms: 17.011
+  type: 'test'
+  ...
+# Subtest: field facts vertical-saas: icp_interview_synthesizer
+ok 75 - field facts vertical-saas: icp_interview_synthesizer
+  ---
+  duration_ms: 9.5526
+  type: 'test'
+  ...
+# Subtest: field facts ai-native: icp_interview_synthesizer
+ok 76 - field facts ai-native: icp_interview_synthesizer
+  ---
+  duration_ms: 11.6698
+  type: 'test'
+  ...
+# Subtest: field facts ites: icp_interview_synthesizer
+ok 77 - field facts ites: icp_interview_synthesizer
+  ---
+  duration_ms: 11.9778
+  type: 'test'
+  ...
+# Subtest: field facts telecom: icp_interview_synthesizer
+ok 78 - field facts telecom: icp_interview_synthesizer
+  ---
+  duration_ms: 15.5208
+  type: 'test'
+  ...
+# Subtest: field facts software: icp_interview_synthesizer
+ok 79 - field facts software: icp_interview_synthesizer
+  ---
+  duration_ms: 16.8833
+  type: 'test'
+  ...
+# Subtest: field facts cybersecurity: icp_interview_synthesizer
+ok 80 - field facts cybersecurity: icp_interview_synthesizer
+  ---
+  duration_ms: 19.0927
+  type: 'test'
+  ...
+# Subtest: field facts fintech: icp_interview_synthesizer
+ok 81 - field facts fintech: icp_interview_synthesizer
+  ---
+  duration_ms: 15.2428
+  type: 'test'
+  ...
+# Subtest: field facts logistics-tech: icp_interview_synthesizer
+ok 82 - field facts logistics-tech: icp_interview_synthesizer
+  ---
+  duration_ms: 18.8356
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5079.2191
