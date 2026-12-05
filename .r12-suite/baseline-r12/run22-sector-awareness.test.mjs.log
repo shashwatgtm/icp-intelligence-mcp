@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a human risk platform with adaptive phishing training and awareness training reads as the awareness sub type
+ok 1 - a human risk platform with adaptive phishing training and awareness training reads as the awareness sub type
+  ---
+  duration_ms: 151.8071
+  type: 'test'
+  ...
+# Subtest: the awareness notes do not talk about mail flow, gateways or monitor mode
+ok 2 - the awareness notes do not talk about mail flow, gateways or monitor mode
+  ---
+  duration_ms: 23.8635
+  type: 'test'
+  ...
+# Subtest: an email gateway product is still the email security sub type
+ok 3 - an email gateway product is still the email security sub type
+  ---
+  duration_ms: 1.1966
+  type: 'test'
+  ...
+# Subtest: a product that says both phishing simulation and awareness training is not read as an email gateway
+ok 4 - a product that says both phishing simulation and awareness training is not read as an email gateway
+  ---
+  duration_ms: 1.3721
+  type: 'test'
+  ...
+# Subtest: the new sub type's text has no digit, dash, health word or named company
+ok 5 - the new sub type's text has no digit, dash, health word or named company
+  ---
+  duration_ms: 0.6381
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 831.8977

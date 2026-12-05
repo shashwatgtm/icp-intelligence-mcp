@@ -1108,6 +1108,432 @@
       "skipped": 0,
       "failing": [],
       "ms": 4813
+    },
+    {
+      "file": "run21-stock-icp_evolution_tracker.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 9942
+    },
+    {
+      "file": "run21-subtype-table.test.mjs",
+      "code": 0,
+      "tests": 141,
+      "pass": 141,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3418
+    },
+    {
+      "file": "run21-tables-icp.test.mjs",
+      "code": 1,
+      "tests": 8,
+      "pass": 2,
+      "fail": 6,
+      "skipped": 0,
+      "failing": [
+        "logistics: last mile keeps its roles, a freight visibility company gets neutral roles",
+        "fintech: spend and expense keeps its roles, a payments API company gets neutral roles",
+        "vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles",
+        "telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles",
+        "cybersecurity: cloud security keeps its roles, an email security company gets neutral roles",
+        "software: a developer platform keeps its roles, a testing tool gets neutral roles"
+      ],
+      "ms": 17191
+    },
+    {
+      "file": "run21c-draft-icp_evolution_tracker.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 18086
+    },
+    {
+      "file": "run21c-fixes.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 8333
+    },
+    {
+      "file": "run21c-gap-parse.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4112
+    },
+    {
+      "file": "run21c-reader.test.mjs",
+      "code": 0,
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1596
+    },
+    {
+      "file": "run22-icp_gap_analysis-rewrite.test.mjs",
+      "code": 0,
+      "tests": 26,
+      "pass": 25,
+      "fail": 0,
+      "skipped": 1,
+      "failing": [],
+      "ms": 24904
+    },
+    {
+      "file": "run22-icp_scoring_model-rewrite.test.mjs",
+      "code": 0,
+      "tests": 19,
+      "pass": 18,
+      "fail": 0,
+      "skipped": 1,
+      "failing": [],
+      "ms": 6747
+    },
+    {
+      "file": "run22-sector-awareness.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1080
+    },
+    {
+      "file": "run22-sector-bank-data.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 773
+    },
+    {
+      "file": "run22-sector-localization.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 824
+    },
+    {
+      "file": "run22-sector-newkinds.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 579
+    },
+    {
+      "file": "run22-sector-reader.test.mjs",
+      "code": 0,
+      "tests": 198,
+      "pass": 198,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3203
+    },
+    {
+      "file": "run26b-sector-kinds.test.mjs",
+      "code": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1047
+    },
+    {
+      "file": "run40s-escape.test.mjs",
+      "code": 1,
+      "tests": 11,
+      "pass": 10,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "the escape pass: every escaped value is inert by itself (unit)"
+      ],
+      "ms": 116554
+    },
+    {
+      "file": "run40s2-tool-side.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 73017
+    },
+    {
+      "file": "run40s3.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 4,
+      "failing": [],
+      "ms": 6993
+    },
+    {
+      "file": "stream-limit.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 401
+    },
+    {
+      "file": "swpolicy-own-offering-analytics-20261113.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6680
+    },
+    {
+      "file": "swpolicy-search-style-20261114.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 16323
+    },
+    {
+      "file": "timing-this-quarter-20261106.test.mjs",
+      "code": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 10948
+    },
+    {
+      "file": "usage-retention-20261113.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1563
+    },
+    {
+      "file": "version-surfaces.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 7989
+    },
+    {
+      "file": "wave2-market-widget.test.mjs",
+      "code": 0,
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 26228
+    },
+    {
+      "file": "wave2-render.test.mjs",
+      "code": 0,
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6215
+    },
+    {
+      "file": "wave2-widgets.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3597
+    },
+    {
+      "file": "wave3-market-rounding.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1369
+    },
+    {
+      "file": "wave3-resource-composition.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 861
+    },
+    {
+      "file": "wave4-api-icp.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1652
+    },
+    {
+      "file": "wave4-correlation.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2083
+    },
+    {
+      "file": "wave4-f6-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4634
+    },
+    {
+      "file": "wave4-f7-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2881
+    },
+    {
+      "file": "wave4-fix3-tiers.test.mjs",
+      "code": 0,
+      "tests": 108,
+      "pass": 108,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 11927
+    },
+    {
+      "file": "wave4-gap-reader.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1739
+    },
+    {
+      "file": "wave4-h1-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 36,
+      "pass": 36,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1871
+    },
+    {
+      "file": "wave4-icp-remaining.test.mjs",
+      "code": 1,
+      "tests": 18,
+      "pass": 9,
+      "fail": 9,
+      "skipped": 0,
+      "failing": [
+        "C12 Logistics tech timing points follow the stated horizon",
+        "C12 Fintech timing points follow the stated horizon",
+        "C12 SaaS timing points follow the stated horizon",
+        "C12 Vertical SaaS timing points follow the stated horizon",
+        "C12 AI native timing points follow the stated horizon",
+        "C12 ITeS timing points follow the stated horizon",
+        "C12 Telecom timing points follow the stated horizon",
+        "C12 Software timing points follow the stated horizon",
+        "C12 Cybersecurity timing points follow the stated horizon"
+      ],
+      "ms": 2571
+    },
+    {
+      "file": "wave4-reader-refusals.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1049
+    },
+    {
+      "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+      "code": 1,
+      "tests": 18,
+      "pass": 12,
+      "fail": 6,
+      "skipped": 0,
+      "failing": [
+        "F4 buyer_group_analyzer reads plain Software",
+        "F4 buyer_group_analyzer vendor trade survives buyer wording",
+        "F4 icp_interview_synthesizer reads plain Software",
+        "F4 icp_interview_synthesizer vendor trade survives buyer wording",
+        "F4 account_prioritization reads plain Software",
+        "F4 account_prioritization vendor trade survives buyer wording"
+      ],
+      "ms": 2492
+    },
+    {
+      "file": "wave4-sector-table.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 340
     }
   ],
   "notRun": [
@@ -1124,5 +1550,13 @@
       "reason": "NOT RUN (low laptop RAM)"
     }
   ],
-  "ignoredHarness": []
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:01:01.783Z",
+  "totals": {
+    "files": 134,
+    "tests": 7199,
+    "pass": 7022,
+    "fail": 171,
+    "failedFiles": 22
+  }
 }

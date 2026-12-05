@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: F10 Logistics tech success direction is not turned into top fit
+ok 1 - F10 Logistics tech success direction is not turned into top fit
+  ---
+  duration_ms: 786.8828
+  type: 'test'
+  ...
+# Subtest: F10 Fintech success direction is not turned into top fit
+ok 2 - F10 Fintech success direction is not turned into top fit
+  ---
+  duration_ms: 73.5224
+  type: 'test'
+  ...
+# Subtest: F10 SaaS success direction is not turned into top fit
+ok 3 - F10 SaaS success direction is not turned into top fit
+  ---
+  duration_ms: 62.0489
+  type: 'test'
+  ...
+# Subtest: F10 Vertical SaaS success direction is not turned into top fit
+ok 4 - F10 Vertical SaaS success direction is not turned into top fit
+  ---
+  duration_ms: 65.7903
+  type: 'test'
+  ...
+# Subtest: F10 AI native success direction is not turned into top fit
+ok 5 - F10 AI native success direction is not turned into top fit
+  ---
+  duration_ms: 69.7489
+  type: 'test'
+  ...
+# Subtest: F10 ITeS success direction is not turned into top fit
+ok 6 - F10 ITeS success direction is not turned into top fit
+  ---
+  duration_ms: 74.9538
+  type: 'test'
+  ...
+# Subtest: F10 Telecom success direction is not turned into top fit
+ok 7 - F10 Telecom success direction is not turned into top fit
+  ---
+  duration_ms: 87.9755
+  type: 'test'
+  ...
+# Subtest: F10 Software success direction is not turned into top fit
+ok 8 - F10 Software success direction is not turned into top fit
+  ---
+  duration_ms: 88.5502
+  type: 'test'
+  ...
+# Subtest: F10 Cybersecurity success direction is not turned into top fit
+ok 9 - F10 Cybersecurity success direction is not turned into top fit
+  ---
+  duration_ms: 60.8726
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1999.2898

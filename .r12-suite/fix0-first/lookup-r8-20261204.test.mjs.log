@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it
+ok 1 - round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it
+  ---
+  duration_ms: 93.0866
+  type: 'test'
+  ...
+# Subtest: round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called
+not ok 2 - round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called
+  ---
+  duration_ms: 18.2501
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r8-20261204.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Who we sell to
+    + actual - expected
+    
+    + 'no evidence: missing homepage description or pricing page or customer statement supporting this customer claim'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 'no evidence: missing homepage description or pricing page or customer statement supporting this customer claim'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:41:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: round 8 (R21 Figma): a value scores only when the fetched text supports it
+ok 3 - round 8 (R21 Figma): a value scores only when the fetched text supports it
+  ---
+  duration_ms: 1.6709
+  type: 'test'
+  ...
+# Subtest: round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited
+ok 4 - round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited
+  ---
+  duration_ms: 0.47
+  type: 'test'
+  ...
+# Subtest: round 8 (fix 6): region words and phrases expand to their countries
+ok 5 - round 8 (fix 6): region words and phrases expand to their countries
+  ---
+  duration_ms: 1.6557
+  type: 'test'
+  ...
+# Subtest: round 8 (I03): posting text is read before a board is called not tied; the Lovable protection stays
+ok 6 - round 8 (I03): posting text is read before a board is called not tied; the Lovable protection stays
+  ---
+  duration_ms: 11.3433
+  type: 'test'
+  ...
+# Subtest: round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board
+ok 7 - round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board
+  ---
+  duration_ms: 4.2601
+  type: 'test'
+  ...
+# Subtest: round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails
+ok 8 - round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails
+  ---
+  duration_ms: 1.0481
+  type: 'test'
+  ...
+# Subtest: round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget
+ok 9 - round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget
+  ---
+  duration_ms: 2.2575
+  type: 'test'
+  ...
+# Subtest: round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry's date
+ok 10 - round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry's date
+  ---
+  duration_ms: 45.2074
+  type: 'test'
+  ...
+# Subtest: round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names
+ok 11 - round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names
+  ---
+  duration_ms: 1.79
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398.4808

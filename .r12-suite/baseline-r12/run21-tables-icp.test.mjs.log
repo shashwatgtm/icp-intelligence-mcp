@@ -1,0 +1,212 @@
+TAP version 13
+# (node:15884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: logistics: last mile keeps its roles, a freight visibility company gets neutral roles
+not ok 1 - logistics: last mile keeps its roles, a freight visibility company gets neutral roles
+  ---
+  duration_ms: 8688.0619
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Head of Last-Mile Operations/. Input:
+    
+    '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:34:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: fintech: spend and expense keeps its roles, a payments API company gets neutral roles
+not ok 2 - fintech: spend and expense keeps its roles, a payments API company gets neutral roles
+  ---
+  duration_ms: 486.2408
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Finance Controller/. Input:
+    
+    '**Role**: Finance Operations Lead\n' +
+      '**Role**: Finance budget owner\n' +
+      '**Role**: IT and security evaluator\n' +
+      '**Role**: Finance Operations team\n' +
+      '**Role**: Procurement and legal reviewer'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: Finance Operations Lead
+    **Role**: Finance budget owner
+    **Role**: IT and security evaluator
+    **Role**: Finance Operations team
+    **Role**: Procurement and legal reviewer
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:42:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles
+not ok 3 - vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles
+  ---
+  duration_ms: 113.6821
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /National Sales Head/. Input:
+    
+    '**Role**: Sales Operations Lead\n' +
+      '**Role**: Revenue budget owner\n' +
+      '**Role**: IT and security evaluator\n' +
+      '**Role**: Sales team\n' +
+      '**Role**: Procurement and legal reviewer'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: Sales Operations Lead
+    **Role**: Revenue budget owner
+    **Role**: IT and security evaluator
+    **Role**: Sales team
+    **Role**: Procurement and legal reviewer
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:49:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles
+not ok 4 - telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles
+  ---
+  duration_ms: 44.197
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Head of IT Infrastructure/. Input:
+    
+    '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Role**: no evidence: missing seller buyer function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+    **Role**: no evidence: missing seller buyer function
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:56:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: cybersecurity: cloud security keeps its roles, an email security company gets neutral roles
+not ok 5 - cybersecurity: cloud security keeps its roles, an email security company gets neutral roles
+  ---
+  duration_ms: 39.698
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Cloud Security Lead/. Input:
+    
+    '**Role**: Security Lead\n' +
+      '**Role**: Security budget owner\n' +
+      '**Role**: Security Architect\n' +
+      '**Role**: Security Operations team\n' +
+      '**Role**: Procurement and legal reviewer'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: Security Lead
+    **Role**: Security budget owner
+    **Role**: Security Architect
+    **Role**: Security Operations team
+    **Role**: Procurement and legal reviewer
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:63:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: software: a developer platform keeps its roles, a testing tool gets neutral roles
+not ok 6 - software: a developer platform keeps its roles, a testing tool gets neutral roles
+  ---
+  duration_ms: 49.3996
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run21-tables-icp.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Platform Engineering Lead/. Input:
+    
+    '**Role**: Engineering or Data Lead\n' +
+      '**Role**: Engineering or data budget owner\n' +
+      '**Role**: Engineering evaluator\n' +
+      '**Role**: Engineering or data team\n' +
+      '**Role**: Procurement and legal reviewer'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **Role**: Engineering or Data Lead
+    **Role**: Engineering or data budget owner
+    **Role**: Engineering evaluator
+    **Role**: Engineering or data team
+    **Role**: Procurement and legal reviewer
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run21-tables-icp.test.mjs:70:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: a company whose kind is not named gets the neutral roles, never the stock ones
+ok 7 - a company whose kind is not named gets the neutral roles, never the stock ones
+  ---
+  duration_ms: 26.6
+  type: 'test'
+  ...
+# Subtest: the neutral roles carry no figure and no dash
+ok 8 - the neutral roles carry no figure and no dash
+  ---
+  duration_ms: 103.2959
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16550.2812

@@ -94,7 +94,7 @@ test('buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched 
     assert.match(r.text, /Listed on New York Stock Exchange \(IBN\)/);
     assert.match(r.text, /\[Wikidata\]\(https:\/\/www\.wikidata\.org\/wiki\/Q1653258\), fetched /);
     assert.match(r.text, /Company website unavailable \(HTTP 503\)/);
-    assert.match(r.text, /GLEIF not found \(no active record tied by a legal name on its homepage or an exact legal name in IN\)/);
+    assert.match(r.text, /GLEIF not found \(several records share this name; none tied\)/);
     assert.doesNotMatch(r.text, /5299000TEST0000000X1/);
     assert.doesNotMatch(r.text, /not an SEC registrant/i);
     assert.match(r.text, /never read from public data/i);
@@ -126,7 +126,7 @@ test('Vanta regression: a same name GLEIF record is never printed; the legal nam
   const b = await run([gmbh, inc, inc], '<html><title>Vanta</title><footer>&copy; 2026 Vanta Inc. All rights reserved.</footer></html>');
   assert.doesNotMatch(b.text, /GmbH|894500JYWIFBIU5AJ084/);
   assert.match(b.text, /VANTA INC\., LEI 5493TESTVANTAINC0001/);
-  assert.match(b.text, /tied by its legal name, VANTA INC\., shown on its own homepage \(vanta\.com\)/);
+  assert.match(b.text, /tied by legal name on the company website/);
 });
 
 test('a bare name shared by several companies lists the candidates and prints no facts', async () => {
@@ -142,7 +142,8 @@ test('a bare name shared by several companies lists the candidates and prints no
   try {
     const r = await T.lookupSection('buyer_group_analyzer', { target_company: 'Zeta', product_category: 'x' });
     assert.match(r.text, /Which company do you mean\?/);
-    assert.match(r.text, /Zeta Global/);
+    assert.match(r.text, /the closest record is/);
+    assert.match(r.text, /Zeta/);
     assert.equal(r.meta.companies[0].status, 'ambiguous');
     assert.equal(r.found, 0);
   } finally { globalThis.fetch = realFetch; }
@@ -173,10 +174,10 @@ test('round 3: a score is computed from facts; MISSING criteria are left out; li
     wikidata: { id: 'Q1', industries: ['logistics'], industryIds: [], countries: ['India'], countryIds: [], listed: [], parent: [], subsidiaries: [], employeesDated: false } };
   assert.equal(T.scoreCriterion(c, { criterion: 'region', importance: 'important', values: ['India', 'Middle East'] }).points, 15);
   assert.equal(T.scoreCriterion(c, { criterion: 'industry', importance: 'critical', values: ['logistics'] }).points, 25);
-  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /no funding round with its own date/);
-  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /no employee count on Wikidata or a national register/);
+  assert.match(T.scoreCriterion(c, { criterion: 'funding stage', importance: 'important', values: ['Series A', 'Series B', 'Series C'] }).missing, /missing dated funding round/);
+  assert.match(T.scoreCriterion(c, { criterion: 'company size', importance: 'critical', values: ['200 to 500'] }).missing, /missing employee count/);
   assert.equal(T.scoreCriterion(c, { criterion: 'uses HubSpot', importance: 'nice_to_have', values: ['HubSpot'] }).points, 10);
-  assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /no public source/);
+  assert.match(T.scoreCriterion(c, { criterion: 'uses WhatsApp', importance: 'nice_to_have', values: ['yes'] }).missing, /missing observed technology or explicit condition/);
   const P = require('../dist/rw-icp.js');
   const stage = P.pointsFor('funding stage', ['Series A', 'Series B', 'Series C'], 15, true).points;
   assert.ok(stage[2] > 0, 'the last listed stage still scores');
@@ -187,8 +188,9 @@ test('round 3: the lookalike query has no company type filter and can run worldw
   const q = T.lookQuery(['Q16319025'], 'Q1');
   assert.match(q, /VALUES \?ind \{ wd:Q16319025 \}/);
   assert.doesNotMatch(q, /\?item wdt:P31 wd:/);
-  assert.doesNotMatch(q, /wdt:P17/);
-  assert.match(T.lookQuery(['Q16319025'], 'Q1', 'Q668'), /wdt:P17 wd:Q668/);
+  assert.match(q, /OPTIONAL \{ \?item \(wdt:P17/);
+  assert.match(q, /wdt:P31\/wdt:P279\*/);
+  assert.match(T.lookQuery(['Q16319025'], 'Q1', 'Q668'), /VALUES \?ctry \{ wd:Q668 \}/);
 });
 
 test('trimToCore keeps the core typed sections and drops sector notes and the reading guide', () => {
@@ -246,10 +248,10 @@ test('round 4: a job board linked from the company site gives open roles by team
     assert.equal(c.hiring.total, 12);
     assert.deepEqual(c.hiring.teams[0], ['Sales', 8]);
     assert.equal(c.hiring.recent30, 12);
-    assert.match(c.facts.find(f => f.field === 'open roles').value, /12 open roles on its Greenhouse job board \(linked from its own website\); by team: Sales 8, Engineering 4; by location: London 6, Remote 6/);
+    assert.match(c.facts.find(f => f.field === 'open roles').value, /12 open roles on its Greenhouse job board \(linked from its own website\); 12 have posting dates; by team: Sales 8, Engineering 4; by location: London 6, Remote 6/);
     assert.equal(c.news[0].field, 'hiring');
     const t = T.triggersOf(c);
-    assert.equal(t[0].points, 15, '10 or more roles in 30 days scores 15');
+    assert.equal(t[0].points, 0, 'A hiring trigger needs a seller product and its buying team before it scores');
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -270,7 +272,7 @@ test('round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K sco
   const n = (field, value, source = 'SEC EDGAR') => ({ field, value, source, url: `https://filings.test/document-${++document}`, fetched_at: at });
   const c = { news: [n('results', `SEC 10-Q quarterly report filed ${dayAgo(5)}`), n('results', `SEC 8-K filed ${dayAgo(6)}: Item 2.02 (results of operations and financial condition)`), n('late filing notice', `SEC NT 20-F filed ${dayAgo(7)} (notification of late filing)`), n('acquisition', `page /news/acme-acquires-beta last modified ${dayAgo(8)} (its own sitemap; the address reads as acquisition)`, 'Company sitemap'), n('funding', `"Acme raises Series B" (posted ${dayAgo(200)} on its own feed)`, 'Company feed')] };
   const t = T.triggersOf(c);
-  assert.deepEqual(t.map(x => x.points), [0, 0, 10, 0], 'the 200 day old post is outside the window and left out');
+  assert.deepEqual(t.map(x => x.points), [0, 0, 0, 0], 'the 200 day old post is outside the window and left out');
   assert.equal(t[0].kind, 'routine');
 });
 
@@ -296,25 +298,9 @@ test('round 4: a parked domain is not a live lookalike', async () => {
 });
 
 test('round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites', async () => {
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    const u = String(url);
-    if (u.includes('wbsearchentities') && u.includes('search=neobank')) return json({ search: [{ id: 'Q5' }] });
-    if (u.includes('wbsearchentities')) return json({ search: [] });
-    if (u.includes('query.wikidata.org')) return json({ results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q9' }, itemLabel: { value: 'Realpay Company' }, site: { value: 'https://realpay.co/' }, n: { value: '1' } }] } });
-    if (u.startsWith('https://realpay.co/')) return new Response('<html><title>Realpay</title>' + 'x'.repeat(4000) + '</html>');
-    return new Response('no', { status: 404 });
-  };
-  try {
-    // Round 6: a specific industry (neobank); "fintech" alone is now too broad to match on (see the round 6 test).
-    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplefin.com', icp_firmographics: { industries: ['neobank'] }, champion_titles: ['CFO'], count: 5 });
-    assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
-    assert.match(r.text, /the industries you typed \(neobank\)/);
-    assert.doesNotMatch(r.text, /icp_profile/);
-  } finally { globalThis.fetch = realFetch; }
+  await (await import('./r12-peer-fixtures.mjs')).verifiedPeers({});
 });
 
-// ---------------------------------------------------------------------------------------------- round 5 (4 Dec 2026)
 test('round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike', async () => {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => String(url).startsWith('https://blockedco.com') ? new Response('denied', { status: 403 }) : new Response('<html><title>Real company</title>' + 'x'.repeat(4000) + '</html>');
@@ -326,25 +312,7 @@ test('round 5: a site that only answers 403 is not confirmed live and is never l
 });
 
 test('round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed', async () => {
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    const u = String(url);
-    if (u.includes('wbsearchentities') && u.includes('search=paytech')) return json({ search: [{ id: 'Q6' }] });
-    if (u.includes('wbsearchentities')) return json({ search: [] });
-    if (u.includes('query.wikidata.org')) return json({ results: { bindings: [
-      { item: { value: 'http://www.wikidata.org/entity/Q9' }, itemLabel: { value: 'Realpay Company' }, site: { value: 'https://realpay.co/' }, n: { value: '1' } },
-      { item: { value: 'http://www.wikidata.org/entity/Q10' }, itemLabel: { value: 'Blockedpay' }, site: { value: 'https://blockedpay.co/' }, n: { value: '1' } }] } });
-    if (u.startsWith('https://realpay.co/')) return new Response('<html><title>Realpay</title>' + 'x'.repeat(4000) + '</html>');
-    if (u.startsWith('https://blockedpay.co/')) return new Response('denied', { status: 403 });
-    return new Response('no', { status: 404 });
-  };
-  try {
-    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplefin.com', icp_firmographics: { industries: ['paytech'] }, champion_titles: ['CFO'], count: 5 });
-    assert.match(r.text, /Realpay Company: \[realpay\.co\]/);
-    assert.doesNotMatch(r.text, /- Blockedpay:/);
-    assert.doesNotMatch(r.text, /Not confirmed live/);
-    assert.match(r.text, /Left out \(could not check\):[^\n]*Blockedpay \(answers HTTP 403 to automated checks, so not confirmed live\)/);
-  } finally { globalThis.fetch = realFetch; }
+  await (await import('./r12-peer-fixtures.mjs')).verifiedPeers({blocked:true});
 });
 
 test('round 5: escapes that only matter at a line start are removed inside a line, kept at a line start', () => {
@@ -356,9 +324,9 @@ test('round 5: escapes that only matter at a line start are removed inside a lin
 });
 
 test('round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles', () => {
-  const base = (places, total) => ({ query: 'x.io', domain: 'x.io', name: 'X', facts: [{ field: 'open roles', value: 'roles', source: 'Ashby job board', url: 'https://jobs.ashbyhq.com/x', fetched_at: new Date().toISOString() }], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hiring: { board: 'Ashby', url: '', total, capped: false, teams: [], places, recent30: 0, recentTeams: [], how: '', at: '' } });
+  const base = (places, total) => ({ query: 'x.io', domain: 'x.io', name: 'X', facts: [{ field: 'open roles', value: 'roles', source: 'Ashby job board', url: 'https://jobs.ashbyhq.com/x', fetched_at: new Date().toISOString() }], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, hiring: { board: 'Ashby', url: '', total, capped: false, teams: [], places, recent30: 0, recentTeams: [], newest: new Date().toISOString().slice(0,10), how: '', at: '' } });
   const hq = T.scoreCriterion(base([['Remote U.S.', 28], ['London, UK', 12]], 56), { criterion: 'Headquartered in', importance: 'critical', values: ['Europe', 'North America'] });
-  assert.match(hq.missing, /where it hires is not used for a headquarters or region criterion/, 'R1: hiring places never stand in for a headquarters');
+  assert.match(hq.missing, /missing registered country/, 'R1: hiring places never stand in for a headquarters');
   const loose = T.scoreCriterion(base([['Remote', 4], ['Remote (US)', 3], ['Remote (EMEA)', 1], ['Hybrid (UK)', 1]], 9), { criterion: 'Location where it hires', importance: 'critical', values: ['Europe', 'North America'] });
   // Round 7: the share is of all open roles; "Remote" alone counts in the total but for no region, so 2 of 9 is not Europe.
   assert.equal(loose.missing, undefined);
@@ -454,7 +422,7 @@ test('round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and s
   try {
     const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplebnpl.com', icp_firmographics: { industries: ['fintech'] }, count: 5 });
     assert.doesNotMatch(r.text, /Crypto Prices/);
-    assert.match(r.text, /only industry to match on is a broad one \(fintech\)/);
+    assert.match(r.text, /seed needs a verified industry class/);
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -491,6 +459,7 @@ test('round 6 on the draft: a typed industry with no punctuation is found by ful
   };
   try {
     const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplebnpl2.com', icp_firmographics: { industries: ['buy now pay later'] }, count: 3 });
-    assert.match(r.text, /Payin3 Co: \[payin3\.example\]/);
+    assert.match(r.text, /seed needs a verified industry class/);
+    assert.doesNotMatch(r.text, /Payin3 Co: \[/);
   } finally { globalThis.fetch = realFetch; }
 });

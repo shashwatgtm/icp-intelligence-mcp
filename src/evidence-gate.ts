@@ -16,7 +16,7 @@ export const CLAIM_FACTS = {
   employees: ['employee count'],
   founded: ['founding date'],
   technology: ['observed technology', 'explicit condition'],
-  initiative: ['dated event'],
+  initiative: ['dated event', 'dated job postings'],
   trigger: ['dated event', 'dated job postings'],
   role: ['seller buyer function', 'seller role'],
   supplied: ['seller supplied score'],
@@ -50,9 +50,12 @@ export function evidenceGate(claim: ClaimKind, facts: Fact[], supports: (f: Fact
 }
 export function claimFor(criterion: string, values: string[] = []): ClaimKind {
   const n = criterion.toLowerCase();
+  if (/\b(?:credit|usage|consumption)[- ]based\b|pay[- ]as[- ]you[- ]go/i.test(values.join(' ')) && /business model|pricing|billing|moneti[sz]/.test(n)) return 'pricing';
+  if (!/headquarter|\bhq\b|registered|based in/.test(n) && /where (?:it|they) hire|hir(?:e|es|ing) (?:mostly |mainly |primarily )?(?:in|from|across)|hiring (?:footprint|location)/i.test([n, ...values].join(' '))) return 'hiring';
   if (/\b(?:investment|initiative|readiness|partnership|adoption)\b/.test(n)) return 'initiative';
   if (/listed|listing|public|ipo|exchange/.test(n) || values.some(v => /(?:listed|public) company/i.test(v))) return 'listing';
-  if (/customer industr|industries served|who .*sell|their customers|its customers/.test(n)) return 'customer';
+  if (/customer industr|industries served|who (?!we).*sell|their customers|its customers/.test(n)) return 'customer';
+  if (values.some(v => /\b(?:software|IT services?|IT compan(?:y|ies)|logistics|manufacturing|retail|fintech|telecom|healthcare)\b/i.test(v)) && /^(?:company focus|who we sell to|market)$/.test(n)) return 'industry';
   if (/pricing|billing|moneti[sz]|usage.based|credit.based/.test(n)) return 'pricing';
   if (/business model|company type|type of (?:company|business)/.test(n)) return 'business';
   if (/product type|product model|what .*sell|what .*make/.test(n)) return 'product';
@@ -64,6 +67,7 @@ export function claimFor(criterion: string, values: string[] = []): ClaimKind {
   if (/founded|age|years? old|inception/.test(n)) return 'founded';
   if (/invest|spend|budget|commit|adopt|initiativ|deploy|partner|capacity|readiness/.test(n)) return 'initiative';
   if (/tech|stack|using|uses|crm|erp/.test(n)) return 'technology';
+  if (values.some(v => /\b(?:software|IT services?|IT compan(?:y|ies)|logistics|manufacturing|retail|fintech|telecom|healthcare)\b/i.test(v))) return 'industry';
   return 'other';
 }
 

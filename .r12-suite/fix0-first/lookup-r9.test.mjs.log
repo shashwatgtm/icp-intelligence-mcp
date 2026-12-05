@@ -1,0 +1,295 @@
+TAP version 13
+# Subtest: R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+ok 1 - R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+  ---
+  duration_ms: 26.7567
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: no evidence contributes neither points nor weight nor tier
+ok 2 - R9 fix 1: no evidence contributes neither points nor weight nor tier
+  ---
+  duration_ms: 35.4787
+  type: 'test'
+  ...
+# Subtest: R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+ok 3 - R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+  ---
+  duration_ms: 7.8837
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+ok 4 - R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+  ---
+  duration_ms: 2.2858
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: who they sell to uses customer evidence and requests customer pages
+ok 5 - R9 fix 2: who they sell to uses customer evidence and requests customer pages
+  ---
+  duration_ms: 2.2465
+  type: 'test'
+  ...
+# Subtest: R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+ok 6 - R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+  ---
+  duration_ms: 12.9074
+  type: 'test'
+  ...
+# Subtest: R9 fix 5: article title or body types a trigger, never its URL words
+ok 7 - R9 fix 5: article title or body types a trigger, never its URL words
+  ---
+  duration_ms: 103.9013
+  type: 'test'
+  ...
+# Subtest: R9 fix 5: fictional personal names in titles or URL slugs are excluded
+ok 8 - R9 fix 5: fictional personal names in titles or URL slugs are excluded
+  ---
+  duration_ms: 0.9891
+  type: 'test'
+  ...
+# Subtest: R9 fix 6: timeout means could not check, never website not live
+not ok 9 - R9 fix 6: timeout means could not check, never website not live
+  ---
+  duration_ms: 7.6359
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /could not check/i. Input:
+    
+    '## Lookalike signals from Amber Systems\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **Amber Systems** (amber.test): Wikidata lookalike query not found (0 candidates passed)\n' +
+      '\n' +
+      '- Industry: **workflow orchestration**\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 of 1 candidates passed the evidence gate (10 requested).\n' +
+      '\n' +
+      'Candidates left out: Basalt Systems: company instance and official website required.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from Amber Systems
+    
+    **Looked up at call time** (public company facts only):
+    - **Amber Systems** (amber.test): Wikidata lookalike query not found (0 candidates passed)
+    
+    - Industry: **workflow orchestration**
+    
+    **Real lookalike companies:** 0 of 1 candidates passed the evidence gate (10 requested).
+    
+    Candidates left out: Basalt Systems: company instance and official website required.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:142:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+ok 10 - R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+  ---
+  duration_ms: 3.9491
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: a tied job board preserves a dated AI hiring burst
+ok 11 - R9 fix 7: a tied job board preserves a dated AI hiring burst
+  ---
+  duration_ms: 14.5157
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: scoring requests dated source pages and filing content
+ok 12 - R9 fix 7: scoring requests dated source pages and filing content
+  ---
+  duration_ms: 1.27
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+ok 13 - R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+  ---
+  duration_ms: 5.5562
+  type: 'test'
+  ...
+# Subtest: R9 fix 9: shared region expansion covers requested countries in scoring and search
+ok 14 - R9 fix 9: shared region expansion covers requested countries in scoring and search
+  ---
+  duration_ms: 16.705
+  type: 'test'
+  ...
+# Subtest: R9 fix 10: every displayed industry fact cites its own source URL
+ok 15 - R9 fix 10: every displayed industry fact cites its own source URL
+  ---
+  duration_ms: 1.8382
+  type: 'test'
+  ...
+# Subtest: R9 fix 11: computed weights and points are labelled as calculations
+ok 16 - R9 fix 11: computed weights and points are labelled as calculations
+  ---
+  duration_ms: 0.745
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+not ok 17 - R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+  ---
+  duration_ms: 4.4472
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:256:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:260:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 8: company customer logos provide named customer evidence
+ok 18 - R9 fix 8: company customer logos provide named customer evidence
+  ---
+  duration_ms: 1.2247
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+not ok 19 - R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+  ---
+  duration_ms: 4.4348
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:274:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Basalt Systems: \[basalt-r9.test\]/. Input:
+    
+    '## Lookalike signals from Amber Systems\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country); SEC EDGAR found (evidence read in this call); Company website found (evidence read in this call)\n' +
+      '\n' +
+      '- Technology seen on its homepage: **Ashby** ([Company website](https://amber.test/about), fetched 2026-12-05 12:03 UTC)\n' +
+      '- Filings sector: **7372 Prepackaged software** ([SEC EDGAR](https://amber.test/about), fetched 2026-12-05 12:03 UTC)\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n' +
+      '\n' +
+      'Additional candidates left out: Basalt Systems: no evidence: company instance and official website required.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from Amber Systems
+    
+    **Looked up at call time** (public company facts only):
+    - **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country); SEC EDGAR found (evidence read in this call); Company website found (evidence read in this call)
+    
+    - Technology seen on its homepage: **Ashby** ([Company website](https://amber.test/about), fetched 2026-12-05 12:03 UTC)
+    - Filings sector: **7372 Prepackaged software** ([SEC EDGAR](https://amber.test/about), fetched 2026-12-05 12:03 UTC)
+    
+    **Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.
+    
+    Additional candidates left out: Basalt Systems: no evidence: company instance and official website required.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:284:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 8: two shared named customers discover a peer from recent public lookups
+not ok 20 - R9 fix 8: two shared named customers discover a peer from recent public lookups
+  ---
+  duration_ms: 2.0595
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:291:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Slate Systems: \[slate-r9.test\]/. Input:
+    
+    '## Lookalike signals from Amber Systems\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+      '\n' +
+      '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from Amber Systems
+    
+    **Looked up at call time** (public company facts only):
+    - **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country)
+    
+    - Firmographic and technology signals for this customer: MISSING (no public source found at call time).
+    
+    **Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:301:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 budget: Wikidata stops within three seconds when a source never answers
+ok 21 - R9 budget: Wikidata stops within three seconds when a source never answers
+  ---
+  duration_ms: 1739.5051
+  type: 'test'
+  ...
+# Subtest: R9 budget: whole tool returns could not check before eight seconds
+ok 22 - R9 budget: whole tool returns could not check before eight seconds
+  ---
+  duration_ms: 7511.4532
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+not ok 23 - R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+  ---
+  duration_ms: 3.9965
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:328:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'slice')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    scoreCriterionRaw (F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\dist\lookup-tools.js:674:56)
+    Object.scoreCriterion (F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\dist\lookup-tools.js:585:18)
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:336:20)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+ok 24 - R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+  ---
+  duration_ms: 1.472
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 19
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10300.4315

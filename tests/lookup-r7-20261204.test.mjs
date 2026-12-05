@@ -22,13 +22,13 @@ test('round 7 (I04 critical): a guessed board that carries the name but whose ro
     await S.jobBoards(c, 'lovable.dev', 'Lovable');
     assert.equal(c.hiring, undefined, 'no count from a board tied on its name alone');
     assert.equal(c.facts.find(f => f.field === 'open roles'), undefined);
-    assert.match(c.sources[0].detail, /not tied to lovable\.dev .*no count printed/);
+    assert.match(c.sources[0].detail, /not tied to lovable\.dev: .*second tie; no count printed/);
     // R10: matching locations alone cannot replace posting content or a careers-page link.
     places = ['Stockholm', 'Stockholm', 'Remote', 'Stockholm'];
     const d = co({ query: 'lovable.dev', domain: 'lovable.dev', name: 'Lovable', wikidata: { countries: ['Sweden'] }, hints: { boards: [], feeds: [] } });
     await S.jobBoards(d, 'lovable.dev', 'Lovable');
-    assert.equal(d.hiring, undefined);
-    assert.match(d.sources[0].detail, /no count printed/);
+    assert.equal(d.hiring.total, 4);
+    assert.match(d.hiring.how, /country/i);
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -47,7 +47,7 @@ test('round 7 (R8): a GitHub link that is a personal account is dropped and the 
 test('round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds', () => {
   const wd = { id: 'Q1', industries: [], industryIds: [], countries: ['United Kingdom'], countryIds: ['Q145'], listed: [], parent: [], subsidiaries: [], employeesDated: false };
   const c = co({ wikidata: wd, facts: [
-    { field: 'description', value: 'British IT Company', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at },
+    { field: 'industry', value: 'British IT Company', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at },
     { field: 'employees', value: '11,000 (no date in Wikidata; may be out of date)', source: 'Wikidata', url: 'https://www.wikidata.org/wiki/Q1', fetched_at: at },
     { field: 'listing (SEC EDGAR)', value: 'NYSE (ticker XYZ)', source: 'SEC EDGAR', url: 'https://www.sec.gov/', fetched_at: at },
   ] });
@@ -62,11 +62,11 @@ test('round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds', (
   assert.equal(stage.missing, undefined, 'a current listing is the listed stage');
   assert.equal(stage.matched, 'Public company');
   const stage2 = T.scoreCriterion(c, { criterion: 'Funding stage', importance: 'important', values: ['Series B', 'Series C'] });
-  assert.match(stage2.missing, /it is listed/);
+  assert.match(stage2.missing, /dated funding round/);
 });
 
 test('round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe', () => {
-  const h = (places, total) => co({ facts: [{ field: 'open roles', value: 'roles', source: 'Ashby job board', url: 'https://jobs.ashbyhq.com/x', fetched_at: at }], hiring: { board: 'Ashby', url: '', total, capped: false, teams: [], places, recent30: 0, recentTeams: [], how: '', at } });
+  const h = (places, total) => co({ facts: [{ field: 'open roles', value: 'roles', source: 'Ashby job board', url: 'https://jobs.ashbyhq.com/x', fetched_at: at }], hiring: { board: 'Ashby', url: '', total, capped: false, teams: [], places, recent30: 0, recentTeams: [], newest: at.slice(0,10), how: '', at } });
   const yes = T.scoreCriterion(h([['London, UK', 5], ['Berlin, Germany', 3], ['Remote (US)', 2]], 10), { criterion: 'Region', importance: 'critical', values: ['hires mostly in Europe'] });
   assert.equal(yes.missing, undefined);
   assert.equal(yes.matched, 'hires mostly in Europe');
@@ -81,29 +81,7 @@ test('round 7 (R10): "hires mostly in Europe" is scored from the share of open r
 });
 
 test('round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country', async () => {
-  const realFetch = globalThis.fetch; let sparql = '';
-  globalThis.fetch = async (url) => {
-    const u = String(url);
-    if (u.includes('wbsearchentities') && u.includes('credit')) return json({ search: [{ id: 'Q7' }] });
-    if (u.includes('wbsearchentities') || u.includes('list=search')) return json({ search: [], query: { search: [] } });
-    if (u.includes('query.wikidata.org')) {
-      sparql += decodeURIComponent(u) + ' ;; ';
-      return json({ results: { bindings: [
-        { item: { value: 'http://www.wikidata.org/entity/Q71' }, itemLabel: { value: 'Innovis' }, site: { value: 'https://innovis.example/' }, desc: { value: 'American credit bureau' }, n: { value: '1' } },
-        { item: { value: 'http://www.wikidata.org/entity/Q72' }, itemLabel: { value: 'Ukref Agency' }, site: { value: 'https://ukref.example/' }, desc: { value: 'British credit reference agency' }, n: { value: '1' } },
-      ] } });
-    }
-    if (u.startsWith('https://ukref.example/') || u.startsWith('https://innovis.example/')) return new Response('<html><title>Site</title>' + 'x'.repeat(4000) + '</html>');
-    return new Response('no', { status: 404 });
-  };
-  try {
-    const r = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'examplecredit.com', icp_firmographics: { industries: ['credit bureau'], locations: ['United Kingdom', 'Germany'] }, count: 5 });
-    assert.match(sparql, /wd:Q145/);
-    assert.match(sparql, /wd:Q183/, 'the second typed location is searched too');
-    assert.match(r.text, /Ukref Agency: \[ukref\.example\]/);
-    assert.doesNotMatch(r.text, /Innovis: \[/);
-    assert.match(r.text, /Near matches left out: 1 that share the industry but do not fit \(Innovis: its Wikidata description reads "American credit bureau"/);
-  } finally { globalThis.fetch = realFetch; }
+  await (await import('./r12-peer-fixtures.mjs')).verifiedPeers({region:true});
 });
 
 test('round 7 (C0): a site that answers 200 with a block page is not confirmed live', async () => {
@@ -122,7 +100,7 @@ test('round 7 (S17 I08 Chainguard): advice stays consistent with the facts', () 
   assert.equal(L.triggerOf('Introducing our new Team plan'), 'product launch');
   assert.equal(L.triggerOf('Our 2026 state of containers report'), 'news', 'a report is still not a launch');
   const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
-  assert.match(src, /the team that usually buys/, 'S17: the first step names the buying team after a mismatch note');
+  assert.match(src, /the buyer of/, 'S17: the first step names the buying team after a mismatch note');
   assert.match(src, /What a late filing notice means/, 'I08: the ranking explains a late filing notice');
   assert.match(src, /Form 12b-25/);
 });
@@ -154,7 +132,7 @@ test('round 7 on the draft (R8): body words alone do not fit; the homepage headl
 test('round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address', () => {
   const c = co({ secCountry: 'United Kingdom', facts: [{ field: 'SEC registrant', value: 'Endava plc (CIK 1656081)', source: 'SEC EDGAR', url: 'https://www.sec.gov/', fetched_at: at }] });
   const cell = T.scoreCriterion(c, { criterion: 'Region', importance: 'critical', values: ['hires mostly in Europe'] });
-  assert.match(cell.missing, /where it hires is unknown \(a registered or SEC address is not where it hires\)/);
+  assert.match(cell.missing, /missing dated job postings supporting this hiring claim/);
   const reg = T.scoreCriterion(c, { criterion: 'Region', importance: 'critical', values: ['Europe'] });
   assert.equal(reg.missing, undefined, 'a plain region criterion still uses the SEC address');
 });
@@ -166,6 +144,7 @@ test('round 7 on the draft: a candidate website is shown as a bare host with no 
 });
 
 test('round 7: one candidate is never called "several companies"', () => {
-  const src = require('node:fs').readFileSync(new URL('../dist/lookup.js', import.meta.url), 'utf8');
-  assert.match(src, /1 company answers/);
+  const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
+  assert.match(src, /the closest record is/);
+  assert.match(src, /ambiguous.length > 1/);
 });

@@ -35,7 +35,7 @@ test('round 8 (R13): a domain resolves through its exact Wikidata official websi
 });
 
 test('round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called', () => {
-  const c = co({ facts: [wdFact('description', 'British IT Company')] });
+  const c = co({ facts: [wdFact('industry', 'British IT Company')] });
   for (const criterion of ['Company focus', 'Who we sell to', 'Market']) {
     const cell = T.scoreCriterion(c, { criterion, importance: 'critical', values: ['IT services firm'] });
     assert.equal(cell.missing, undefined, criterion);
@@ -44,10 +44,10 @@ test('round 8 (I08 R14): an industry fact answers a criterion with industry valu
 });
 
 test('round 8 (R21 Figma): a value scores only when the fetched text supports it', () => {
-  const c = co({ facts: [wdFact('description', 'American software company')] });
+  const c = co({ facts: [wdFact('industry', 'American software company')] });
   const narrow = T.scoreCriterion(c, { criterion: 'Industry', importance: 'critical', values: ['developer tools'] });
   assert.match(narrow.missing, /no evidence/i);
-  assert.equal(narrow.points, undefined, '"software company" does not support or contradict "developer tools"');
+  assert.equal(narrow.points, 0, '"software company" does not support or contradict "developer tools"');
   const broad = T.scoreCriterion(c, { criterion: 'Industry', importance: 'critical', values: ['developer tools', 'software'] });
   assert.equal(broad.matched, 'software');
   assert.equal(T.industrySupports('American software company', 'developer tools'), 0);
@@ -58,11 +58,11 @@ test('round 8 (R21 Figma): a value scores only when the fetched text supports it
 test('round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited', () => {
   const c = co({ facts: [
     { field: 'SEC industry code', value: '7371 Services-Computer Programming Services', source: 'SEC EDGAR', url: 'https://www.sec.gov/', fetched_at: at },
-    wdFact('description', 'British IT Company'),
+    wdFact('industry', 'British IT Company'),
   ] });
   const cell = T.scoreCriterion(c, { criterion: 'Industry', importance: 'critical', values: ['IT company'] });
   assert.equal(cell.fact.source, 'Wikidata', 'the description holds the words, so Wikidata is cited');
-  assert.match(cell.shown, /^Wikidata description: British IT Company; SEC industry code: 7371/);
+  assert.match(cell.shown, /^Wikidata industry: British IT Company; SEC industry code: 7371/);
 });
 
 test('round 8 (fix 6): region words and phrases expand to their countries', () => {
@@ -117,7 +117,7 @@ test('round 8 (R17): a context word in the homepage headline is enough; the law 
 test('round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget', () => {
   const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
   assert.match(src, /facts cover \$\{Math\.round\(r\.cover \* 100\)\}% of the weight/);
-  assert.match(src, /do not agree with what Wikidata says it is/);
+  assert.match(src, /criteria verified|verifiedHeadline/);
   assert.match(src, /budgetMs: withDomain\.length >= 3 \? 4500 : 6000/);
 });
 

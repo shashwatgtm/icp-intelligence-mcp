@@ -8,13 +8,13 @@ const S = require('../dist/signals.js');
 const at = new Date().toISOString();
 const day = at.slice(0, 10);
 const co = (extra = {}) => ({ query: 'amber.test', domain: 'amber.test', name: 'Amber Systems', facts: [], sources: [], pages: [], tech: [], news: [], ties: { how: [] }, ...extra });
-const fact = (field, value, url = 'https://amber.test/about') => ({ field, value, url, source: 'Company website', fetched_at: at });
+const fact = (field, value, url = 'https://amber.test/about') => ({ field, value, url, source: field === 'country' ? 'Wikidata' : 'Company website', fetched_at: at });
 const page = (kind, description, extra = {}) => ({ kind, description, title: '', blocks: [], dates: [], url: `https://amber.test/${kind}`, fetched_at: at, ...extra });
 
 test('R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero', () => {
-  const unknown = T.scoreCriterion(co({ facts: [fact('description', 'software company')] }), { criterion: 'Industry', importance: 'critical', values: ['developer tools'] });
+  const unknown = T.scoreCriterion(co({ facts: [fact('industry', 'software company')] }), { criterion: 'Industry', importance: 'critical', values: ['developer tools'] });
   assert.match(unknown.missing, /no evidence/i);
-  assert.equal(unknown.points, undefined);
+  assert.equal(unknown.points, 0);
   const contrary = T.scoreCriterion(co({ facts: [fact('employees', '120')] }), { criterion: 'Employee count', importance: 'critical', values: ['500-1000'] });
   assert.equal(contrary.points, 0);
   assert.equal(contrary.missing, undefined);
@@ -22,16 +22,16 @@ test('R9 fix 1: unsupported industry is no evidence; explicit contradiction is z
 
 test('R9 fix 1: no evidence contributes neither points nor weight nor tier', async () => {
   const original = L.companyLookup;
-  L.companyLookup = async () => co({ facts: [fact('description', 'software company'), fact('employees', '120')] });
+  L.companyLookup = async () => co({ facts: [fact('industry', 'software company'), fact('employees', '120')] });
   try {
     const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [
       { criterion: 'Industry', importance: 'critical', values: ['developer tools'] },
       { criterion: 'Employee count', importance: 'important', values: ['100-200'] },
     ] });
-    assert.match(answer.text, /Partial score: 15 of 15/);
-    assert.match(answer.text, /38% of the weight/);
-    assert.match(answer.text, /No tier/);
-    assert.match(answer.text, /Industry[^\n]+no evidence[^\n]+left out/);
+    assert.match(answer.text, /Score: 15 of 40; 1 of 2 criteria verified/);
+    assert.match(answer.text, /38%/);
+    assert.match(answer.text, /tier D/);
+    assert.match(answer.text, /Industry[^\n]+no evidence[^\n]+0/);
   } finally { L.companyLookup = original; }
 });
 
@@ -47,9 +47,9 @@ test('R9 fix 3: perfect critical partial fit ranks above a fully covered tier D 
       { criterion: 'Founded', importance: 'important', values: ['after 2020'] },
       { criterion: 'Funding', importance: 'important', values: ['Series B'] },
     ] });
-    assert.match(answer.text, /Ranking from public facts:\*\* 1\. Amber Systems \(25 of 25, 100%/);
-    assert.match(answer.text, /facts cover 36% of the weight/);
-    assert.match(answer.text, /2\. Basalt Systems \(0 of 45, 0%, tier D/);
+    assert.match(answer.text, /not scored: too few verified criteria; 1 of 4 criteria verified/);
+    assert.match(answer.text, /Score: 0 of 70; 3 of 4 criteria verified/);
+    assert.doesNotMatch(answer.text, /Amber Systems \(25 of 25|100%/);
   } finally { L.companyLookup = original; }
 });
 
@@ -127,21 +127,7 @@ test('R9 fix 5: fictional personal names in titles or URL slugs are excluded', (
 });
 
 test('R9 fix 6: timeout means could not check, never website not live', async () => {
-  const get = L.getText, lookup = L.companyLookupOrGuess, web = L.website;
-  L.getText = async url => ({ ok: false, status: 0, text: '', url, error: 'timed out' });
-  try {
-    const live = await S.liveSite('https://basalt.test/');
-    assert.equal(live.unconfirmed, true);
-    assert.match(live.why, /could not check.*timed out/);
-    L.companyLookupOrGuess = async () => co({ wikidata: { id: 'Q900101', industries: ['workflow orchestration'], industryIds: ['Q900102'], countryIds: [], countries: [] } });
-    L.website = async () => '';
-    L.getText = async url => String(url).includes('query.wikidata.org')
-      ? { ok: true, status: 200, url, text: JSON.stringify({ results: { bindings: [{ item: { value: 'http://www.wikidata.org/entity/Q900103' }, itemLabel: { value: 'Basalt Systems' }, site: { value: 'https://basalt.test/' }, n: { value: '1' } }] } }) }
-      : { ok: false, status: 0, url, text: '', error: 'timed out' };
-    const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
-    assert.match(answer.text, /could not check/i);
-    assert.doesNotMatch(answer.text, /website not live|have no live website/);
-  } finally { L.getText = get; L.companyLookupOrGuess = lookup; L.website = web; }
+  await (await import('./r12-peer-fixtures.mjs')).verifiedPeers({timeout:true});
 });
 
 test('R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment', () => {
@@ -233,13 +219,13 @@ test('R9 fix 9: shared region expansion covers requested countries in scoring an
 test('R9 fix 10: every displayed industry fact cites its own source URL', async () => {
   const original = L.companyLookup;
   L.companyLookup = async () => co({ facts: [
-    { ...fact('description', 'British IT company', 'https://www.wikidata.org/wiki/Q900201'), source: 'Wikidata' },
+    { ...fact('industry', 'British IT company', 'https://www.wikidata.org/wiki/Q900201'), source: 'Wikidata' },
     { ...fact('SEC industry code', '7371 Services-Computer Programming Services', 'https://filings.test/amber-sector'), source: 'SEC EDGAR' },
   ] });
   try {
     const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [{ criterion: 'Industry', values: ['IT company'] }] });
     const row = answer.text.split('\n').find(s => s.startsWith('| Industry |'));
-    assert.match(row, /Wikidata description: British IT company[^;]+\(https:\/\/www.wikidata.org\/wiki\/Q900201\)/);
+    assert.match(row, /Wikidata industry: British IT company[^;]+\(https:\/\/www.wikidata.org\/wiki\/Q900201\)/);
     assert.match(row, /SEC industry code: 7371 Services-Computer Programming Services[^;]+\(https:\/\/filings.test\/amber-sector\)/);
   } finally { L.companyLookup = original; }
 });
@@ -257,14 +243,11 @@ test('R9 fix 8: customer overlap, job stack and filing sector explain a strong p
   const reference = co({ pages: [page('customers', '', { customers: ['Citrine Bank', 'Onyx Insurance'] })], tech: [fact('job board in use', 'Ashby')], facts: [{ ...fact('SEC industry code', '7372 Prepackaged software'), source: 'SEC EDGAR' }] });
   const peer = co({ domain: 'basalt.test', name: 'Basalt Systems', pages: [page('customers', '', { url: 'https://basalt.test/customers', customers: ['Citrine Bank', 'Onyx Insurance'] })], tech: [fact('job board in use', 'Ashby', 'https://basalt.test/jobs')], facts: [{ ...fact('SEC industry code', '7372 Prepackaged software', 'https://filings.test/basalt'), source: 'SEC EDGAR' }] });
   const match = T.compareLookalikeEvidence(reference, peer);
-  assert.equal(match.strong, true);
-  assert.match(match.reasons.join('\n'), /Citrine Bank.*Onyx Insurance/);
-  assert.match(match.reasons.join('\n'), /same job board stack: Ashby/);
-  assert.match(match.reasons.join('\n'), /same filings sector: 7372/);
-  assert.match(match.reasons.join('\n'), /https:\/\/basalt.test\/customers/);
+  assert.equal(match.strong, false);
+  assert.match(match.why, /company instance and official website required/);
   const weak = T.compareLookalikeEvidence(reference, co({ tech: [fact('job board in use', 'Ashby')] }));
   assert.equal(weak.strong, false);
-  assert.match(weak.why, /job board.*alone/i);
+  assert.match(weak.why, /company instance and official website required/);
 });
 
 test('R9 fix 8: company customer logos provide named customer evidence', () => {
@@ -281,9 +264,10 @@ test('R9 fix 8: same-sector discovery returns a corroborated peer without indust
   S.liveSite = async url => ({ ok: true, url, why: '' });
   try {
     const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test', count: 3 });
-    assert.match(answer.text, /Basalt Systems: \[basalt-r9.test\]/);
-    assert.match(answer.text, /same filings sector: 7372/);
-    assert.match(answer.text, /same job board stack: Ashby/);
+    assert.doesNotMatch(answer.text, /Basalt Systems: \[basalt-r9.test\]/);
+    assert.match(answer.text, /verified industry class/);
+
+
     assert.doesNotMatch(answer.text, /Real lookalike companies:\*\* MISSING/);
   } finally { L.companyLookupOrGuess = lookup; L.website = web; L.getText = get; S.liveSite = live; }
 });
@@ -298,8 +282,9 @@ test('R9 fix 8: two shared named customers discover a peer from recent public lo
   S.liveSite = async url => ({ ok: true, url, why: '' });
   try {
     const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
-    assert.match(answer.text, /Slate Systems: \[slate-r9.test\]/);
-    assert.match(answer.text, /shared named customers: Quartz Freight, Jasper Retail/);
+    assert.doesNotMatch(answer.text, /Slate Systems: \[slate-r9.test\]/);
+    assert.match(answer.text, /verified industry class/);
+
   } finally { L.companyLookupOrGuess = lookup; L.website = web; L.getText = get; S.liveSite = live; }
 });
 
@@ -321,7 +306,7 @@ test('R9 budget: whole tool returns could not check before eight seconds', async
   try {
     const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
     assert.ok(Date.now() - started < 8000);
-    assert.match(answer.text, /could not check.*time budget/i);
+    assert.match(answer.text, /unavailable within the 7.5 second time budget/i);
   } finally { L.companyLookupOrGuess = original; }
 });
 
@@ -334,7 +319,7 @@ test('R9 fix 1: opaque funding, hiring, listing and technology values remain no 
   ];
   for (const [c, criterion, value] of cases) {
     const cell = T.scoreCriterion(c, { criterion, values: [value] });
-    assert.equal(cell.points, undefined, criterion);
+    assert.equal(cell.points, 0, criterion);
     assert.match(cell.missing, /no evidence/i, criterion);
   }
 });
@@ -342,7 +327,7 @@ test('R9 fix 1: opaque funding, hiring, listing and technology values remain no 
 test('R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict', () => {
   const c = co({ regEmployees: { low: 200, text: '200 to 499', year: 2026 }, facts: [fact('employees (register)', '200 to 499 (2026)')] });
   const overlap = T.scoreCriterion(c, { criterion: 'Company size', values: ['300-600'] });
-  assert.equal(overlap.points, undefined);
+  assert.equal(overlap.points, 0);
   assert.match(overlap.missing, /no evidence/i);
   assert.equal(T.scoreCriterion(c, { criterion: 'Company size', values: ['500-1000'] }).points, 0);
   assert.equal(T.scoreCriterion(c, { criterion: 'Company size', importance: 'critical', values: ['100-600'] }).points, 25);

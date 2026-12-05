@@ -1418,7 +1418,7 @@ ${SUGGESTED}
       const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
       const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
       const directPurchase = buyerRolesFor(args.product_category, args.typical_champion);
-      const v = directPurchase ? null : ctx.v;
+      const v = ctx.v;
       const typedChampion = safeBuyerRole(args.typical_champion) || '';
 
       // Run 20 round 1 (quality): the group is built from the champion and the stakeholders the user typed, then from the sector's own

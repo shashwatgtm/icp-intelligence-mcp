@@ -1,0 +1,105 @@
+{
+  "label": "fix0-second",
+  "started": "2026-12-05T12:12:31.880Z",
+  "files": [
+    {
+      "file": "lookup-r10-fix09.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 15231
+    },
+    {
+      "file": "lookup-r12-fix0.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 10542
+    },
+    {
+      "file": "lookup-r7-20261204.test.mjs",
+      "code": 0,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1195
+    },
+    {
+      "file": "lookup-r8-20261204.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1337
+    },
+    {
+      "file": "lookup-r9.test.mjs",
+      "code": 1,
+      "tests": 24,
+      "pass": 23,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R9 fix 2: who they sell to uses customer evidence and requests customer pages"
+      ],
+      "ms": 12122
+    },
+    {
+      "file": "lookup-uniq-20261204.test.mjs",
+      "code": 0,
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 949
+    },
+    {
+      "file": "run20-r1b-quality.test.mjs",
+      "code": 1,
+      "tests": 25,
+      "pass": 22,
+      "fail": 3,
+      "skipped": 0,
+      "failing": [
+        "the repo has one sector reader: src/verticals.ts (byte copy of the shared one) and no own sellerSector rule",
+        "the seller's words decide the sector; the buyer's industry does not outrank them",
+        "buyer_group_analyzer: an unclear product says what input would fill each seat, with no bracket"
+      ],
+      "ms": 15613
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:13:28.880Z",
+  "totals": {
+    "files": 7,
+    "tests": 123,
+    "pass": 119,
+    "fail": 4,
+    "failedFiles": 2
+  }
+}

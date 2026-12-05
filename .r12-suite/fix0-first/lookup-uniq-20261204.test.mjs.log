@@ -1,0 +1,380 @@
+TAP version 13
+# Subtest: cleanDomain keeps company domains and refuses person profile hosts, local, numeric and malformed hosts
+ok 1 - cleanDomain keeps company domains and refuses person profile hosts, local, numeric and malformed hosts
+  ---
+  duration_ms: 4.7652
+  type: 'test'
+  ...
+# Subtest: privateAddress refuses private, loopback, link local, shared and reserved addresses
+ok 2 - privateAddress refuses private, loopback, link local, shared and reserved addresses
+  ---
+  duration_ms: 1.5141
+  type: 'test'
+  ...
+# Subtest: a host that resolves to a private address is never fetched
+ok 3 - a host that resolves to a private address is never fetched
+  ---
+  duration_ms: 2.5848
+  type: 'test'
+  ...
+# Subtest: cleanName refuses instructions and links, and the refused text is not echoed
+ok 4 - cleanName refuses instructions and links, and the refused text is not echoed
+  ---
+  duration_ms: 34.1465
+  type: 'test'
+  ...
+# Subtest: readPage drops contact data, cookie text, person names and script blocks, and keeps short verbatim text
+ok 5 - readPage drops contact data, cookie text, person names and script blocks, and keeps short verbatim text
+  ---
+  duration_ms: 12.8613
+  type: 'test'
+  ...
+# Subtest: techHints names only known vendors seen in script and link tags
+ok 6 - techHints names only known vendors seen in script and link tags
+  ---
+  duration_ms: 2.1288
+  type: 'test'
+  ...
+# Subtest: safeUrl passes only http(s) and encodes characters that could break a link
+ok 7 - safeUrl passes only http(s) and encodes characters that could break a link
+  ---
+  duration_ms: 0.8624
+  type: 'test'
+  ...
+# Subtest: triggerOf tags news titles by type
+ok 8 - triggerOf tags news titles by type
+  ---
+  duration_ms: 2.2012
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source
+ok 9 - buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source
+  ---
+  duration_ms: 157.7877
+  type: 'test'
+  ...
+# Subtest: Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record
+ok 10 - Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record
+  ---
+  duration_ms: 60.6194
+  type: 'test'
+  ...
+# Subtest: a bare name shared by several companies lists the candidates and prints no facts
+ok 11 - a bare name shared by several companies lists the candidates and prints no facts
+  ---
+  duration_ms: 6.2058
+  type: 'test'
+  ...
+# Subtest: with no company to look up, the section says so and looks nothing up
+ok 12 - with no company to look up, the section says so and looks nothing up
+  ---
+  duration_ms: 1.1448
+  type: 'test'
+  ...
+# Subtest: round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read
+ok 13 - round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read
+  ---
+  duration_ms: 2.4466
+  type: 'test'
+  ...
+# Subtest: round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full
+ok 14 - round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full
+  ---
+  duration_ms: 24.7805
+  type: 'test'
+  ...
+# Subtest: round 3: the lookalike query has no company type filter and can run worldwide
+ok 15 - round 3: the lookalike query has no company type filter and can run worldwide
+  ---
+  duration_ms: 0.7974
+  type: 'test'
+  ...
+# Subtest: trimToCore keeps the core typed sections and drops sector notes and the reading guide
+ok 16 - trimToCore keeps the core typed sections and drops sector notes and the reading guide
+  ---
+  duration_ms: 1.6425
+  type: 'test'
+  ...
+# Subtest: round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression)
+ok 17 - round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression)
+  ---
+  duration_ms: 1.8993
+  type: 'test'
+  ...
+# Subtest: round 4: own feed posts are dated and a funding stage is read only from a post that says it raised
+ok 18 - round 4: own feed posts are dated and a funding stage is read only from a post that says it raised
+  ---
+  duration_ms: 32.1122
+  type: 'test'
+  ...
+# Subtest: round 4: job board links are read from the page and titles are counted by team
+ok 19 - round 4: job board links are read from the page and titles are counted by team
+  ---
+  duration_ms: 4.0277
+  type: 'test'
+  ...
+# Subtest: round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger
+not ok 20 - round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger
+  ---
+  duration_ms: 13.7841
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:241:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    10 or more roles in 30 days scores 15
+    
+    0 !== 15
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 15
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:254:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 4: a guessed job board for a short common name is not used (wrong company risk)
+ok 21 - round 4: a guessed job board for a short common name is not used (wrong company risk)
+  ---
+  duration_ms: 3.0009
+  type: 'test'
+  ...
+# Subtest: round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)
+ok 22 - round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)
+  ---
+  duration_ms: 2.4262
+  type: 'test'
+  ...
+# Subtest: round 4: R10 explicit seller choices score full unless excluded
+ok 23 - round 4: R10 explicit seller choices score full unless excluded
+  ---
+  duration_ms: 0.396
+  type: 'test'
+  ...
+# Subtest: round 4: OTC is never shown as a listing
+ok 24 - round 4: OTC is never shown as a listing
+  ---
+  duration_ms: 0.306
+  type: 'test'
+  ...
+# Subtest: round 4: a parked domain is not a live lookalike
+ok 25 - round 4: a parked domain is not a live lookalike
+  ---
+  duration_ms: 3.708
+  type: 'test'
+  ...
+# Subtest: round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites
+not ok 26 - round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites
+  ---
+  duration_ms: 13.11
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:300:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Realpay Company: \[realpay\.co\]/. Input:
+    
+    '## Lookalike signals from examplefin.com\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+      '\n' +
+      '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from examplefin.com
+    
+    **Looked up at call time** (public company facts only):
+    - **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)
+    
+    - Firmographic and technology signals for this customer: MISSING (no public source found at call time).
+    
+    **Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:313:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike
+ok 27 - round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike
+  ---
+  duration_ms: 0.8645
+  type: 'test'
+  ...
+# Subtest: round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed
+not ok 28 - round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed
+  ---
+  duration_ms: 13.678
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:330:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Realpay Company: \[realpay\.co\]/. Input:
+    
+    '## Lookalike signals from examplefin.com\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+      '\n' +
+      '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from examplefin.com
+    
+    **Looked up at call time** (public company facts only):
+    - **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)
+    
+    - Firmographic and technology signals for this customer: MISSING (no public source found at call time).
+    
+    **Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:345:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 5: escapes that only matter at a line start are removed inside a line, kept at a line start
+ok 29 - round 5: escapes that only matter at a line start are removed inside a line, kept at a line start
+  ---
+  duration_ms: 0.964
+  type: 'test'
+  ...
+# Subtest: round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles
+ok 30 - round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles
+  ---
+  duration_ms: 14.8288
+  type: 'test'
+  ...
+# Subtest: round 5: a sitemap news page scores only with a publication date on the page itself
+ok 31 - round 5: a sitemap news page scores only with a publication date on the page itself
+  ---
+  duration_ms: 16.1642
+  type: 'test'
+  ...
+# Subtest: round 6: partnership wording wins over expand
+ok 32 - round 6: partnership wording wins over expand
+  ---
+  duration_ms: 0.3217
+  type: 'test'
+  ...
+# Subtest: round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address
+ok 33 - round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address
+  ---
+  duration_ms: 3.9489
+  type: 'test'
+  ...
+# Subtest: round 6 (I03): a newsroom that lists many items with few readable dates says it could not read them
+ok 34 - round 6 (I03): a newsroom that lists many items with few readable dates says it could not read them
+  ---
+  duration_ms: 1.3903
+  type: 'test'
+  ...
+# Subtest: round 6 (I08): a report or study page is not a product launch
+ok 35 - round 6 (I08): a report or study page is not a product launch
+  ---
+  duration_ms: 0.5483
+  type: 'test'
+  ...
+# Subtest: round 6 (I08): "IT services firm" is compared with an IT services company
+ok 36 - round 6 (I08): "IT services firm" is compared with an IT services company
+  ---
+  duration_ms: 11.3958
+  type: 'test'
+  ...
+# Subtest: round 6 (I01): a feed that lists only its latest 10 posts says "at least 10"
+ok 37 - round 6 (I01): a feed that lists only its latest 10 posts says "at least 10"
+  ---
+  duration_ms: 6.3865
+  type: 'test'
+  ...
+# Subtest: round 6 (S12): a name guess whose homepage does not fit the product context is not used
+ok 38 - round 6 (S12): a name guess whose homepage does not fit the product context is not used
+  ---
+  duration_ms: 0.9436
+  type: 'test'
+  ...
+# Subtest: round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why
+ok 39 - round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why
+  ---
+  duration_ms: 7.4358
+  type: 'test'
+  ...
+# Subtest: round 6 (I10): hiring advice says when the hiring team is not the team that buys the product
+ok 40 - round 6 (I10): hiring advice says when the hiring team is not the team that buys the product
+  ---
+  duration_ms: 1.5414
+  type: 'test'
+  ...
+# Subtest: round 6: a name typed in test_accounts is reported, never a blank line
+ok 41 - round 6: a name typed in test_accounts is reported, never a blank line
+  ---
+  duration_ms: 26.9767
+  type: 'test'
+  ...
+# Subtest: round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context
+ok 42 - round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context
+  ---
+  duration_ms: 0.6377
+  type: 'test'
+  ...
+# Subtest: round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped
+not ok 43 - round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped
+  ---
+  duration_ms: 11.038
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:484:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Payin3 Co: \[payin3\.example\]/. Input:
+    
+    '## Lookalike signals from examplebnpl2.com\n' +
+      '\n' +
+      '**Looked up at call time** (public company facts only):\n' +
+      '- **examplebnpl2.com** (examplebnpl2.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+      '\n' +
+      '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+      '\n' +
+      '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    ## Lookalike signals from examplebnpl2.com
+    
+    **Looked up at call time** (public company facts only):
+    - **examplebnpl2.com** (examplebnpl2.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)
+    
+    - Firmographic and technology signals for this customer: MISSING (no public source found at call time).
+    
+    **Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:496:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 39
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1419.7814

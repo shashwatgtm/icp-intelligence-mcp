@@ -1,0 +1,86 @@
+TAP version 13
+# (node:18436) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: "this quarter" reads as soon, 70 points
+ok 1 - "this quarter" reads as soon, 70 points
+  ---
+  duration_ms: 4436.4928
+  type: 'test'
+  ...
+# Subtest: "within this quarter" reads as soon, 70 points
+ok 2 - "within this quarter" reads as soon, 70 points
+  ---
+  duration_ms: 49.9074
+  type: 'test'
+  ...
+# Subtest: "in this quarter" reads as soon, 70 points
+ok 3 - "in this quarter" reads as soon, 70 points
+  ---
+  duration_ms: 38.131
+  type: 'test'
+  ...
+# Subtest: "by the end of this quarter" reads as soon, 70 points
+ok 4 - "by the end of this quarter" reads as soon, 70 points
+  ---
+  duration_ms: 26.8255
+  type: 'test'
+  ...
+# Subtest: "by end of quarter" reads as soon, 70 points
+ok 5 - "by end of quarter" reads as soon, 70 points
+  ---
+  duration_ms: 22.5364
+  type: 'test'
+  ...
+# Subtest: "We expect to buy within this quarter" reads as soon, 70 points
+ok 6 - "We expect to buy within this quarter" reads as soon, 70 points
+  ---
+  duration_ms: 23.0118
+  type: 'test'
+  ...
+# Subtest: the output line says 70 points for "within this quarter"
+ok 7 - the output line says 70 points for "within this quarter"
+  ---
+  duration_ms: 42.1251
+  type: 'test'
+  ...
+# Subtest: "not this quarter" stays unknown, no timing points earned
+ok 8 - "not this quarter" stays unknown, no timing points earned
+  ---
+  duration_ms: 32.6845
+  type: 'test'
+  ...
+# Subtest: "unknown" stays unknown, no timing points earned
+ok 9 - "unknown" stays unknown, no timing points earned
+  ---
+  duration_ms: 101.104
+  type: 'test'
+  ...
+# Subtest: "this quarter and next quarter" stays unknown, no timing points earned
+ok 10 - "this quarter and next quarter" stays unknown, no timing points earned
+  ---
+  duration_ms: 589.969
+  type: 'test'
+  ...
+# Subtest: "not within this quarter" stays unknown, no timing points earned
+ok 11 - "not within this quarter" stays unknown, no timing points earned
+  ---
+  duration_ms: 255.1086
+  type: 'test'
+  ...
+# Subtest: this week, this month and next quarter keep their reading
+ok 12 - this week, this month and next quarter keep their reading
+  ---
+  duration_ms: 70.0639
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10698.4067

@@ -514,7 +514,7 @@ function scoreCriterionRaw(c: Company, k: Criterion): Cell {
     return cell;
   }
   if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
-    const h = c.hiring ? { ...c.hiring, total: c.hiring.datedTotal ?? c.hiring.recent30, teams: c.hiring.datedTeams ?? c.hiring.recentTeams } : undefined, f = fact(c, 'open roles');
+    const h = c.hiring ? { ...c.hiring, total: c.hiring.datedTotal ?? c.hiring.recent30, teams: c.hiring.datedTeams ?? c.hiring.recentTeams ?? [] } : undefined, f = fact(c, 'open roles');
     if (!h) { const dated = hiringEvidence(c, cell, vals, pts); if (dated) return dated; cell.missing = 'no dated hiring evidence or Greenhouse, Lever, Ashby or Workable board tied to this company'; return cell; }
     cell.fact = { ...(f || { field: 'open roles', value: String(h.total), source: `${h.board} job board`, url: h.url, fetched_at: h.at }), event_date: h.newest };
     cell.shown = `${h.total} open roles (${h.teams.slice(0, 3).map(([k, x]) => `${k} ${x}`).join(', ') || 'none'}); ${h.recent30} first published in ${h.window || '30 days'}`;
@@ -881,7 +881,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
       const industries = sharedIds.map(q => wdNames[wdIds.indexOf(q)]).filter(Boolean);
       if (!industries.length) { dropped.push(`${e(r.label)}: no shared industry class`); return; }
       const live = await liveSite(r.site);
-      if (!live.ok) { dropped.push(`${e(r.label)}: website not confirmed`); return; }
+      if (!live.ok) { dropped.push(`${e(r.label)}: ${e(live.why || 'website not confirmed')}`); return; }
       const url = `https://www.wikidata.org/wiki/${r.id}`;
       const evidence = (field: string, value: string): Fact => ({field, value, source: 'Wikidata', url, fetched_at: at});
       const countries = r.countryIds.map(q => COUNTRY_LABELS.get(q)).filter(Boolean) as string[];

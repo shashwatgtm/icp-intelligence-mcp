@@ -688,7 +688,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const prefer = (a: any, b: any) => activeListings(b).length - activeListings(a).length || statements(b) - statements(a);
   const exact = ents.filter(e => named(e) && isBiz(e));
   registerNameHits(c, 'Wikidata', term, exact.length);
-  const onSite = domain ? ents.filter(e => isBiz(e) && claimStr(e, 'P856').some(u => sameSite(hostOf(u), domain)) && !identityConflict(c, 'Wikidata', countryOf(e), claimStr(e, 'P856'))) : [];
+  const onSite = domain ? ents.filter(e => !claimIds(e, 'P31').some(q => ['Q5', 'Q7397', 'Q341', 'Q1130645'].includes(q)) && claimStr(e, 'P856').some(u => sameSite(hostOf(u), domain)) && !identityConflict(c, 'Wikidata', countryOf(e), claimStr(e, 'P856'))) : [];
   const tiedIdentifier = (e: any) => !!c.ties.lei && claimStr(e, 'P1278').includes(c.ties.lei) || !!c.ties.cik && claimStr(e, 'P5531').some(n => Number(n) === Number(c.ties.cik));
   const eligible = preferDirect(ents.filter(e => isBiz(e) && (exact.includes(e) || tiedIdentifier(e))).map(e => ({e, tie:identityTie(c, 'Wikidata', term, exact.length, countryOf(e), claimStr(e, 'P856'), tiedIdentifier(e), e.labels?.en?.value || term)})).filter(x => x.tie));
   if (onSite.length) { listingEntities = onSite; pick = [...onSite].sort(prefer)[0]; }

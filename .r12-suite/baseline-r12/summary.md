@@ -1,0 +1,183 @@
+## baseline-r12
+
+Completed: 134 files; 7199 tests; 7022 passed; 171 failed; 22 files exited nonzero.
+
+Failing names:
+
+- fix-26oct-buyer-group-lookalike.test.mjs :: buyer group: a sector role the user did not name is still listed
+- fix-26oct-buyer-group-lookalike.test.mjs :: buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager)
+- fix-26oct-buyer-group-lookalike.test.mjs :: buyer group: an operations manager does not hide the Chief Operating Officer
+- helix-results.test.mjs :: tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta
+- lookup-r10-fix09.test.mjs :: R10 fix 09: matching explicit absence or need scores full; missing technology is not absence
+- lookup-r10-fix09.test.mjs :: R10 fix 09: observed technology cannot prove its stated absence
+- lookup-r10-live02.test.mjs :: R10 live 02: otherwise the richest duplicate wins, including same-name searches
+- lookup-r7-20261204.test.mjs :: round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed
+- lookup-r7-20261204.test.mjs :: round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds
+- lookup-r7-20261204.test.mjs :: round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe
+- lookup-r7-20261204.test.mjs :: round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country
+- lookup-r7-20261204.test.mjs :: round 7 (S17 I08 Chainguard): advice stays consistent with the facts
+- lookup-r7-20261204.test.mjs :: round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address
+- lookup-r7-20261204.test.mjs :: round 7: one candidate is never called "several companies"
+- lookup-r8-20261204.test.mjs :: round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it
+- lookup-r8-20261204.test.mjs :: round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called
+- lookup-r8-20261204.test.mjs :: round 8 (R21 Figma): a value scores only when the fetched text supports it
+- lookup-r8-20261204.test.mjs :: round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited
+- lookup-r8-20261204.test.mjs :: round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget
+- lookup-r9.test.mjs :: R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+- lookup-r9.test.mjs :: R9 fix 1: no evidence contributes neither points nor weight nor tier
+- lookup-r9.test.mjs :: R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+- lookup-r9.test.mjs :: R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+- lookup-r9.test.mjs :: R9 fix 6: timeout means could not check, never website not live
+- lookup-r9.test.mjs :: R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+- lookup-r9.test.mjs :: R9 fix 7: a tied job board preserves a dated AI hiring burst
+- lookup-r9.test.mjs :: R9 fix 9: shared region expansion covers requested countries in scoring and search
+- lookup-r9.test.mjs :: R9 fix 10: every displayed industry fact cites its own source URL
+- lookup-r9.test.mjs :: R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+- lookup-r9.test.mjs :: R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+- lookup-r9.test.mjs :: R9 fix 8: two shared named customers discover a peer from recent public lookups
+- lookup-r9.test.mjs :: R9 budget: whole tool returns could not check before eight seconds
+- lookup-r9.test.mjs :: R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+- lookup-r9.test.mjs :: R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+- lookup-uniq-20261204.test.mjs :: buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source
+- lookup-uniq-20261204.test.mjs :: Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record
+- lookup-uniq-20261204.test.mjs :: a bare name shared by several companies lists the candidates and prints no facts
+- lookup-uniq-20261204.test.mjs :: round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full
+- lookup-uniq-20261204.test.mjs :: round 3: the lookalike query has no company type filter and can run worldwide
+- lookup-uniq-20261204.test.mjs :: round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger
+- lookup-uniq-20261204.test.mjs :: round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)
+- lookup-uniq-20261204.test.mjs :: round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites
+- lookup-uniq-20261204.test.mjs :: round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed
+- lookup-uniq-20261204.test.mjs :: round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles
+- lookup-uniq-20261204.test.mjs :: round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why
+- lookup-uniq-20261204.test.mjs :: round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped
+- overnight-guide13-buyer-matching.test.mjs :: telecom and IT services retain the sector budget hypothesis without confirming authority
+- overnight-guide13-buyer-matching.test.mjs :: investment CIO keeps its distinct investment meaning
+- p1-regions-integration.test.mjs :: All tool names descriptions schemas annotations and lists stay unchanged
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_scoring_model cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: buyer_group_analyzer cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: tam_sam_som_calculator cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: account_prioritization cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_evolution_tracker cybersecurity
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer logistics-tech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer fintech
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer vertical-saas
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer ai-native
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer ites
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer telecom
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer software
+- p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_interview_synthesizer cybersecurity
+- ph3c-heading.test.mjs :: PH3 3C C-BG buyer_group_analyzer
+- ph3c-heading.test.mjs :: PH3 3C C-EVO icp_evolution_tracker
+- ph3c-heading.test.mjs :: PH3 3C C-company icp_evolution_tracker
+- ph3c-heading.test.mjs :: PH3 3C C-GAP icp_gap_analysis
+- ph3c-heading.test.mjs :: PH3 3C C-company icp_gap_analysis
+- ph3c-heading.test.mjs :: PH3 3C C-ex icp_scoring_model
+- ph3c-heading.test.mjs :: PH3 3C C-none icp_scoring_model
+- ph3c-heading.test.mjs :: PH3 3C C-company icp_scoring_model
+- ph3c-heading.test.mjs :: PH3 3C C-LAL lookalike_signal_generator
+- ph3c-heading.test.mjs :: PH3 3C C-company lookalike_signal_generator
+- ph3c-heading.test.mjs :: PH3 3C C-TAM tam_sam_som_calculator
+- ph3c-heading.test.mjs :: PH3 3C C-company tam_sam_som_calculator
+- ph3c-heading.test.mjs :: PH3 3C C-cust fallback buyer_group_analyzer
+- ph3c-heading.test.mjs :: PH3 3C C-tools/list
+- release-contract.test.mjs :: complete tools/list bytes equal the pinned reviewed production contract over HTTP
+- release-contract.test.mjs :: complete tools/list bytes equal the pinned reviewed production contract over compiled stdio
+- round4-owner-quality.test.mjs :: Part 1d tam_sam_som_calculator unstated model
+- run16-zero-and-money.test.mjs :: D45: account scores given as 0 are used as 0, not 50 (default); omitted and null remain unknown
+- run19-d80.test.mjs :: buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee
+- run19-d80.test.mjs :: buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)
+- run20-percent-round.test.mjs :: A17-O24: the account_prioritization hints give the relationship and timing ranges
+- run20-r1b-quality.test.mjs :: the repo has one sector reader: src/verticals.ts (byte copy of the shared one) and no own sellerSector rule
+- run20-r1b-quality.test.mjs :: the seller's words decide the sector; the buyer's industry does not outrank them
+- run20-r1b-quality.test.mjs :: buyer_group_analyzer: every sector fills the group from the sector's roles; stakeholders typed are placed; no placeholder
+- run20-r1b-quality.test.mjs :: buyer_group_analyzer: the champion and stakeholders typed are used, the sector's usual roles you did not name are listed
+- run20-r1b-quality.test.mjs :: buyer_group_analyzer: a champion you did not name is shown as the sector's usual one, and says so
+- run20-r1b-quality.test.mjs :: buyer_group_analyzer: an unclear product says what input would fill each seat, with no bracket
+- run20-r1b-quality.test.mjs :: buyer_group_analyzer: a seat none of the stakeholders fills shows the sector's usual role and says so
+- run20-r2-quality.test.mjs :: buyer group: no '(add the title to known_stakeholders)', and the review question is built from the objection as a quoted phrase
+- run20-r2-quality.test.mjs :: an investment strategies seller gets investment roles and measures in every tool, never support automation
+- run20-r2-quality.test.mjs :: tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it
+- run20-r2-quality.test.mjs :: account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it
+- run21-tables-icp.test.mjs :: logistics: last mile keeps its roles, a freight visibility company gets neutral roles
+- run21-tables-icp.test.mjs :: fintech: spend and expense keeps its roles, a payments API company gets neutral roles
+- run21-tables-icp.test.mjs :: vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles
+- run21-tables-icp.test.mjs :: telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles
+- run21-tables-icp.test.mjs :: cybersecurity: cloud security keeps its roles, an email security company gets neutral roles
+- run21-tables-icp.test.mjs :: software: a developer platform keeps its roles, a testing tool gets neutral roles
+- run40s-escape.test.mjs :: the escape pass: every escaped value is inert by itself (unit)
+- wave4-icp-remaining.test.mjs :: C12 Logistics tech timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Fintech timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 SaaS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Vertical SaaS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 AI native timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 ITeS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Telecom timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Software timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Cybersecurity timing points follow the stated horizon
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 buyer_group_analyzer reads plain Software
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 buyer_group_analyzer vendor trade survives buyer wording
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 icp_interview_synthesizer reads plain Software
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 icp_interview_synthesizer vendor trade survives buyer wording
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 account_prioritization reads plain Software
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 account_prioritization vendor trade survives buyer wording
+
+NOT RUN:
+
+- wave4-fix5-sector-icp-intelligence-mcp.test.mjs: NOT RUN (low laptop RAM)
+- ph3-faults.test.mjs: NOT RUN (low laptop RAM)
+- ph3b-sector.test.mjs: NOT RUN (low laptop RAM)

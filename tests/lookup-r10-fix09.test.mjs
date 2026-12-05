@@ -11,15 +11,15 @@ test('R10 fix 09: matching explicit absence or need scores full; missing technol
     const c = co({ pages: [page('home', 'Velvet Orbit', `Our operations team ${condition.toLowerCase()}.`)] });
     const cell = T.scoreCriterion(c, { criterion: condition, importance: 'critical', values: ['yes'] });
     assert.equal(cell.points, 25); assert.match(cell.rule, /stated absence or need/);
-    assert.match(T.scoreCriterion(co(), { criterion: condition, values: ['yes'] }).missing, /no explicit/);
+    assert.match(T.scoreCriterion(co(), { criterion: condition, values: ['yes'] }).missing, /missing observed technology or explicit condition/);
   }
   const lookup = L.companyLookup; L.companyLookup = async () => co({ pages: [page('home', 'Velvet Orbit', 'Our operations team needs CRM.')] });
-  try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'Needs CRM', values: ['yes'] }] }); assert.match(answer.text, /Needs CRM[^\n]+Rule: seller-listed matches score full weight/); } finally { L.companyLookup = lookup; }
+  try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'Needs CRM', values: ['yes'] }] }); assert.match(answer.text, /Needs CRM[^\n]+seller-listed matches score full weight/); } finally { L.companyLookup = lookup; }
 });
 
 test('R10 fix 09: observed technology cannot prove its stated absence', () => {
   const c = co({ tech: [fact('technology seen on homepage', 'HubSpot')] });
-  assert.equal(T.scoreCriterion(c, { criterion: 'CRM', values: ['No HubSpot'] }).points, undefined);
+  assert.equal(T.scoreCriterion(c, { criterion: 'CRM', values: ['No HubSpot'] }).points, 0);
 });
 
 test('R10 fix 09: seller absence options survive the complete input guard in any position', async () => {

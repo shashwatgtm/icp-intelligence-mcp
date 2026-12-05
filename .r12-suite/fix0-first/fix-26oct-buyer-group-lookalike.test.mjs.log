@@ -1,0 +1,74 @@
+TAP version 13
+# (node:21704) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: buyer group: a Head of IT the user named is never 'not in your list' (the reported case)
+ok 1 - buyer group: a Head of IT the user named is never 'not in your list' (the reported case)
+  ---
+  duration_ms: 1428.0786
+  type: 'test'
+  ...
+# Subtest: buyer group: titles match case-insensitively, and IT Head or IT Director count as the Head of IT
+ok 2 - buyer group: titles match case-insensitively, and IT Head or IT Director count as the Head of IT
+  ---
+  duration_ms: 271.2916
+  type: 'test'
+  ...
+# Subtest: buyer group: a sector role the user did not name is still listed
+ok 3 - buyer group: a sector role the user did not name is still listed
+  ---
+  duration_ms: 89.1835
+  type: 'test'
+  ...
+# Subtest: buyer group: a champion named as a stakeholder's seat role is not listed again
+ok 4 - buyer group: a champion named as a stakeholder's seat role is not listed again
+  ---
+  duration_ms: 64.6886
+  type: 'test'
+  ...
+# Subtest: buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager)
+ok 5 - buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager)
+  ---
+  duration_ms: 103.5217
+  type: 'test'
+  ...
+# Subtest: buyer group: an operations manager does not hide the Chief Operating Officer
+ok 6 - buyer group: an operations manager does not hide the Chief Operating Officer
+  ---
+  duration_ms: 38.599
+  type: 'test'
+  ...
+# Subtest: buyer group: an acronym, a plural or a CIO in investment management counts as the sector role typed
+ok 7 - buyer group: an acronym, a plural or a CIO in investment management counts as the sector role typed
+  ---
+  duration_ms: 90.3361
+  type: 'test'
+  ...
+# Subtest: lookalike: platforms linkedin shows only the LinkedIn checklist and subscription
+ok 8 - lookalike: platforms linkedin shows only the LinkedIn checklist and subscription
+  ---
+  duration_ms: 76.9461
+  type: 'test'
+  ...
+# Subtest: lookalike: two platforms show their two checklists and subscriptions, numbered from 1
+ok 9 - lookalike: two platforms show their two checklists and subscriptions, numbered from 1
+  ---
+  duration_ms: 61.4566
+  type: 'test'
+  ...
+# Subtest: lookalike: platforms left out or empty keeps the full checklist and every subscription, as before
+ok 10 - lookalike: platforms left out or empty keeps the full checklist and every subscription, as before
+  ---
+  duration_ms: 6555.3153
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10229.9354

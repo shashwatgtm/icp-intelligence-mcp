@@ -1,0 +1,1582 @@
+TAP version 13
+# Subtest: F4 icp_deep_dive reads plain Software
+ok 1 - F4 icp_deep_dive reads plain Software
+  ---
+  duration_ms: 1398.2417
+  type: 'test'
+  ...
+# Subtest: F4 icp_deep_dive vendor trade survives buyer wording
+ok 2 - F4 icp_deep_dive vendor trade survives buyer wording
+  ---
+  duration_ms: 29.0949
+  type: 'test'
+  ...
+# Subtest: F4 icp_scoring_model reads plain Software
+ok 3 - F4 icp_scoring_model reads plain Software
+  ---
+  duration_ms: 25.6709
+  type: 'test'
+  ...
+# Subtest: F4 icp_scoring_model vendor trade survives buyer wording
+ok 4 - F4 icp_scoring_model vendor trade survives buyer wording
+  ---
+  duration_ms: 32.9552
+  type: 'test'
+  ...
+# Subtest: F4 buyer_group_analyzer reads plain Software
+not ok 5 - F4 buyer_group_analyzer reads plain Software
+  ---
+  duration_ms: 18.4703
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:11:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*software/i. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '- **Product**: Software\n' +
+      '- **Deal Size**: 12000 to 18000 annual\n' +
+      '- **Target Company**: 50 to 100 employees\n' +
+      '- **Known Stakeholders**: Operations lead, Finance director\n' +
+      '- **Champion candidate you supplied**: Operations lead\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: Operations lead\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask Operations lead to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: Budget owner for this purchase\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask Budget owner for this purchase to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: IT and security evaluator\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask IT and security evaluator to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Provide sandbox/POC access\n' +
+      '- Share integration documentation\n' +
+      '- Offer technical deep-dive call\n' +
+      '- Address security questionnaire proactively\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: Finance director\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask Finance director to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Demo through their lens\n' +
+      '- Show quick wins possible\n' +
+      '- Minimize learning curve fear\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: Procurement and legal reviewer\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                           ┌────────────────────────────────┐                           \n' +
+      '                           │         ECONOMIC BUYER         │                           \n' +
+      '                           │ Budget owner for this purchase │                           \n' +
+      '                           └────────────────┬───────────────┘                           \n' +
+      '                                            │ approves                                  \n' +
+      '                           ┌────────────────▼───────────────┐                           \n' +
+      '                influences │            CHAMPION            │ influences                \n' +
+      '                 ┌─────────│ Operations lead                │──────────┐                \n' +
+      '                 │         └────────────────┬───────────────┘          │                \n' +
+      '                 ▼                          │                          ▼                \n' +
+      '┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n' +
+      '│           TECHNICAL            │◄───────────────────│              USER              │\n' +
+      '│ IT and security evaluator      │    validates       │ Finance director               │\n' +
+      '└────────────────────────────────┘                    └────────────────────────────────┘\n' +
+      '                 │                                                     │                \n' +
+      '                 │         ┌────────────────────────────────┐          │                \n' +
+      '                 └────────►│            BLOCKER             │◄─────────┘                \n' +
+      '                  reviews  │ Procurement and legal reviewer │  reviews                  \n' +
+      '                           └────────────────────────────────┘                           \n' +
+      '```\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions (Operations lead)\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (Budget owner for this purchase)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (IT and security evaluator)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (Finance director)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (Procurement and legal reviewer)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: This is a contact and approval hypothesis for Software. A title in Operations lead, Finance director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for 12000 to 18000 annual.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, ask Operations lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For software case, confirm who can approve 12000 to 18000 annual and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For software case, collect one stated acceptance concern from Operations lead, Finance director before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For software case, ask Operations lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For software case, distinguish Operations lead, Finance director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    - **Product**: Software
+    - **Deal Size**: 12000 to 18000 annual
+    - **Target Company**: 50 to 100 employees
+    - **Known Stakeholders**: Operations lead, Finance director
+    - **Champion candidate you supplied**: Operations lead
+    
+    *What you sell: software (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: Operations lead
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask Operations lead to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: Budget owner for this purchase
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask Budget owner for this purchase to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: IT and security evaluator
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask IT and security evaluator to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Provide sandbox/POC access
+    - Share integration documentation
+    - Offer technical deep-dive call
+    - Address security questionnaire proactively
+    
+    ### End User (Day-to-Day User)
+    **Role**: Finance director
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask Finance director to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Demo through their lens
+    - Show quick wins possible
+    - Minimize learning curve fear
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: Procurement and legal reviewer
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for Software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                               ┌────────────────────────────────┐                           
+                               │         ECONOMIC BUYER         │                           
+                               │ Budget owner for this purchase │                           
+                               └────────────────┬───────────────┘                           
+                                                │ approves                                  
+                               ┌────────────────▼───────────────┐                           
+                    influences │            CHAMPION            │ influences                
+                     ┌─────────│ Operations lead                │──────────┐                
+                     │         └────────────────┬───────────────┘          │                
+                     ▼                          │                          ▼                
+    ┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐
+    │           TECHNICAL            │◄───────────────────│              USER              │
+    │ IT and security evaluator      │    validates       │ Finance director               │
+    └────────────────────────────────┘                    └────────────────────────────────┘
+                     │                                                     │                
+                     │         ┌────────────────────────────────┐          │                
+                     └────────►│            BLOCKER             │◄─────────┘                
+                      reviews  │ Procurement and legal reviewer │  reviews                  
+                               └────────────────────────────────┘                           
+    ```
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions (Operations lead)
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (Budget owner for this purchase)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (IT and security evaluator)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (Finance director)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (Procurement and legal reviewer)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For software case: This is a contact and approval hypothesis for Software. A title in Operations lead, Finance director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for 12000 to 18000 annual.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, ask Operations lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For software case, confirm who can approve 12000 to 18000 annual and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For software case, collect one stated acceptance concern from Operations lead, Finance director before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For software case, ask Operations lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For software case, distinguish Operations lead, Finance director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:11:212)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 buyer_group_analyzer vendor trade survives buyer wording
+not ok 6 - F4 buyer_group_analyzer vendor trade survives buyer wording
+  ---
+  duration_ms: 11.6845
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:13:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*Cybersecurity/i. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '- **Product**: Cybersecurity vendor for banks\n' +
+      '- **Deal Size**: 12000 to 18000 annual\n' +
+      '- **Target Company**: 50 to 100 employees\n' +
+      '- **Known Stakeholders**: Operations lead, Finance director\n' +
+      '- **Champion candidate you supplied**: Operations lead\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: Operations lead\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask Operations lead to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: Security budget owner\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask Security budget owner to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: Security Architect\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask Security Architect to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Offer a pilot on their own data or sites\n' +
+      '- Share integration or setup documentation\n' +
+      '- Offer a technical session\n' +
+      '- Answer the security questionnaire before it is asked\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: Finance director\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask Finance director to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Demo through their lens\n' +
+      '- Show quick wins possible\n' +
+      '- Minimize learning curve fear\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: Procurement and legal reviewer\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                           ┌────────────────────────────────┐                           \n' +
+      '                           │         ECONOMIC BUYER         │                           \n' +
+      '                           │ Security budget owner          │                           \n' +
+      '                           └────────────────┬───────────────┘                           \n' +
+      '                                            │ approves                                  \n' +
+      '                           ┌────────────────▼───────────────┐                           \n' +
+      '                influences │            CHAMPION            │ influences                \n' +
+      '                 ┌─────────│ Operations lead                │──────────┐                \n' +
+      '                 │         └────────────────┬───────────────┘          │                \n' +
+      '                 ▼                          │                          ▼                \n' +
+      '┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n' +
+      '│           TECHNICAL            │◄───────────────────│              USER              │\n' +
+      '│ Security Architect             │    validates       │ Finance director               │\n' +
+      '└────────────────────────────────┘                    └────────────────────────────────┘\n' +
+      '                 │                                                     │                \n' +
+      '                 │         ┌────────────────────────────────┐          │                \n' +
+      '                 └────────►│            BLOCKER             │◄─────────┘                \n' +
+      '                  reviews  │ Procurement and legal reviewer │  reviews                  \n' +
+      '                           └────────────────────────────────┘                           \n' +
+      '```\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions (Operations lead)\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (Security budget owner)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (Security Architect)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (Finance director)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (Procurement and legal reviewer)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: This is a contact and approval hypothesis for Cybersecurity vendor for banks. A title in Operations lead, Finance director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for 12000 to 18000 annual.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, ask Operations lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, confirm who can approve 12000 to 18000 annual and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, collect one stated acceptance concern from Operations lead, Finance director before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, ask Operations lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, distinguish Operations lead, Finance director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    - **Product**: Cybersecurity vendor for banks
+    - **Deal Size**: 12000 to 18000 annual
+    - **Target Company**: 50 to 100 employees
+    - **Known Stakeholders**: Operations lead, Finance director
+    - **Champion candidate you supplied**: Operations lead
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: Operations lead
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask Operations lead to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: Security budget owner
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask Security budget owner to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: Security Architect
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask Security Architect to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Offer a pilot on their own data or sites
+    - Share integration or setup documentation
+    - Offer a technical session
+    - Answer the security questionnaire before it is asked
+    
+    ### End User (Day-to-Day User)
+    **Role**: Finance director
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask Finance director to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Demo through their lens
+    - Show quick wins possible
+    - Minimize learning curve fear
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: Procurement and legal reviewer
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for Cybersecurity vendor for banks before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                               ┌────────────────────────────────┐                           
+                               │         ECONOMIC BUYER         │                           
+                               │ Security budget owner          │                           
+                               └────────────────┬───────────────┘                           
+                                                │ approves                                  
+                               ┌────────────────▼───────────────┐                           
+                    influences │            CHAMPION            │ influences                
+                     ┌─────────│ Operations lead                │──────────┐                
+                     │         └────────────────┬───────────────┘          │                
+                     ▼                          │                          ▼                
+    ┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐
+    │           TECHNICAL            │◄───────────────────│              USER              │
+    │ Security Architect             │    validates       │ Finance director               │
+    └────────────────────────────────┘                    └────────────────────────────────┘
+                     │                                                     │                
+                     │         ┌────────────────────────────────┐          │                
+                     └────────►│            BLOCKER             │◄─────────┘                
+                      reviews  │ Procurement and legal reviewer │  reviews                  
+                               └────────────────────────────────┘                           
+    ```
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions (Operations lead)
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (Security budget owner)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (Security Architect)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (Finance director)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (Procurement and legal reviewer)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: This is a contact and approval hypothesis for Cybersecurity vendor for banks. A title in Operations lead, Finance director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for 12000 to 18000 annual.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, ask Operations lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For cybersecurity case, confirm who can approve 12000 to 18000 annual and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For cybersecurity case, collect one stated acceptance concern from Operations lead, Finance director before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For cybersecurity case, ask Operations lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For cybersecurity case, distinguish Operations lead, Finance director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:13:319)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 tam_sam_som_calculator reads plain Software
+ok 7 - F4 tam_sam_som_calculator reads plain Software
+  ---
+  duration_ms: 12.3899
+  type: 'test'
+  ...
+# Subtest: F4 tam_sam_som_calculator vendor trade survives buyer wording
+ok 8 - F4 tam_sam_som_calculator vendor trade survives buyer wording
+  ---
+  duration_ms: 23.8484
+  type: 'test'
+  ...
+# Subtest: F4 icp_gap_analysis reads plain Software
+ok 9 - F4 icp_gap_analysis reads plain Software
+  ---
+  duration_ms: 41.1298
+  type: 'test'
+  ...
+# Subtest: F4 icp_gap_analysis vendor trade survives buyer wording
+ok 10 - F4 icp_gap_analysis vendor trade survives buyer wording
+  ---
+  duration_ms: 18.0075
+  type: 'test'
+  ...
+# Subtest: F4 icp_evolution_tracker reads plain Software
+ok 11 - F4 icp_evolution_tracker reads plain Software
+  ---
+  duration_ms: 21.6632
+  type: 'test'
+  ...
+# Subtest: F4 icp_evolution_tracker vendor trade survives buyer wording
+ok 12 - F4 icp_evolution_tracker vendor trade survives buyer wording
+  ---
+  duration_ms: 20.7173
+  type: 'test'
+  ...
+# Subtest: F4 icp_interview_synthesizer reads plain Software
+not ok 13 - F4 icp_interview_synthesizer reads plain Software
+  ---
+  duration_ms: 9.7471
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:11:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*software/i. Input:
+    
+    '# Customer Interview Synthesis\n' +
+      '\n' +
+      '## Interviews Analyzed\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '\n' +
+      '**Count**: 2 interviews\n' +
+      '**Roles Represented**: Operations lead\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      '**Read this first**:\n' +
+      '- All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Pattern Analysis\n' +
+      '\n' +
+      '### Top Pain Points (by frequency)\n' +
+      '1. **Missed handoffs**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Target customers experiencing these pain points\n' +
+      '\n' +
+      '### Top Buying Triggers\n' +
+      '1. **New process owner**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Time outreach around these events\n' +
+      '\n' +
+      '### Value Realized (Post-Purchase)\n' +
+      '1. **Clear ownership**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first\n' +
+      '\n' +
+      '### Interview Roles to Validate\n' +
+      '1. **Operations lead**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Key Quotes\n' +
+      '\n' +
+      '\n' +
+      '### Quote 1\n' +
+      '> "We lose the next action at handoff."\n' +
+      '> (Operations lead at Interview A)\n' +
+      '\n' +
+      '\n' +
+      '### Quote 2\n' +
+      '> "We need to know who owns the next step."\n' +
+      '> (Operations lead at Interview B)\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## ICP Refinements from Interviews\n' +
+      '\n' +
+      '### Add to ICP\n' +
+      'Based on patterns, your ideal customer:\n' +
+      '- Experiences: "Missed handoffs"\n' +
+      '- Is triggered by: New process owner\n' +
+      '- Interview role to validate: Operations lead\n' +
+      '- Seeks outcome: Clear ownership\n' +
+      '\n' +
+      '### Messaging Updates\n' +
+      'Based on customer language, update:\n' +
+      '- **Pain messaging**: "Missed handoffs"\n' +
+      '- **Value messaging**: "Clear ownership"\n' +
+      '\n' +
+      '### Discovery Questions to Add\n' +
+      '1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?\n' +
+      '\n' +
+      '### Sector questions (software)\n' +
+      '1. "How often do you release, and what slows a release down?"\n' +
+      '2. "Which tools are in the pipeline today, and which would this replace or join?"\n' +
+      '3. "Who feels the problem most, and how do they work around it today?"\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Interview Template for Next Round\n' +
+      '\n' +
+      'Based on gaps in this analysis, ask about:\n' +
+      '\n' +
+      '1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")\n' +
+      '2. **Trigger Events**: "What made you start looking for a solution?"\n' +
+      '3. **Value Measurement**: "How do you measure success?" In software, buyers usually measure release frequency, lead time for changes and build time.\n' +
+      '4. **Buying Process**: "Who else was involved in the decision?"\n' +
+      '5. **Alternatives Considered**: "What else did you evaluate?"\n' +
+      '\n' +
+      '**Next Step**: Conduct more interviews to strengthen pattern confidence\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.\n' +
+      '\n' +
+      'CEO: For software case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.\n' +
+      '\n' +
+      'CMO: For software case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.\n' +
+      '\n' +
+      'CRO: For software case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.\n' +
+      '\n' +
+      'Demand generation head: For software case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Customer Interview Synthesis
+    
+    ## Interviews Analyzed
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    
+    **Count**: 2 interviews
+    **Roles Represented**: Operations lead
+    
+    *What you sell: software (read from your product category).*
+    
+    **Read this first**:
+    - All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.
+    
+    ---
+    
+    ## Pattern Analysis
+    
+    ### Top Pain Points (by frequency)
+    1. **Missed handoffs**: in all 2 interviews
+    
+    **ICP Implication**: Target customers experiencing these pain points
+    
+    ### Top Buying Triggers
+    1. **New process owner**: in all 2 interviews
+    
+    **ICP Implication**: Time outreach around these events
+    
+    ### Value Realized (Post-Purchase)
+    1. **Clear ownership**: in all 2 interviews
+    
+    **ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first
+    
+    ### Interview Roles to Validate
+    1. **Operations lead**: in all 2 interviews
+    
+    **ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.
+    
+    ---
+    
+    ## Key Quotes
+    
+    
+    ### Quote 1
+    > "We lose the next action at handoff."
+    > (Operations lead at Interview A)
+    
+    
+    ### Quote 2
+    > "We need to know who owns the next step."
+    > (Operations lead at Interview B)
+    
+    
+    ---
+    
+    ## ICP Refinements from Interviews
+    
+    ### Add to ICP
+    Based on patterns, your ideal customer:
+    - Experiences: "Missed handoffs"
+    - Is triggered by: New process owner
+    - Interview role to validate: Operations lead
+    - Seeks outcome: Clear ownership
+    
+    ### Messaging Updates
+    Based on customer language, update:
+    - **Pain messaging**: "Missed handoffs"
+    - **Value messaging**: "Clear ownership"
+    
+    ### Discovery Questions to Add
+    1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?
+    
+    ### Sector questions (software)
+    1. "How often do you release, and what slows a release down?"
+    2. "Which tools are in the pipeline today, and which would this replace or join?"
+    3. "Who feels the problem most, and how do they work around it today?"
+    
+    ---
+    
+    ## Interview Template for Next Round
+    
+    Based on gaps in this analysis, ask about:
+    
+    1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")
+    2. **Trigger Events**: "What made you start looking for a solution?"
+    3. **Value Measurement**: "How do you measure success?" In software, buyers usually measure release frequency, lead time for changes and build time.
+    4. **Buying Process**: "Who else was involved in the decision?"
+    5. **Alternatives Considered**: "What else did you evaluate?"
+    
+    **Next Step**: Conduct more interviews to strengthen pattern confidence
+    
+    
+    ## Reading the answer
+    
+    For software case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.
+    
+    CEO: For software case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.
+    
+    CMO: For software case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.
+    
+    CRO: For software case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.
+    
+    Demand generation head: For software case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:11:212)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 icp_interview_synthesizer vendor trade survives buyer wording
+not ok 14 - F4 icp_interview_synthesizer vendor trade survives buyer wording
+  ---
+  duration_ms: 5.7849
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:13:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*Cybersecurity/i. Input:
+    
+    '# Customer Interview Synthesis\n' +
+      '\n' +
+      '## Interviews Analyzed\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '\n' +
+      '**Count**: 2 interviews\n' +
+      '**Roles Represented**: Operations lead\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      '**Read this first**:\n' +
+      '- All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Pattern Analysis\n' +
+      '\n' +
+      '### Top Pain Points (by frequency)\n' +
+      '1. **Missed handoffs**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Target customers experiencing these pain points\n' +
+      '\n' +
+      '### Top Buying Triggers\n' +
+      '1. **New process owner**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Time outreach around these events\n' +
+      '\n' +
+      '### Value Realized (Post-Purchase)\n' +
+      '1. **Clear ownership**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first\n' +
+      '\n' +
+      '### Interview Roles to Validate\n' +
+      '1. **Operations lead**: in all 2 interviews\n' +
+      '\n' +
+      '**ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Key Quotes\n' +
+      '\n' +
+      '\n' +
+      '### Quote 1\n' +
+      '> "We lose the next action at handoff."\n' +
+      '> (Operations lead at Interview A)\n' +
+      '\n' +
+      '\n' +
+      '### Quote 2\n' +
+      '> "We need to know who owns the next step."\n' +
+      '> (Operations lead at Interview B)\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## ICP Refinements from Interviews\n' +
+      '\n' +
+      '### Add to ICP\n' +
+      'Based on patterns, your ideal customer:\n' +
+      '- Experiences: "Missed handoffs"\n' +
+      '- Is triggered by: New process owner\n' +
+      '- Interview role to validate: Operations lead\n' +
+      '- Seeks outcome: Clear ownership\n' +
+      '\n' +
+      '### Messaging Updates\n' +
+      'Based on customer language, update:\n' +
+      '- **Pain messaging**: "Missed handoffs"\n' +
+      '- **Value messaging**: "Clear ownership"\n' +
+      '\n' +
+      '### Discovery Questions to Add\n' +
+      '1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?\n' +
+      '\n' +
+      '### Sector questions (cybersecurity)\n' +
+      '1. "What is in scope, and which part are you least sure about?"\n' +
+      '2. "What did the last audit or incident show?"\n' +
+      '3. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Interview Template for Next Round\n' +
+      '\n' +
+      'Based on gaps in this analysis, ask about:\n' +
+      '\n' +
+      '1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")\n' +
+      '2. **Trigger Events**: "What made you start looking for a solution?"\n' +
+      '3. **Value Measurement**: "How do you measure success?" In cybersecurity, buyers usually measure mean time to detect, mean time to respond and critical exposures open.\n' +
+      '4. **Buying Process**: "Who else was involved in the decision?"\n' +
+      '5. **Alternatives Considered**: "What else did you evaluate?"\n' +
+      '\n' +
+      '**Next Step**: Conduct more interviews to strengthen pattern confidence\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Customer Interview Synthesis
+    
+    ## Interviews Analyzed
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    
+    **Count**: 2 interviews
+    **Roles Represented**: Operations lead
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    **Read this first**:
+    - All 2 interview notes carry the same pain points, questions and value statements, so every count below is 2 of 2 by repetition. Treat them as one source until you add notes from separate interviews.
+    
+    ---
+    
+    ## Pattern Analysis
+    
+    ### Top Pain Points (by frequency)
+    1. **Missed handoffs**: in all 2 interviews
+    
+    **ICP Implication**: Target customers experiencing these pain points
+    
+    ### Top Buying Triggers
+    1. **New process owner**: in all 2 interviews
+    
+    **ICP Implication**: Time outreach around these events
+    
+    ### Value Realized (Post-Purchase)
+    1. **Clear ownership**: in all 2 interviews
+    
+    **ICP Implication**: Treat these as reported claims to verify. Do not lead with an unmeasured or unconfirmed outcome; obtain its source, scope and date first
+    
+    ### Interview Roles to Validate
+    1. **Operations lead**: in all 2 interviews
+    
+    **ICP Implication**: These are interview roles, not confirmed champions. Validate advocacy and purchasing authority before assigning a buying role.
+    
+    ---
+    
+    ## Key Quotes
+    
+    
+    ### Quote 1
+    > "We lose the next action at handoff."
+    > (Operations lead at Interview A)
+    
+    
+    ### Quote 2
+    > "We need to know who owns the next step."
+    > (Operations lead at Interview B)
+    
+    
+    ---
+    
+    ## ICP Refinements from Interviews
+    
+    ### Add to ICP
+    Based on patterns, your ideal customer:
+    - Experiences: "Missed handoffs"
+    - Is triggered by: New process owner
+    - Interview role to validate: Operations lead
+    - Seeks outcome: Clear ownership
+    
+    ### Messaging Updates
+    Based on customer language, update:
+    - **Pain messaging**: "Missed handoffs"
+    - **Value messaging**: "Clear ownership"
+    
+    ### Discovery Questions to Add
+    1. About "Missed handoffs": how does your team handle this today, what does it cost you, and who owns fixing it?
+    
+    ### Sector questions (cybersecurity)
+    1. "What is in scope, and which part are you least sure about?"
+    2. "What did the last audit or incident show?"
+    3. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"
+    
+    ---
+    
+    ## Interview Template for Next Round
+    
+    Based on gaps in this analysis, ask about:
+    
+    1. **Pain Exploration**: "What is the biggest challenge you face in this area today?" (the top pain in your notes, to probe: "Missed handoffs")
+    2. **Trigger Events**: "What made you start looking for a solution?"
+    3. **Value Measurement**: "How do you measure success?" In cybersecurity, buyers usually measure mean time to detect, mean time to respond and critical exposures open.
+    4. **Buying Process**: "Who else was involved in the decision?"
+    5. **Alternatives Considered**: "What else did you evaluate?"
+    
+    **Next Step**: Conduct more interviews to strengthen pattern confidence
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: The synthesis describes 2 interviews with Interview A, Interview B. Quotes are observations from those people, not a measured market outcome or proof of causation. Evidence that could change this conclusion: the original interview notes, contrary customer needs and measured outcomes with permission for any quoted claim.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, resolve the priorities around Missed handoffs reported by Interview A, Interview B before choosing one positioning problem; ask which observation would contradict the proposed common theme.
+    
+    CEO: For cybersecurity case, ask the customer owner to verify observed outcomes and mark any unmeasured claim in the 2 interviews before committing the business to a benefit.
+    
+    CMO: For cybersecurity case, check the original wording and publication permission for Interview A, Interview B before using a quote; retain the scope and any unmeasured outcome beside it.
+    
+    CRO: For cybersecurity case, confirm whether Operations lead had purchase authority and what triggered their decision before treating the interviews as a buying committee pattern.
+    
+    Demand generation head: For cybersecurity case, test the interview based criteria outside Interview A, Interview B before widening the audience; record accounts whose problem differs from the proposed theme.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:13:319)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 lookalike_signal_generator reads plain Software
+ok 15 - F4 lookalike_signal_generator reads plain Software
+  ---
+  duration_ms: 11.1028
+  type: 'test'
+  ...
+# Subtest: F4 lookalike_signal_generator vendor trade survives buyer wording
+ok 16 - F4 lookalike_signal_generator vendor trade survives buyer wording
+  ---
+  duration_ms: 16.2695
+  type: 'test'
+  ...
+# Subtest: F4 account_prioritization reads plain Software
+not ok 17 - F4 account_prioritization reads plain Software
+  ---
+  duration_ms: 9.1031
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:11:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*software/i. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      'No weights supplied. These are illustrative defaults.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 40 | Default |\n' +
+      '| intent | 30 | Default |\n' +
+      '| relationship | 15 | Default |\n' +
+      '| timing | 15 | Default |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For software case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For software case, check whether intent signals exist for Software account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For software case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: software (read from your product category).*
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For software case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For software case, check whether intent signals exist for Software account record before campaign spend is split between them.
+    
+    CRO: For software case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:11:212)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: F4 account_prioritization vendor trade survives buyer wording
+not ok 18 - F4 account_prioritization vendor trade survives buyer wording
+  ---
+  duration_ms: 7.8905
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-sector-icp-intelligence-mcp.test.mjs:13:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /(?:Sector(?: notes| context)?[^:]*:|### Notes for selling a )[^\n]*Cybersecurity/i. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      'No weights supplied. These are illustrative defaults.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 40 | Default |\n' +
+      '| intent | 30 | Default |\n' +
+      '| relationship | 15 | Default |\n' +
+      '| timing | 15 | Default |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, check whether intent signals exist for Software account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Software account record | Not given | Not given | Not given | now (100 pts) | 15 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get fit for Software account record first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, decide which missing score you can get fastest for Software account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For cybersecurity case, hold sales time on Software account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For cybersecurity case, check whether intent signals exist for Software account record before campaign spend is split between them.
+    
+    CRO: For cybersecurity case, check the timing you gave for Software account record ("now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Software account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-sector-icp-intelligence-mcp.test.mjs:13:319)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 12
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2393.0564

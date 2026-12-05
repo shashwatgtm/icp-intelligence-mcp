@@ -134,8 +134,8 @@ test("buyer_group_analyzer: a champion you did not name is shown as the sector's
 test("buyer_group_analyzer: an unclear product says what input would fill each seat, with no bracket", async () => {
   const r = await call("buyer_group_analyzer", { product_category: "our thing" });
   clean(r, "buyer group");
-  assert.match(r.text, /add typical champion/);
-  assert.match(r.text, /not named in your stakeholders \(ask your champion who holds the budget\)/);
+  assert.match(r.text, /no evidence: missing seller buyer function/);
+  assert.match(r.text, /Budget authority: Who can approve the spend/);
   assert.doesNotMatch(r.text, /Only if true and provable|Fill in:/);
 });
 

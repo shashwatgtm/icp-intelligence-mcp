@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: Markdown semantics render as DOM nodes, never injected HTML
+ok 1 - Markdown semantics render as DOM nodes, never injected HTML
+  ---
+  duration_ms: 32.3069
+  type: 'test'
+  ...
+# Subtest: fenced headings and tables remain code in the same section
+ok 2 - fenced headings and tables remain code in the same section
+  ---
+  duration_ms: 8.4879
+  type: 'test'
+  ...
+# Subtest: icp_evidence_review normal: real tool output has no visible formatting markers
+ok 3 - icp_evidence_review normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 94.1199
+  type: 'test'
+  ...
+# Subtest: icp_evidence_review weak: real tool output has no visible formatting markers
+ok 4 - icp_evidence_review weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 5.6098
+  type: 'test'
+  ...
+# Subtest: pmf_target_check normal: real tool output has no visible formatting markers
+ok 5 - pmf_target_check normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 9.5514
+  type: 'test'
+  ...
+# Subtest: pmf_target_check weak: real tool output has no visible formatting markers
+ok 6 - pmf_target_check weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 3.7344
+  type: 'test'
+  ...
+# Subtest: lead_fit_score normal: real tool output has no visible formatting markers
+ok 7 - lead_fit_score normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 3.903
+  type: 'test'
+  ...
+# Subtest: lead_fit_score weak: real tool output has no visible formatting markers
+ok 8 - lead_fit_score weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 3.3083
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive normal: real tool output has no visible formatting markers
+ok 9 - icp_deep_dive normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 986.7975
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive weak: real tool output has no visible formatting markers
+ok 10 - icp_deep_dive weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 25.4579
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model normal: real tool output has no visible formatting markers
+ok 11 - icp_scoring_model normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 104.673
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model weak: real tool output has no visible formatting markers
+ok 12 - icp_scoring_model weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 26.2644
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer normal: real tool output has no visible formatting markers
+ok 13 - buyer_group_analyzer normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 46.9632
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer weak: real tool output has no visible formatting markers
+ok 14 - buyer_group_analyzer weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 24.7491
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator normal: real tool output has no visible formatting markers
+ok 15 - tam_sam_som_calculator normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 31.8584
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator weak: real tool output has no visible formatting markers
+ok 16 - tam_sam_som_calculator weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 16.059
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis normal: real tool output has no visible formatting markers
+ok 17 - icp_gap_analysis normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 61.2874
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis weak: real tool output has no visible formatting markers
+ok 18 - icp_gap_analysis weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 22.9309
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker normal: real tool output has no visible formatting markers
+ok 19 - icp_evolution_tracker normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 40.7352
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker weak: real tool output has no visible formatting markers
+ok 20 - icp_evolution_tracker weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 16.7785
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer normal: real tool output has no visible formatting markers
+ok 21 - icp_interview_synthesizer normal: real tool output has no visible formatting markers
+  ---
+  duration_ms: 26.5174
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer weak: real tool output has no visible formatting markers
+ok 22 - icp_interview_synthesizer weak: real tool output has no visible formatting markers
+  ---
+  duration_ms: 10.6342
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5125.1672

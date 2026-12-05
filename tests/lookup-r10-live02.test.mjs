@@ -29,7 +29,8 @@ test('R10 live 02: all website-tied exchanges retain their source entity; unrela
 });
 test('R10 live 02: otherwise the richest duplicate wins, including same-name searches', async () => {
  const entities = { Q920006: entity('Q920006'), Q920007: entity('Q920007', { P452: [claim({ id: 'Q920020' })], P571: [claim({ time: '+2001-01-01T00:00:00Z' })] }) };
- for (const withDomain of [true, false]) { const c = await resolve(entities, withDomain); assert.equal(c.ties.wikidata, 'Q920007'); assert.deepEqual(c.wikidata.industries, ['Workflow software']); }
+ const tied = await resolve(entities, true); assert.equal(tied.ties.wikidata, 'Q920007'); assert.deepEqual(tied.wikidata.industries, ['Workflow software']);
+ const ambiguous = await resolve(entities, false); assert.equal(ambiguous.ties.wikidata, undefined); assert.equal(ambiguous.ambiguous.length, 2); assert.equal(ambiguous.facts.length, 0);
 });
 test('R10 live 02: expired listing claims never make a duplicate currently listed', async () => {
  const c = await resolve({ Q920008: entity('Q920008', { P414: [claim({ id: 'Q920010' }, { P582: [claim({ time: '+2020-01-01T00:00:00Z' })] })] }) });

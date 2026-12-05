@@ -1,0 +1,860 @@
+TAP version 13
+# (node:15288) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/verticals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the table covers every sub-type at least twice and all nine verticals
+ok 1 - the table covers every sub-type at least twice and all nine verticals
+  ---
+  duration_ms: 7.499
+  type: 'test'
+  ...
+# Subtest: row st-1: A freight visibility platform that tracks shipments in real time across carriers
+ok 2 - row st-1: A freight visibility platform that tracks shipments in real time across carriers
+  ---
+  duration_ms: 157.9875
+  type: 'test'
+  ...
+# Subtest: row st-2: Shipment tracking software that predicts arrival times and alerts teams to delays across ocean and road carriers
+ok 3 - row st-2: Shipment tracking software that predicts arrival times and alerts teams to delays across ocean and road carriers
+  ---
+  duration_ms: 10.7163
+  type: 'test'
+  ...
+# Subtest: row st-3: An online freight marketplace where shippers book capacity and the seller takes a commission
+ok 4 - row st-3: An online freight marketplace where shippers book capacity and the seller takes a commission
+  ---
+  duration_ms: 1.3181
+  type: 'test'
+  ...
+# Subtest: row st-4: A digital freight brokerage that matches shippers with truck owners and earns a fee on each load booked
+ok 5 - row st-4: A digital freight brokerage that matches shippers with truck owners and earns a fee on each load booked
+  ---
+  duration_ms: 2.0674
+  type: 'test'
+  ...
+# Subtest: row st-5: Delivery management software that plans routes, dispatches drivers and sends tracking links to customers
+ok 6 - row st-5: Delivery management software that plans routes, dispatches drivers and sends tracking links to customers
+  ---
+  duration_ms: 3.0146
+  type: 'test'
+  ...
+# Subtest: row st-6: A last mile delivery app with route optimisation and proof of delivery for couriers and retail stores
+ok 7 - row st-6: A last mile delivery app with route optimisation and proof of delivery for couriers and retail stores
+  ---
+  duration_ms: 2.7959
+  type: 'test'
+  ...
+# Subtest: row st-7: Warehouse management software that guides picking, packing and stock counts for distribution centres
+ok 8 - row st-7: Warehouse management software that guides picking, packing and stock counts for distribution centres
+  ---
+  duration_ms: 2.4878
+  type: 'test'
+  ...
+# Subtest: row st-8: An ecommerce fulfilment service that stores, packs and ships orders for online brands
+ok 9 - row st-8: An ecommerce fulfilment service that stores, packs and ships orders for online brands
+  ---
+  duration_ms: 0.9768
+  type: 'test'
+  ...
+# Subtest: row st-9: A transport management system that plans loads, selects carriers and audits freight bills
+ok 10 - row st-9: A transport management system that plans loads, selects carriers and audits freight bills
+  ---
+  duration_ms: 1.9481
+  type: 'test'
+  ...
+# Subtest: row st-10: Fleet management software with vehicle telematics, driver behaviour reports and maintenance scheduling
+ok 11 - row st-10: Fleet management software with vehicle telematics, driver behaviour reports and maintenance scheduling
+  ---
+  duration_ms: 2.475
+  type: 'test'
+  ...
+# Subtest: row st-11: An API platform that connects apps to users' bank accounts for payments and account data
+ok 12 - row st-11: An API platform that connects apps to users' bank accounts for payments and account data
+  ---
+  duration_ms: 3.5502
+  type: 'test'
+  ...
+# Subtest: row st-12: A card processing platform for banks that issue cards
+ok 13 - row st-12: A card processing platform for banks that issue cards
+  ---
+  duration_ms: 2.3494
+  type: 'test'
+  ...
+# Subtest: row st-13: A digital lending platform that scores borrowers with alternative credit data and manages loans
+ok 14 - row st-13: A digital lending platform that scores borrowers with alternative credit data and manages loans
+  ---
+  duration_ms: 3.0818
+  type: 'test'
+  ...
+# Subtest: row st-14: Loan origination software for lenders that automates applications, credit decisions and collections
+ok 15 - row st-14: Loan origination software for lenders that automates applications, credit decisions and collections
+  ---
+  duration_ms: 3.0533
+  type: 'test'
+  ...
+# Subtest: row st-15: A wealth management software platform for advisers to build model portfolios, rebalance and report to clients
+ok 16 - row st-15: A wealth management software platform for advisers to build model portfolios, rebalance and report to clients
+  ---
+  duration_ms: 3.514
+  type: 'test'
+  ...
+# Subtest: row st-16: An investment manager that runs systematic strategies for institutional investors and charges a management fee
+ok 17 - row st-16: An investment manager that runs systematic strategies for institutional investors and charges a management fee
+  ---
+  duration_ms: 2.1402
+  type: 'test'
+  ...
+# Subtest: row st-17: A spend management platform with corporate cards, expense claims and approval workflows for finance teams
+ok 18 - row st-17: A spend management platform with corporate cards, expense claims and approval workflows for finance teams
+  ---
+  duration_ms: 1.9886
+  type: 'test'
+  ...
+# Subtest: row st-18: Accounts payable automation software that captures supplier invoices, routes approvals and posts to the ledger
+ok 19 - row st-18: Accounts payable automation software that captures supplier invoices, routes approvals and posts to the ledger
+  ---
+  duration_ms: 2.3853
+  type: 'test'
+  ...
+# Subtest: row st-19: An insurtech that sells embedded insurance cover through partner apps and online stores
+ok 20 - row st-19: An insurtech that sells embedded insurance cover through partner apps and online stores
+  ---
+  duration_ms: 0.8037
+  type: 'test'
+  ...
+# Subtest: row st-20: Policy administration and claims software for insurers that runs quotes, renewals and claim settlement
+ok 21 - row st-20: Policy administration and claims software for insurers that runs quotes, renewals and claim settlement
+  ---
+  duration_ms: 2.2604
+  type: 'test'
+  ...
+# Subtest: row st-21: Customer service software with AI agents, ticketing and a help center
+ok 22 - row st-21: Customer service software with AI agents, ticketing and a help center
+  ---
+  duration_ms: 3.2332
+  type: 'test'
+  ...
+# Subtest: row st-22: Help desk software with ticketing for support teams with a shared inbox and a self service knowledge base
+ok 23 - row st-22: Help desk software with ticketing for support teams with a shared inbox and a self service knowledge base
+  ---
+  duration_ms: 3.8344
+  type: 'test'
+  ...
+# Subtest: row st-23: A CRM system that tracks contacts, deals and the sales pipeline for small sales teams
+ok 24 - row st-23: A CRM system that tracks contacts, deals and the sales pipeline for small sales teams
+  ---
+  duration_ms: 1.7035
+  type: 'test'
+  ...
+# Subtest: row st-24: Marketing automation software that runs email campaigns, landing pages and lead scoring
+ok 25 - row st-24: Marketing automation software that runs email campaigns, landing pages and lead scoring
+  ---
+  duration_ms: 1.7855
+  type: 'test'
+  ...
+# Subtest: row st-25: A work management platform where teams plan projects, track tasks and share files
+ok 26 - row st-25: A work management platform where teams plan projects, track tasks and share files
+  ---
+  duration_ms: 1.6028
+  type: 'test'
+  ...
+# Subtest: row st-26: Project management software with boards, timelines and team chat
+ok 27 - row st-26: Project management software with boards, timelines and team chat
+  ---
+  duration_ms: 1.9556
+  type: 'test'
+  ...
+# Subtest: row st-27: Subscription billing software that handles plans, usage based pricing, invoices and failed payment retries
+ok 28 - row st-27: Subscription billing software that handles plans, usage based pricing, invoices and failed payment retries
+  ---
+  duration_ms: 2.4799
+  type: 'test'
+  ...
+# Subtest: row st-28: A revenue recognition and quote to cash platform that keeps contracts, invoices and the audit trail in step
+ok 29 - row st-28: A revenue recognition and quote to cash platform that keeps contracts, invoices and the audit trail in step
+  ---
+  duration_ms: 1.6584
+  type: 'test'
+  ...
+# Subtest: row st-29: A product analytics platform that shows how users move through an app and where they drop off
+ok 30 - row st-29: A product analytics platform that shows how users move through an app and where they drop off
+  ---
+  duration_ms: 3.1994
+  type: 'test'
+  ...
+# Subtest: row st-30: A customer success platform that scores account health and flags renewal risk
+ok 31 - row st-30: A customer success platform that scores account health and flags renewal risk
+  ---
+  duration_ms: 1.994
+  type: 'test'
+  ...
+# Subtest: row st-31: Construction management software for general contractors that handles budgets, change orders, RFIs and subcontractor billing on active projects
+ok 32 - row st-31: Construction management software for general contractors that handles budgets, change orders, RFIs and subcontractor billing on active projects
+  ---
+  duration_ms: 3.5347
+  type: 'test'
+  ...
+# Subtest: row st-32: A construction project management platform that tracks drawings, daily site logs and subcontractor payments, sold to builders and contractors
+ok 33 - row st-32: A construction project management platform that tracks drawings, daily site logs and subcontractor payments, sold to builders and contractors
+  ---
+  duration_ms: 1.9503
+  type: 'test'
+  ...
+# Subtest: row st-33: Property management software that handles leasing, rent collection, owner statements and maintenance requests for residential landlords and property managers
+ok 34 - row st-33: Property management software that handles leasing, rent collection, owner statements and maintenance requests for residential landlords and property managers
+  ---
+  duration_ms: 3.0671
+  type: 'test'
+  ...
+# Subtest: row st-34: A tenant portal and lease management system where renters pay online and report problems, built for portfolios of rental homes
+ok 35 - row st-34: A tenant portal and lease management system where renters pay online and report problems, built for portfolios of rental homes
+  ---
+  duration_ms: 1.9533
+  type: 'test'
+  ...
+# Subtest: row st-35: Home services software that schedules technicians, sends quotes and takes payment on site, for plumbing, heating and electrical businesses
+ok 36 - row st-35: Home services software that schedules technicians, sends quotes and takes payment on site, for plumbing, heating and electrical businesses
+  ---
+  duration_ms: 3.2989
+  type: 'test'
+  ...
+# Subtest: row st-36: A field service management app for technicians who run service jobs, with work orders, photos, parts on the van and invoicing from the phone
+ok 37 - row st-36: A field service management app for technicians who run service jobs, with work orders, photos, parts on the van and invoicing from the phone
+  ---
+  duration_ms: 2.5999
+  type: 'test'
+  ...
+# Subtest: row st-37: Retail execution software that lets field reps capture orders, follow beat plans and see schemes at each outlet, sold to consumer goods companies
+ok 38 - row st-37: Retail execution software that lets field reps capture orders, follow beat plans and see schemes at each outlet, sold to consumer goods companies
+  ---
+  duration_ms: 4.6224
+  type: 'test'
+  ...
+# Subtest: row st-38: A distributor management system that tracks secondary sales, stock and claims between a manufacturer and its distributors
+ok 39 - row st-38: A distributor management system that tracks secondary sales, stock and claims between a manufacturer and its distributors
+  ---
+  duration_ms: 1.8082
+  type: 'test'
+  ...
+# Subtest: row st-39: HR and payroll software built for restaurant groups, with shift scheduling, tip pooling and labour compliance for hourly staff
+ok 40 - row st-39: HR and payroll software built for restaurant groups, with shift scheduling, tip pooling and labour compliance for hourly staff
+  ---
+  duration_ms: 4.6164
+  type: 'test'
+  ...
+# Subtest: row st-40: Time and attendance and workforce management software for staffing agencies, with timesheets, overtime rules and pay runs for temporary workers
+ok 41 - row st-40: Time and attendance and workforce management software for staffing agencies, with timesheets, overtime rules and pay runs for temporary workers
+  ---
+  duration_ms: 2.7302
+  type: 'test'
+  ...
+# Subtest: row st-41: AI agents that take over repetitive back office tasks such as data entry and report preparation, with a person approving each action
+ok 42 - row st-41: AI agents that take over repetitive back office tasks such as data entry and report preparation, with a person approving each action
+  ---
+  duration_ms: 7.4531
+  type: 'test'
+  ...
+# Subtest: row st-42: An AI copilot for finance teams that drafts analyses, answers questions about the books and prepares routine reports
+ok 43 - row st-42: An AI copilot for finance teams that drafts analyses, answers questions about the books and prepares routine reports
+  ---
+  duration_ms: 1.8857
+  type: 'test'
+  ...
+# Subtest: row st-43: A speech recognition and text to speech model provider with an API that developers use to build voice products in many languages
+ok 44 - row st-43: A speech recognition and text to speech model provider with an API that developers use to build voice products in many languages
+  ---
+  duration_ms: 3.0468
+  type: 'test'
+  ...
+# Subtest: row st-44: A foundation model company that trains large language models and sells access to them through an API for builders
+ok 45 - row st-44: A foundation model company that trains large language models and sells access to them through an API for builders
+  ---
+  duration_ms: 2.4772
+  type: 'test'
+  ...
+# Subtest: row st-45: An enterprise search assistant that finds answers across company apps, documents and chat, respecting each person's access rights
+ok 46 - row st-45: An enterprise search assistant that finds answers across company apps, documents and chat, respecting each person's access rights
+  ---
+  duration_ms: 4.1499
+  type: 'test'
+  ...
+# Subtest: row st-46: A workplace search tool that connects to company knowledge bases and gives employees cited answers to their questions
+ok 47 - row st-46: A workplace search tool that connects to company knowledge bases and gives employees cited answers to their questions
+  ---
+  duration_ms: 2.9444
+  type: 'test'
+  ...
+# Subtest: row st-47: An IT services provider that builds and runs application portfolios, covering application maintenance, infrastructure management and a managed service desk for large enterprises
+ok 48 - row st-47: An IT services provider that builds and runs application portfolios, covering application maintenance, infrastructure management and a managed service desk for large enterprises
+  ---
+  duration_ms: 3.5485
+  type: 'test'
+  ...
+# Subtest: row st-48: A systems integrator that runs ERP implementation and cloud migration projects, then keeps the systems running under a managed services contract
+ok 49 - row st-48: A systems integrator that runs ERP implementation and cloud migration projects, then keeps the systems running under a managed services contract
+  ---
+  duration_ms: 1.7894
+  type: 'test'
+  ...
+# Subtest: row st-49: A BPO that runs customer support for consumer brands, with chat, email and voice teams working to shared service levels
+ok 50 - row st-49: A BPO that runs customer support for consumer brands, with chat, email and voice teams working to shared service levels
+  ---
+  duration_ms: 1.4411
+  type: 'test'
+  ...
+# Subtest: row st-50: A contact centre operator that handles inbound calls, chat and email, plus back office processing, on a per seat or per contact price
+ok 51 - row st-50: A contact centre operator that handles inbound calls, chat and email, plus back office processing, on a per seat or per contact price
+  ---
+  duration_ms: 1.0284
+  type: 'test'
+  ...
+# Subtest: row st-51: A digital engineering firm that builds and modernises software products with dedicated teams for software companies and enterprises
+ok 52 - row st-51: A digital engineering firm that builds and modernises software products with dedicated teams for software companies and enterprises
+  ---
+  duration_ms: 2.1002
+  type: 'test'
+  ...
+# Subtest: row st-52: Custom software development and mobile app development services delivered by dedicated squads on fixed scope or time and materials contracts
+ok 53 - row st-52: Custom software development and mobile app development services delivered by dedicated squads on fixed scope or time and materials contracts
+  ---
+  duration_ms: 1.1809
+  type: 'test'
+  ...
+# Subtest: row st-53: A data and analytics services firm that builds data pipelines, dashboards and predictive models for enterprise clients
+ok 54 - row st-53: A data and analytics services firm that builds data pipelines, dashboards and predictive models for enterprise clients
+  ---
+  duration_ms: 3.1712
+  type: 'test'
+  ...
+# Subtest: row st-54: Data annotation and labelling services that prepare images, text and audio for teams training machine learning models
+ok 55 - row st-54: Data annotation and labelling services that prepare images, text and audio for teams training machine learning models
+  ---
+  duration_ms: 2.0274
+  type: 'test'
+  ...
+# Subtest: row st-55: An operator selling managed network services and internet leased lines to companies with many branch sites, with uptime guarantees
+ok 56 - row st-55: An operator selling managed network services and internet leased lines to companies with many branch sites, with uptime guarantees
+  ---
+  duration_ms: 11.7124
+  type: 'test'
+  ...
+# Subtest: row st-56: We provide enterprise connectivity with SD WAN and business internet so retail chains can keep every store online
+ok 57 - row st-56: We provide enterprise connectivity with SD WAN and business internet so retail chains can keep every store online
+  ---
+  duration_ms: 3.7174
+  type: 'test'
+  ...
+# Subtest: row st-57: A messaging platform for sending business texts and one time passwords, with fraud filtering, paid per message
+ok 58 - row st-57: A messaging platform for sending business texts and one time passwords, with fraud filtering, paid per message
+  ---
+  duration_ms: 4.1834
+  type: 'test'
+  ...
+# Subtest: row st-58: An SMS gateway and voice API that lets apps send alerts and reminders to customers in many countries, billed by volume
+ok 59 - row st-58: An SMS gateway and voice API that lets apps send alerts and reminders to customers in many countries, billed by volume
+  ---
+  duration_ms: 3.2211
+  type: 'test'
+  ...
+# Subtest: row st-59: Roaming clearing and settlement services that help mobile operators reconcile partner charges and catch revenue leakage
+ok 60 - row st-59: Roaming clearing and settlement services that help mobile operators reconcile partner charges and catch revenue leakage
+  ---
+  duration_ms: 1.0428
+  type: 'test'
+  ...
+# Subtest: row st-60: Billing support systems and a signalling firewall that mobile operators use to bill partners and block abuse on their networks
+ok 61 - row st-60: Billing support systems and a signalling firewall that mobile operators use to bill partners and block abuse on their networks
+  ---
+  duration_ms: 4.4329
+  type: 'test'
+  ...
+# Subtest: row st-61: A cloud phone system with SIP trunking and softphones that replaces desk phones across offices
+ok 62 - row st-61: A cloud phone system with SIP trunking and softphones that replaces desk phones across offices
+  ---
+  duration_ms: 1.646
+  type: 'test'
+  ...
+# Subtest: row st-62: Unified communications software that brings calls, meetings and call routing together for company teams, priced per user
+ok 63 - row st-62: Unified communications software that brings calls, meetings and call routing together for company teams, priced per user
+  ---
+  duration_ms: 1.3157
+  type: 'test'
+  ...
+# Subtest: row st-63: A developer platform for source control, CI and security scanning in one place
+ok 64 - row st-63: A developer platform for source control, CI and security scanning in one place
+  ---
+  duration_ms: 2.5725
+  type: 'test'
+  ...
+# Subtest: row st-64: A DevOps platform with git hosting, continuous integration and release automation for engineering teams
+ok 65 - row st-64: A DevOps platform with git hosting, continuous integration and release automation for engineering teams
+  ---
+  duration_ms: 3.019
+  type: 'test'
+  ...
+# Subtest: row st-65: An error and performance monitoring tool that shows developers what broke in production and why
+ok 66 - row st-65: An error and performance monitoring tool that shows developers what broke in production and why
+  ---
+  duration_ms: 2.893
+  type: 'test'
+  ...
+# Subtest: row st-66: An observability platform that collects logs, metrics and traces from services so engineers can find the cause of incidents
+ok 67 - row st-66: An observability platform that collects logs, metrics and traces from services so engineers can find the cause of incidents
+  ---
+  duration_ms: 3.6655
+  type: 'test'
+  ...
+# Subtest: row st-67: A testing platform that runs automated tests for web and mobile apps across many browsers and real devices
+ok 68 - row st-67: A testing platform that runs automated tests for web and mobile apps across many browsers and real devices
+  ---
+  duration_ms: 2.8186
+  type: 'test'
+  ...
+# Subtest: row st-68: API testing and test automation tools that let QA teams catch regressions before every release
+ok 69 - row st-68: API testing and test automation tools that let QA teams catch regressions before every release
+  ---
+  duration_ms: 3.5663
+  type: 'test'
+  ...
+# Subtest: row st-69: A container platform that gives developers the same local and cloud development environments on every laptop
+ok 70 - row st-69: A container platform that gives developers the same local and cloud development environments on every laptop
+  ---
+  duration_ms: 3.7752
+  type: 'test'
+  ...
+# Subtest: row st-70: Developer environments in the cloud, ready in minutes, so new hires can start work on day one
+ok 71 - row st-70: Developer environments in the cloud, ready in minutes, so new hires can start work on day one
+  ---
+  duration_ms: 3.4084
+  type: 'test'
+  ...
+# Subtest: row st-71: Cloud security that finds misconfigurations and risky access across cloud accounts and ranks them by real exposure
+ok 72 - row st-71: Cloud security that finds misconfigurations and risky access across cloud accounts and ranks them by real exposure
+  ---
+  duration_ms: 5.1098
+  type: 'test'
+  ...
+# Subtest: row st-72: A cloud workload protection and container security product that watches running workloads for threats
+ok 73 - row st-72: A cloud workload protection and container security product that watches running workloads for threats
+  ---
+  duration_ms: 3.5802
+  type: 'test'
+  ...
+# Subtest: row st-73: An identity and access management product with single sign on and multi factor login for company applications
+ok 74 - row st-73: An identity and access management product with single sign on and multi factor login for company applications
+  ---
+  duration_ms: 2.6398
+  type: 'test'
+  ...
+# Subtest: row st-74: Privileged access management that controls and records admin access to servers and databases
+ok 75 - row st-74: Privileged access management that controls and records admin access to servers and databases
+  ---
+  duration_ms: 2.5866
+  type: 'test'
+  ...
+# Subtest: row st-75: An email security product that stops phishing and fake invoice emails before they reach inboxes
+ok 76 - row st-75: An email security product that stops phishing and fake invoice emails before they reach inboxes
+  ---
+  duration_ms: 3.3275
+  type: 'test'
+  ...
+# Subtest: row st-76: Business email compromise protection and phishing simulation for staff mailboxes, with one click reporting
+ok 77 - row st-76: Business email compromise protection and phishing simulation for staff mailboxes, with one click reporting
+  ---
+  duration_ms: 2.9842
+  type: 'test'
+  ...
+# Subtest: row st-77: Application security testing that scans source code and open source dependencies and suggests fixes inside developer workflows
+ok 78 - row st-77: Application security testing that scans source code and open source dependencies and suggests fixes inside developer workflows
+  ---
+  duration_ms: 6.9686
+  type: 'test'
+  ...
+# Subtest: row st-78: An API security and secrets scanning tool that finds exposed keys and weak endpoints before release
+ok 79 - row st-78: An API security and secrets scanning tool that finds exposed keys and weak endpoints before release
+  ---
+  duration_ms: 4.6167
+  type: 'test'
+  ...
+# Subtest: row st-79: A managed detection and response service where analysts watch alerts around the clock and act on threats for customers
+ok 80 - row st-79: A managed detection and response service where analysts watch alerts around the clock and act on threats for customers
+  ---
+  duration_ms: 3.8133
+  type: 'test'
+  ...
+# Subtest: row st-80: A security operations centre run for customers as a monthly service, with incident response included
+ok 81 - row st-80: A security operations centre run for customers as a monthly service, with incident response included
+  ---
+  duration_ms: 5.877
+  type: 'test'
+  ...
+# Subtest: row st-81: Endpoint protection software that detects and blocks malware and ransomware on laptops and servers
+ok 82 - row st-81: Endpoint protection software that detects and blocks malware and ransomware on laptops and servers
+  ---
+  duration_ms: 2.6067
+  type: 'test'
+  ...
+# Subtest: row st-82: A next generation firewall and zero trust network access service for branch offices and remote workers
+ok 83 - row st-82: A next generation firewall and zero trust network access service for branch offices and remote workers
+  ---
+  duration_ms: 1.9539
+  type: 'test'
+  ...
+# Subtest: row m21a-tanla: A messaging platform for sending business texts and one time passwords, with fraud filtering and data security, paid per message
+ok 84 - row m21a-tanla: A messaging platform for sending business texts and one time passwords, with fraud filtering and data security, paid per message
+  ---
+  duration_ms: 10.4384
+  type: 'test'
+  ...
+# Subtest: row m21a-zendesk: Customer service software with AI agents, ticketing and a help center
+ok 85 - row m21a-zendesk: Customer service software with AI agents, ticketing and a help center
+  ---
+  duration_ms: 6.6156
+  type: 'test'
+  ...
+# Subtest: row m21a-plaid: API platform that connects apps to users' bank accounts for payments
+ok 86 - row m21a-plaid: API platform that connects apps to users' bank accounts for payments
+  ---
+  duration_ms: 8.4019
+  type: 'test'
+  ...
+# Subtest: row m21a-freight-visibility: Freight visibility platform that tracks shipments in real time across carriers and predicts arrival times
+ok 87 - row m21a-freight-visibility: Freight visibility platform that tracks shipments in real time across carriers and predicts arrival times
+  ---
+  duration_ms: 10.6999
+  type: 'test'
+  ...
+# Subtest: row m21a-freight-market: Online freight marketplace and software where shippers compare rates and book capacity from carriers, with the platform taking a share of each booking
+ok 88 - row m21a-freight-market: Online freight marketplace and software where shippers compare rates and book capacity from carriers, with the platform taking a share of each booking
+  ---
+  duration_ms: 37.0204
+  type: 'test'
+  ...
+# Subtest: row m21a-procore: Construction management software for general contractors
+ok 89 - row m21a-procore: Construction management software for general contractors
+  ---
+  duration_ms: 41.8373
+  type: 'test'
+  ...
+# Subtest: row m21a-property: Property management software for landlords and managers that handles leasing, rent collection and maintenance requests
+ok 90 - row m21a-property: Property management software for landlords and managers that handles leasing, rent collection and maintenance requests
+  ---
+  duration_ms: 31.2669
+  type: 'test'
+  ...
+# Subtest: row m21a-field: Field service software that schedules and dispatches technicians and sends invoices after each job
+ok 91 - row m21a-field: Field service software that schedules and dispatches technicians and sends invoices after each job
+  ---
+  duration_ms: 27.0592
+  type: 'test'
+  ...
+# Subtest: row m21a-hexaware: IT services provider that builds, modernizes and runs application portfolios, with managed services and delivery teams
+ok 92 - row m21a-hexaware: IT services provider that builds, modernizes and runs application portfolios, with managed services and delivery teams
+  ---
+  duration_ms: 19.3804
+  type: 'test'
+  ...
+# Subtest: row m21a-gitlab: Developer platform for source control, CI/CD and security scanning in one application
+ok 93 - row m21a-gitlab: Developer platform for source control, CI/CD and security scanning in one application
+  ---
+  duration_ms: 20.1098
+  type: 'test'
+  ...
+# Subtest: row m21a-glean: Enterprise search assistant that finds answers across a company's apps and documents
+ok 94 - row m21a-glean: Enterprise search assistant that finds answers across a company's apps and documents
+  ---
+  duration_ms: 34.3556
+  type: 'test'
+  ...
+# Subtest: row m21a-okta: Identity and access management that secures every sign in with single sign-on and multi-factor authentication
+ok 95 - row m21a-okta: Identity and access management that secures every sign in with single sign-on and multi-factor authentication
+  ---
+  duration_ms: 27.9352
+  type: 'test'
+  ...
+# Subtest: row m21a-card: Card issuing and processing platform for banks and fintechs that issue their own cards
+ok 96 - row m21a-card: Card issuing and processing platform for banks and fintechs that issue their own cards
+  ---
+  duration_ms: 36.0565
+  type: 'test'
+  ...
+# Subtest: row m21a-email: Email security product that stops phishing and account takeover by learning normal behaviour
+ok 97 - row m21a-email: Email security product that stops phishing and account takeover by learning normal behaviour
+  ---
+  duration_ms: 22.6539
+  type: 'test'
+  ...
+# Subtest: row m21a-observ: Error and performance monitoring for application developers, priced by event volume with plan tiers
+ok 98 - row m21a-observ: Error and performance monitoring for application developers, priced by event volume with plan tiers
+  ---
+  duration_ms: 18.7375
+  type: 'test'
+  ...
+# Subtest: row st-ss1: A shipping aggregator for online sellers with several courier partners, cash on delivery and return handling
+ok 99 - row st-ss1: A shipping aggregator for online sellers with several courier partners, cash on delivery and return handling
+  ---
+  duration_ms: 15.7926
+  type: 'test'
+  ...
+# Subtest: row st-ss2: An ecommerce enablement platform that helps sellers manage shipping, orders and fulfilment from one dashboard
+ok 100 - row st-ss2: An ecommerce enablement platform that helps sellers manage shipping, orders and fulfilment from one dashboard
+  ---
+  duration_ms: 17.353
+  type: 'test'
+  ...
+# Subtest: row st-r22-1: A property management system and point of sale for independent hotels, with front desk, housekeeping and built in card payments
+ok 101 - row st-r22-1: A property management system and point of sale for independent hotels, with front desk, housekeeping and built in card payments
+  ---
+  duration_ms: 11.8638
+  type: 'test'
+  ...
+# Subtest: row st-r22-2: Restaurant POS and kitchen management software with online ordering, table payments, stock counts and staff rotas
+ok 102 - row st-r22-2: Restaurant POS and kitchen management software with online ordering, table payments, stock counts and staff rotas
+  ---
+  duration_ms: 14.4184
+  type: 'test'
+  ...
+# Subtest: row st-r22-3: ERP and POS software for retail stores and wholesale distributors with billing, stock, purchase and accounting
+ok 103 - row st-r22-3: ERP and POS software for retail stores and wholesale distributors with billing, stock, purchase and accounting
+  ---
+  duration_ms: 10.8917
+  type: 'test'
+  ...
+# Subtest: row st-r22-4: A cloud PMS with a channel manager for boutique hotels and hostels, with housekeeping and guest messaging
+ok 104 - row st-r22-4: A cloud PMS with a channel manager for boutique hotels and hostels, with housekeeping and guest messaging
+  ---
+  duration_ms: 7.3905
+  type: 'test'
+  ...
+# Subtest: row st-r22-aw1: A human risk platform that automates adaptive phishing training for staff and measures how often they report suspicious messages
+ok 105 - row st-r22-aw1: A human risk platform that automates adaptive phishing training for staff and measures how often they report suspicious messages
+  ---
+  duration_ms: 9.2241
+  type: 'test'
+  ...
+# Subtest: row st-r22-aw2: Security awareness training for employees with short practice sessions and a dashboard of repeat clickers
+ok 106 - row st-r22-aw2: Security awareness training for employees with short practice sessions and a dashboard of repeat clickers
+  ---
+  duration_ms: 4.4546
+  type: 'test'
+  ...
+# Subtest: row st-r22-ma1: A mobile application security testing service that scans Android and iOS app binaries before each release and reports findings with fix guidance
+ok 107 - row st-r22-ma1: A mobile application security testing service that scans Android and iOS app binaries before each release and reports findings with fix guidance
+  ---
+  duration_ms: 4.4255
+  type: 'test'
+  ...
+# Subtest: row st-r22-ma2: Automated mobile app security scanning with compliance evidence for banks that publish customer apps
+ok 108 - row st-r22-ma2: Automated mobile app security scanning with compliance evidence for banks that publish customer apps
+  ---
+  duration_ms: 3.6408
+  type: 'test'
+  ...
+# Subtest: row st-r22-cb1: A core banking platform for banks and lenders that runs deposits, loans and accounts on one ledger
+ok 109 - row st-r22-cb1: A core banking platform for banks and lenders that runs deposits, loans and accounts on one ledger
+  ---
+  duration_ms: 4.8858
+  type: 'test'
+  ...
+# Subtest: row st-r22-cb2: A cloud banking platform with product configuration for digital banks, including a core ledger
+ok 110 - row st-r22-cb2: A cloud banking platform with product configuration for digital banks, including a core ledger
+  ---
+  duration_ms: 3.9872
+  type: 'test'
+  ...
+# Subtest: row st-r22-di1: Managed open source data infrastructure: hosted Kafka, PostgreSQL and ClickHouse with backups, upgrades and failover
+ok 111 - row st-r22-di1: Managed open source data infrastructure: hosted Kafka, PostgreSQL and ClickHouse with backups, upgrades and failover
+  ---
+  duration_ms: 2.463
+  type: 'test'
+  ...
+# Subtest: row st-r22-di2: A database as a service for engineering teams with automatic scaling and point in time recovery
+ok 112 - row st-r22-di2: A database as a service for engineering teams with automatic scaling and point in time recovery
+  ---
+  duration_ms: 2.8319
+  type: 'test'
+  ...
+# Subtest: row st-r26b-1: An intelligent document processing platform that extracts data from invoices and forms
+ok 113 - row st-r26b-1: An intelligent document processing platform that extracts data from invoices and forms
+  ---
+  duration_ms: 3.6212
+  type: 'test'
+  ...
+# Subtest: row st-r26b-2: Document AI that classifies scanned forms and captures their data for back office teams
+ok 114 - row st-r26b-2: Document AI that classifies scanned forms and captures their data for back office teams
+  ---
+  duration_ms: 3.4485
+  type: 'test'
+  ...
+# Subtest: row st-r26b-3: An AI video generator that turns slides into training videos with AI avatars
+ok 115 - row st-r26b-3: An AI video generator that turns slides into training videos with AI avatars
+  ---
+  duration_ms: 2.8582
+  type: 'test'
+  ...
+# Subtest: row st-r26b-4: Text to video software with AI presenters and voiceovers in many languages
+ok 116 - row st-r26b-4: Text to video software with AI presenters and voiceovers in many languages
+  ---
+  duration_ms: 5.5338
+  type: 'test'
+  ...
+# Subtest: row st-r26b-5: Staff augmentation that adds vetted nearshore engineers to your development teams
+ok 117 - row st-r26b-5: Staff augmentation that adds vetted nearshore engineers to your development teams
+  ---
+  duration_ms: 2.1655
+  type: 'test'
+  ...
+# Subtest: row st-r26b-6: Team augmentation with vetted nearshore engineers who join the client's own engineering teams
+ok 118 - row st-r26b-6: Team augmentation with vetted nearshore engineers who join the client's own engineering teams
+  ---
+  duration_ms: 3.1299
+  type: 'test'
+  ...
+# Subtest: row st-r26b-7: Product management software for roadmaps, customer feedback and prioritization
+ok 119 - row st-r26b-7: Product management software for roadmaps, customer feedback and prioritization
+  ---
+  duration_ms: 2.6374
+  type: 'test'
+  ...
+# Subtest: row st-r26b-8: Roadmapping software that helps product teams collect ideas and plan their product direction
+ok 120 - row st-r26b-8: Roadmapping software that helps product teams collect ideas and plan their product direction
+  ---
+  duration_ms: 2.8152
+  type: 'test'
+  ...
+# Subtest: row st-r26b-9: A digital adoption platform with in-app guidance and walkthroughs for employees
+ok 121 - row st-r26b-9: A digital adoption platform with in-app guidance and walkthroughs for employees
+  ---
+  duration_ms: 2.7961
+  type: 'test'
+  ...
+# Subtest: row st-r26b-10: Software adoption platform that guides users inside the enterprise applications they already use
+ok 122 - row st-r26b-10: Software adoption platform that guides users inside the enterprise applications they already use
+  ---
+  duration_ms: 3.082
+  type: 'test'
+  ...
+# Subtest: row st-r26b-11: Penetration testing as a service with vetted testers and retesting
+ok 123 - row st-r26b-11: Penetration testing as a service with vetted testers and retesting
+  ---
+  duration_ms: 0.9541
+  type: 'test'
+  ...
+# Subtest: row st-r26b-12: Offensive security testing and red team exercises delivered through a platform
+ok 124 - row st-r26b-12: Offensive security testing and red team exercises delivered through a platform
+  ---
+  duration_ms: 0.8852
+  type: 'test'
+  ...
+# Subtest: row st-r26b-13: External attack surface management that discovers internet-facing assets and exposed services
+ok 125 - row st-r26b-13: External attack surface management that discovers internet-facing assets and exposed services
+  ---
+  duration_ms: 1.8843
+  type: 'test'
+  ...
+# Subtest: row st-r26b-14: Attack surface monitoring and dynamic application security testing for web applications
+ok 126 - row st-r26b-14: Attack surface monitoring and dynamic application security testing for web applications
+  ---
+  duration_ms: 3.0047
+  type: 'test'
+  ...
+# Subtest: row st-r26b-15: Process orchestration software that runs end-to-end business processes with BPMN
+ok 127 - row st-r26b-15: Process orchestration software that runs end-to-end business processes with BPMN
+  ---
+  duration_ms: 2.8003
+  type: 'test'
+  ...
+# Subtest: row st-r26b-16: A workflow engine for long running business processes and cases
+ok 128 - row st-r26b-16: A workflow engine for long running business processes and cases
+  ---
+  duration_ms: 1.722
+  type: 'test'
+  ...
+# Subtest: row st-r26b-17: Open source database support and consulting with no license fees
+ok 129 - row st-r26b-17: Open source database support and consulting with no license fees
+  ---
+  duration_ms: 1.7711
+  type: 'test'
+  ...
+# Subtest: row st-r26b-18: Open-source software support subscriptions and consulting for PostgreSQL and MySQL
+ok 130 - row st-r26b-18: Open-source software support subscriptions and consulting for PostgreSQL and MySQL
+  ---
+  duration_ms: 1.1127
+  type: 'test'
+  ...
+# Subtest: row st-r26b-19: IoT SIMs and eSIMs for connected devices in many countries
+ok 131 - row st-r26b-19: IoT SIMs and eSIMs for connected devices in many countries
+  ---
+  duration_ms: 1.8272
+  type: 'test'
+  ...
+# Subtest: row st-r26b-20: Cellular IoT connectivity with multi-network SIMs and a management portal
+ok 132 - row st-r26b-20: Cellular IoT connectivity with multi-network SIMs and a management portal
+  ---
+  duration_ms: 2.1043
+  type: 'test'
+  ...
+# Subtest: the owner's three product category cases are read by the product, not the buzzword
+ok 133 - the owner's three product category cases are read by the product, not the buzzword
+  ---
+  duration_ms: 3.1953
+  type: 'test'
+  ...
+# Subtest: buzzwords still decide when no product category is named, and a real AI product stays AI native
+ok 134 - buzzwords still decide when no product category is named, and a real AI product stays AI native
+  ---
+  duration_ms: 3.2977
+  type: 'test'
+  ...
+# Subtest: the neutral entry of each vertical holds no stock line of one sub-type
+ok 135 - the neutral entry of each vertical holds no stock line of one sub-type
+  ---
+  duration_ms: 2.8678
+  type: 'test'
+  ...
+# Subtest: two companies of one vertical get different fitting notes
+ok 136 - two companies of one vertical get different fitting notes
+  ---
+  duration_ms: 7.6678
+  type: 'test'
+  ...
+# Subtest: a sub-type is used only when exactly one sub-type of the vertical is named
+ok 137 - a sub-type is used only when exactly one sub-type of the vertical is named
+  ---
+  duration_ms: 2.1127
+  type: 'test'
+  ...
+# Subtest: a sub-type with its own usual model sets it unless the seller says subscription
+ok 138 - a sub-type with its own usual model sets it unless the seller says subscription
+  ---
+  duration_ms: 4.7929
+  type: 'test'
+  ...
+# Subtest: profileFor keeps a sub-type when called twice and the investment profile still applies
+ok 139 - profileFor keeps a sub-type when called twice and the investment profile still applies
+  ---
+  duration_ms: 2.3394
+  type: 'test'
+  ...
+# Subtest: no figure, dash or named company in the sub-type text (B82)
+ok 140 - no figure, dash or named company in the sub-type text (B82)
+  ---
+  duration_ms: 1.8521
+  type: 'test'
+  ...
+# Subtest: a bare AI in the seller's words is not a category: the deal text or the job titles name the sector, but 'Voice AI for contact centres' stays AI native
+ok 141 - a bare AI in the seller's words is not a category: the deal text or the job titles name the sector, but 'Voice AI for contact centres' stays AI native
+  ---
+  duration_ms: 7.5387
+  type: 'test'
+  ...
+1..141
+# tests 141
+# suites 0
+# pass 141
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2067.7293
