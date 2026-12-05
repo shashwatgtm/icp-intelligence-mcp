@@ -22,6 +22,8 @@ Fix 6: timeouts, transient errors, blocked requests and checks that exceed the r
 
 Fix 7: score dated AI/cloud/security initiatives from newsroom/feed events, filing document text, topic-specific hiring bursts and dated partner pages. Fetch up to two tied filing documents only when a scoring criterion needs them; source URLs identify the actual documents. Proof: four `R9 fix 7` tests cover source-to-score mapping, a stubbed Ashby board, requested lookup pages/budgets and a tied filing document. Undated, stale and negated claims do not receive positive points. TypeScript clean; 80/80 relevant tests passed.
 
+Fix 9: scoring and lookalikes share country expansion, printed in the answer. Coverage includes EMEA, Middle East, all 54 African countries, North Africa, Southeast Asia, Nordics, DACH, Western Europe, UK/US abbreviations and India. Proof: `R9 fix 9: shared region expansion covers requested countries in scoring and search` uses handwritten country/Q-ID cases and checks visible expansion. Corrected an old assertion that treated EMEA-only roles as European. TypeScript clean; 81/81 relevant tests passed.
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -30,4 +32,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fixes 8–11 pending. Final build and full-suite receipt pending.
+Fixes 8, 10 and 11 pending. Final build and full-suite receipt pending.

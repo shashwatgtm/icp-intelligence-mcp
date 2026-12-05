@@ -74,7 +74,7 @@ test('round 7 (R10): "hires mostly in Europe" is scored from the share of open r
   const no = T.scoreCriterion(h([['Remote', 6], ['Remote (EMEA)', 2], ['New York', 2]], 10), { criterion: 'Hiring footprint', importance: 'critical', values: ['hires mostly in Europe'] });
   assert.equal(no.missing, undefined, 'the criterion fires: a fact is shown even when it does not match');
   assert.equal(no.points, 0);
-  assert.match(no.shown, /2 of its 10 open roles/);
+  assert.match(no.shown, /0 of its 10 open roles/, 'EMEA alone does not establish that a role is in Europe');
   // A headquarters criterion still never uses where it hires.
   const hq = T.scoreCriterion(h([['London, UK', 9]], 10), { criterion: 'Headquartered in', importance: 'critical', values: ['Europe'] });
   assert.ok(hq.missing);

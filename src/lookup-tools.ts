@@ -480,10 +480,10 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     if (HIRE_CRIT.test(nv) && !/headquarter|\bhq\b|registered|based in/.test(n) && c.hiring?.places.length) {
       const h = c.hiring;
       const placed = h.places.map(([p, x]) => ({ p, x, ct: placeCountry(p) }));
-      const named = placed.filter(r => r.ct || REGION.some(([w]) => w.test(r.p)));
+      const named = placed.filter(r => r.ct || locationQs(r.p).length);
       const totalNamed = named.reduce((s, r) => s + r.x, 0);
       if (!totalNamed) { cell.missing = `its open roles name no country or region (${h.places.slice(0, 3).map(([p, x]) => `${p} ${x}`).join(', ')})`; return cell; }
-      const inV = (v: string) => { const reg = REGION.find(([w]) => w.test(v)); return named.filter(r => reg ? reg[0].test(r.p) || (!!r.ct && reg[1].test(r.ct)) : !!r.ct && new RegExp(`\\b${r.ct.toLowerCase()}\\b`).test(v.toLowerCase())).reduce((s, r) => s + r.x, 0); };
+      const inV = (v: string) => named.filter(r => locationMatches(v, r.ct || r.p)).reduce((s, r) => s + r.x, 0);
       const shares = vals.map(v => ({ v, hit: inV(v) }));
       cell.fact = fact(c, 'open roles') || { field: 'open roles', value: String(h.total), source: `${h.board} job board`, url: h.url, fetched_at: h.at };
       const best = [...shares].sort((x, y) => y.hit - x.hit)[0];
@@ -513,11 +513,12 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
       : hirePlace ? { ctry: hirePlace.place, how: `${hirePlace.n} of its ${c.hiring!.total} open roles are in ${hirePlace.raw}, the most of any place (where it hires, not a registered country)`, ref: fact(c, 'open roles') } : undefined;
     if (!f && !alt) { cell.missing = c.hiring?.places.length && HIRE_CRIT.test(n) ? `no registered country; its open roles name no single place that holds most of them (${c.hiring.places.slice(0, 3).map(([p, x]) => `${p} ${x}`).join(', ')})` : (c.hiring?.places.length ? 'no country on Wikidata, a register, an SEC address or a country domain (where it hires is not used for a headquarters or region criterion)' : 'no country on Wikidata, a register, an SEC address, a country domain or its job board'); return cell; }
     cell.fact = f || alt!.ref; cell.shown = f ? `country ${f.value}` : alt!.how;
-    const ctry = f ? (c.wikidata?.countries || []) : alt!.ctry.split('; ').map(x => (x.split(/,| - /).pop() || x).trim()).concat(alt!.ctry.split('; '));
-    if (!vals.some(v => REGION.some(([word]) => word.test(v)) || /^[A-Z][a-z]+/.test(v.trim()) && !/^(yes|no|none)$/i.test(v.trim()))) { cell.missing = 'the values you listed name no country or region to compare'; return cell; }
+    const ctry = f ? (c.wikidata?.countries?.length ? c.wikidata.countries : f.value.split(/[,;]/)) : alt!.ctry.split('; ').map(x => (x.split(/,| - /).pop() || x).trim()).concat(alt!.ctry.split('; '));
+    if (!vals.some(v => locationQs(v).length)) { cell.missing = 'no evidence: the values you listed name no recognized country or region to compare'; return cell; }
     const word = (v: string, x: string) => x.length >= 2 && new RegExp(`(^|[^a-z])${x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`).test(v.toLowerCase());
     const full = ctry.map(x => ({ US: 'United States', USA: 'United States', UK: 'United Kingdom', UAE: 'United Arab Emirates', KSA: 'Saudi Arabia' } as Record<string, string>)[x] || x);
-    pick(v => full.some(x => word(v, x)) || REGION.some(([wd, set]) => wd.test(v) && full.some(x => set.test(x) || (!f && wd.test(x)))));
+    if (!full.some(x => locationQs(x).length)) { cell.missing = 'no evidence: the fetched location cannot be mapped to a country'; return cell; }
+    pick(v => full.some(x => locationMatches(v, x)));
     return cell;
   }
   if (/size|employee|headcount|staff|people/.test(n)) {
@@ -626,7 +627,9 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
     blocks.push(`**${label}**\n\n| Criterion | Weight | Public fact | Points |\n|---|---|---|---|\n${rows.join('\n')}\n\n${verdict}`);
   }
   const order = ranked.length > 1 ? `\n**Ranking from public facts:** ${ranked.sort((x, y) => y.got / y.max - x.got / x.max || y.cover - x.cover).map((r, i) => `${i + 1}. ${r.label} (${r.got} of ${r.max}, ${r.pct}%, ${r.tier === 'no tier' ? 'no tier' : `tier ${r.tier}`}; facts cover ${Math.round(r.cover * 100)}% of the weight)`).join('; ')}. Ranked by fit on known criteria; coverage breaks equal scores. A partial fit still needs discovery on the unknown criteria before qualification.\n` : '';
-  const text = `${head('Your model applied to real companies', cs)}\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no public fact is left out, not scored 0.\n\n${blocks.join('\n\n')}\n${order}`;
+  const expansions = [...new Set(crit.filter(k => /region|countr|geo|location|headquarter|footprint|\bhq\b/i.test(k.criterion || '')).flatMap(k => k.values || []).filter(v => locationQs(v).length))];
+  const expanded = expansions.length ? `\n**Region expansion used:** ${expansions.map(v => `${e(v)}: ${e(locationCountries(v).join(', '))}`).join('; ')}.\n` : '';
+  const text = `${head('Your model applied to real companies', cs)}\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no public fact is left out, not scored 0.\n${expanded}\n${blocks.join('\n\n')}\n${order}`;
   return result(T, text, cs);
 }
 
@@ -731,22 +734,38 @@ const COUNTRY_Q: Record<string, string> = { india: 'Q668', 'united states': 'Q30
 const EU_Q = ['Q183', 'Q142', 'Q55', 'Q29999', 'Q34', 'Q29', 'Q38', 'Q27', 'Q36', 'Q31', 'Q40', 'Q45', 'Q35', 'Q33', 'Q191', 'Q32', 'Q213', 'Q218', 'Q28', 'Q211', 'Q37', 'Q41', 'Q224', 'Q214', 'Q215', 'Q219', 'Q229', 'Q233'];
 // Round 8 (red team round 5: "Western Europe", "Africa" and "Europe" found nothing): region words for lookalike locations.
 const WEST_EU_Q = ['Q145', 'Q27', 'Q142', 'Q183', 'Q55', 'Q29999', 'Q31', 'Q32', 'Q39', 'Q40', 'Q29', 'Q45', 'Q38'];
-const AFRICA_Q = ['Q1033', 'Q114', 'Q258', 'Q79', 'Q117', 'Q1037', 'Q1028', 'Q115', 'Q924', 'Q1036', 'Q1041', 'Q1008', 'Q262', 'Q948'];
+const AFRICA_NAMES: Record<string, string> = { Nigeria: 'Q1033', Kenya: 'Q114', 'South Africa': 'Q258', Egypt: 'Q79', Ghana: 'Q117', Rwanda: 'Q1037', Morocco: 'Q1028', Ethiopia: 'Q115', Tanzania: 'Q924', Uganda: 'Q1036', Senegal: 'Q1041', "Côte d’Ivoire": 'Q1008', Algeria: 'Q262', Tunisia: 'Q948', Angola: 'Q916', Benin: 'Q962', Botswana: 'Q963', 'Burkina Faso': 'Q965', Burundi: 'Q967', 'Cabo Verde': 'Q1011', Cameroon: 'Q1009', 'Central African Republic': 'Q929', Chad: 'Q657', Comoros: 'Q970', 'Republic of the Congo': 'Q971', 'Democratic Republic of the Congo': 'Q974', Djibouti: 'Q977', 'Equatorial Guinea': 'Q983', Eritrea: 'Q986', Eswatini: 'Q1050', Gabon: 'Q1000', Gambia: 'Q1005', Guinea: 'Q1006', 'Guinea-Bissau': 'Q1007', Lesotho: 'Q1013', Liberia: 'Q1014', Libya: 'Q1016', Madagascar: 'Q1019', Malawi: 'Q1020', Mali: 'Q912', Mauritania: 'Q1025', Mauritius: 'Q1027', Mozambique: 'Q1029', Namibia: 'Q1030', Niger: 'Q1032', 'São Tomé and Príncipe': 'Q1039', Seychelles: 'Q1042', 'Sierra Leone': 'Q1044', Somalia: 'Q1045', 'South Sudan': 'Q958', Sudan: 'Q1049', Togo: 'Q945', Zambia: 'Q953', Zimbabwe: 'Q954' };
+const AFRICA_Q = Object.values(AFRICA_NAMES);
+const NORTH_AFRICA_Q = ['Q79', 'Q1028', 'Q262', 'Q948', 'Q1016', 'Q1049'];
+const SEA_Q = ['Q334', 'Q252', 'Q833', 'Q928', 'Q881', 'Q869', 'Q921', 'Q424', 'Q819', 'Q836', 'Q574'];
 const LATAM_Q = ['Q155', 'Q96', 'Q414', 'Q298', 'Q739', 'Q419', 'Q77'];
 const APAC_Q = ['Q668', 'Q334', 'Q17', 'Q408', 'Q252', 'Q833', 'Q928', 'Q881', 'Q869', 'Q884', 'Q664', 'Q8646', 'Q148'];
-const ME_Q = ['Q878', 'Q851', 'Q846', 'Q817', 'Q398', 'Q842', 'Q801', 'Q810', 'Q79'];
+const ME_Q = ['Q878', 'Q851', 'Q846', 'Q817', 'Q398', 'Q842', 'Q801', 'Q810', 'Q79', 'Q822', 'Q858', 'Q796', 'Q794', 'Q805', 'Q43', 'Q219060'];
 const EAST_EU_Q = ['Q36', 'Q213', 'Q218', 'Q28', 'Q219', 'Q214', 'Q212', 'Q191', 'Q211', 'Q37', 'Q224', 'Q403'];
 const REGION_Q: Record<string, string[]> = { europe: ['Q145', 'Q39', 'Q20', ...EU_Q], emea: ['Q145', 'Q39', 'Q20', ...EU_Q, ...ME_Q, ...AFRICA_Q], 'europe middle east and africa': ['Q145', 'Q39', 'Q20', ...EU_Q, ...ME_Q, ...AFRICA_Q], eu: EU_Q, 'european union': EU_Q, 'western europe': WEST_EU_Q, 'eastern europe': EAST_EU_Q, 'central europe': ['Q183', 'Q40', 'Q39', 'Q36', 'Q213', 'Q28', 'Q214', 'Q215'], 'central and eastern europe': EAST_EU_Q, cee: EAST_EU_Q, nordics: ['Q34', 'Q20', 'Q35', 'Q33', 'Q189'], nordic: ['Q34', 'Q20', 'Q35', 'Q33', 'Q189'], scandinavia: ['Q34', 'Q20', 'Q35'], 'north america': ['Q30', 'Q16'], americas: ['Q30', 'Q16', ...LATAM_Q], dach: ['Q183', 'Q40', 'Q39'], benelux: ['Q31', 'Q55', 'Q29999', 'Q32'], 'uk and ireland': ['Q145', 'Q27'], 'uk ireland': ['Q145', 'Q27'], 'southeast asia': ['Q334', 'Q252', 'Q833', 'Q928', 'Q881', 'Q869'], sea: ['Q334', 'Q252', 'Q833', 'Q928', 'Q881', 'Q869'], asean: ['Q334', 'Q252', 'Q833', 'Q928', 'Q881', 'Q869'], gcc: ['Q878', 'Q851', 'Q846', 'Q817', 'Q398', 'Q842'], 'middle east': ME_Q, mena: [...ME_Q, 'Q1028', 'Q262', 'Q948'], africa: AFRICA_Q, 'sub saharan africa': AFRICA_Q.filter(q => !['Q79', 'Q1028', 'Q262', 'Q948'].includes(q)), 'east africa': ['Q114', 'Q924', 'Q1036', 'Q1037', 'Q115'], 'west africa': ['Q1033', 'Q117', 'Q1041', 'Q1008'], 'north africa': ['Q79', 'Q1028', 'Q262', 'Q948'], 'latin america': LATAM_Q, latam: LATAM_Q, 'south america': LATAM_Q.filter(q => q !== 'Q96'), apac: APAC_Q, 'asia pacific': APAC_Q, asia: APAC_Q.filter(q => !['Q408', 'Q664'].includes(q)), anz: ['Q408', 'Q664'] };
 // A typed location that is not exactly a country or region word ("across Western Europe", "UK & Ireland") is read by the
 // country and region words it contains, longest first, as whole words.
+const MORE_COUNTRIES: Record<string, string> = { Iceland: 'Q189', Luxembourg: 'Q32', Czechia: 'Q213', Romania: 'Q218', Hungary: 'Q28', Latvia: 'Q211', Lithuania: 'Q37', Greece: 'Q41', Croatia: 'Q224', Slovakia: 'Q214', Slovenia: 'Q215', Bulgaria: 'Q219', Cyprus: 'Q229', Malta: 'Q233', Ukraine: 'Q212', Serbia: 'Q403', Albania: 'Q222', Montenegro: 'Q236', 'North Macedonia': 'Q221', 'Bosnia and Herzegovina': 'Q225', Moldova: 'Q217', Belarus: 'Q184', Russia: 'Q159', Andorra: 'Q228', Monaco: 'Q235', Liechtenstein: 'Q347', 'San Marino': 'Q238', 'Vatican City': 'Q237', Georgia: 'Q230', Armenia: 'Q399', Azerbaijan: 'Q227', 'Kingdom of the Netherlands': 'Q29999', Kuwait: 'Q817', Bahrain: 'Q398', Oman: 'Q842', Jordan: 'Q810', Lebanon: 'Q822', Syria: 'Q858', Iraq: 'Q796', Iran: 'Q794', Yemen: 'Q805', Palestine: 'Q219060', Thailand: 'Q869', Brunei: 'Q921', Cambodia: 'Q424', Laos: 'Q819', Myanmar: 'Q836', 'Timor-Leste': 'Q574', Argentina: 'Q414', Chile: 'Q298', Colombia: 'Q739', Peru: 'Q419', Uruguay: 'Q77', China: 'Q148', 'Hong Kong': 'Q8646' };
+const locationKey = (s: string) => s.toLowerCase().replace(/u\.s\.(?:a\.)?/g, 'us').replace(/u\.k\./g, 'uk').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+for (const [name, q] of Object.entries({ ...AFRICA_NAMES, ...MORE_COUNTRIES })) COUNTRY_Q[locationKey(name)] = q;
+const COUNTRY_LABELS = new Map<string, string>();
+for (const [name, q] of Object.entries(COUNTRY_Q)) if (!COUNTRY_LABELS.has(q)) COUNTRY_LABELS.set(q, name.replace(/\b[a-z]/g, x => x.toUpperCase()));
+for (const [name, q] of Object.entries({ ...AFRICA_NAMES, ...MORE_COUNTRIES })) COUNTRY_LABELS.set(q, name);
+const EUROPE_Q = [...new Set([...REGION_Q.europe, ...EAST_EU_Q, 'Q189', 'Q222', 'Q236', 'Q221', 'Q225', 'Q217', 'Q184', 'Q159', 'Q228', 'Q235', 'Q347', 'Q238', 'Q237', 'Q230', 'Q399', 'Q227', 'Q43'])];
+Object.assign(REGION_Q, { europe: EUROPE_Q, emea: [...new Set([...EUROPE_Q, ...ME_Q, ...AFRICA_Q])], 'europe middle east and africa': [...new Set([...EUROPE_Q, ...ME_Q, ...AFRICA_Q])], 'north africa': NORTH_AFRICA_Q, 'sub saharan africa': AFRICA_Q.filter(q => !NORTH_AFRICA_Q.includes(q)), mena: [...new Set([...ME_Q, ...NORTH_AFRICA_Q])], 'southeast asia': SEA_Q, 'south east asia': SEA_Q, sea: SEA_Q, asean: SEA_Q });
 const LOC_KEYS = [...Object.keys(REGION_Q), ...Object.keys(COUNTRY_Q)].sort((x, y) => y.length - x.length);
 export function locationQs(l: string): string[] {
-  const k = l.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const k = locationKey(l);
   if (COUNTRY_Q[k]) return [COUNTRY_Q[k]];
-  if (REGION_Q[k]) return REGION_Q[k];
+  if (REGION_Q[k]) return [...new Set(REGION_Q[k])];
   let rest = ` ${k} `; const out: string[] = [];
   for (const key of LOC_KEYS) if (rest.includes(` ${key} `)) { out.push(...(REGION_Q[key] || [COUNTRY_Q[key]])); rest = rest.replace(` ${key} `, ' '); }
   return [...new Set(out)];
+}
+export const locationCountries = (l: string): string[] => locationQs(l).map(q => COUNTRY_LABELS.get(q) || q);
+function locationMatches(wanted: string, actual: string): boolean {
+  const target = locationQs(wanted), have = locationQs(actual);
+  return !!have.length && have.every(q => target.includes(q) || q === 'Q29999' && target.includes('Q55') || q === 'Q55' && target.includes('Q29999'));
 }
 // A nationality word in a Wikidata description, and the country it names.
 const NATIONALITY: [RegExp, string][] = [[/\bamerican\b/i, 'Q30'], [/\b(british|english|scottish|welsh)\b/i, 'Q145'], [/\bgerman\b/i, 'Q183'], [/\bfrench\b/i, 'Q142'], [/\bswedish\b/i, 'Q34'], [/\bindian\b/i, 'Q668'], [/\bdutch\b/i, 'Q55'], [/\bcanadian\b/i, 'Q16'], [/\baustralian\b/i, 'Q408'], [/\birish\b/i, 'Q27'], [/\bspanish\b/i, 'Q29'], [/\bitalian\b/i, 'Q38'], [/\bisraeli\b/i, 'Q801'], [/\bjapanese\b/i, 'Q17'], [/\bchinese\b/i, 'Q148'], [/\bsingaporean\b/i, 'Q334'], [/\bbrazilian\b/i, 'Q155'], [/\bswiss\b/i, 'Q39'], [/\bpolish\b/i, 'Q36'], [/\bnorwegian\b/i, 'Q20'], [/\bdanish\b/i, 'Q35'], [/\bfinnish\b/i, 'Q33'], [/\bemirati\b/i, 'Q878'], [/\bsaudi\b/i, 'Q851'], [/\bnigerian\b/i, 'Q1033'], [/\bkenyan\b/i, 'Q114'], [/\bindonesian\b/i, 'Q252'], [/\bmexican\b/i, 'Q96'], [/\bbelgian\b/i, 'Q31'], [/\baustrian\b/i, 'Q40'], [/\bportuguese\b/i, 'Q45'], [/\bestonian\b/i, 'Q191'], [/\bkorean\b/i, 'Q884']];
@@ -820,6 +839,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const locQs = [...new Set(typedLoc.flatMap(locationQs))];
   const locKnown = typedLoc.filter(l => locationQs(l).length);
   const locUnknown = typedLoc.filter(l => !locationQs(l).length);
+  if (locKnown.length) lines.push(`- **Location expansion used:** ${locKnown.map(l => `${e(l)}: ${e(locationCountries(l).join(', '))}`).join('; ')}.`);
   const locQ = locQs.length ? locQs : undefined;
   const country: string | string[] | undefined = locQ || w?.countryIds[0];
   const queryP = inds.length ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), 5000) : Promise.resolve({ rows: [], ok: true, why: '' }), sparqlRows(lookQuery(inds, w?.id || ''), 5000)]) : undefined;

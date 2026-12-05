@@ -208,3 +208,24 @@ test('R9 fix 7: tied filing document supplies its own dated AI evidence and URL'
     assert.equal(cell.fact.url, doc);
   } finally { globalThis.fetch = original; }
 });
+
+test('R9 fix 9: shared region expansion covers requested countries in scoring and search', async () => {
+  const pairs = [['EMEA', 'Nigeria', 'Q1033'], ['EMEA', 'Kenya', 'Q114'], ['Middle East', 'Lebanon', 'Q822'], ['Africa', 'Libya', 'Q1016'], ['North Africa', 'Sudan', 'Q1049'], ['Southeast Asia', 'Myanmar', 'Q836'], ['Nordics', 'Iceland', 'Q189'], ['DACH', 'Austria', 'Q40'], ['Western Europe', 'France', 'Q142'], ['UK', 'United Kingdom', 'Q145'], ['India', 'India', 'Q668'], ['US', 'United States', 'Q30']];
+  for (const [region, country, q] of pairs) {
+    assert.ok(T.locationQs(region).includes(q), region);
+    assert.ok(T.locationCountries(region).includes(country), region);
+    const cell = T.scoreCriterion(co({ facts: [fact('country', country)], wikidata: { countries: [country] } }), { criterion: 'Region', importance: 'critical', values: [region] });
+    assert.equal(cell.points, 25, `${region}: ${country}`);
+  }
+  assert.equal(T.locationCountries('Africa').length, 54);
+  assert.deepEqual(T.locationCountries('DACH'), ['Germany', 'Austria', 'Switzerland']);
+  assert.deepEqual(T.locationQs('U.S.'), ['Q30']);
+  assert.deepEqual(T.locationQs('U.K.'), ['Q145']);
+  const original = L.companyLookup;
+  L.companyLookup = async () => co({ facts: [fact('country', 'Nigeria')], wikidata: { countries: ['Nigeria'] } });
+  try {
+    const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [{ criterion: 'Region', values: ['EMEA'] }] });
+    assert.match(answer.text, /Region expansion/);
+    assert.match(answer.text, /EMEA:[^\n]*Nigeria[^\n]*Kenya/);
+  } finally { L.companyLookup = original; }
+});
