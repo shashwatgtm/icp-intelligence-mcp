@@ -1,0 +1,658 @@
+TAP version 13
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech enterprise exact
+ok 1 - FIX3 icp-intelligence-mcp Logistics tech enterprise exact
+  ---
+  duration_ms: 879.1981
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech enterprise same
+ok 2 - FIX3 icp-intelligence-mcp Logistics tech enterprise same
+  ---
+  duration_ms: 19.3172
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech enterprise opposite
+ok 3 - FIX3 icp-intelligence-mcp Logistics tech enterprise opposite
+  ---
+  duration_ms: 18.584
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech enterprise explicit-negation
+ok 4 - FIX3 icp-intelligence-mcp Logistics tech enterprise explicit-negation
+  ---
+  duration_ms: 16.1022
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech midmarket exact
+ok 5 - FIX3 icp-intelligence-mcp Logistics tech midmarket exact
+  ---
+  duration_ms: 14.1625
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech midmarket same
+ok 6 - FIX3 icp-intelligence-mcp Logistics tech midmarket same
+  ---
+  duration_ms: 12.3491
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech midmarket opposite
+ok 7 - FIX3 icp-intelligence-mcp Logistics tech midmarket opposite
+  ---
+  duration_ms: 13.3139
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech midmarket explicit-negation
+ok 8 - FIX3 icp-intelligence-mcp Logistics tech midmarket explicit-negation
+  ---
+  duration_ms: 11.5637
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech small exact
+ok 9 - FIX3 icp-intelligence-mcp Logistics tech small exact
+  ---
+  duration_ms: 15.2277
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech small same
+ok 10 - FIX3 icp-intelligence-mcp Logistics tech small same
+  ---
+  duration_ms: 15.6024
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech small opposite
+ok 11 - FIX3 icp-intelligence-mcp Logistics tech small opposite
+  ---
+  duration_ms: 16.7556
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Logistics tech small explicit-negation
+ok 12 - FIX3 icp-intelligence-mcp Logistics tech small explicit-negation
+  ---
+  duration_ms: 11.19
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech enterprise exact
+ok 13 - FIX3 icp-intelligence-mcp Fintech enterprise exact
+  ---
+  duration_ms: 19.8128
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech enterprise same
+ok 14 - FIX3 icp-intelligence-mcp Fintech enterprise same
+  ---
+  duration_ms: 14.7095
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech enterprise opposite
+ok 15 - FIX3 icp-intelligence-mcp Fintech enterprise opposite
+  ---
+  duration_ms: 16.9018
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech enterprise explicit-negation
+ok 16 - FIX3 icp-intelligence-mcp Fintech enterprise explicit-negation
+  ---
+  duration_ms: 34.321
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech midmarket exact
+ok 17 - FIX3 icp-intelligence-mcp Fintech midmarket exact
+  ---
+  duration_ms: 97.095
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech midmarket same
+ok 18 - FIX3 icp-intelligence-mcp Fintech midmarket same
+  ---
+  duration_ms: 154.6936
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech midmarket opposite
+ok 19 - FIX3 icp-intelligence-mcp Fintech midmarket opposite
+  ---
+  duration_ms: 54.0074
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech midmarket explicit-negation
+ok 20 - FIX3 icp-intelligence-mcp Fintech midmarket explicit-negation
+  ---
+  duration_ms: 20.5868
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech small exact
+ok 21 - FIX3 icp-intelligence-mcp Fintech small exact
+  ---
+  duration_ms: 19.7462
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech small same
+ok 22 - FIX3 icp-intelligence-mcp Fintech small same
+  ---
+  duration_ms: 18.9855
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech small opposite
+ok 23 - FIX3 icp-intelligence-mcp Fintech small opposite
+  ---
+  duration_ms: 13.1645
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Fintech small explicit-negation
+ok 24 - FIX3 icp-intelligence-mcp Fintech small explicit-negation
+  ---
+  duration_ms: 11.9244
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS enterprise exact
+ok 25 - FIX3 icp-intelligence-mcp SaaS enterprise exact
+  ---
+  duration_ms: 16.0612
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS enterprise same
+ok 26 - FIX3 icp-intelligence-mcp SaaS enterprise same
+  ---
+  duration_ms: 10.6372
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS enterprise opposite
+ok 27 - FIX3 icp-intelligence-mcp SaaS enterprise opposite
+  ---
+  duration_ms: 8.1913
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS enterprise explicit-negation
+ok 28 - FIX3 icp-intelligence-mcp SaaS enterprise explicit-negation
+  ---
+  duration_ms: 9.0277
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS midmarket exact
+ok 29 - FIX3 icp-intelligence-mcp SaaS midmarket exact
+  ---
+  duration_ms: 10.7533
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS midmarket same
+ok 30 - FIX3 icp-intelligence-mcp SaaS midmarket same
+  ---
+  duration_ms: 12.6955
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS midmarket opposite
+ok 31 - FIX3 icp-intelligence-mcp SaaS midmarket opposite
+  ---
+  duration_ms: 12.7576
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS midmarket explicit-negation
+ok 32 - FIX3 icp-intelligence-mcp SaaS midmarket explicit-negation
+  ---
+  duration_ms: 9.6487
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS small exact
+ok 33 - FIX3 icp-intelligence-mcp SaaS small exact
+  ---
+  duration_ms: 7.8815
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS small same
+ok 34 - FIX3 icp-intelligence-mcp SaaS small same
+  ---
+  duration_ms: 8.5496
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS small opposite
+ok 35 - FIX3 icp-intelligence-mcp SaaS small opposite
+  ---
+  duration_ms: 12.7502
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp SaaS small explicit-negation
+ok 36 - FIX3 icp-intelligence-mcp SaaS small explicit-negation
+  ---
+  duration_ms: 9.0568
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS enterprise exact
+ok 37 - FIX3 icp-intelligence-mcp Vertical SaaS enterprise exact
+  ---
+  duration_ms: 9.0818
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS enterprise same
+ok 38 - FIX3 icp-intelligence-mcp Vertical SaaS enterprise same
+  ---
+  duration_ms: 12.2583
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS enterprise opposite
+ok 39 - FIX3 icp-intelligence-mcp Vertical SaaS enterprise opposite
+  ---
+  duration_ms: 9.0008
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS enterprise explicit-negation
+ok 40 - FIX3 icp-intelligence-mcp Vertical SaaS enterprise explicit-negation
+  ---
+  duration_ms: 12.9464
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS midmarket exact
+ok 41 - FIX3 icp-intelligence-mcp Vertical SaaS midmarket exact
+  ---
+  duration_ms: 12.5438
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS midmarket same
+ok 42 - FIX3 icp-intelligence-mcp Vertical SaaS midmarket same
+  ---
+  duration_ms: 12.0928
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS midmarket opposite
+ok 43 - FIX3 icp-intelligence-mcp Vertical SaaS midmarket opposite
+  ---
+  duration_ms: 12.6311
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS midmarket explicit-negation
+ok 44 - FIX3 icp-intelligence-mcp Vertical SaaS midmarket explicit-negation
+  ---
+  duration_ms: 15.0272
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS small exact
+ok 45 - FIX3 icp-intelligence-mcp Vertical SaaS small exact
+  ---
+  duration_ms: 11.9546
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS small same
+ok 46 - FIX3 icp-intelligence-mcp Vertical SaaS small same
+  ---
+  duration_ms: 12.1217
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS small opposite
+ok 47 - FIX3 icp-intelligence-mcp Vertical SaaS small opposite
+  ---
+  duration_ms: 12.6308
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Vertical SaaS small explicit-negation
+ok 48 - FIX3 icp-intelligence-mcp Vertical SaaS small explicit-negation
+  ---
+  duration_ms: 13.5267
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native enterprise exact
+ok 49 - FIX3 icp-intelligence-mcp AI native enterprise exact
+  ---
+  duration_ms: 23.1249
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native enterprise same
+ok 50 - FIX3 icp-intelligence-mcp AI native enterprise same
+  ---
+  duration_ms: 10.6936
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native enterprise opposite
+ok 51 - FIX3 icp-intelligence-mcp AI native enterprise opposite
+  ---
+  duration_ms: 14.9197
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native enterprise explicit-negation
+ok 52 - FIX3 icp-intelligence-mcp AI native enterprise explicit-negation
+  ---
+  duration_ms: 11.524
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native midmarket exact
+ok 53 - FIX3 icp-intelligence-mcp AI native midmarket exact
+  ---
+  duration_ms: 11.9038
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native midmarket same
+ok 54 - FIX3 icp-intelligence-mcp AI native midmarket same
+  ---
+  duration_ms: 11.5928
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native midmarket opposite
+ok 55 - FIX3 icp-intelligence-mcp AI native midmarket opposite
+  ---
+  duration_ms: 8.7163
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native midmarket explicit-negation
+ok 56 - FIX3 icp-intelligence-mcp AI native midmarket explicit-negation
+  ---
+  duration_ms: 8.6439
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native small exact
+ok 57 - FIX3 icp-intelligence-mcp AI native small exact
+  ---
+  duration_ms: 8.3089
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native small same
+ok 58 - FIX3 icp-intelligence-mcp AI native small same
+  ---
+  duration_ms: 12.5865
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native small opposite
+ok 59 - FIX3 icp-intelligence-mcp AI native small opposite
+  ---
+  duration_ms: 11.9539
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp AI native small explicit-negation
+ok 60 - FIX3 icp-intelligence-mcp AI native small explicit-negation
+  ---
+  duration_ms: 9.9404
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS enterprise exact
+ok 61 - FIX3 icp-intelligence-mcp ITeS enterprise exact
+  ---
+  duration_ms: 11.0153
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS enterprise same
+ok 62 - FIX3 icp-intelligence-mcp ITeS enterprise same
+  ---
+  duration_ms: 8.7378
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS enterprise opposite
+ok 63 - FIX3 icp-intelligence-mcp ITeS enterprise opposite
+  ---
+  duration_ms: 9.7078
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS enterprise explicit-negation
+ok 64 - FIX3 icp-intelligence-mcp ITeS enterprise explicit-negation
+  ---
+  duration_ms: 8.9694
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS midmarket exact
+ok 65 - FIX3 icp-intelligence-mcp ITeS midmarket exact
+  ---
+  duration_ms: 10.6888
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS midmarket same
+ok 66 - FIX3 icp-intelligence-mcp ITeS midmarket same
+  ---
+  duration_ms: 8.4505
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS midmarket opposite
+ok 67 - FIX3 icp-intelligence-mcp ITeS midmarket opposite
+  ---
+  duration_ms: 12.7345
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS midmarket explicit-negation
+ok 68 - FIX3 icp-intelligence-mcp ITeS midmarket explicit-negation
+  ---
+  duration_ms: 13.2166
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS small exact
+ok 69 - FIX3 icp-intelligence-mcp ITeS small exact
+  ---
+  duration_ms: 11.0417
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS small same
+ok 70 - FIX3 icp-intelligence-mcp ITeS small same
+  ---
+  duration_ms: 11.7436
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS small opposite
+ok 71 - FIX3 icp-intelligence-mcp ITeS small opposite
+  ---
+  duration_ms: 13.1199
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp ITeS small explicit-negation
+ok 72 - FIX3 icp-intelligence-mcp ITeS small explicit-negation
+  ---
+  duration_ms: 9.3084
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom enterprise exact
+ok 73 - FIX3 icp-intelligence-mcp Telecom enterprise exact
+  ---
+  duration_ms: 13.6232
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom enterprise same
+ok 74 - FIX3 icp-intelligence-mcp Telecom enterprise same
+  ---
+  duration_ms: 11.5238
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom enterprise opposite
+ok 75 - FIX3 icp-intelligence-mcp Telecom enterprise opposite
+  ---
+  duration_ms: 11.0077
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom enterprise explicit-negation
+ok 76 - FIX3 icp-intelligence-mcp Telecom enterprise explicit-negation
+  ---
+  duration_ms: 19.0741
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom midmarket exact
+ok 77 - FIX3 icp-intelligence-mcp Telecom midmarket exact
+  ---
+  duration_ms: 14.4216
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom midmarket same
+ok 78 - FIX3 icp-intelligence-mcp Telecom midmarket same
+  ---
+  duration_ms: 20.2956
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom midmarket opposite
+ok 79 - FIX3 icp-intelligence-mcp Telecom midmarket opposite
+  ---
+  duration_ms: 14.0411
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom midmarket explicit-negation
+ok 80 - FIX3 icp-intelligence-mcp Telecom midmarket explicit-negation
+  ---
+  duration_ms: 14.0584
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom small exact
+ok 81 - FIX3 icp-intelligence-mcp Telecom small exact
+  ---
+  duration_ms: 15.685
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom small same
+ok 82 - FIX3 icp-intelligence-mcp Telecom small same
+  ---
+  duration_ms: 12.209
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom small opposite
+ok 83 - FIX3 icp-intelligence-mcp Telecom small opposite
+  ---
+  duration_ms: 11.4865
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Telecom small explicit-negation
+ok 84 - FIX3 icp-intelligence-mcp Telecom small explicit-negation
+  ---
+  duration_ms: 9.3417
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software enterprise exact
+ok 85 - FIX3 icp-intelligence-mcp Software enterprise exact
+  ---
+  duration_ms: 12.1704
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software enterprise same
+ok 86 - FIX3 icp-intelligence-mcp Software enterprise same
+  ---
+  duration_ms: 13.544
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software enterprise opposite
+ok 87 - FIX3 icp-intelligence-mcp Software enterprise opposite
+  ---
+  duration_ms: 11.2187
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software enterprise explicit-negation
+ok 88 - FIX3 icp-intelligence-mcp Software enterprise explicit-negation
+  ---
+  duration_ms: 13.0878
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software midmarket exact
+ok 89 - FIX3 icp-intelligence-mcp Software midmarket exact
+  ---
+  duration_ms: 11.4215
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software midmarket same
+ok 90 - FIX3 icp-intelligence-mcp Software midmarket same
+  ---
+  duration_ms: 11.1285
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software midmarket opposite
+ok 91 - FIX3 icp-intelligence-mcp Software midmarket opposite
+  ---
+  duration_ms: 9.1175
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software midmarket explicit-negation
+ok 92 - FIX3 icp-intelligence-mcp Software midmarket explicit-negation
+  ---
+  duration_ms: 9.154
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software small exact
+ok 93 - FIX3 icp-intelligence-mcp Software small exact
+  ---
+  duration_ms: 7.4526
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software small same
+ok 94 - FIX3 icp-intelligence-mcp Software small same
+  ---
+  duration_ms: 9.281
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software small opposite
+ok 95 - FIX3 icp-intelligence-mcp Software small opposite
+  ---
+  duration_ms: 7.9963
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Software small explicit-negation
+ok 96 - FIX3 icp-intelligence-mcp Software small explicit-negation
+  ---
+  duration_ms: 8.7494
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity enterprise exact
+ok 97 - FIX3 icp-intelligence-mcp Cybersecurity enterprise exact
+  ---
+  duration_ms: 9.4218
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity enterprise same
+ok 98 - FIX3 icp-intelligence-mcp Cybersecurity enterprise same
+  ---
+  duration_ms: 7.4741
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity enterprise opposite
+ok 99 - FIX3 icp-intelligence-mcp Cybersecurity enterprise opposite
+  ---
+  duration_ms: 7.1783
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity enterprise explicit-negation
+ok 100 - FIX3 icp-intelligence-mcp Cybersecurity enterprise explicit-negation
+  ---
+  duration_ms: 7.3805
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity midmarket exact
+ok 101 - FIX3 icp-intelligence-mcp Cybersecurity midmarket exact
+  ---
+  duration_ms: 9.5101
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity midmarket same
+ok 102 - FIX3 icp-intelligence-mcp Cybersecurity midmarket same
+  ---
+  duration_ms: 8.7099
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity midmarket opposite
+ok 103 - FIX3 icp-intelligence-mcp Cybersecurity midmarket opposite
+  ---
+  duration_ms: 8.1459
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity midmarket explicit-negation
+ok 104 - FIX3 icp-intelligence-mcp Cybersecurity midmarket explicit-negation
+  ---
+  duration_ms: 8.5619
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity small exact
+ok 105 - FIX3 icp-intelligence-mcp Cybersecurity small exact
+  ---
+  duration_ms: 7.9136
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity small same
+ok 106 - FIX3 icp-intelligence-mcp Cybersecurity small same
+  ---
+  duration_ms: 8.6629
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity small opposite
+ok 107 - FIX3 icp-intelligence-mcp Cybersecurity small opposite
+  ---
+  duration_ms: 7.9978
+  type: 'test'
+  ...
+# Subtest: FIX3 icp-intelligence-mcp Cybersecurity small explicit-negation
+ok 108 - FIX3 icp-intelligence-mcp Cybersecurity small explicit-negation
+  ---
+  duration_ms: 8.3467
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3302.3912

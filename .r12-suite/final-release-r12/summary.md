@@ -1,6 +1,6 @@
 ## final-release-r12
 
-In progress: 116 files; 6773 tests; 6658 passed; 113 failed; 9 files exited nonzero.
+Completed: 141 files; 7257 tests; 7125 passed; 126 failed; 11 files exited nonzero.
 
 Failing names:
 
@@ -117,6 +117,19 @@ Failing names:
 - run20-r1b-quality.test.mjs :: the seller's words decide the sector; the buyer's industry does not outrank them
 - run20-r2-quality.test.mjs :: tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it
 - run20-r2-quality.test.mjs :: account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it
+- wave4-icp-remaining.test.mjs :: C12 Logistics tech timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Fintech timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 SaaS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Vertical SaaS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 AI native timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 ITeS timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Telecom timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Software timing points follow the stated horizon
+- wave4-icp-remaining.test.mjs :: C12 Cybersecurity timing points follow the stated horizon
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 icp_interview_synthesizer reads plain Software
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 icp_interview_synthesizer vendor trade survives buyer wording
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 account_prioritization reads plain Software
+- wave4-sector-icp-intelligence-mcp.test.mjs :: F4 account_prioritization vendor trade survives buyer wording
 
 NOT RUN:
 

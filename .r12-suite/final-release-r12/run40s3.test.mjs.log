@@ -1,0 +1,80 @@
+TAP version 13
+# (node:18956) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 40S2-1: www before _ or - is escaped invisibly, so two of them make no emphasis
+ok 1 - 40S2-1: www before _ or - is escaped invisibly, so two of them make no emphasis
+  ---
+  duration_ms: 34.2117
+  type: 'test'
+  ...
+# Subtest: 40S2-1: through every tool's first free field, www_ pairs make no emphasis beyond a twin's
+ok 2 - 40S2-1: through every tool's first free field, www_ pairs make no emphasis beyond a twin's
+  ---
+  duration_ms: 1126.0257
+  type: 'test'
+  ...
+# Subtest: 40S2-2: escapePiece reads a long piece once per call (a cache), with the same output
+ok 3 - 40S2-2: escapePiece reads a long piece once per call (a cache), with the same output
+  ---
+  duration_ms: 719.4188
+  type: 'test'
+  ...
+# Subtest: 40S2-3: content_repurposer keeps its own _ join for an ordinary format name, and makes no emphasis from typed dots
+ok 4 - 40S2-3: content_repurposer keeps its own _ join for an ordinary format name, and makes no emphasis from typed dots # SKIP no content_repurposer here
+  ---
+  duration_ms: 1.3472
+  type: 'test'
+  ...
+# Subtest: 40S2-4: proposal_section_writer never turns a digits only implementation_approach into a numbered item
+ok 5 - 40S2-4: proposal_section_writer never turns a digits only implementation_approach into a numbered item # SKIP no proposal_section_writer here
+  ---
+  duration_ms: 0.5984
+  type: 'test'
+  ...
+# Subtest: 40S-6 guard: no tool puts text from two different caller fields side by side with nothing between them
+ok 6 - 40S-6 guard: no tool puts text from two different caller fields side by side with nothing between them
+  ---
+  duration_ms: 498.2425
+  type: 'test'
+  ...
+# Subtest: 40S2-5 (time): a lone CR does not make a tool split a value into more pieces than production (it becomes a space)
+ok 7 - 40S2-5 (time): a lone CR does not make a tool split a value into more pieces than production (it becomes a space)
+  ---
+  duration_ms: 361.2325
+  type: 'test'
+  ...
+# Subtest: fix round (IMPACT auditor F1): impact_full_audit writes its own placeholder as production when key_differentiation is left out
+ok 8 - fix round (IMPACT auditor F1): impact_full_audit writes its own placeholder as production when key_differentiation is left out # SKIP no impact_full_audit here
+  ---
+  duration_ms: 0.508
+  type: 'test'
+  ...
+# Subtest: fix round (GTM Alpha auditor F2): characters whose NFC form is markup (U+1FEF to a backtick, U+037E to a semicolon) are escaped like that markup
+ok 9 - fix round (GTM Alpha auditor F2): characters whose NFC form is markup (U+1FEF to a backtick, U+037E to a semicolon) are escaped like that markup
+  ---
+  duration_ms: 9.053
+  type: 'test'
+  ...
+# Subtest: fix round (CRAFT GTM auditor F3): in raw JSON text an escaped U+1FEF is a \\u escape, so no reader that applies NFC sees a backtick
+ok 10 - fix round (CRAFT GTM auditor F3): in raw JSON text an escaped U+1FEF is a \\u escape, so no reader that applies NFC sees a backtick
+  ---
+  duration_ms: 1.1369
+  type: 'test'
+  ...
+# Subtest: fix round (CRAFT GTM auditor F2, found again in CRAFT Content): a typed '_' a tool turns into a space leaves no stray backslash
+ok 11 - fix round (CRAFT GTM auditor F2, found again in CRAFT Content): a typed '_' a tool turns into a space leaves no stray backslash # SKIP no content_repurposer here
+  ---
+  duration_ms: 0.3334
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 4600.6581

@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: server figures and preset labels match unchanged tool text, set 1
+ok 1 - server figures and preset labels match unchanged tool text, set 1
+  ---
+  duration_ms: 216.6478
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 2
+ok 2 - server figures and preset labels match unchanged tool text, set 2
+  ---
+  duration_ms: 9.0576
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 3
+ok 3 - server figures and preset labels match unchanged tool text, set 3
+  ---
+  duration_ms: 7.4907
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 4
+ok 4 - server figures and preset labels match unchanged tool text, set 4
+  ---
+  duration_ms: 7.1592
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 5
+ok 5 - server figures and preset labels match unchanged tool text, set 5
+  ---
+  duration_ms: 7.7517
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 6
+ok 6 - server figures and preset labels match unchanged tool text, set 6
+  ---
+  duration_ms: 6.2832
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 7
+ok 7 - server figures and preset labels match unchanged tool text, set 7
+  ---
+  duration_ms: 12.6846
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 8
+ok 8 - server figures and preset labels match unchanged tool text, set 8
+  ---
+  duration_ms: 6.6235
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 9
+ok 9 - server figures and preset labels match unchanged tool text, set 9
+  ---
+  duration_ms: 6.0206
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 10
+ok 10 - server figures and preset labels match unchanged tool text, set 10
+  ---
+  duration_ms: 6.307
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 11
+ok 11 - server figures and preset labels match unchanged tool text, set 11
+  ---
+  duration_ms: 6.0485
+  type: 'test'
+  ...
+# Subtest: server figures and preset labels match unchanged tool text, set 12
+ok 12 - server figures and preset labels match unchanged tool text, set 12
+  ---
+  duration_ms: 6.4608
+  type: 'test'
+  ...
+# Subtest: invalid input keeps original refusal and no successful summary
+ok 13 - invalid input keeps original refusal and no successful summary
+  ---
+  duration_ms: 3.1515
+  type: 'test'
+  ...
+# Subtest: overflow is explicitly unavailable and zero is never replaced by a preset
+ok 14 - overflow is explicitly unavailable and zero is never replaced by a preset
+  ---
+  duration_ms: 0.5962
+  type: 'test'
+  ...
+# Subtest: purpose-built DOM displays server values, adjacent examples, inputs then deals and validation
+ok 15 - purpose-built DOM displays server values, adjacent examples, inputs then deals and validation
+  ---
+  duration_ms: 36.191
+  type: 'test'
+  ...
+# Subtest: simulated MCP Apps bridge recalculates through the server and rejects bad rates
+ok 16 - simulated MCP Apps bridge recalculates through the server and rejects bad rates
+  ---
+  duration_ms: 11.0294
+  type: 'test'
+  ...
+# Subtest: untrusted message sources cannot overwrite a market result
+ok 17 - untrusted message sources cannot overwrite a market result
+  ---
+  duration_ms: 18.8392
+  type: 'test'
+  ...
+# Subtest: recalculation carries only numeric inputs and display text stays escaped
+ok 18 - recalculation carries only numeric inputs and display text stays escaped
+  ---
+  duration_ms: 773.8184
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2824.2772

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: C12 sector Logistics tech exact, same meaning and opposite
+ok 1 - C12 sector Logistics tech exact, same meaning and opposite
+  ---
+  duration_ms: 136.6716
+  type: 'test'
+  ...
+# Subtest: C12 sector Fintech exact, same meaning and opposite
+ok 2 - C12 sector Fintech exact, same meaning and opposite
+  ---
+  duration_ms: 20.6521
+  type: 'test'
+  ...
+# Subtest: C12 sector SaaS exact, same meaning and opposite
+ok 3 - C12 sector SaaS exact, same meaning and opposite
+  ---
+  duration_ms: 3.0096
+  type: 'test'
+  ...
+# Subtest: C12 sector Vertical SaaS exact, same meaning and opposite
+ok 4 - C12 sector Vertical SaaS exact, same meaning and opposite
+  ---
+  duration_ms: 2.7801
+  type: 'test'
+  ...
+# Subtest: C12 sector AI native exact, same meaning and opposite
+ok 5 - C12 sector AI native exact, same meaning and opposite
+  ---
+  duration_ms: 5.6522
+  type: 'test'
+  ...
+# Subtest: C12 sector ITeS exact, same meaning and opposite
+ok 6 - C12 sector ITeS exact, same meaning and opposite
+  ---
+  duration_ms: 3.1374
+  type: 'test'
+  ...
+# Subtest: C12 sector Telecom exact, same meaning and opposite
+ok 7 - C12 sector Telecom exact, same meaning and opposite
+  ---
+  duration_ms: 2.7012
+  type: 'test'
+  ...
+# Subtest: C12 sector Software exact, same meaning and opposite
+ok 8 - C12 sector Software exact, same meaning and opposite
+  ---
+  duration_ms: 2.6366
+  type: 'test'
+  ...
+# Subtest: C12 sector Cybersecurity exact, same meaning and opposite
+ok 9 - C12 sector Cybersecurity exact, same meaning and opposite
+  ---
+  duration_ms: 3.8041
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 404.7212

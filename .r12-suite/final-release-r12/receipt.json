@@ -1283,6 +1283,271 @@
       "skipped": 0,
       "failing": [],
       "ms": 863
+    },
+    {
+      "file": "run40s-escape.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 51285
+    },
+    {
+      "file": "run40s2-tool-side.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 46324
+    },
+    {
+      "file": "run40s3.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 4,
+      "failing": [],
+      "ms": 4726
+    },
+    {
+      "file": "stream-limit.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 269
+    },
+    {
+      "file": "swpolicy-own-offering-analytics-20261113.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2518
+    },
+    {
+      "file": "swpolicy-search-style-20261114.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2931
+    },
+    {
+      "file": "timing-this-quarter-20261106.test.mjs",
+      "code": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3461
+    },
+    {
+      "file": "usage-retention-20261113.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 343
+    },
+    {
+      "file": "version-surfaces.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1800
+    },
+    {
+      "file": "wave2-market-widget.test.mjs",
+      "code": 0,
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2946
+    },
+    {
+      "file": "wave2-render.test.mjs",
+      "code": 0,
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3190
+    },
+    {
+      "file": "wave2-widgets.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1284
+    },
+    {
+      "file": "wave3-market-rounding.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1775
+    },
+    {
+      "file": "wave3-resource-composition.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1431
+    },
+    {
+      "file": "wave4-api-icp.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2398
+    },
+    {
+      "file": "wave4-correlation.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2542
+    },
+    {
+      "file": "wave4-f6-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2666
+    },
+    {
+      "file": "wave4-f7-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 117,
+      "pass": 117,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4939
+    },
+    {
+      "file": "wave4-fix3-tiers.test.mjs",
+      "code": 0,
+      "tests": 108,
+      "pass": 108,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3423
+    },
+    {
+      "file": "wave4-gap-reader.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2286
+    },
+    {
+      "file": "wave4-h1-icp-intelligence-mcp.test.mjs",
+      "code": 0,
+      "tests": 36,
+      "pass": 36,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2996
+    },
+    {
+      "file": "wave4-icp-remaining.test.mjs",
+      "code": 1,
+      "tests": 18,
+      "pass": 9,
+      "fail": 9,
+      "skipped": 0,
+      "failing": [
+        "C12 Logistics tech timing points follow the stated horizon",
+        "C12 Fintech timing points follow the stated horizon",
+        "C12 SaaS timing points follow the stated horizon",
+        "C12 Vertical SaaS timing points follow the stated horizon",
+        "C12 AI native timing points follow the stated horizon",
+        "C12 ITeS timing points follow the stated horizon",
+        "C12 Telecom timing points follow the stated horizon",
+        "C12 Software timing points follow the stated horizon",
+        "C12 Cybersecurity timing points follow the stated horizon"
+      ],
+      "ms": 2823
+    },
+    {
+      "file": "wave4-reader-refusals.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1892
+    },
+    {
+      "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+      "code": 1,
+      "tests": 18,
+      "pass": 14,
+      "fail": 4,
+      "skipped": 0,
+      "failing": [
+        "F4 icp_interview_synthesizer reads plain Software",
+        "F4 icp_interview_synthesizer vendor trade survives buyer wording",
+        "F4 account_prioritization reads plain Software",
+        "F4 account_prioritization vendor trade survives buyer wording"
+      ],
+      "ms": 4219
+    },
+    {
+      "file": "wave4-sector-table.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 607
     }
   ],
   "notRun": [
@@ -1300,9 +1565,12 @@
     }
   ],
   "ignoredHarness": [],
-  "active": {
-    "file": "run40s-escape.test.mjs",
-    "pid": 21672,
-    "started": "2026-12-05T14:36:30.332Z"
+  "finished": "2026-12-05T14:39:05.433Z",
+  "totals": {
+    "files": 141,
+    "tests": 7257,
+    "pass": 7125,
+    "fail": 126,
+    "failedFiles": 11
   }
 }

@@ -1,0 +1,50 @@
+TAP version 13
+# (node:11092) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the four owner sentences without a question mark, word for word, and with "?"
+ok 1 - the four owner sentences without a question mark, word for word, and with "?"
+  ---
+  duration_ms: 35.0399
+  type: 'test'
+  ...
+# Subtest: same meaning without "?", in every vertical
+ok 2 - same meaning without "?", in every vertical
+  ---
+  duration_ms: 1.6228
+  type: 'test'
+  ...
+# Subtest: opposite: statements and product descriptions without "?" stay evidence, in every vertical
+ok 3 - opposite: statements and product descriptions without "?" stay evidence, in every vertical
+  ---
+  duration_ms: 2.2998
+  type: 'test'
+  ...
+# Subtest: through the MCP handler: the four owner sentences without "?" get the booking or the plain decline
+ok 4 - through the MCP handler: the four owner sentences without "?" get the booking or the plain decline
+  ---
+  duration_ms: 182.628
+  type: 'test'
+  ...
+# Subtest: sellers' own "Best X for Y" taglines are answered, in every vertical
+ok 5 - sellers' own "Best X for Y" taglines are answered, in every vertical
+  ---
+  duration_ms: 3.3433
+  type: 'test'
+  ...
+# Subtest: through the MCP handler: the taglines get an answer, not the booking or the decline
+ok 6 - through the MCP handler: the taglines get an answer, not the booking or the decline
+  ---
+  duration_ms: 1107.507
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2803.4709

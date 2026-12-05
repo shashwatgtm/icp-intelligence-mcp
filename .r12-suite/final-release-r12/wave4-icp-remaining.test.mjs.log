@@ -1,0 +1,1072 @@
+TAP version 13
+# Subtest: C12 Logistics tech timing points follow the stated horizon
+not ok 1 - C12 Logistics tech timing points follow the stated horizon
+  ---
+  duration_ms: 1159.4524
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: logistics tech (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For logistics tech case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For logistics tech case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For logistics tech case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For logistics tech case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For logistics tech case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For logistics tech case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: logistics tech (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For logistics tech case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For logistics tech case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For logistics tech case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For logistics tech case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For logistics tech case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For logistics tech case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: C12 Fintech timing points follow the stated horizon
+not ok 2 - C12 Fintech timing points follow the stated horizon
+  ---
+  duration_ms: 44.3156
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: fintech (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For fintech case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For fintech case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For fintech case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For fintech case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For fintech case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For fintech case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: fintech (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For fintech case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For fintech case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For fintech case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For fintech case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For fintech case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For fintech case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 SaaS timing points follow the stated horizon
+not ok 3 - C12 SaaS timing points follow the stated horizon
+  ---
+  duration_ms: 32.5006
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: SaaS (read from your product category). Business model: software subscription (read from your inputs; confirm how you charge).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For SaaS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For SaaS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For SaaS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For SaaS case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For SaaS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For SaaS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: SaaS (read from your product category). Business model: software subscription (read from your inputs; confirm how you charge).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For SaaS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For SaaS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For SaaS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For SaaS case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For SaaS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For SaaS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 Vertical SaaS timing points follow the stated horizon
+not ok 4 - C12 Vertical SaaS timing points follow the stated horizon
+  ---
+  duration_ms: 32.2483
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: vertical SaaS (read from your product category). Business model: software subscription (read from your inputs; confirm how you charge).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For vertical SaaS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For vertical SaaS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For vertical SaaS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For vertical SaaS case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For vertical SaaS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For vertical SaaS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: vertical SaaS (read from your product category). Business model: software subscription (read from your inputs; confirm how you charge).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For vertical SaaS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For vertical SaaS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For vertical SaaS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For vertical SaaS case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For vertical SaaS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For vertical SaaS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 AI native timing points follow the stated horizon
+not ok 5 - C12 AI native timing points follow the stated horizon
+  ---
+  duration_ms: 32.3967
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: AI native (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For AI native case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For AI native case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For AI native case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For AI native case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For AI native case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For AI native case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: AI native (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For AI native case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For AI native case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For AI native case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For AI native case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For AI native case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For AI native case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 ITeS timing points follow the stated horizon
+not ok 6 - C12 ITeS timing points follow the stated horizon
+  ---
+  duration_ms: 35.5973
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: ITeS (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For ITeS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For ITeS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For ITeS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For ITeS case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For ITeS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For ITeS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: ITeS (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For ITeS case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For ITeS case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For ITeS case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For ITeS case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For ITeS case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For ITeS case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 Telecom timing points follow the stated horizon
+not ok 7 - C12 Telecom timing points follow the stated horizon
+  ---
+  duration_ms: 26.3929
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: telecom (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For telecom case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For telecom case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For telecom case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For telecom case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For telecom case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For telecom case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: telecom (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For telecom case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For telecom case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For telecom case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For telecom case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For telecom case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For telecom case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 Software timing points follow the stated horizon
+not ok 8 - C12 Software timing points follow the stated horizon
+  ---
+  duration_ms: 28.7276
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: software (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For software case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For software case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For software case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For software case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: software (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For software case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For software case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For software case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For software case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For software case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For software case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: C12 Cybersecurity timing points follow the stated horizon
+not ok 9 - C12 Cybersecurity timing points follow the stated horizon
+  ---
+  duration_ms: 28.5885
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\wave4-icp-remaining.test.mjs:8:26'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Unknown/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '*What you sell: cybersecurity (read from your product category).*\n' +
+      '\n' +
+      'Supplied weights are preserved. Any omitted weight uses the labelled default.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 0 | Supplied |\n' +
+      '| intent | 0 | Supplied |\n' +
+      '| relationship | 0 | Supplied |\n' +
+      '| timing | 100 | Supplied |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For cybersecurity case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: For cybersecurity case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: For cybersecurity case, check whether intent signals exist for Account record before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: For cybersecurity case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    *What you sell: cybersecurity (read from your product category).*
+    
+    Supplied weights are preserved. Any omitted weight uses the labelled default.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 0 | Supplied |
+    | intent | 0 | Supplied |
+    | relationship | 0 | Supplied |
+    | timing | 100 | Supplied |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Account record | 50 | 50 | 50 | We cannot start now (not read as now, soon or later; left open) | 0 to 100 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Account record first: it is worth up to 100 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    For cybersecurity case: No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For cybersecurity case, decide which missing score you can get fastest for Account record, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: For cybersecurity case, hold sales time on Account record until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: For cybersecurity case, check whether intent signals exist for Account record before campaign spend is split between them.
+    
+    CRO: For cybersecurity case, check the timing you gave for Account record ("We cannot start now") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: For cybersecurity case, fill the missing fit, intent, relationship or timing fields for Account record, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/wave4-icp-remaining.test.mjs:10:255)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R4 Logistics tech denied buyer and pain do not become requirements
+ok 10 - R4 Logistics tech denied buyer and pain do not become requirements
+  ---
+  duration_ms: 63.8371
+  type: 'test'
+  ...
+# Subtest: R4 Fintech denied buyer and pain do not become requirements
+ok 11 - R4 Fintech denied buyer and pain do not become requirements
+  ---
+  duration_ms: 18.7434
+  type: 'test'
+  ...
+# Subtest: R4 SaaS denied buyer and pain do not become requirements
+ok 12 - R4 SaaS denied buyer and pain do not become requirements
+  ---
+  duration_ms: 19.5618
+  type: 'test'
+  ...
+# Subtest: R4 Vertical SaaS denied buyer and pain do not become requirements
+ok 13 - R4 Vertical SaaS denied buyer and pain do not become requirements
+  ---
+  duration_ms: 17.0249
+  type: 'test'
+  ...
+# Subtest: R4 AI native denied buyer and pain do not become requirements
+ok 14 - R4 AI native denied buyer and pain do not become requirements
+  ---
+  duration_ms: 22.2624
+  type: 'test'
+  ...
+# Subtest: R4 ITeS denied buyer and pain do not become requirements
+ok 15 - R4 ITeS denied buyer and pain do not become requirements
+  ---
+  duration_ms: 19.7246
+  type: 'test'
+  ...
+# Subtest: R4 Telecom denied buyer and pain do not become requirements
+ok 16 - R4 Telecom denied buyer and pain do not become requirements
+  ---
+  duration_ms: 20.33
+  type: 'test'
+  ...
+# Subtest: R4 Software denied buyer and pain do not become requirements
+ok 17 - R4 Software denied buyer and pain do not become requirements
+  ---
+  duration_ms: 18.7386
+  type: 'test'
+  ...
+# Subtest: R4 Cybersecurity denied buyer and pain do not become requirements
+ok 18 - R4 Cybersecurity denied buyer and pain do not become requirements
+  ---
+  duration_ms: 17.162
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 9
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2687.1857
