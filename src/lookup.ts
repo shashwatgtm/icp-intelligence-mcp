@@ -562,11 +562,12 @@ function identityNotFound(c: Company, source: string, at: string): void {
   c.identityUnresolved = true;
   c.sources.push({ source, status: 'not found', detail: AMBIGUOUS_IDENTITY, at });
 }
-function identityTie(c: Company, source: string, name: string, hits: number, countries: string[], websites: string[], identifier = false): string | undefined {
+function identityTie(c: Company, source: string, name: string, hits: number, countries: string[], websites: string[], identifier = false, legalName = name): string | undefined {
   if (identityConflict(c, source, countries, websites)) return;
   const sites = [!c.derivedDomain && c.domain, ...(withoutIdentitySource(c, source).identityMatches || []).flatMap(x => x.websites)].filter(Boolean) as string[];
   if (websites.some(w => sites.some(s => sameSite(hostOf(w) || w, hostOf(s) || s) || sameBrandDomain(w, s)))) return 'website on record';
   if (identifier) return 'identifier on a tied entity';
+  if (!c.derivedDomain && c.domain && nameOnSite(c, legalName)) return 'legal name on the company website';
   const actual = countries.map(s => ISO2[s] || s);
   if (identityCountryGroups(withoutIdentitySource(c, source)).some(group => group.length === 1 && actual.includes(group[0]))) return 'agreeing country';
   // Every single-word name is treated conservatively, including words absent
@@ -584,10 +585,25 @@ function identityDependency(c: Company, source: string, name: string, countries:
   // A provisional name match must not corroborate itself through a second register.
   return c.identityMatches?.find(r => r.source !== source && (r.exactOnly || r.dependsOn) && !identityTie(withoutIdentitySource(c, r.source), source, name, 2, countries, websites))?.source;
 }
+// A direct proof wins over name/country candidates. Multiple direct matches still
+// need disambiguation; none is chosen just because it appeared first.
+const directTie = (tie?: string) => !!tie && /website|identifier/.test(tie);
+function preferDirect<T extends { tie?: string }>(matches: T[]): T[] {
+  const direct = matches.filter(x => directTie(x.tie));
+  return direct.length ? direct : matches;
+}
 function rememberIdentity(c: Company, source: string, countries: string[], websites: string[], proof: { name?: string; exactOnly?: boolean; dependsOn?: string } = {}): void {
   c.identityMatches = [...(c.identityMatches || []).filter(x => x.source !== source), { source, countries, websites, ...proof }];
 }
 export function reconcileIdentity(c: Company): void {
+  // A website learned later in this call can independently confirm a record
+  // initially reached through a provisional name or another register's ID.
+  for (const r of c.identityMatches || []) {
+    const independent = { ...withoutIdentitySource(c, r.source), identityMatches: [] };
+    if (directTie(identityTie(independent, r.source, r.name || '', 2, r.countries, r.websites))) {
+      r.exactOnly = false; delete r.dependsOn;
+    }
+  }
   const rejected = (c.identityMatches || []).filter(r => identityConflict(c, r.source, r.countries, r.websites) || r.exactOnly && !identityTie(c, r.source, r.name || '', 1, r.countries, r.websites));
   for (const r of c.identityMatches || []) if (r.dependsOn && rejected.some(x => x.source === r.dependsOn) && !rejected.includes(r)) rejected.push(r);
   if (rejected.length) { c.identityUnresolved = true; if (c.domain) publicCompanies.delete(c.domain); }
@@ -600,8 +616,9 @@ export function reconcileIdentity(c: Company): void {
     c.sources.push({ source: r.source, status: 'not found', detail: conflict ? 'exact name rejected: country or website evidence in this call contradicts the record' : AMBIGUOUS_IDENTITY, at: now() });
     if (c.ownership?.fact.source === r.source) delete c.ownership;
     if (r.source === 'Wikidata') {
-      if (c.ties.lei === c.wikidata?.lei) delete c.ties.lei;
-      if (Number(c.ties.cik) === Number(c.wikidata?.cik)) delete c.ties.cik;
+      const survives = (source: string) => c.identityMatches?.some(x => x.source === source && !rejected.includes(x));
+      if (c.ties.lei === c.wikidata?.lei && !survives('GLEIF')) delete c.ties.lei;
+      if (Number(c.ties.cik) === Number(c.wikidata?.cik) && !survives('SEC EDGAR')) delete c.ties.cik;
       delete c.wikidata; delete c.ties.wikidata; delete c.wikipediaTitle;
       c.facts = c.facts.filter(f => f.source !== 'Wikipedia'); c.sources = c.sources.filter(s => s.source !== 'Wikipedia');
       if (c.ownership?.fact.source === 'Wikipedia') delete c.ownership;
@@ -673,20 +690,20 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   registerNameHits(c, 'Wikidata', term, exact.length);
   const onSite = domain ? ents.filter(e => isBiz(e) && claimStr(e, 'P856').some(u => sameSite(hostOf(u), domain)) && !identityConflict(c, 'Wikidata', countryOf(e), claimStr(e, 'P856'))) : [];
   const tiedIdentifier = (e: any) => !!c.ties.lei && claimStr(e, 'P1278').includes(c.ties.lei) || !!c.ties.cik && claimStr(e, 'P5531').some(n => Number(n) === Number(c.ties.cik));
-  const eligible = exact.filter(e => identityTie(c, 'Wikidata', term, exact.length, countryOf(e), claimStr(e, 'P856'), tiedIdentifier(e)));
+  const eligible = preferDirect(ents.filter(e => isBiz(e) && (exact.includes(e) || tiedIdentifier(e))).map(e => ({e, tie:identityTie(c, 'Wikidata', term, exact.length, countryOf(e), claimStr(e, 'P856'), tiedIdentifier(e), e.labels?.en?.value || term)})).filter(x => x.tie));
   if (onSite.length) { listingEntities = onSite; pick = [...onSite].sort(prefer)[0]; }
-  else if (eligible.length === 1) pick = eligible[0];
+  else if (eligible.length === 1) pick = eligible[0].e;
   if (!pick) {
     for (const e of exact.slice(0, 6)) if (!namesPerson(e.labels?.en?.value || '')) (c.ambiguous ||= []).push({ label: e.labels?.en?.value || e.id, description: '', source: 'Wikidata', url: `https://www.wikidata.org/wiki/${e.id}`, website: claimStr(e, 'P856')[0] });
     identityNotFound(c, 'Wikidata', at); return;
   }
   const site = claimStr(pick, 'P856').map(hostOf).find(Boolean) || '';
-  const tie = identityTie(c, 'Wikidata', term, exact.length, countryOf(pick), claimStr(pick, 'P856'), tiedIdentifier(pick));
+  const tie = identityTie(c, 'Wikidata', term, exact.length, countryOf(pick), claimStr(pick, 'P856'), tiedIdentifier(pick), pick.labels?.en?.value || term);
   c.ties.how.push(onSite.includes(pick) ? `Wikidata official website is ${domain}` : tie === 'exact name' ? `tied by exact name (${term})` : `exact name (${term}) tied by ${tie}`);
   recordDomain(c, site, 'Wikidata', `https://www.wikidata.org/wiki/${pick.id}`, at);
-  const dependsOn = identityDependency(c, 'Wikidata', term, countryOf(pick), claimStr(pick, 'P856'), tie);
+  const dependsOn = tie === 'identifier on a tied entity' ? (claimStr(pick, 'P1278').includes(c.ties.lei || '') ? 'GLEIF' : 'SEC EDGAR') : identityDependency(c, 'Wikidata', pick.labels?.en?.value || term, countryOf(pick), claimStr(pick, 'P856'), tie);
   c.ambiguous = c.ambiguous?.filter(a => a.source !== 'Wikidata'); if (!c.ambiguous?.length) delete c.ambiguous;
-  rememberIdentity(c, 'Wikidata', countryOf(pick), claimStr(pick, 'P856'), {name:term, exactOnly:tie === 'exact name', dependsOn});
+  rememberIdentity(c, 'Wikidata', countryOf(pick), claimStr(pick, 'P856'), {name:tie === 'exact name' ? term : pick.labels?.en?.value || term, exactOnly:tie === 'exact name', dependsOn});
   const id = pick.id, url = `https://www.wikidata.org/wiki/${id}`;
   if (!listingEntities.length) listingEntities = [pick];
   const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P17', 'P159', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
@@ -716,7 +733,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
     employeesDated: !!empYear && thisYear - empYear < 3,
     inception: inc ? String(inc).slice(1, 5) : undefined, website: claimStr(pick, 'P856')[0],
   };
-  rememberIdentity(c, 'Wikidata', w.countries, claimStr(pick, 'P856'), {name:term, exactOnly:tie === 'exact name', dependsOn});
+  rememberIdentity(c, 'Wikidata', w.countries, claimStr(pick, 'P856'), {name:tie === 'exact name' ? term : pick.labels?.en?.value || term, exactOnly:tie === 'exact name', dependsOn});
   c.ties.wikidata = id;
   if (w.lei) c.ties.lei = w.lei;
   if (w.cik) c.ties.cik = w.cik;
@@ -842,7 +859,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[.,'()&-]/g, ' ').replace(S
 async function gleifFacts(c: Company, rec: any, at: string, how: string, dependsOn?: string): Promise<void> {
   const e = rec.attributes.entity;
   if (identityConflict(c, 'GLEIF', [e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean), [e.website || rec.attributes.website].filter(Boolean))) { identityNotFound(c, 'GLEIF', at); return; }
-  rememberIdentity(c, 'GLEIF', [e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean), [e.website || rec.attributes.website].filter(Boolean), {name:c.name || e.legalName.name, exactOnly:how.startsWith('tied by exact name'), dependsOn:how.includes('LEI on its Wikidata') ? 'Wikidata' : dependsOn});
+  rememberIdentity(c, 'GLEIF', [e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean), [e.website || rec.attributes.website].filter(Boolean), {name:how.startsWith('tied by exact name') ? c.name || e.legalName.name : e.legalName.name, exactOnly:how.startsWith('tied by exact name'), dependsOn:how.includes('LEI on its Wikidata') ? 'Wikidata' : dependsOn});
   const lei = rec.attributes.lei, url = `https://search.gleif.org/#/record/${lei}`;
   c.facts.push({ field: 'legal entity', value: `${e.legalName.name}, LEI ${lei}, registered in ${e.jurisdiction || e.legalAddress?.country || 'MISSING'}, status ${e.status}`, source: 'GLEIF', url, fetched_at: at });
   if (e.legalAddress?.country) c.facts.push({ field: 'country', value: Object.entries(ISO2).find(([, iso]) => iso === e.legalAddress.country)?.[0] || e.legalAddress.country, source: 'GLEIF', url, fetched_at: at });
@@ -895,6 +912,10 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
   const r = await getJson(`https://api.gleif.org/api/v1/lei-records?filter[fulltext]=${encodeURIComponent(name)}${iso.length === 1 ? `&filter[entity.legalAddress.country]=${iso[0]}` : ''}&page[size]=20`, { timeoutMs: 4000, maxBytes: 2_000_000, headers: { Accept: 'application/vnd.api+json' } });
   if (!r.data) { c.sources.push({ source: 'GLEIF', status: 'unavailable', detail: why(r.got), at }); return; }
   if (identity) await identity;
+  if (c.wikidata?.lei) {
+    const linked = await getJson(`https://api.gleif.org/api/v1/lei-records/${encodeURIComponent(c.wikidata.lei)}`, { timeoutMs: 1200, headers: { Accept: 'application/vnd.api+json' } });
+    if (linked.data?.data?.attributes) return gleifFacts(c, linked.data.data, at, 'tied by the LEI on its Wikidata entity');
+  }
   const want = norm(name);
   const ctry = (x: any) => { const e = x?.attributes?.entity || {}; return [String(e.jurisdiction || '').slice(0, 2), e.legalAddress?.country, e.headquartersAddress?.country].filter(Boolean).map(String); };
   const seen = new Set<string>();
@@ -907,10 +928,10 @@ export async function gleif(c: Company, name: string | undefined, identity?: Pro
   const brand = (x: any) => aliases(x).some(n => norm(n) === want);
   const exact = live.filter(x => brand(x) && !/FUND|SOLE_PROPRIETOR|INTERNATIONAL_ORGANIZATION/i.test(x.attributes.entity.category || ''));
   registerNameHits(c, 'GLEIF', name, exact.length);
-  const matches = exact.map(x => ({ x, tie: identityTie(c, 'GLEIF', name!, exact.length, ctry(x), [x.attributes.entity.website || x.attributes.website].filter(Boolean)) })).filter(x => x.tie);
+  const matches = preferDirect(exact.map(x => ({ x, tie: identityTie(c, 'GLEIF', name!, exact.length, ctry(x), [x.attributes.entity.website || x.attributes.website].filter(Boolean), !!c.wikidata?.lei && c.wikidata.lei === x.attributes.lei, legal(x)) })).filter(x => x.tie));
   if (matches.length === 1) {
     const {x, tie} = matches[0];
-    return gleifFacts(c, x, at, tie === 'exact name' ? `tied by exact name (${legal(x)})` : `exact name (${legal(x)}) tied by ${tie}`, identityDependency(c, 'GLEIF', name, ctry(x), [x.attributes.entity.website || x.attributes.website].filter(Boolean), tie));
+    return gleifFacts(c, x, at, tie === 'exact name' ? `tied by exact name (${legal(x)})` : `exact name (${legal(x)}) tied by ${tie}`, tie === 'identifier on a tied entity' ? 'Wikidata' : identityDependency(c, 'GLEIF', legal(x), ctry(x), [x.attributes.entity.website || x.attributes.website].filter(Boolean), tie));
   }
   identityNotFound(c, 'GLEIF', at);
 }
@@ -1048,19 +1069,23 @@ export function filingTrigger(x: { form: string; date: string; items: string; de
 // company, US or not (foreign issuers file 20-F and 6-K). A miss is never written as "not an SEC registrant".
 export async function edgar(c: Company, name: string | undefined, datedEvidence = false): Promise<void> {
   const at = now();
-  const w = c.wikidata;
+  let w = c.wikidata;
   let cik = w?.cik ? String(Number(w.cik)) : '', how = cik ? 'tied by the CIK on its Wikidata entity' : '';
   let sub: any, dependency: string | undefined;
   if (!cik) {
     const t = await secTickers();
-    if (!t) { c.sources.push({ source: 'SEC EDGAR', status: 'unavailable', detail: 'the SEC ticker list did not load', at }); return; }
-    const rows = Object.values(t);
+    w = c.wikidata; // Identifiers may have arrived while the shared ticker fetch was pending.
+    if (w?.cik) { cik = String(Number(w.cik)); how = 'tied by the CIK on its Wikidata entity'; }
+    if (!t && !cik) { c.sources.push({ source: 'SEC EDGAR', status: 'unavailable', detail: 'the SEC ticker list did not load', at }); return; }
+    const rows = Object.values(t || {});
     const names = [...new Set([name, c.name].filter(Boolean).map(s => norm(String(s))))].filter(n => n.length >= 3);
     const uniq = (rs: typeof rows) => [...new Map(rs.map(r => [r.cik_str, r])).values()];
     const exact = uniq(rows.filter(r => names.includes(norm(r.title))));
     for (const n of names) registerNameHits(c, 'SEC EDGAR', n, exact.filter(r => norm(r.title) === n).length);
-    const byTicker = w?.usTicker ? rows.find(r => r.ticker.toUpperCase() === w.usTicker) : undefined;
-    if (byTicker) { cik = String(byTicker.cik_str); how = `tied by its US ticker ${w!.usTicker} on Wikidata`; }
+    const ticker = w?.usTicker;
+    const byTicker = ticker ? rows.find(r => r.ticker.toUpperCase() === ticker) : undefined;
+    if (cik) { /* A tied CIK needs no name search. */ }
+    else if (byTicker) { cik = String(byTicker.cik_str); how = `tied by its US ticker ${w!.usTicker} on Wikidata`; }
     else {
       const prefix = uniq(rows.filter(r => !exact.includes(r) && names.some(n => norm(r.title).startsWith(n + ' '))));
       const tickerMatches = uniq(rows.filter(r => name && r.ticker.toUpperCase() === name.trim().toUpperCase()));
@@ -1071,10 +1096,10 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
         const website = cleanDomain(sb?.website), country = secBusinessCountry(sb);
         const exactName = !!sb?.name && names.includes(norm(String(sb.name)));
         const tie = sb ? identityTie(c, 'SEC EDGAR', sb.name || '', exact.length, country ? [country] : [], website ? [website] : []) : undefined;
-        return { row, sb, website, tie: exactName || tie === 'website on record' ? tie : undefined };
+        return { row, sb, website, tie: exactName || directTie(tie) ? tie : undefined };
       }));
       if (examined.length && examined.every(x => !x.sb)) { c.sources.push({ source:'SEC EDGAR', status:'unavailable', detail:'submissions unavailable within the lookup budget', at }); return; }
-      const tied = examined.filter(x => x.tie);
+      const tied = preferDirect(examined.filter(x => x.tie));
       if (tied.length !== 1) { identityNotFound(c, 'SEC EDGAR', at); return; }
       const hit = tied[0];
       cik = String(hit.row.cik_str); sub = hit.sb;
