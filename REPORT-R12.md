@@ -24,7 +24,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 | Fix | State | Tests and commit |
 |---|---|---|
 | 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; final commit named R12 fix 0 |
-| 1. Official market sizing | Not started | Pending |
+| 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; commit R12 fix 1 |
 | 2. Events from completed actions | Not started | Pending |
 | 3. Seller time window | Not started | Pending |
 | 4. Filings and status before scoring | Not started | Pending |
@@ -295,3 +295,9 @@ NOT RUN:
 Restored legitimate typed champion titles and product-specific role hypotheses. Aligned claim routing for industry, pricing and dated hiring geography; direct official-domain ties no longer require a missing P31. Preserved strict peer classes with synthetic positive/live/region/403/timeout fixtures. Older logo/stack-only peer expectations now explicitly refuse unverified peers. Updated full-denominator, zero-point and claim-specific MISSING expectations. The unclear-product test now checks the missing seller function and unresolved budget authority. New regression file lookup-r12-fix0.test.mjs: 3/3 passed. Fix0-second: lookup-r10-fix09 4/4; lookup-r7 13/13; lookup-r8 11/11; lookup-uniq 43/43. A customer-claim routing regression found during this run has been corrected; its rerun is pending. The two ph3-local harness names remain NOT RUN by instruction, with corresponding champion cases covered in real test files.
 
 Fix 0 validation complete: fix0-confirm passed 24/24 R9 tests and 10/10 R11 gate tests. The last R1b run retains only its two pre-existing failures outside the 66. One attempted non-existent file name (lookup-r11-evidence-gate.test.mjs) executed zero tests; the correct lookup-r11-gate.test.mjs subsequently passed. One timing assertion exceeded 8 seconds under host scheduling delay, then passed unchanged on the isolated rerun. No executable name from the supplied 66 remains failing. Next: Fix 1 official sizing.
+
+## Fix 1 ? official market sizing
+
+Added the seventh lookup tool and four optional inputs; company count is optional, annual USD contract value remains required. Added a conservative built-in classification map, exact employee-band coverage, small bounded success caches, parallel official-count/named-account work, and deadline-bound Nomis CSV, Eurostat JSON-stat and Census SUSB national Range readers. Unsupported countries ask for a seller figure; missing counts are never invented. Census rejects a server ignoring Range and stops at the end of the requested national NAICS block. Counts, official classification/year/source links, supplied figures, default 30% and 3% assumptions and all TAM/SAM/SOM arithmetic are printed. Named lists are deduplicated and checked only while time remains. Existing typed-count offline arithmetic remains unchanged.
+
+Validation: TypeScript compilation clean; fix1-final 8/8 tests, including source fixtures, exact-band refusal, national FIRM rather than ESTB, unsupported country, unmapped industry, zero seller count, named-account verification, slow source under 8 seconds and complete handler/list schema. Source-format research notes are retained locally; tests contain only synthetic values. Next: event reader (Fix 2).

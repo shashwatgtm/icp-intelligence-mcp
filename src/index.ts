@@ -1669,14 +1669,14 @@ ${SUGGESTED}
   // Tool 4: TAM/SAM/SOM Calculator - Bottom-Up Market Sizing
   // ---------------------------------------------------------------------------
   tam_sam_som_calculator: {
-    description: "Helps you decide how big your market is, counted bottom up. You give how many companies could buy and your annual contract value in dollars, plus your ICP match rate and year 1 share if you have them. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. It is a calculator, not a data source: a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
+    description: "Helps you decide how big your market is, counted bottom up. Give your annual contract value in USD and either a company count or a buyers? industry, country and optional employee band for an official count. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. Official counts come from Nomis, Eurostat SBS or national Census SUSB rows; a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic.",
     inputSchema: {
       type: 'object',
       properties: {
         total_potential_companies: {
           type: 'number',
           minimum: 0,
-          description: "Estimated total companies that could buy (from LinkedIn, industry reports). Format is a JSON number. For example, 12."
+          description: "Optional seller figure for companies that could buy. If omitted, an official count is looked up for supported industry, country and size inputs. Format is a JSON number. For example, 12."
         },
         average_contract_value: {
           type: 'number',
@@ -1709,7 +1709,7 @@ ${SUGGESTED}
         },
         company: COMPANY_INPUT
       },
-      required: ['total_potential_companies', 'average_contract_value']
+      required: ['average_contract_value']
     },
     execute: (args: {
       total_potential_companies: number;
@@ -3303,6 +3303,10 @@ export function createServer(): Server {
 
 
     try {
+      if (toolName === 'tam_sam_som_calculator' && (lookupsEnabled() || typed?.total_potential_companies === undefined)) {
+        const sizing = await lookupSection(toolName, typed);
+        return { content: [{type:'text',text:(inputEvidence.notice ? inputEvidence.notice + '\n\n' : '') + sizing!.text}] };
+      }
       const limit=decisionLimit(String(toolName),safeArgs as Record<string,unknown>);
       // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
       const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));

@@ -78,7 +78,7 @@ const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)\s?\d{3,4}[\s-]\d{3,4}|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{5}\s\d{5}\b)/;
 
 // ---------------------------------------------------------------------------------------------------------------- http
-type Got = { ok: boolean; status: number; url: string; text: string; error?: string };
+type Got = { ok: boolean; status: number; url: string; text: string; error?: string; contentRange?: string };
 // Address guard: a host a user typed is resolved first and refused when any address is private, loopback, link local,
 // shared (CGNAT), multicast or reserved; every redirect hop is checked the same way. The fixed registry hosts below are ours.
 const FIXED_HOSTS = /(^|\.)(wikidata\.org|gleif\.org|sec\.gov)$/;
@@ -139,6 +139,10 @@ async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: n
       at = new URL(loc, at).href; res = undefined;
     }
     if (!res) return { ok: false, status: 0, url: at, text: '', error: 'too many redirects' };
+    if (opts.headers?.Range && res.status !== 206) {
+      try { await res.body?.cancel(); } catch { /* ignore */ }
+      return {ok:false,status:res.status,url:at,text:'',error:'source did not honor HTTP Range'};
+    }
     const max = opts.maxBytes ?? 1_000_000;
     let text = '';
     if (res.body) {
@@ -154,7 +158,7 @@ async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: n
         if (n >= max) { try { await reader.cancel(); } catch { /* ignore */ } break; }
       }
     }
-    return { ok: res.ok, status: res.status, url: at, text };
+    return { ok: res.ok, status: res.status, url: at, text, contentRange: res.headers.get('content-range') || undefined };
   } catch (e) {
     const msg = e instanceof Error ? (e.name === 'AbortError' ? 'timed out' : e.message) : 'error';
     return { ok: false, status: 0, url, text: '', error: msg.slice(0, 80) };
