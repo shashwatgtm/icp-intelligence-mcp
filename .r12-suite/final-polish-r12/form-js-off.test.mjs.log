@@ -1,0 +1,74 @@
+TAP version 13
+# (node:12296) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/escape-inputs.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D39: account_prioritization: the same accounts box gives the same answer with JavaScript off and on
+ok 1 - D39: account_prioritization: the same accounts box gives the same answer with JavaScript off and on
+  ---
+  duration_ms: 1151.6039
+  type: 'test'
+  ...
+# Subtest: D39: icp_scoring_model: the same scoring_criteria box gives the same answer with JavaScript off and on
+ok 2 - D39: icp_scoring_model: the same scoring_criteria box gives the same answer with JavaScript off and on
+  ---
+  duration_ms: 74.6218
+  type: 'test'
+  ...
+# Subtest: D39: icp_interview_synthesizer: the same interview_notes box gives the same answer with JavaScript off and on
+ok 3 - D39: icp_interview_synthesizer: the same interview_notes box gives the same answer with JavaScript off and on
+  ---
+  duration_ms: 29.6223
+  type: 'test'
+  ...
+# Subtest: D39: icp_deep_dive: the same customers box gives the same answer with JavaScript off and on
+ok 4 - D39: icp_deep_dive: the same customers box gives the same answer with JavaScript off and on
+  ---
+  duration_ms: 62.5975
+  type: 'test'
+  ...
+# Subtest: D39: a JSON value in the box still works as today
+ok 5 - D39: a JSON value in the box still works as today
+  ---
+  duration_ms: 24.929
+  type: 'test'
+  ...
+# Subtest: D39: a wrong line gets the browser's own message
+ok 6 - D39: a wrong line gets the browser's own message
+  ---
+  duration_ms: 1.7549
+  type: 'test'
+  ...
+# Subtest: D39: the weight boxes fill prioritization_weights with JavaScript off, as the browser does
+ok 7 - D39: the weight boxes fill prioritization_weights with JavaScript off, as the browser does
+  ---
+  duration_ms: 24.8233
+  type: 'test'
+  ...
+# Subtest: pilot JS-off paths for https://gtmhelix.com
+ok 8 - pilot JS-off paths for https://gtmhelix.com
+  ---
+  duration_ms: 13.165
+  type: 'test'
+  ...
+# Subtest: pilot JS-off paths for https://subfolder-pilot--gtmhelix-main.netlify.app
+ok 9 - pilot JS-off paths for https://subfolder-pilot--gtmhelix-main.netlify.app
+  ---
+  duration_ms: 12.8124
+  type: 'test'
+  ...
+# Subtest: pilot missing Origin uses only an allowed Referer with the mirror path
+ok 10 - pilot missing Origin uses only an allowed Referer with the mirror path
+  ---
+  duration_ms: 1.7163
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3769.8853

@@ -1,0 +1,62 @@
+TAP version 13
+# (node:10736) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tools/list with no header answers 200 with the tools
+ok 1 - tools/list with no header answers 200 with the tools
+  ---
+  duration_ms: 68.3203
+  type: 'test'
+  ...
+# Subtest: tools/list with 2025-11-25 answers 200 with the tools
+ok 2 - tools/list with 2025-11-25 answers 200 with the tools
+  ---
+  duration_ms: 5.7103
+  type: 'test'
+  ...
+# Subtest: tools/list with 2025-06-18 answers 200 with the tools
+ok 3 - tools/list with 2025-06-18 answers 200 with the tools
+  ---
+  duration_ms: 9.2545
+  type: 'test'
+  ...
+# Subtest: tools/list with an unknown newer version answers 200 with the tools
+ok 4 - tools/list with an unknown newer version answers 200 with the tools
+  ---
+  duration_ms: 4.8965
+  type: 'test'
+  ...
+# Subtest: tools/list with an unknown text answers 200 with the tools
+ok 5 - tools/list with an unknown text answers 200 with the tools
+  ---
+  duration_ms: 3.8985
+  type: 'test'
+  ...
+# Subtest: a tools/call with an unknown version runs the tool
+ok 6 - a tools/call with an unknown version runs the tool
+  ---
+  duration_ms: 106.744
+  type: 'test'
+  ...
+# Subtest: a notification with an unknown version is accepted (202)
+ok 7 - a notification with an unknown version is accepted (202)
+  ---
+  duration_ms: 3.6612
+  type: 'test'
+  ...
+# Subtest: the input checks still run first: bad JSON is still 400 -32700
+ok 8 - the input checks still run first: bad JSON is still 400 -32700
+  ---
+  duration_ms: 0.7591
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1723.6738

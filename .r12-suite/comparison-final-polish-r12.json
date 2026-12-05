@@ -1,0 +1,45 @@
+{
+  "newFailures": [
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive saas",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_deep_dive vertical-saas",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator logistics-tech",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator fintech",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator saas",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator vertical-saas",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator ai-native",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator ites",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator telecom",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator software",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: lookalike_signal_generator cybersecurity",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis saas",
+    "p1-regions-integration.test.mjs :: No region byte parity and three runs: icp_gap_analysis vertical-saas",
+    "ph3c-heading.test.mjs :: PH3 3C C-unchanged account_prioritization",
+    "ph3c-heading.test.mjs :: PH3 3C C-DD icp_deep_dive",
+    "ph3c-heading.test.mjs :: PH3 3C C-none icp_evolution_tracker",
+    "ph3c-heading.test.mjs :: PH3 3C C-cust fallback tam_sam_som_calculator",
+    "ph3c-heading.test.mjs :: PH3 3C C-cust fallback lookalike_signal_generator",
+    "ph3c-heading.test.mjs :: PH3 3C C-cust fallback icp_evolution_tracker",
+    "ph3c-heading.test.mjs :: PH3 3C C-DD structured customers"
+  ],
+  "original66Remaining": [],
+  "harnessNamesNotRun": [
+    {
+      "index": 47,
+      "file": "tests/ph3-local.mjs",
+      "test": "PH3 3B C-buyer_group_analyzer",
+      "decision": "Intended contract change",
+      "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+      "status": "NOT RUN (harness; equivalent real test coverage)"
+    },
+    {
+      "index": 48,
+      "file": "tests/ph3-local.mjs",
+      "test": "PH3 3C C-cust fallback buyer_group_analyzer",
+      "decision": "Intended contract change",
+      "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+      "status": "NOT RUN (harness; equivalent real test coverage)"
+    }
+  ],
+  "baselineFiles": 134,
+  "finalFiles": 74
+}

@@ -1,0 +1,68 @@
+TAP version 13
+# (node:15716) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/region-reader.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source and compiled reader parity: We receive payments into our India bank account and sell lending software in Singapore.
+ok 1 - source and compiled reader parity: We receive payments into our India bank account and sell lending software in Singapore.
+  ---
+  duration_ms: 1066.8699
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in India. We do not sell payment gateway software in India.
+ok 2 - source and compiled reader parity: We sell lending software in India. We do not sell payment gateway software in India.
+  ---
+  duration_ms: 44.4484
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We do not sell payment gateway software in India. We sell lending software in India.
+ok 3 - source and compiled reader parity: We do not sell payment gateway software in India. We sell lending software in India.
+  ---
+  duration_ms: 43.4531
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in India and we do not sell payment gateway software in India.
+ok 4 - source and compiled reader parity: We sell lending software in India and we do not sell payment gateway software in India.
+  ---
+  duration_ms: 38.8504
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in India. We do not sell lending software in India.
+ok 5 - source and compiled reader parity: We sell lending software in India. We do not sell lending software in India.
+  ---
+  duration_ms: 22.8764
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in India. We cannot sell in India.
+ok 6 - source and compiled reader parity: We sell lending software in India. We cannot sell in India.
+  ---
+  duration_ms: 20.2923
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in India and managed SOC services in Singapore.
+ok 7 - source and compiled reader parity: We sell lending software in India and managed SOC services in Singapore.
+  ---
+  duration_ms: 81.5238
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in Singapore under contracts denominated in INR.
+ok 8 - source and compiled reader parity: We sell lending software in Singapore under contracts denominated in INR.
+  ---
+  duration_ms: 35.9114
+  type: 'test'
+  ...
+# Subtest: source and compiled reader parity: We sell lending software in the UK. The UK is not an EU member.
+ok 9 - source and compiled reader parity: We sell lending software in the UK. The UK is not an EU member.
+  ---
+  duration_ms: 33.5509
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2062.5633

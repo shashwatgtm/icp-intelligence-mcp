@@ -6,7 +6,7 @@ Resumed 5 December 2026 on `codex/icp-r12-20261205`, baseline `1087a84`.
 
 The preserved baseline run is `.r12-suite/baseline-r12/receipt.json`. Its first 65 test files ran against unchanged R11 source. The interrupted `ph3-local.mjs` harness is excluded from test totals. The runner now selects only `tests/*.test.mjs`, recovers failing names from saved Unicode or TAP logs, and resumes unfinished files serially. The three RAM exclusions are explicitly NOT RUN. `PH3_BASE` is set to the worktree specified in the brief. No test runs concurrently with another test file.
 
-The unchanged baseline completed: 134 files, 7,199 tests, 7,022 passed, 171 failed and 6 skipped (22 files exited nonzero). Fixes 0-6 are committed. TypeScript and the current-profile production build passed. The final serial suite is running against build 1c4ead7; resume it with node scripts/r12-suite.mjs final-r12 if interrupted.
+The baseline and second full suite are complete. All 64 executable names in the supplied triage passed the second run; the two harness labels remain NOT RUN as instructed. Final source and dist are committed at fc2b9a5. TypeScript/build and focused cleanup tests passed. A third complete serial verification is running in .r12-suite/final-polish-r12/; resume with node scripts/r12-suite.mjs final-polish-r12 if interrupted.
 
 ## Scope
 
@@ -15,7 +15,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 ## Validation
 
 - Baseline: COMPLETE at unchanged 1087a84; 134 files, 7,199 tests, 7,022 passed, 171 failed; raw logs and per-file receipt preserved under `.r12-suite/baseline-r12/`.
-- Final suite: IN PROGRESS against build 1c4ead7; serial receipts in .r12-suite/final-r12/.
+- Second full suite: COMPLETE (141 files, 7,256 tests, 7,120 passed, 130 failed, 6 skipped). Final-tree rerun: IN PROGRESS at fc2b9a5 in .r12-suite/final-polish-r12/.
 - NOT RUN in both full suites: `wave4-fix5-sector-icp-intelligence-mcp.test.mjs`, `ph3-faults.test.mjs`, `ph3b-sector.test.mjs` (owner-directed RAM exclusions).
 - `ph3-local.mjs` is a harness and must never be run as a test. Two names in the supplied 66-name list belong to it; their underlying coverage will be addressed without executing this harness as a test file.
 

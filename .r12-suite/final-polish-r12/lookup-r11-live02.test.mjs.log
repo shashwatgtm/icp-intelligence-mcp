@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: R11 live 02: country codes, capitals, main cities and national regions resolve without substring guesses
+ok 1 - R11 live 02: country codes, capitals, main cities and national regions resolve without substring guesses
+  ---
+  duration_ms: 4.8308
+  type: 'test'
+  ...
+# Subtest: R11 live 02: Lever extracts posting country/location and ties via any account record
+ok 2 - R11 live 02: Lever extracts posting country/location and ties via any account record
+  ---
+  duration_ms: 104.4787
+  type: 'test'
+  ...
+# Subtest: R11 live 02: Greenhouse extracts posting country/location and ties via any account record
+ok 3 - R11 live 02: Greenhouse extracts posting country/location and ties via any account record
+  ---
+  duration_ms: 11.5127
+  type: 'test'
+  ...
+# Subtest: R11 live 02: Ashby extracts posting country/location and ties via any account record
+ok 4 - R11 live 02: Ashby extracts posting country/location and ties via any account record
+  ---
+  duration_ms: 9.7421
+  type: 'test'
+  ...
+# Subtest: R11 live 02: Workable extracts posting country/location and ties via any account record
+ok 5 - R11 live 02: Workable extracts posting country/location and ties via any account record
+  ---
+  duration_ms: 5.8845
+  type: 'test'
+  ...
+# Subtest: R11 live 02: P159 place country is exposed even without P17 on the company
+ok 6 - R11 live 02: P159 place country is exposed even without P17 on the company
+  ---
+  duration_ms: 18.5945
+  type: 'test'
+  ...
+# Subtest: R11 live 02: a city-only board is retried after GLEIF country arrives in the same call
+ok 7 - R11 live 02: a city-only board is retried after GLEIF country arrives in the same call
+  ---
+  duration_ms: 68.7743
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 533.2123

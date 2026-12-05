@@ -1,0 +1,44 @@
+TAP version 13
+# (node:17336) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Guide 26: unclear loss reasons are held out of disqualifiers in the draft and detailed rows
+ok 1 - Guide 26: unclear loss reasons are held out of disqualifiers in the draft and detailed rows
+  ---
+  duration_ms: 825.032
+  type: 'test'
+  ...
+# Subtest: mixed losses keep the stated price candidate and exclude unclear cases from the proposed exclusion
+ok 2 - mixed losses keep the stated price candidate and exclude unclear cases from the proposed exclusion
+  ---
+  duration_ms: 32.8479
+  type: 'test'
+  ...
+# Subtest: negated or uncertain reasons never establish a trial disqualifier
+ok 3 - negated or uncertain reasons never establish a trial disqualifier
+  ---
+  duration_ms: 42.106
+  type: 'test'
+  ...
+# Subtest: an unresolved first line cannot take priority over a later stated reason
+ok 4 - an unresolved first line cannot take priority over a later stated reason
+  ---
+  duration_ms: 20.3477
+  type: 'test'
+  ...
+# Subtest: known bundle reasons remain bounded candidates and empty inputs ask for evidence
+ok 5 - known bundle reasons remain bounded candidates and empty inputs ask for evidence
+  ---
+  duration_ms: 36.6893
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3338.7842

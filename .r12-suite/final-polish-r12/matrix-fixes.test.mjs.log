@@ -1,0 +1,50 @@
+TAP version 13
+# (node:20020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tam_sam_som_calculator: percentages over 100 are refused in plain words
+ok 1 - tam_sam_som_calculator: percentages over 100 are refused in plain words
+  ---
+  duration_ms: 134.7511
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: very large figures print with separators and never an exponent
+ok 2 - tam_sam_som_calculator: very large figures print with separators and never an exponent
+  ---
+  duration_ms: 163.5883
+  type: 'test'
+  ...
+# Subtest: account_prioritization: a score over 100 is refused in plain words
+ok 3 - account_prioritization: a score over 100 is refused in plain words
+  ---
+  duration_ms: 11.0111
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: a rate over 100 is refused; a metric with no gap says so instead of listing causes
+ok 4 - icp_gap_analysis: a rate over 100 is refused; a metric with no gap says so instead of listing causes
+  ---
+  duration_ms: 677.4168
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: a criterion with no values says so
+ok 5 - icp_scoring_model: a criterion with no values says so
+  ---
+  duration_ms: 18.1275
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: an empty list is treated like a list left out
+ok 6 - lookalike_signal_generator: an empty list is treated like a list left out
+  ---
+  duration_ms: 17.0203
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2300.0676

@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: R11 identity amendment: wikidata refuses a dictionary name shared by two countries without a second tie
+ok 1 - R11 identity amendment: wikidata refuses a dictionary name shared by two countries without a second tie
+  ---
+  duration_ms: 71.8992
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: wikidata selects only the exact name in the known country
+ok 2 - R11 identity amendment: wikidata selects only the exact name in the known country
+  ---
+  duration_ms: 4.9896
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: wikidata accepts one distinctive registrant without borrowing its own country as proof
+ok 3 - R11 identity amendment: wikidata accepts one distinctive registrant without borrowing its own country as proof
+  ---
+  duration_ms: 2.8303
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: wikidata rejects a country contradicting a co.uk domain
+ok 4 - R11 identity amendment: wikidata rejects a country contradicting a co.uk domain
+  ---
+  duration_ms: 2.2177
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: wikidata accepts a matching recorded website as the second tie
+ok 5 - R11 identity amendment: wikidata accepts a matching recorded website as the second tie
+  ---
+  duration_ms: 3.8493
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: gleif refuses a dictionary name shared by two countries without a second tie
+ok 6 - R11 identity amendment: gleif refuses a dictionary name shared by two countries without a second tie
+  ---
+  duration_ms: 1.8032
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: gleif selects only the exact name in the known country
+ok 7 - R11 identity amendment: gleif selects only the exact name in the known country
+  ---
+  duration_ms: 2.3932
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: gleif accepts one distinctive registrant without borrowing its own country as proof
+ok 8 - R11 identity amendment: gleif accepts one distinctive registrant without borrowing its own country as proof
+  ---
+  duration_ms: 1.398
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: gleif rejects a country contradicting a co.uk domain
+ok 9 - R11 identity amendment: gleif rejects a country contradicting a co.uk domain
+  ---
+  duration_ms: 0.6579
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: gleif accepts a matching recorded website as the second tie
+ok 10 - R11 identity amendment: gleif accepts a matching recorded website as the second tie
+  ---
+  duration_ms: 1.5685
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: edgar refuses a dictionary name shared by two countries without a second tie
+ok 11 - R11 identity amendment: edgar refuses a dictionary name shared by two countries without a second tie
+  ---
+  duration_ms: 5.1671
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: edgar selects only the exact name in the known country
+ok 12 - R11 identity amendment: edgar selects only the exact name in the known country
+  ---
+  duration_ms: 2.3263
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: edgar accepts one distinctive registrant without borrowing its own country as proof
+ok 13 - R11 identity amendment: edgar accepts one distinctive registrant without borrowing its own country as proof
+  ---
+  duration_ms: 1.2226
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: edgar rejects a country contradicting a co.uk domain
+ok 14 - R11 identity amendment: edgar rejects a country contradicting a co.uk domain
+  ---
+  duration_ms: 0.564
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: edgar accepts a matching recorded website as the second tie
+ok 15 - R11 identity amendment: edgar accepts a matching recorded website as the second tie
+  ---
+  duration_ms: 1.0414
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: seller country or region is checked even with an agreeing broader record
+ok 16 - R11 identity amendment: seller country or region is checked even with an agreeing broader record
+  ---
+  duration_ms: 1.7778
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: a typed country disambiguates at the tool boundary without a schema addition
+ok 17 - R11 identity amendment: a typed country disambiguates at the tool boundary without a schema addition
+  ---
+  duration_ms: 58.696
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: same-call headquarters and country domain constraints cannot be masked by a broad region
+ok 18 - R11 identity amendment: same-call headquarters and country domain constraints cannot be masked by a broad region
+  ---
+  duration_ms: 2.8167
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: Wikidata checks headquarters country before accepting the entity
+ok 19 - R11 identity amendment: Wikidata checks headquarters country before accepting the entity
+  ---
+  duration_ms: 2.7229
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: tied identifiers still reject contradictory countries
+ok 20 - R11 identity amendment: tied identifiers still reject contradictory countries
+  ---
+  duration_ms: 1.9292
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: later duplicate hits invalidate an earlier name-only tie and its dependent facts
+ok 21 - R11 identity amendment: later duplicate hits invalidate an earlier name-only tie and its dependent facts
+  ---
+  duration_ms: 1.0649
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: an unresolved short name never becomes a guessed-domain company
+ok 22 - R11 identity amendment: an unresolved short name never becomes a guessed-domain company
+  ---
+  duration_ms: 3.7384
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: SEC duplicate discovery invalidates a distinctive name provisionally tied in another source
+ok 23 - R11 identity amendment: SEC duplicate discovery invalidates a distinctive name provisionally tied in another source
+  ---
+  duration_ms: 1.5674
+  type: 'test'
+  ...
+# Subtest: R11 identity amendment: a provisional country cannot corroborate its own name through another register
+ok 24 - R11 identity amendment: a provisional country cannot corroborate its own name through another register
+  ---
+  duration_ms: 2.8306
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 859.0713
