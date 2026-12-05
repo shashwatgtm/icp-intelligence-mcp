@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { buyerRolesFor } from './buyer-roles.ts';
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
 import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, tidyProse, overLongField } from './lookup-tools.ts';
@@ -1408,13 +1409,16 @@ ${SUGGESTED}
       typical_champion?: string;
       company?: string;
       business_model?: string;
+      target_company?: string;
+      target_domain?: string;
     }) => {
       // Run 19 D80: no default deal size, company size or champion in place of an input that was not given (rule B81).
       const dealSize = args.deal_size ? args.deal_size.trim() : 'not given (add deal size)';
       const companySize = args.target_company_size ? args.target_company_size.trim() : 'not given (add target company size)';
       const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
       const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
-      const v = ctx.v;
+      const directPurchase = args.target_domain || args.target_company ? buyerRolesFor(args.product_category) : undefined;
+      const v = directPurchase ? null : ctx.v;
       const typedChampion = args.typical_champion && args.typical_champion.trim() ? args.typical_champion.trim() : '';
 
       // Run 20 round 1 (quality): the group is built from the champion and the stakeholders the user typed, then from the sector's own
@@ -1475,6 +1479,7 @@ ${SUGGESTED}
         user: { role: 'not named in your stakeholders (ask who uses it every day)', concern: 'Ease of use in the daily workflow', message: 'Show the daily workflow through their eyes and agree a small pilot with them.', label: 'How to answer' },
         blocker: { role: 'not named in your stakeholders (ask who reviews it: procurement, legal, security or audit)', concern: 'Risk and compliance', message: 'Prepare your standard terms and compliance answers and share them early.', label: 'How to answer' },
       };
+      if (directPurchase) for (const key of ['champion', 'economic', 'technical', 'user', 'blocker'] as const) buyingGroup[key].role = directPurchase[key];
       let championDefault = !typedChampion && !!seat && !horizontal;
       // The champion is the role the user typed, and each known stakeholder is placed in the map by its title: budget owners as
       // economic buyer, technology and security roles as technical evaluator, procurement, legal, audit, compliance and risk as

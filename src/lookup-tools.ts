@@ -1,3 +1,4 @@
+import { buyerRolesFor } from './buyer-roles.ts';
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
 // call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not
 // printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
@@ -78,16 +79,7 @@ export function assumedLine(c: Company): string {
 `;
 }
 // Round 6: the teams that usually own a purchase in this product category (job board team names), to compare with where it hires.
-const BUYER_TEAMS: [RegExp, string[]][] = [
-  [/secur|compliance|identity|threat|vulnerab|risk/i, ['Security', 'Engineering']],
-  [/sales|crm|revenue|prospect|outbound|lead gen|sales engagement/i, ['Sales']],
-  [/marketing|seo|content|advertis|campaign|brand/i, ['Marketing']],
-  [/\bhr\b|people|payroll|recruit|talent|applicant|hiring/i, ['People and operations']],
-  [/financ|accounting|spend|billing|procure|invoice|\btax|expense|treasury/i, ['Finance and legal']],
-  [/support|customer success|\bcx\b|helpdesk|help desk|contact cent/i, ['Customer success and support']],
-  [/data|analytics|warehouse|observab|devops|developer|\bapi\b|database|cloud|infrastructure|monitoring|testing/i, ['Engineering', 'Product and design']],
-];
-const buyerTeams = (product: string) => (BUYER_TEAMS.find(([re]) => re.test(product)) || [, [] as string[]])[1];
+const buyerTeams = (product: string) => buyerRolesFor(product).teams;
 // Round 7 on the uniq7 draft ("www\\.mercuryrecords.com" showed an escape): a candidate's website is shown as its bare host
 // (no scheme, no "www.", no path), made of letters, digits, dots and hyphens only, so it needs no escape.
 export const hostOnly = (w: string) => { const h = w.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase(); return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) ? h : ''; };
@@ -123,6 +115,9 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
   const stop = stopped(T, title, c); if (stop) return stop;
   const w = c.wikidata;
   const out: string[] = [], first: string[] = [];
+  const purchase = buyerRolesFor(str(a.product_category) || '');
+  const champion = str(a.typical_champion);
+  out.push(`**Role hypotheses for this purchase at the target account:** Champion: ${e(champion && (!namesPerson(champion) || /^(?:Head|Director|VP) of (?:People Operations|Sales|Marketing|Engineering|Finance|Security|IT|Data)$/i.test(champion)) ? champion : purchase.champion)}; economic buyer: ${e(purchase.economic)}; technical evaluator: ${e(purchase.technical)}; end users: ${e(purchase.user)}. Derived from what you sell; validate authority with the account.`);
   const wd = c.sources.find(s => s.source === 'Wikidata' && s.status === 'found');
   const wdRef = wd ? { source: 'Wikidata', url: wd.url!, fetched_at: wd.at } : undefined;
   const deal = str(a.deal_size);
