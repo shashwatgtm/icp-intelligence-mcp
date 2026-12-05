@@ -67,3 +67,17 @@ These historical contract, snapshot, source-structure and wording checks remain 
 - Free sources may refuse the honest research client or exceed their individual budgets. Those outcomes remain explicit unavailable statuses, with no browser-client impersonation or paid fallback.
 
 The tracked `dist` build is included in the final delivery. Regenerated `public/llms.txt` and `public/sitemap.xml` are excluded.
+
+## Live fix pass
+
+5 December 2026, following the draft probe of `03280cc`. Five general fixes use invented fixtures and offline requests. Each commit passed `npx tsc --noEmit -p .` followed by its relevant test files, serially.
+
+| Fix | Change and proof | Commit | Gate tests passed |
+|---|---|---|---:|
+| 1 | P856 property search covers HTTP/HTTPS, www and trailing-slash variants. A refused or nameless homepage resolves through Wikidata and shares its label with SEC, GLEIF and job boards within the same call. `tests/lookup-r10-live01.test.mjs` checks both cases with stalled unrelated sources and listing/industry scoring. | `349cac5` | 10 |
+| 2 | Website-tied listed entities outrank thin duplicates; otherwise statement count decides. Exchange claims from every tied candidate retain their entity links; expired listings and unrelated websites are excluded. `tests/lookup-r10-live02.test.mjs` covers selection, aggregation and name-search duplicates. | `fab215d` | 21 |
+| 3 | Greenhouse board metadata, Lever/Ashby organization metadata and provider-page metadata establish identity. Greenhouse content=true remains a fallback; unrelated metadata/content still fails. `tests/lookup-r10-live03.test.mjs` covers all three providers and both fallback paths. | `9affe1c` | 35 |
+| 4 | Item 5.02 defaults to dated governance worth zero. Filing text must identify a chief executive, president or chief officer role for leadership points; Item 2.02 takes results precedence. Only role labels are printed. `tests/lookup-r10-live04.test.mjs` covers ordinary governance, qualifying roles, mixed items and unreadable filings. | `3447f4f` | 74 |
+| 5 | Page, newsroom and feed extraction removes browser warnings, consent subtrees and navigation labels before quoting titles or summaries. Legitimate browser-security and consent-product text remains. `tests/lookup-r10-live05.test.mjs` covers HTML, encoded feed markup and scored trigger output. | `ed840ed` | 64 |
+
+Final combined targeted gate: **20/20 live-fix tests passed**, serially. Final typecheck and `npm run build` passed; rebuilt `dist` is committed in `fa790fb`. The full suite was not rerun; the earlier full-suite counts belong to the initial R10 delivery. No live network probes, deployment or push were performed. Existing changes to `public/llms.txt` and `public/sitemap.xml` were preserved and excluded from commits.
