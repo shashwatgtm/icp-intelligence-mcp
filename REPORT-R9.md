@@ -10,6 +10,8 @@ Local branch: `codex/icp-r9-20261205`. No push, PR, deployment or merge.
 
 ## Validation and constraints
 
+Deadline hardening: Wikidata has a three-second budget; the entire lookup tool has a 7.5-second budget. Requests inherit the remaining time, completed timers are cleared, and name/domain fallbacks cannot extend a deadline with a minimum wait. `R9 budget` tests use stalled fixture transports to prove both limits. TypeScript clean; 89/89 relevant tests passed (22 R9 + 67 existing).
+
 Fix 3: rank by the exact score on known criteria, with coverage beside it and as the tie-breaker. Proof: `R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account`. TypeScript clean; 70/70 relevant tests passed (3 R9 + 67 existing).
 
 Fix 2: route pricing and downstream customer industry criteria from the name and values together; request relevant website pages. Proof: `R9 fix 2: name and values route credit and usage based pricing to pricing evidence`; `R9 fix 2: who they sell to uses customer evidence and requests customer pages`. TypeScript clean; 72/72 relevant tests passed (5 R9 + 67 existing).

@@ -8,6 +8,7 @@ import type { Company, Fact } from './lookup.ts';
 import { pointsFor } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
 import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
+import { runWithinLookupBudget } from './lookup-budget.ts';
 export { compareLookalikeEvidence } from './lookalike-evidence.ts';
 
 // The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.
@@ -943,6 +944,9 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
 }
 
 export async function lookupSection(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null> {
+  return runWithinLookupBudget(7500, () => lookupSectionWork(tool, args), () => ({ text: '## Lookup\n\nCould not check all public evidence within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n', found: 0, companies: 1 }));
+}
+async function lookupSectionWork(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null> {
   const a = args || {};
   try {
     switch (tool) {

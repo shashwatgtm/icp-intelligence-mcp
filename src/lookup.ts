@@ -4,6 +4,7 @@
 import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers } from './signals.ts';
+import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
 
 export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean };
 export function canonicalNewsUrl(raw: string): string {
@@ -98,12 +99,15 @@ async function hostAllowed(url: string): Promise<boolean> {
   return ok;
 }
 export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> } = {}): Promise<Got> {
+  const timeoutMs = remainingLookupMs(opts.timeoutMs ?? 5000);
+  if (timeoutMs <= 0) return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };
   const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 5000);
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
     let res: Response | undefined, at = url;
     for (let hop = 0; hop < 5; hop++) {
       if (!(await hostAllowed(at))) return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };
+      if (ctl.signal.aborted || remainingLookupMs(1) <= 0) return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
       res = await fetch(at, { headers: { 'User-Agent': UA, Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) }, redirect: 'manual', signal: ctl.signal });
       const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
       if (!loc) break;
@@ -450,6 +454,11 @@ export async function officialSiteIds(domain: string): Promise<string[]> {
   return ((r.data?.results?.bindings || []) as any[]).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
 }
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
+  return runWithinLookupBudget(3000, () => wikidataWork(c, name, domain), () => {
+    c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
+  });
+}
+async function wikidataWork(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
   const at = now();
   const term = name || (domain ? domain.split('.')[0] : '');
   if (!term) { c.sources.push({ source: 'Wikidata', status: 'skipped', detail: 'no company name or domain', at }); return; }
@@ -790,6 +799,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
 // ---------------------------------------------------------------------------------------------------------- orchestrate
 export type LookupPlan = { pages?: string[]; maxPages?: number; wikidata?: boolean; gleif?: boolean; edgar?: boolean; site?: boolean; signals?: boolean; budgetMs?: number; datedEvidence?: boolean };
 export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}): Promise<Company> {
+  const started = Date.now();
   const nm0 = cleanName(nameIn);
   const name = nm0.name;
   let domain = cleanDomain(domainIn);
@@ -799,7 +809,8 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
   // A refused input stops the whole lookup (no fallback to the other field), so a bad value is never half used.
   if (c.refused || (!name && !domain)) return c;
   const budgetMs = plan.budgetMs ?? 6000;
-  const budget = new Promise<void>(res => setTimeout(res, budgetMs));
+  let budgetTimer: ReturnType<typeof setTimeout> | undefined;
+  const budget = new Promise<void>(res => { budgetTimer = setTimeout(res, budgetMs); });
   const site = (d: string | undefined) => plan.site !== false && d ? website(d, plan.pages || [], c, plan.maxPages ?? 3) : Promise.resolve(void c.sources.push({ source: 'Company website', status: 'skipped', detail: 'no website domain given or found', at: now() }));
   const work = (async () => {
     // With a domain, the website is read at the same time as Wikidata; without one, Wikidata first finds the official website.
@@ -829,13 +840,14 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     ]);
   })();
   await Promise.race([work, budget]);
+  if (budgetTimer) clearTimeout(budgetTimer);
   // A source still running when the 6 second budget ends says so, rather than leaving no status at all.
   const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : '', ...(plan.signals !== false && domain ? ['Job boards', 'Company feed', 'Company sitemap', 'GitHub'] : [])].filter(Boolean);
   for (const src of planned) if (!c.sources.some(s => s.source === src)) c.sources.push({ source: src, status: 'unavailable', detail: `no answer within the ${budgetMs / 1000} second lookup budget`, at: now() });
   // A name with no domain that Wikidata could not settle: US registrants whose name starts with it are candidates too.
   if (!domain && name && !c.wikidata) {
     c.ambiguous ||= [];
-    const t = await Promise.race([secTickers(), new Promise<undefined>(res => setTimeout(() => res(undefined), 1500))]);
+    const t = await runWithinLookupBudget(Math.min(1500, budgetMs - (Date.now() - started)), secTickers, () => undefined);
     const want = norm(name);
     for (const r of Object.values(t || {}).filter(r => { const n = norm(r.title); return n === want || n.startsWith(want + ' '); }).slice(0, 4))
       if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `SEC registrant, ticker ${r.ticker}, ${exchangeLabel(r.exchange)}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
@@ -875,7 +887,8 @@ export function contextFits(text: string, context: string, headline?: string): b
 // must fit that context too: its Wikidata description, industry and homepage words. Otherwise nothing is assumed or printed.
 export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}, context = '', selfContext = false): Promise<Company> {
   const t0 = Date.now();
-  const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : 3500 });
+  const deadline = t0 + Math.min(7500, plan.budgetMs ?? 7500);
+  const c = await companyLookup(nameIn, domainIn, { ...plan, budgetMs: domainIn ? plan.budgetMs : Math.min(3500, plan.budgetMs ?? 3500) });
   const name = cleanName(nameIn).name;
   if (selfContext && !domainIn && name && !c.refused && context.trim() && c.wikidata && !c.ambiguous?.length) {
     const desc = c.facts.find(f => f.field === 'description')?.value || '';
@@ -887,9 +900,10 @@ export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, p
     }
   }
   if (domainIn || !name || c.refused || (!c.ambiguous?.length && c.wikidata)) return c;
+  if (Date.now() >= deadline) return c;
   const guess = `${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
   if (!cleanDomain(guess) || guess.length < 6) return c;
-  const home = await getText(`https://${guess}/`, { timeoutMs: 2000, maxBytes: 400_000 });
+  const home = await getText(`https://${guess}/`, { timeoutMs: Math.min(2000, deadline - Date.now()), maxBytes: 400_000 });
   let fin = ''; try { fin = new URL(home.url).hostname.replace(/^www\./, ''); } catch { /* none */ }
   const title = readPage(home.text || '').title;
   const nameRe = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
@@ -908,7 +922,8 @@ export async function companyLookupOrGuess(nameIn: unknown, domainIn: unknown, p
       return c;
     }
   }
-  const left = Math.max(2500, 7500 - (Date.now() - t0));
+  const left = Math.max(0, deadline - Date.now());
+  if (!left) return c;
   const g = await companyLookup(name, guess, { ...plan, budgetMs: left });
   g.assumed = { domain: guess, why: how, alternatives: (c.ambiguous || []).filter(a => !a.website || !a.website.includes(guess)) };
   return g;

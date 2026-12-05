@@ -302,3 +302,25 @@ test('R9 fix 8: two shared named customers discover a peer from recent public lo
     assert.match(answer.text, /shared named customers: Quartz Freight, Jasper Retail/);
   } finally { L.companyLookupOrGuess = lookup; L.website = web; L.getText = get; S.liveSite = live; }
 });
+
+test('R9 budget: Wikidata stops within three seconds when a source never answers', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Promise(() => {});
+  const started = Date.now(), c = co();
+  try {
+    await L.wikidata(c, 'Amber Systems', 'amber.test');
+    assert.ok(Date.now() - started < 3500);
+    assert.match(c.sources.map(s => s.detail).join(' '), /3 second.*budget/);
+  } finally { globalThis.fetch = original; }
+});
+
+test('R9 budget: whole tool returns could not check before eight seconds', async () => {
+  const original = L.companyLookupOrGuess;
+  L.companyLookupOrGuess = async () => new Promise(() => {});
+  const started = Date.now();
+  try {
+    const answer = await T.lookupSection('lookalike_signal_generator', { best_customer_domain: 'amber.test' });
+    assert.ok(Date.now() - started < 8000);
+    assert.match(answer.text, /could not check.*time budget/i);
+  } finally { L.companyLookupOrGuess = original; }
+});
