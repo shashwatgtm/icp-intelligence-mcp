@@ -1,0 +1,324 @@
+{
+  "round": "R11 live fix pass",
+  "base": "02e96a4",
+  "fix_commits": [
+    "8f57e7b",
+    "1924963",
+    "5953893",
+    "1680dee"
+  ],
+  "build_commit": "bcdd27d",
+  "network": "offline stubs and fixtures only",
+  "full_suite_run": false,
+  "unique_files": 13,
+  "unique_tests": 67,
+  "new_tests": 26,
+  "gates": [
+    {
+      "id": "r11-live01",
+      "started": "2026-12-05T04:53:06.900Z",
+      "results": [
+        {
+          "file": "tests/lookup-r11-live01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-identity.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r10-fix02.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 2,
+            "failed": 0,
+            "passed": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r10-live01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 2,
+            "failed": 0,
+            "passed": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "failures": []
+        }
+      ],
+      "typecheck": 0,
+      "emit": 0,
+      "finished": "2026-12-05T04:53:16.925Z"
+    },
+    {
+      "id": "r11-live02",
+      "started": "2026-12-05T04:56:33.230Z",
+      "results": [
+        {
+          "file": "tests/lookup-r11-live02.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-boards.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r10-live03.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-live01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        }
+      ],
+      "typecheck": 0,
+      "emit": 0,
+      "finished": "2026-12-05T04:56:42.932Z"
+    },
+    {
+      "id": "r11-live03",
+      "started": "2026-12-05T04:59:20.759Z",
+      "results": [
+        {
+          "file": "tests/lookup-r11-live03.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-ownership.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r10-fix03.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-live01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        }
+      ],
+      "typecheck": 0,
+      "emit": 0,
+      "finished": "2026-12-05T04:59:30.685Z"
+    },
+    {
+      "id": "r11-live04",
+      "started": "2026-12-05T05:11:52.004Z",
+      "results": [
+        {
+          "file": "tests/lookup-r11-live04.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-gate.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-live02.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 7,
+            "failed": 0,
+            "passed": 7,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-live03.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r11-live01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 6,
+            "failed": 0,
+            "passed": 6,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "failures": []
+        },
+        {
+          "file": "tests/lookup-r10-fix01.test.mjs",
+          "code": 0,
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "failures": []
+        }
+      ],
+      "typecheck": 0,
+      "emit": 0,
+      "finished": "2026-12-05T05:12:05.799Z"
+    }
+  ]
+}
