@@ -1,0 +1,49 @@
+{
+  "label": "fix3-first",
+  "started": "2026-12-05T12:45:46.762Z",
+  "files": [
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1039
+    },
+    {
+      "file": "lookup-r12-window.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 692
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:45:48.496Z",
+  "totals": {
+    "files": 2,
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "failedFiles": 0
+  }
+}

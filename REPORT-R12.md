@@ -26,7 +26,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 | 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; final commit named R12 fix 0 |
 | 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; commit R12 fix 1 |
 | 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; commit R12 fix 2 |
-| 3. Seller time window | Not started | Pending |
+| 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; commit R12 fix 3 |
 | 4. Filings and status before scoring | Not started | Pending |
 | 5. Reuse same-call facts | Not started | Pending |
 | 6. Shared roles path | Not started | Pending |
@@ -313,3 +313,9 @@ Validation: TypeScript clean; fix2-final 18/18 (eight new adversarial/positive e
 | File | Test | Decision | Reason |
 |---|---|---|---|
 | tests/lookup-r11-gate.test.mjs | R11 d: last six months applies to source collection and trigger scoring, with default labelled | Intended contract change | Fixture now says raised rather than raises so the time-window test still protects six-month collection and scoring under the new completed-action rule. |
+
+## Fix 3 ? seller time window
+
+Added optional time_window to the four approved tools, explicitly instructing the caller to fill it whenever the seller states a period. A shared parser accepts all requested word forms, rolling year/quarter/month windows, since-month dates, year to date and half-years. Explicit input wins over other text; default 90 days is used only without a parsed period. Every existing trigger header now prints the boundaries and source. Calendar-month subtraction clamps leap/end-of-month dates.
+
+Validation: clean TypeScript; fix3-first passed 14/14 (four new boundary/precedence/schema/output tests and ten existing gate tests). Next: Fix 4 filings and company-status gates.
