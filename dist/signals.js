@@ -111,10 +111,24 @@ function boardHints(html) {
     return out.slice(0, 4);
 }
 const count = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+function organizationName(data) {
+    return [data?.organizationName, data?.organisationName, data?.companyName, data?.organization?.name, data?.organisation?.name, data?.company?.name, data?.company_name].find(v => typeof v === 'string' && v.trim());
+}
+async function boardPageName(url) {
+    const r = await (0, lookup_ts_1.getText)(url, { timeoutMs: 900, maxBytes: 300_000 });
+    if (!r.ok)
+        return undefined;
+    const site = r.text.match(/<meta[^>]+(?:property|name)=["']og:site_name["'][^>]*content=["']([^"']+)["']/i)?.[1];
+    const title = (0, lookup_ts_1.readPage)(r.text).title.replace(/^(?:jobs|careers) at\s+/i, '').replace(/\s*[-|:]\s*(?:careers|jobs|job openings|open positions).*$/i, '').trim();
+    return site && !/^(lever|ashby)$/i.test(site.trim()) ? site.trim() : title || undefined;
+}
 async function fetchBoard(board, slug) {
     const s = encodeURIComponent(slug);
     if (board === 'Greenhouse') {
-        const r = await (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}/departments`, { timeoutMs: 3000, maxBytes: 6_000_000 });
+        const [r, metadata] = await Promise.all([
+            (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}/departments`, { timeoutMs: 1200, maxBytes: 6_000_000 }),
+            (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${s}`, { timeoutMs: 900, maxBytes: 100_000 }),
+        ]);
         if (!r.data?.departments)
             return undefined;
         const seen = new Set();
@@ -128,14 +142,15 @@ async function fetchBoard(board, slug) {
                 name ||= j.company_name;
                 jobs.push({ title: String(j.title || ''), team: (0, exports.teamOf)(String(d.name || ''), String(j.title || '')), place: String(j.location?.name || ''), date: isoDay(j.first_published) });
             }
-        return { jobs, name, url: `https://job-boards.greenhouse.io/${s}` };
+        return { jobs, name, metadataName: typeof metadata.data?.name === 'string' ? metadata.data.name : undefined, url: `https://job-boards.greenhouse.io/${s}` };
     }
     if (board === 'Lever') {
         const r = await (0, lookup_ts_1.getJson)(`https://api.lever.co/v0/postings/${s}?mode=json&limit=100`, { timeoutMs: 3000, maxBytes: 8_000_000 });
-        if (!Array.isArray(r.data))
+        const postings = Array.isArray(r.data) ? r.data : r.data?.postings;
+        if (!Array.isArray(postings))
             return undefined;
-        const jobs = r.data.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: String(j.categories?.location || ''), date: isoDay(Number(j.createdAt)) }));
-        return { jobs, text: r.data.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.description)).join(' '), url: `https://jobs.lever.co/${s}`, capped: r.data.length >= 100 };
+        const jobs = postings.map((j) => ({ title: String(j.text || ''), team: (0, exports.teamOf)(String(j.categories?.team || j.categories?.department || ''), String(j.text || '')), place: String(j.categories?.location || ''), date: isoDay(Number(j.createdAt)) }));
+        return { jobs, metadataName: organizationName(r.data) || postings.slice(0, 5).map(organizationName).find(Boolean), text: postings.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.description)).join(' '), url: `https://jobs.lever.co/${s}`, capped: postings.length >= 100 };
     }
     if (board === 'Ashby') {
         const r = await (0, lookup_ts_1.getJson)(`https://api.ashbyhq.com/posting-api/job-board/${s}?includeCompensation=false`, { timeoutMs: 3000, maxBytes: 10_000_000 });
@@ -143,21 +158,21 @@ async function fetchBoard(board, slug) {
             return undefined;
         const live = r.data.jobs.filter((j) => j.isListed !== false);
         const jobs = live.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(`${j.department || ''} ${j.team || ''}`, String(j.title || '')), place: String(j.location || ''), date: isoDay(j.publishedAt) }));
-        return { jobs, text: live.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.descriptionHtml)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
+        return { jobs, metadataName: organizationName(r.data) || live.slice(0, 5).map(organizationName).find(Boolean), text: live.slice(0, 20).map((j) => postingText(j.descriptionPlain, j.descriptionHtml)).join(' '), url: `https://jobs.ashbyhq.com/${s}` };
     }
     if (board === 'Workable') {
         const r = await (0, lookup_ts_1.getJson)(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
         if (!Array.isArray(r.data?.jobs))
             return undefined;
         const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: [j.city, j.country].filter(Boolean).join(', '), date: isoDay(j.published_on || j.created_at) }));
-        return { jobs, name: r.data.name, text: r.data.jobs.slice(0, 20).map((j) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
+        return { jobs, name: r.data.name, metadataName: r.data.name, text: r.data.jobs.slice(0, 20).map((j) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
     }
     return undefined;
 }
 // The text of a Greenhouse board's first postings (HTML entities decoded, tags removed), at most 2.5 seconds; '' on error.
 async function greenhouseText(slug) {
     const r = await (0, lookup_ts_1.getJson)(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`, { timeoutMs: 2500, maxBytes: 4_000_000 });
-    const jobs = Array.isArray(r.data?.jobs) ? r.data.jobs.slice(0, 20) : [];
+    const jobs = Array.isArray(r.data?.jobs) ? r.data.jobs.slice(0, 5) : [];
     return jobs.map(j => postingText(undefined, String(j.content || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))).join(' ');
 }
 // Round 8 on the uniq8 draft (Chainguard was still "not tied": its postings name chainguard.dev only in their links, which were
@@ -197,30 +212,35 @@ async function jobBoards(c, domain, name) {
     const guesses = ['Greenhouse', 'Lever', 'Ashby', 'Workable'].flatMap(board => slugs.map(slug => ({ board, slug, linked: false })));
     const tries = [...hints.map(h => ({ ...h, linked: true })), ...guesses].filter((t, i, all) => all.findIndex(x => x.board === t.board && x.slug === t.slug) === i);
     const got = await Promise.all(tries.map(async (t) => ({ t, b: await (0, lookup_budget_ts_1.runWithinLookupBudget)(1800, () => fetchBoard(t.board, t.slug), () => undefined) })));
-    const named = (n) => !!n && brands.some(b => squash(n) === squash(b));
+    const named = (n) => typeof n === 'string' && brands.some(b => squash(n.replace(/\b(?:inc|ltd|limited|llc|corp|corporation)\.?$/i, '').trim()) === squash(b));
     const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const domainInText = (txt) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
     const nameInText = (txt) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
-    const tie = (x) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameInText(x.b.text));
+    const tie = (x) => !!x.b && (x.t.linked || named(x.b.metadataName) || domainInText(x.b.text) || nameInText(x.b.text));
     // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
     // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
     // Lever already carry it), so the domain test sees what the postings say.
     if (!got.some(x => x.b && x.b.jobs.length && tie(x))) {
-        await Promise.all(got.filter(x => x.t.board === 'Greenhouse' && x.b && x.b.jobs.length && !x.b.text).map(async (x) => { x.b.text = await greenhouseText(x.t.slug); }));
+        await Promise.all(got.filter(x => x.b && !tie(x)).map(async (x) => {
+            if (x.t.board === 'Greenhouse' && x.b.jobs.length && !x.b.text)
+                x.b.text = await greenhouseText(x.t.slug);
+            if (['Lever', 'Ashby'].includes(x.t.board) && !x.b.metadataName)
+                x.b.metadataName = await boardPageName(x.b.url);
+        }));
     }
     const pick = got.find(x => x.b && x.b.jobs.length && tie(x));
     if (!pick || !pick.b) {
-        const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || domainInText(x.b.text)));
+        const empty = got.find(x => x.b && !x.b.jobs.length && tie(x));
         const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
         c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
                 : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site and its postings do not name the company or ${domain}): no count printed`
                     : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
         if (empty?.b)
-            c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `its postings name ${domain}`, at };
+            c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : named(empty.b.metadataName) ? `its board metadata names ${empty.b.metadataName}` : `its postings name ${domain}`, at };
         return;
     }
     const { t, b } = pick;
-    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
+    const how = t.linked ? 'linked from its own website' : named(b.metadataName) ? `its board metadata names ${b.metadataName}` : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
     const from30 = ago(30);
     const recent = b.jobs.filter(j => j.date && j.date >= from30);
     const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse();
@@ -241,10 +261,10 @@ function parseFeed(xml) {
     const items = [];
     for (const m of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
         const x = m[0];
-        const title = clean((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+        const title = (0, lookup_ts_1.cleanPageQuote)((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
         const link = clean((x.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '') || ((x.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || '');
         const date = isoDay(clean((x.match(/<(pubDate|published|dc:date|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || ''));
-        const summary = clean(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
+        const summary = (0, lookup_ts_1.cleanPageQuote)(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
         if (title && date)
             items.push({ title, link, date, ...(summary && !(0, lookup_ts_1.namesPerson)(summary) ? { summary } : {}) });
         if (items.length >= 60)

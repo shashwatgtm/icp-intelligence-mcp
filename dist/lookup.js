@@ -10,6 +10,7 @@ exports.getText = getText;
 exports.getJson = getJson;
 exports.cleanDomain = cleanDomain;
 exports.cleanName = cleanName;
+exports.cleanPageQuote = cleanPageQuote;
 exports.namesPersonUrl = namesPersonUrl;
 exports.fullDate = fullDate;
 exports.pageDates = pageDates;
@@ -92,7 +93,6 @@ function recentPublicCompanies() {
 }
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /(\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)\s?\d{3,4}[\s-]\d{3,4}|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{5}\s\d{5}\b)/;
-const COOKIE = /cookie|consent|privacy preference|accept all/i;
 // Address guard: a host a user typed is resolved first and refused when any address is private, loopback, link local,
 // shared (CGNAT), multicast or reserved; every redirect hop is checked the same way. The fixed registry hosts below are ours.
 const FIXED_HOSTS = /(^|\.)(wikidata\.org|gleif\.org|sec\.gov)$/;
@@ -277,6 +277,47 @@ function decode(s) {
         .replace(/&#(\d+);/g, (_, n) => { const c = Number(n); return c > 31 && c < 65536 ? String.fromCharCode(c) : ' '; });
 }
 const strip = (s) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+// Remove interface subtrees before flattening them into evidence text. Same-tag nesting keeps
+// an inner banner div from exposing the rest of its consent dialog as article content.
+function withoutPageClutter(html) {
+    const input = html.replace(/<(script|style|noscript)\b[^]*?<\/\1>/gi, ' ').replace(/<!--[^]*?-->/g, ' ');
+    const tokens = /<(\/?)([a-z][\w:-]*)\b([^>]*)>/gi;
+    const marker = /\b(?:cookie[-_ ]?(?:banner|notice|consent|popup|bar|preferences)|consent[-_ ]?(?:banner|dialog|notice|popup)|privacy[-_ ]?(?:choices|preferences)|onetrust|ot-sdk|cc-window|browser[-_ ]?(?:warning|upgrade|outdated|unsupported)|outdated[-_ ]?browser|(?:main|site)[-_ ]?(?:nav|menu)|navigation|breadcrumbs?)\b/i;
+    let out = '', end = 0, blocked = '', depth = 0;
+    for (const m of input.matchAll(tokens)) {
+        if (!depth)
+            out += input.slice(end, m.index);
+        const tag = m[2].toLowerCase(), closing = !!m[1], empty = /\/\s*$/.test(m[3]) || /^(br|hr|img|input|meta|link|source|wbr)$/.test(tag);
+        if (depth) {
+            if (tag === blocked) {
+                if (closing)
+                    depth--;
+                else if (!empty)
+                    depth++;
+            }
+        }
+        else if (!closing && (/^(nav|footer|form|button|select|template|iframe|svg)$/.test(tag) || /\brole\s*=\s*["']?(?:navigation|menubar|menu)\b/i.test(m[3]) || marker.test(m[3]))) {
+            if (!empty) {
+                blocked = tag;
+                depth = 1;
+            }
+            out += ' ';
+        }
+        else
+            out += m[0];
+        end = m.index + m[0].length;
+    }
+    return out + (depth ? '' : input.slice(end));
+}
+const UI_LABEL = /^(?:home|menu|products?|solutions?|pricing|careers|contact(?: us)?|about(?: us)?|support|sign in|log in|login|skip to (?:main )?content|learn more|read more|accept(?: all)?(?: cookies)?|reject(?: all)?(?: cookies)?|allow all(?: cookies)?|manage (?:cookie )?preferences|cookie (?:settings|policy)|privacy (?:policy|preferences|choices)|consent preferences|do not sell or share my personal information|agree and continue)[.!:]?$/i;
+const UI_SENTENCE = /^(?:(?:please\s+)?(?:upgrade|update)\s+(?:your|the)\s+browser\b|(?:your|this|the)?\s*browser\s+(?:is\s+)?(?:outdated|out of date|unsupported|not supported|no longer supported)\b|you(?:'re| are) using (?:an? )?(?:outdated|unsupported|old) browser\b|(?:we|this (?:site|website)|our (?:site|website))\s+(?:use|uses)\s+(?:essential |necessary |optional )?cookies\b|we (?:respect|value) your privacy\b|by (?:clicking|continuing|using)\b[^.]*\b(?:cookies|consent)\b)/i;
+function cleanPageQuote(value) {
+    const html = decode(value.replace(/<!\[CDATA\[|\]\]>/g, ''));
+    const plain = withoutPageClutter(html).replace(/<\/(?:p|div|section|article|li|h[1-6]|span|a)>/gi, '\n').replace(/<[^>]+>/g, ' ');
+    const pieces = plain.split(/\n+|\s*\|\s*|(?<=[.!?])\s+/).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const kept = pieces.filter(t => !UI_LABEL.test(t) && !UI_SENTENCE.test(t));
+    return (kept.length === pieces.length ? plain : kept.join(' ')).replace(/\s+/g, ' ').trim();
+}
 // Company facts only: text that names a person (an honorific, a quote attribution, or a role next to a capitalised name)
 // is dropped, from page text and headlines alike.
 const ROLE = '(?:CEO|CFO|CTO|COO|CMO|CRO|CISO|CPO|CHRO|[Ff]ounder|[Cc]o-?[Ff]ounder|[Cc]hief [A-Z][a-z]+ [Oo]fficer|[Pp]resident|[Cc]hair(?:man|woman|person)?|VP|[Vv]ice [Pp]resident|[Hh]ead of|[Dd]irector|[Mm]anaging [Pp]artner|[Mm]anaging [Dd]irector|[Pp]rincipal|[Ff]ellow)';
@@ -360,7 +401,7 @@ function newsItems(html) {
     const seen = new Set();
     const push = (t, d) => {
         const date = fullDate(d);
-        const title = decode(strip(t)).replace(/\s+/g, ' ').trim();
+        const title = cleanPageQuote(t);
         if (!date || title.length < 8 || title.length > 200 || /^https?:/i.test(title) || (0, exports.namesPerson)(title) || (0, escape_inputs_ts_1.quoteIfInstruction)(title) !== title || seen.has(title.toLowerCase()))
             return;
         seen.add(title.toLowerCase());
@@ -377,7 +418,7 @@ function newsItems(html) {
         if (out.length > 60)
             break;
     }
-    for (const m of html.matchAll(/<(article|li)\b[^>]*>([\s\S]{0,3000}?)<\/\1>/gi)) {
+    for (const m of withoutPageClutter(html).matchAll(/<(article|li)\b[^>]*>([\s\S]{0,3000}?)<\/\1>/gi)) {
         const b = m[2];
         const t = b.match(/<time[^>]+datetime=["']([^"']+)["']/i);
         const h = b.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i) || b.match(/<a\b[^>]*>([^<]{8,200})<\/a>/i);
@@ -432,19 +473,22 @@ function customerNamesFromHtml(html) {
     return [...names.values()].slice(0, 30);
 }
 function readPage(html) {
-    let title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').slice(0, 200);
+    const content = withoutPageClutter(html);
+    let title = cleanPageQuote((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')
+        || cleanPageQuote(content.match(/<h1\b[^>]*>([^]*?)<\/h1>/i)?.[1] || '');
+    title = title.slice(0, 200);
     if ((0, exports.namesPerson)(title) || (0, escape_inputs_ts_1.quoteIfInstruction)(title) !== title)
         title = '';
     const md = html.match(/<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]*>/i);
-    let description = md ? decode((md[0].match(/content=["']([^"']*)["']/i) || [])[1] || '').trim().slice(0, 300) : '';
+    let description = md ? cleanPageQuote((md[0].match(/content=["']([^"']*)["']/i) || [])[1] || '').slice(0, 300) : '';
     if (EMAIL.test(description) || PHONE.test(description) || (0, exports.namesPerson)(description) || (0, escape_inputs_ts_1.quoteIfInstruction)(description) !== description)
         description = '';
-    const body = html.replace(/<(script|style|noscript|svg|nav|footer|header|form|template|iframe|button|select)\b[\s\S]*?<\/\1>/gi, ' ');
+    const body = content;
     const blocks = [];
     const seen = new Set();
     for (const m of body.matchAll(/<(h1|h2|h3|p|li|td|blockquote|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-        const t = strip(m[2]);
-        if (t.length < 30 || t.length > 280 || seen.has(t) || COOKIE.test(t) || EMAIL.test(t) || PHONE.test(t) || (0, exports.namesPerson)(t) || (0, escape_inputs_ts_1.quoteIfInstruction)(t) !== t)
+        const t = cleanPageQuote(m[2]);
+        if (t.length < 30 || t.length > 280 || seen.has(t) || EMAIL.test(t) || PHONE.test(t) || (0, exports.namesPerson)(t) || (0, escape_inputs_ts_1.quoteIfInstruction)(t) !== t)
             continue;
         seen.add(t);
         blocks.push(t);
@@ -680,11 +724,13 @@ catch {
 } }
 // The Wikidata entities whose official website (P856) is this domain, in its usual spellings; at most 3 seconds, none on error.
 async function officialSiteIds(domain) {
-    const hosts = [domain, `www.${domain}`];
-    const urls = hosts.flatMap(h => ['https', 'http'].flatMap(p => [`<${p}://${h}/>`, `<${p}://${h}>`]));
-    const q = `SELECT DISTINCT ?item WHERE { VALUES ?u { ${urls.join(' ')} } ?item wdt:P856 ?u. } LIMIT 5`;
-    const r = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 3000, headers: { Accept: 'application/sparql-results+json' } });
-    return (r.data?.results?.bindings || []).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
+    const urls = [domain, `www.${domain}`].flatMap(h => ['https', 'http'].flatMap(p => [`${p}://${h}/`, `${p}://${h}`]));
+    const propertySearch = urls.map(u => `haswbstatement:P856="${u}"`).join(' OR ');
+    const api = getJson(`${WD}?action=query&list=search&srsearch=${encodeURIComponent(propertySearch)}&srnamespace=0&srlimit=12&format=json&origin=*`, { timeoutMs: 1600 }).then(r => (r.data?.query?.search || []).map(x => String(x.title || '')).filter(id => /^Q\d+$/.test(id)));
+    const q = `SELECT DISTINCT ?item WHERE { VALUES ?u { ${urls.map(u => `<${u}>`).join(' ')} } ?item wdt:P856 ?u. } LIMIT 12`;
+    const sparql = getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 1600, headers: { Accept: 'application/sparql-results+json' } }).then(r => (r.data?.results?.bindings || []).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id)));
+    // Either official endpoint can resolve the site; a stalled SPARQL query must not hold the API result.
+    return Promise.any([api, sparql].map(p => p.then(ids => ids.length ? ids : Promise.reject(new Error('no website candidates'))))).catch(() => []);
 }
 // A domain-only lookup searches the company title, never an unrelated domain stem.
 function homepageName(c) {
@@ -692,7 +738,7 @@ function homepageName(c) {
     const parts = title.split(/\s*[|:\u2013\u2014]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
     const stem = (c.domain || '').split('.')[0].replace(/[^a-z0-9]/gi, '').toLowerCase();
     const candidate = parts.find(x => stem.length >= 3 && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(stem)) || parts[0];
-    return candidate && !(0, exports.namesPerson)(candidate) ? cleanName(candidate).name : undefined;
+    return candidate && !/^(home|welcome|access denied|forbidden|error|just a moment|please wait)(?:\s*[|:!-]|$)/i.test(candidate) && !(0, exports.namesPerson)(candidate) ? cleanName(candidate).name : undefined;
 }
 async function wikidata(c, name, domain, identity) {
     await (0, lookup_budget_ts_1.runWithinLookupBudget)(3000, () => wikidataWork(c, name, domain, identity), () => {
@@ -732,20 +778,23 @@ async function wikidataWork(c, name, domain, identity) {
         return;
     }
     const ents = ids.map(id => g.data.entities?.[id]).filter(Boolean);
-    const isBiz = (e) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0;
+    const isBiz = (e) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0 || claimIds(e, 'P414').length > 0;
     let pick;
+    let listingEntities = [];
     // With a domain: the official website (P856) must be that site. A company typed entity is enough; otherwise the entity's
     // label must be the company's own name (so a software package that links to the same site is not taken). The same brand
     // on another top level domain (backmarket.fr for backmarket.com) counts only with that name match.
     const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
     const brand = domain ? domain.split('.')[0] : '';
     const named = (e) => { const l = squash(e.labels?.en?.value || ''); return !!l && (l === squash(term) || l === squash(brand)); };
-    // Among entities tied to the domain, a company entity with registry ids (CIK, LEI, a listing) wins over a product entity.
-    const tied = (e) => claimStr(e, 'P5531').length + claimStr(e, 'P1278').length + (e.claims?.P414 || []).length;
-    const rank = (e) => (isBiz(e) ? 2 : 0) + (tied(e) ? 4 : 0) + (named(e) ? 1 : 0);
+    const activeListings = (e) => (e.claims?.P414 || []).filter((cl) => !cl?.qualifiers?.P582 && cl?.rank !== 'deprecated');
+    const statements = (e) => Object.values(e.claims || {}).reduce((n, claims) => n + (Array.isArray(claims) ? claims.length : 0), 0);
+    const listedSite = (e) => Number(claimStr(e, 'P856').length > 0 && activeListings(e).length > 0);
+    const prefer = (a, b) => listedSite(b) - listedSite(a) || statements(b) - statements(a) || Number(isBiz(b)) - Number(isBiz(a));
     if (domain) {
         const onSite = ents.filter(e => claimStr(e, 'P856').some(u => { const h = hostOf(u); return h && (h === domain || sameSite(h, domain)); }) && (isBiz(e) || named(e)));
-        pick = onSite.sort((a, b) => rank(b) - rank(a))[0]
+        listingEntities = onSite;
+        pick = [...onSite].sort(prefer)[0]
             || ents.find(e => named(e) && isBiz(e) && claimStr(e, 'P856').some(u => hostOf(u).split('.')[0] === brand));
         if (pick)
             c.ties.how.push(`Wikidata official website is ${domain}`);
@@ -756,9 +805,11 @@ async function wikidataWork(c, name, domain, identity) {
         const lc = term.toLowerCase();
         const exact = ents.filter(e => isBiz(e) && (e.labels?.en?.value || '').toLowerCase() === lc);
         const starts = ents.filter(e => isBiz(e) && !exact.includes(e) && (e.labels?.en?.value || '').toLowerCase().startsWith(lc + ' '));
-        if (exact.length === 1 && !starts.length) {
-            pick = exact[0];
-            c.ties.how.push(`the only company on Wikidata named "${term}"`);
+        const sites = new Set(exact.flatMap(e => claimStr(e, 'P856').map(cleanDomain).filter(Boolean)));
+        if (exact.length && !starts.length && (exact.length === 1 || sites.size === 1)) {
+            pick = [...exact].sort(prefer)[0];
+            listingEntities = exact.filter(e => claimStr(e, 'P856').some(u => cleanDomain(u) === cleanDomain(claimStr(pick, 'P856')[0])));
+            c.ties.how.push(exact.length === 1 ? `the only company on Wikidata named "${term}"` : `same-name Wikidata entities share one official website`);
         }
         else {
             for (const e of [...exact, ...starts].slice(0, 6))
@@ -772,7 +823,9 @@ async function wikidataWork(c, name, domain, identity) {
         return;
     }
     const id = pick.id, url = `https://www.wikidata.org/wiki/${id}`;
-    const refs = [...new Set(['P31', 'P452', 'P17', 'P159', 'P414', 'P749', 'P355'].flatMap(p => claimIds(pick, p)))].slice(0, 50);
+    if (!listingEntities.length)
+        listingEntities = [pick];
+    const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P17', 'P159', 'P749', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
     const labels = {};
     if (refs.length) {
         const l = await getJson(`${WD}?action=wbgetentities&ids=${refs.join('|')}&props=labels&languages=en&format=json&origin=*`, { timeoutMs: 3500, maxBytes: 2_000_000 });
@@ -785,7 +838,7 @@ async function wikidataWork(c, name, domain, identity) {
         .filter((x) => x.n).sort((a, b) => String(b.t || '').localeCompare(String(a.t || '')))[0];
     const inc = pick.claims?.P571?.[0]?.mainsnak?.datavalue?.value?.time;
     // A listing with an end date on Wikidata is history, not a current listing; each listing keeps its own ticker.
-    const live414 = (pick.claims?.P414 || []).filter((cl) => !cl?.qualifiers?.P582);
+    const live414 = listingEntities.flatMap(activeListings);
     const listed = live414.map((cl) => { const q = cl?.mainsnak?.datavalue?.value?.id; const tk = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return q && labels[q] && labels[q] !== q ? `${labels[q]}${tk ? ` (${tk})` : ''}` : ''; }).filter(Boolean);
     const usTicker = live414.filter((cl) => ['Q13677', 'Q82059'].includes(cl?.mainsnak?.datavalue?.value?.id)).map((cl) => cl?.qualifiers?.P249?.[0]?.datavalue?.value).filter(Boolean)[0];
     const empYear = emp?.t ? Number(String(emp.t).slice(1, 5)) : undefined;
@@ -803,7 +856,7 @@ async function wikidataWork(c, name, domain, identity) {
         c.ties.lei = w.lei;
     if (w.cik)
         c.ties.cik = w.cik;
-    c.name = c.name || pick.labels?.en?.value;
+    c.name = name ? c.name || pick.labels?.en?.value : pick.labels?.en?.value || c.name;
     const add = (field, value) => { if (value)
         c.facts.push({ field, value, source: 'Wikidata', url, fetched_at: at }); };
     add('name', pick.labels?.en?.value);
@@ -813,7 +866,11 @@ async function wikidataWork(c, name, domain, identity) {
     add('headquarters', lab('P159', 2).join(', '));
     add('employees', w.employees);
     add('founded', w.inception);
-    add('stock exchange (as listed on Wikidata)', w.listed.join(', '));
+    for (const entity of listingEntities) {
+        const values = activeListings(entity).map(cl => { const q = cl?.mainsnak?.datavalue?.value?.id, ticker = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return labels[q] && labels[q] !== q ? `${labels[q]}${ticker ? ` (${ticker})` : ''}` : ''; }).filter(Boolean);
+        if (values.length)
+            c.facts.push({ field: 'stock exchange (as listed on Wikidata)', value: [...new Set(values)].join(', '), source: 'Wikidata', url: `https://www.wikidata.org/wiki/${entity.id}`, fetched_at: at });
+    }
     add('parent organisation', w.parent.join(', '));
     add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
     c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
@@ -1048,15 +1105,30 @@ const DEREG = /^(15-12G|15-12B|15-15D|25-NSE|25)$/;
 // SEC's own item titles, and the document description the filer gave (for a 6-K). The field is a category used to place the
 // filing in the HEART read, never printed as a claim. Insider and holder forms (3, 4, 144, 13G) are about people or funds, not
 // the company, and are not read.
+function chiefRole(text) {
+    // Inspect the filing privately; only a role label, never its holder's name, may be printed.
+    const plain = strip(text.replace(/<(script|style|noscript)\b[^]*?<\/\1>/gi, ' '));
+    const roles = /\b(?:chief\s+executive(?:\s+officer)?|chief(?:\s+[a-z]+){1,4}\s+officer|CEO|CFO|COO|CTO|CISO|CMO|CRO|CPO|CHRO|president)\b/gi;
+    for (const m of plain.matchAll(roles)) {
+        if (/president/i.test(m[0]) && /\b(?:vice|assistant|deputy)[-\s]+$/i.test(plain.slice(Math.max(0, m.index - 25), m.index)))
+            continue;
+        return m[0].replace(/\s+/g, ' ');
+    }
+    return undefined;
+}
 function filingTrigger(x) {
     const f = x.form.replace(/\/A$/, '');
     if (f === '8-K') {
         const items = x.items.split(',').map(i => i.trim()).filter(Boolean);
         const has = (i) => items.includes(i);
-        const field = has('5.02') ? 'leadership change' : has('2.01') ? 'acquisition' : has('2.02') ? 'results' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
-        return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}` };
+        const role = has('5.02') && !has('2.02') ? chiefRole(x.text || '') : undefined;
+        const field = has('2.02') ? 'results' : has('5.02') ? role ? 'leadership change' : 'governance' : has('2.01') ? 'acquisition' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
+        if (has('2.02'))
+            items.sort((a, b) => Number(b === '2.02') - Number(a === '2.02'));
+        return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}${role ? `; filing text names the ${role} role` : ''}` };
     }
-    const desc = x.desc && !/^(form )?6-K$/i.test(x.desc.trim()) ? `: "${x.desc.trim().slice(0, 80)}" (the filer's own description)` : '';
+    const description = cleanPageQuote(x.desc || '');
+    const desc = description && !/^(form )?6-K$/i.test(description) ? `: "${description.slice(0, 80)}" (the filer's own description)` : '';
     if (f === '6-K')
         return { field: 'foreign issuer report', value: `SEC 6-K filed ${x.date}${desc}` };
     if (/^NT /.test(f))
@@ -1210,16 +1282,19 @@ async function edgar(c, name, datedEvidence = false) {
     const from = (0, exports.windowStart)();
     let documentsRead = 0;
     for (const x of rs.filter((x) => x.date >= from)) {
-        const tr = filingTrigger(x);
+        let tr = filingTrigger(x);
         if (!tr)
             continue;
         const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
             ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
-        if (datedEvidence && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)$/.test(x.form)) {
+        const needsRole = tr.field === 'governance';
+        if ((datedEvidence || needsRole) && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
             documentsRead++;
             const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
             if (document.ok) {
-                const body = readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2);
+                if (needsRole)
+                    tr = filingTrigger({ ...x, text: document.text });
+                const body = datedEvidence ? readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2) : [];
                 if (body.length)
                     tr.value += `: ${body.join('; ')}`;
             }
@@ -1275,6 +1350,8 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
         // Identity waits only for the first page, not its linked pages or another registry.
         const identity = domain ? (0, lookup_budget_ts_1.runWithinLookupBudget)(1800, () => home, () => undefined) : Promise.resolve();
         const wdP = plan.wikidata !== false ? source('Wikidata', () => wikidata(c, name, domain, identity)) : Promise.resolve();
+        const companyIdentity = (async () => { await identity; if (!name && !c.name)
+            await wdP; })();
         const wikiP = plan.wikidata !== false ? source('Wikipedia', async () => {
             if (!name)
                 await identity;
@@ -1286,14 +1363,15 @@ async function companyLookup(nameIn, domainIn, plan = {}) {
         const secP = plan.edgar !== false ? source('SEC EDGAR', async () => {
             await tickerP;
             if (!name)
-                await identity;
+                await companyIdentity;
             await edgar(c, name || c.name || homepageName(c), plan.datedEvidence);
         }) : Promise.resolve();
         const gleifP = plan.gleif !== false ? source('GLEIF', async () => {
-            await gleif(c, name || c.name || homepageName(c), identity);
+            await gleif(c, name || c.name || homepageName(c), companyIdentity);
         }) : Promise.resolve();
         const signals = (d) => plan.signals === false ? [] : [
-            source('Job boards', () => (0, signals_ts_1.jobBoards)(c, d, c.name || name)),
+            source('Job boards', async () => { if (!name)
+                await companyIdentity; await (0, signals_ts_1.jobBoards)(c, d, c.name || name); }),
             source('Company feed', () => (0, signals_ts_1.siteActivity)(c, d)),
             source('GitHub', () => (0, signals_ts_1.githubOrg)(c, d)),
             source('National registers', () => (0, signals_ts_1.registers)(c, d, c.name || name)),

@@ -146,6 +146,7 @@ export declare function cleanName(input: unknown): {
     name?: string;
     refused?: string;
 };
+export declare function cleanPageQuote(value: string): string;
 export declare const namesPerson: (t: string) => boolean;
 export declare function namesPersonUrl(raw: string): boolean;
 export declare function fullDate(v: string): string | undefined;
@@ -192,6 +193,7 @@ export declare function filingTrigger(x: {
     date: string;
     items: string;
     desc?: string;
+    text?: string;
 }): {
     field: string;
     value: string;
