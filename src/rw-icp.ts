@@ -836,10 +836,7 @@ const DISQUALIFIER = /\b(?:competitor|competing|rival|in-house|homegrown|own (?:
 const NEGATIVE_VALUE = /^(?:not|no|non|without|absent|missing|lacking|never|none|undocumented|unconfirmed|unqualified|unknown)\b/i;
 
 export type PointKind = 'single' | 'graded' | 'named';
-// The example points for the values of one criterion. A list that is ordered by nature keeps the preset steps (first value full weight, last 0,
-// even steps between). A yes-or-no pair ("Present" and "Absent", "Documented" and "Not documented") is graded too: the value that says the
-// thing is missing scores 0 in either order. A list of named targets scores the full weight for each name, and a closing "none" or "other",
-// or any value that says the thing is missing, scores 0.
+// Every seller-listed matching value receives the same criterion weight. Order is not preference.
 export function pointsFor(criterion: string, values: string[], weight: number, userGiven: boolean): { kind: PointKind; points: number[]; closing: boolean } {
   if (!userGiven) return { kind: 'graded', points: [], closing: false };
   // Uniqueness round 3: a value or criterion that reads as a competing or in-house product is a disqualifier and scores 0.
@@ -852,9 +849,8 @@ export function pointsFor(criterion: string, values: string[], weight: number, u
   const negative = values.map(bad);
   if (values.length === 2 && negative.filter(Boolean).length === 1) return { kind: 'graded', points: negative.map((n) => (n ? 0 : weight)), closing: false };
   const graded = GRADED_NAME.test(criterion) || values.filter((v) => GRADED_NUMBER.test(v) || GRADED_WORD.test(v.trim())).length * 2 >= values.length;
-  // Uniqueness round 3 (ICP red team: Series C scored 0 when the seller said Series A to C all fit): every listed value scores, best
-  // first in even steps, so the last listed value keeps one step above 0; a negative or closing none value scores 0.
-  if (graded) return { kind: 'graded', points: values.map((v, i) => (negative[i] || NONE_VALUE.test(v.trim()) ? 0 : Math.round(weight * (values.length - i) / values.length))), closing: false };
+  // R10: all stated ranges and stages score flat; no positional discount.
+  if (graded) return { kind: 'named', points: values.map((v, i) => (negative[i] || NONE_VALUE.test(v.trim()) ? 0 : weight)), closing: false };
   const last = values.length - 1;
   const closing = NONE_VALUE.test(values[last].trim());
   return { kind: 'named', points: values.map((_v, i) => ((closing && i === last) || negative[i] ? 0 : weight)), closing };

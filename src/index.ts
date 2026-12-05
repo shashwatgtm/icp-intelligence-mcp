@@ -1147,11 +1147,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
             values: c.values || ['High fit', 'Medium fit', 'Low fit']
           }))
         : defaultCriteria;
-      // Run 22 rewrite (clear error fixed, listed in the report): the example points no longer follow the order the user typed a list of NAMED
-      // targets in (that gave the last segment or role listed 0 points). Weights and tier bands are unchanged. A list that is ordered by nature
-      // (ranges, yes or no, timelines) keeps the preset steps: the first value scores the full weight, the last 0, even steps between. A list of
-      // named targets scores the full weight for each name, and a closing "none" or "other" scores 0. A single value scores the full weight, or 0
-      // when it does not apply. The default criteria already carry their own points.
+      // R10: every stated value receives full criterion points; order never grades fit.
       const userGiven = !!(args.scoring_criteria && args.scoring_criteria.length > 0);
       const kindOf = (c: { criterion: string; weight: number; values: string[] }) => pointsFor(c.criterion, c.values, c.weight, userGiven);
       // a long value is not repeated in a table cell: the cell names it, and its full wording is printed once below

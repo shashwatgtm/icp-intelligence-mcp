@@ -435,7 +435,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   const weight = WEIGHT[String(k.importance || 'important')] ?? 15;
   const vals = (k.values || []).map(String).filter(Boolean);
   const cell: Cell = { criterion, weight };
-  // The same points per value as the scoring matrix in the typed answer (named lists score each value in full, ordered lists in steps).
+  // The public facts and the typed matrix use the same flat points per listed value.
   const pf = pointsFor(criterion, vals, weight, true);
   const pts = (i: number) => pf.points[i] ?? 0;
   const kind = criterionKind(k);
@@ -468,7 +468,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})`;
     const rank = (t: string) => { const m = t.toLowerCase().match(/pre-?seed|seed|series ([a-h])/); return !m ? -1 : /pre/.test(m[0]) ? 0 : m[0] === 'seed' ? 1 : 2 + m[1].charCodeAt(0) - 97; };
     const r = rank(fd.stage);
-    pick(v => { const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
+    pick(v => { const range = v.match(/series ([a-h])\s*(?:to|through|[-?])\s*(?:series )?([a-h])/i); if (range) return r >= rank(`Series ${range[1]}`) && r <= rank(`Series ${range[2]}`); const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
     return cell;
   }
   if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
