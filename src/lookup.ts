@@ -524,6 +524,7 @@ export function identityCountries(c: Company): string[] {
   const tld = c.domain?.split('.').pop()?.toUpperCase();
   return [...new Set([...(c.wikidata?.countries || []), c.regCountry || '', c.secCountry || '', ...c.facts.filter(f => f.field === 'country').map(f => f.value), tld === 'UK' ? 'GB' : tld && Object.values(ISO2).includes(tld) ? tld : ''].filter(Boolean).map(s => ISO2[s] || s))];
 }
+export const identityCountryNames = (c: Company) => identityCountries(c).map(code => Object.entries(ISO2).find(([, iso]) => iso === code)?.[0] || code);
 export function sameBrandDomain(a: string, b: string): boolean {
   const brand = (s: string) => (cleanDomain(s) || '').split('.')[0];
   return !!brand(a) && brand(a).length >= 3 && brand(a) === brand(b);

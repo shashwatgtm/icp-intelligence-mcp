@@ -12,6 +12,7 @@ import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPerso
 import type { Company } from './lookup.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
 import { currentScope } from './evidence-gate.ts';
+import { identityCountryNames } from './lookup.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
 
 const now = () => new Date().toISOString();
@@ -174,7 +175,10 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   const escape = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const domainInText = (txt?: string) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
   const nameInText = (txt?: string) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
-  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || named(x.b.metadataName) || domainInText(x.b.text) || nameInText(x.b.text));
+  const countries = identityCountryNames(c);
+  const countryTie = (b: Board) => countries.some(country => b.jobs.some(j => placeCountry(j.place) === country));
+  const nameTie = (b: Board) => named(b.metadataName) || named(b.name) || nameInText(b.text);
+  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameTie(x.b) && countryTie(x.b));
   // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
   // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
   // Lever already carry it), so the domain test sees what the postings say.
@@ -187,15 +191,15 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   const pick = got.find(x => x.b && x.b.jobs.length && tie(x));
   if (!pick || !pick.b) {
     const empty = got.find(x => x.b && !x.b.jobs.length && tie(x));
-    const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
+    const untied = got.find(x => x.b && x.b.jobs.length && nameTie(x.b));
     c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
-      : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site and its postings do not name the company or ${domain}): no count printed`
+      : untied ? `a ${untied.t.board} board under this name exists, but the board was not tied to ${domain}: missing a domain, careers link or matching posting country as the second tie; no count printed`
       : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
     if (empty?.b) c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : named(empty.b.metadataName) ? `its board metadata names ${empty.b.metadataName}` : `its postings name ${domain}`, at };
     return;
   }
   const { t, b } = pick;
-  const how = t.linked ? 'linked from its own website' : named(b.metadataName) ? `its board metadata names ${b.metadataName}` : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
+  const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `${named(b.metadataName) ? `its board metadata names ${b.metadataName}` : `the board or its postings name ${b.name || companyName || label}`}; posting country agrees with ${countries.join(', ')}`;
   const from30 = currentScope().explicit ? currentScope().from : ago(30);
   const dated = b.jobs.filter(j => j.date && (!currentScope().explicit || j.date >= currentScope().from && j.date <= currentScope().to));
   const recent = b.jobs.filter(j => j.date && j.date >= from30 && j.date <= currentScope().to);
@@ -209,7 +213,8 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   if (h.recent30 >= 3) c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
   const ai = recent.filter(j => /\b(ai|artificial intelligence|machine learning|llms?)\b/i.test(j.title));
   if (ai.length >= 3) c.facts.push({ field: 'AI hiring burst', value: `${ai.length} AI roles first published in 30 days, newest ${ai.map(j => j.date!).sort().pop()}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
-  c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles`, url: b.url, at });
+  const rejected = got.filter(x => x.b && nameTie(x.b) && !tie(x)).length;
+  c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles${rejected ? `; ${rejected} same-name boards were not tied by domain, careers link or country and were rejected` : ''}`, url: b.url, at });
 }
 
 // ------------------------------------------------------------------------------------------------- own feed and sitemap

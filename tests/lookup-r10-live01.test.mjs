@@ -17,7 +17,7 @@ for (const [suffix, homepage] of [['refused', null], ['nameless', '<title>Home</
    if (u.pathname === '/files/company_tickers.json') return json({ 0: { cik_str: 91001, title: 'Opal Meadow Inc.', ticker: 'OPMD' } });
    if (u.hostname === 'data.sec.gov') return json({ name: 'Opal Meadow Inc.', addresses: { business: { stateOrCountry: 'CA' } }, exchanges: ['Nasdaq'], tickers: ['OPMD'], filings: { recent: { form: ['10-K'], filingDate: [day] } } });
    if (u.hostname === 'api.gleif.org') { names.push(u.searchParams.get('filter[fulltext]')); return json({ data: [{ attributes: { lei: 'FAKEOPALMEADOW0000001', entity: { legalName: { name: 'Opal Meadow' }, status: 'ACTIVE', legalAddress: { country: 'US' } }, registration: { status: 'ISSUED' } } }] }); }
-   if (u.hostname === 'api.lever.co' && u.pathname.endsWith('/opalmeadow')) return json([{ text: 'Platform Engineer', descriptionPlain: 'Opal Meadow builds workflow software.', categories: { team: 'Engineering' } }]);
+   if (u.hostname === 'api.lever.co' && u.pathname.endsWith('/opalmeadow')) return json([{ text: 'Platform Engineer', descriptionPlain: 'Opal Meadow builds workflow software.', categories: { team: 'Engineering', location:'United States' } }]);
    return new Response('', { status: 404 });
   }, async () => {
    const started = Date.now();
