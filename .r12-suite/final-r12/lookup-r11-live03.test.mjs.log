@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: R11 live 03: infobox parent leads output, with year and no independent stage points
+ok 1 - R11 live 03: infobox parent leads output, with year and no independent stage points
+  ---
+  duration_ms: 114.5732
+  type: 'test'
+  ...
+# Subtest: R11 live 03: infobox owner leads output, with year and no independent stage points
+ok 2 - R11 live 03: infobox owner leads output, with year and no independent stage points
+  ---
+  duration_ms: 9.6702
+  type: 'test'
+  ...
+# Subtest: R11 live 03: infobox successor leads output, with year and no independent stage points
+ok 3 - R11 live 03: infobox successor leads output, with year and no independent stage points
+  ---
+  duration_ms: 4.1518
+  type: 'test'
+  ...
+# Subtest: R11 live 03: shareholder percentage lists and historic parents do not become a current parent
+ok 4 - R11 live 03: shareholder percentage lists and historic parents do not become a current parent
+  ---
+  duration_ms: 8.5683
+  type: 'test'
+  ...
+# Subtest: R11 live 03: an unmarked owner name requires a company entity; a noncompany is never output
+ok 5 - R11 live 03: an unmarked owner name requires a company entity; a noncompany is never output
+  ---
+  duration_ms: 7.4221
+  type: 'test'
+  ...
+# Subtest: R11 live 03: exact-name Wikidata resolution reads infobox ownership even when entity has a listing and no owner
+ok 6 - R11 live 03: exact-name Wikidata resolution reads infobox ownership even when entity has a listing and no owner
+  ---
+  duration_ms: 12.1441
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398.9722

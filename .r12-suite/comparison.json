@@ -1,0 +1,27 @@
+{
+  "newFailures": [
+    "lookup-r10-live01.test.mjs :: R10 live 01: refused homepage resolves by P856 and shares its name within the same budget",
+    "lookup-r10-live01.test.mjs :: R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget"
+  ],
+  "original66Remaining": [],
+  "harnessNamesNotRun": [
+    {
+      "index": 47,
+      "file": "tests/ph3-local.mjs",
+      "test": "PH3 3B C-buyer_group_analyzer",
+      "decision": "Intended contract change",
+      "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+      "status": "NOT RUN (harness; equivalent real test coverage)"
+    },
+    {
+      "index": 48,
+      "file": "tests/ph3-local.mjs",
+      "test": "PH3 3C C-cust fallback buyer_group_analyzer",
+      "decision": "Intended contract change",
+      "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+      "status": "NOT RUN (harness; equivalent real test coverage)"
+    }
+  ],
+  "baselineFiles": 134,
+  "finalFiles": 63
+}

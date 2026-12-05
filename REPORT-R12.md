@@ -6,7 +6,7 @@ Resumed 5 December 2026 on `codex/icp-r12-20261205`, baseline `1087a84`.
 
 The preserved baseline run is `.r12-suite/baseline-r12/receipt.json`. Its first 65 test files ran against unchanged R11 source. The interrupted `ph3-local.mjs` harness is excluded from test totals. The runner now selects only `tests/*.test.mjs`, recovers failing names from saved Unicode or TAP logs, and resumes unfinished files serially. The three RAM exclusions are explicitly NOT RUN. `PH3_BASE` is set to the worktree specified in the brief. No test runs concurrently with another test file.
 
-The unchanged baseline completed: 134 files, 7,199 tests, 7,022 passed, 171 failed (22 files exited nonzero). Fix 0 is in progress. Next: resolve and validate the 66-name triage, then implement fixes 1–6 in order, TypeScript, build, final full suite, tracked dist and final receipts.
+The unchanged baseline completed: 134 files, 7,199 tests, 7,022 passed, 171 failed and 6 skipped (22 files exited nonzero). Fixes 0-6 are committed. TypeScript and the current-profile production build passed. The final serial suite is running against build 1c4ead7; resume it with node scripts/r12-suite.mjs final-r12 if interrupted.
 
 ## Scope
 
@@ -15,7 +15,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 ## Validation
 
 - Baseline: COMPLETE at unchanged 1087a84; 134 files, 7,199 tests, 7,022 passed, 171 failed; raw logs and per-file receipt preserved under `.r12-suite/baseline-r12/`.
-- Final suite: not yet run.
+- Final suite: IN PROGRESS against build 1c4ead7; serial receipts in .r12-suite/final-r12/.
 - NOT RUN in both full suites: `wave4-fix5-sector-icp-intelligence-mcp.test.mjs`, `ph3-faults.test.mjs`, `ph3b-sector.test.mjs` (owner-directed RAM exclusions).
 - `ph3-local.mjs` is a harness and must never be run as a test. Two names in the supplied 66-name list belong to it; their underlying coverage will be addressed without executing this harness as a test file.
 
@@ -23,13 +23,13 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 
 | Fix | State | Tests and commit |
 |---|---|---|
-| 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; final commit named R12 fix 0 |
-| 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; commit R12 fix 1 |
-| 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; commit R12 fix 2 |
-| 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; commit R12 fix 3 |
-| 4. Filings and status before scoring | Complete | status 8/8; events 8/8; R11 gate 10/10; commit R12 fix 4 |
-| 5. Reuse same-call facts | Not started | Pending |
-| 6. Shared roles path | Not started | Pending |
+| 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; d6a57db |
+| 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; 1ea2989 |
+| 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; 34e1028 |
+| 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; 95b4c73 |
+| 4. Filings and status before scoring | Complete | status 8/8; events 8/8; R11 gate 10/10; a3f6185 |
+| 5. Reuse same-call facts | Complete | lookup-r12-reuse 7/7; 71e5dc6 |
+| 6. Shared roles path | Complete | lookup-r12-roles 3/3; dd49183 |
 
 ## 66-name triage
 
@@ -371,3 +371,7 @@ The two-round funding test identified a real regression: splitting clauses remov
 | tests/run20-r2-quality.test.mjs | gap analysis: 'B2B SaaS and software' is related to 'SaaS'; a page claim is not a size qualifier; 'platform leader' is the Platform Engineering Lead | Intended contract change | Shared product-function roles do not equate testing tools with a developer platform; the supplied title and page-claim protections remain. |
 
 All lookup review failures are resolved in targeted reruns. Four remaining template failures predate R12 (source-text naming and sector-heading provenance). Next: clean type check, production build, final serial suite.
+
+### Final-suite progress checkpoint
+
+Build 1c4ead7 passed npx --no-install tsc --noEmit -p . and npm run build. During the full run, lookup-r10-live01 had two failures under its 650 ms fixture budget (one elapsed 2.98 s against a 1.3 s assertion; the second exhausted its budget before identity resolved). The unchanged file passed both the baseline and lookup review. Preserve these raw failures and rerun that file in isolation after the full suite to determine whether this is host scheduling or a reproducible regression. No concurrent test process will be started.

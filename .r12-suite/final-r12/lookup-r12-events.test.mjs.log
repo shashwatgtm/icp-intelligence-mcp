@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: R12 events: release and webinar names containing funding words never score
+ok 1 - R12 events: release and webinar names containing funding words never score
+  ---
+  duration_ms: 46.2285
+  type: 'test'
+  ...
+# Subtest: R12 events: dated completed funding requires the account and same-sentence evidence
+ok 2 - R12 events: dated completed funding requires the account and same-sentence evidence
+  ---
+  duration_ms: 10.6086
+  type: 'test'
+  ...
+# Subtest: R12 events: a partner funding or customer acquisition on the account blog is not the account event
+ok 3 - R12 events: a partner funding or customer acquisition on the account blog is not the account event
+  ---
+  duration_ms: 2.3241
+  type: 'test'
+  ...
+# Subtest: R12 events: recorded legal names and aliases are accepted; account substrings are not
+ok 4 - R12 events: recorded legal names and aliases are accepted; account substrings are not
+  ---
+  duration_ms: 2.5383
+  type: 'test'
+  ...
+# Subtest: R12 events: dated leadership, office opening and actual launch use completed actions
+ok 5 - R12 events: dated leadership, office opening and actual launch use completed actions
+  ---
+  duration_ms: 3.2931
+  type: 'test'
+  ...
+# Subtest: R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+ok 6 - R12 events: funding advice quotes the amount or round and zero-point posts offer no engagement reason
+  ---
+  duration_ms: 53.4896
+  type: 'test'
+  ...
+# Subtest: R12 events: funding-stage observation also rejects partner and product language
+ok 7 - R12 events: funding-stage observation also rejects partner and product language
+  ---
+  duration_ms: 45.1634
+  type: 'test'
+  ...
+# Subtest: R12 events: a contemporaneous tied funding filing can support the funding sentence
+ok 8 - R12 events: a contemporaneous tied funding filing can support the funding sentence
+  ---
+  duration_ms: 2.5115
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 529.6284

@@ -1,0 +1,711 @@
+{
+  "label": "final-r12",
+  "started": "2026-12-05T13:24:18.647Z",
+  "files": [
+    {
+      "file": "account-prioritization-shared.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5142
+    },
+    {
+      "file": "api-body-bytes.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2057
+    },
+    {
+      "file": "echo-buyer-group-region-20261106.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6166
+    },
+    {
+      "file": "echo-fixes-20261106.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4459
+    },
+    {
+      "file": "fix-26oct-buyer-group-lookalike.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2877
+    },
+    {
+      "file": "form-js-off.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5325
+    },
+    {
+      "file": "gtmhelix-mirror.test.mjs",
+      "code": 0,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6505
+    },
+    {
+      "file": "helix-results.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta"
+      ],
+      "ms": 5671
+    },
+    {
+      "file": "host-review-20261030.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 8451
+    },
+    {
+      "file": "icp-account-tiers.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4520
+    },
+    {
+      "file": "icp-display-rounding.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4891
+    },
+    {
+      "file": "icp-gap-joiners-20261113.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3874
+    },
+    {
+      "file": "icp-tier-bands.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4734
+    },
+    {
+      "file": "lane-b-12-evolution-periods.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5137
+    },
+    {
+      "file": "lane-b-5-tam-share.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4971
+    },
+    {
+      "file": "lane-p-binding.test.mjs",
+      "code": 0,
+      "tests": 90,
+      "pass": 90,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 18417
+    },
+    {
+      "file": "lane-p-evidence.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3899
+    },
+    {
+      "file": "lane-p-runtime-parity.test.mjs",
+      "code": 0,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4044
+    },
+    {
+      "file": "lane-p-sector.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2538
+    },
+    {
+      "file": "longrun-reader.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5374
+    },
+    {
+      "file": "lookup-r10-fix01.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2218
+    },
+    {
+      "file": "lookup-r10-fix02.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1270
+    },
+    {
+      "file": "lookup-r10-fix03.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 843
+    },
+    {
+      "file": "lookup-r10-fix04.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1356
+    },
+    {
+      "file": "lookup-r10-fix05.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1762
+    },
+    {
+      "file": "lookup-r10-fix06.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1453
+    },
+    {
+      "file": "lookup-r10-fix07.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 729
+    },
+    {
+      "file": "lookup-r10-fix08.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1865
+    },
+    {
+      "file": "lookup-r10-fix09.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 18005
+    },
+    {
+      "file": "lookup-r10-fix10.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 9805
+    },
+    {
+      "file": "lookup-r10-fix11.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 11997
+    },
+    {
+      "file": "lookup-r10-fix12.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 8542
+    },
+    {
+      "file": "lookup-r10-fix13.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4230
+    },
+    {
+      "file": "lookup-r10-live01.test.mjs",
+      "code": 1,
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "skipped": 0,
+      "failing": [
+        "R10 live 01: refused homepage resolves by P856 and shares its name within the same budget",
+        "R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget"
+      ],
+      "ms": 8125
+    },
+    {
+      "file": "lookup-r10-live02.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 634
+    },
+    {
+      "file": "lookup-r10-live03.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 536
+    },
+    {
+      "file": "lookup-r10-live04.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 406
+    },
+    {
+      "file": "lookup-r10-live05.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 374
+    },
+    {
+      "file": "lookup-r11-boards.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 345
+    },
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 531
+    },
+    {
+      "file": "lookup-r11-identity.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 468
+    },
+    {
+      "file": "lookup-r11-live-identity-amendment.test.mjs",
+      "code": 0,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 658
+    },
+    {
+      "file": "lookup-r11-live01.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 564
+    },
+    {
+      "file": "lookup-r11-live02.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 777
+    },
+    {
+      "file": "lookup-r11-live03.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 520
+    },
+    {
+      "file": "lookup-r11-live04.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 532
+    },
+    {
+      "file": "lookup-r11-live3-budget.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5355
+    },
+    {
+      "file": "lookup-r11-live3-direct.test.mjs",
+      "code": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 677
+    },
+    {
+      "file": "lookup-r11-live3-tickers.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 898
+    },
+    {
+      "file": "lookup-r11-ownership.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 675
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 708
+    },
+    {
+      "file": "lookup-r12-fix0.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3621
+    },
+    {
+      "file": "lookup-r12-reuse.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 608
+    },
+    {
+      "file": "lookup-r12-roles.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3173
+    },
+    {
+      "file": "lookup-r12-sizing.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 8867
+    },
+    {
+      "file": "lookup-r12-status.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2845
+    },
+    {
+      "file": "lookup-r12-window.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 766
+    },
+    {
+      "file": "lookup-r7-20261204.test.mjs",
+      "code": 0,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 692
+    },
+    {
+      "file": "lookup-r8-20261204.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 799
+    },
+    {
+      "file": "lookup-r9.test.mjs",
+      "code": 0,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 10375
+    },
+    {
+      "file": "lookup-uniq-20261204.test.mjs",
+      "code": 0,
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 994
+    },
+    {
+      "file": "matrix-fixes.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6013
+    },
+    {
+      "file": "mcp-limits.test.mjs",
+      "code": 0,
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 7965
+    },
+    {
+      "file": "mcp-protocol-version.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5238
+    },
+    {
+      "file": "mcp-utf8-body.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2569
+    },
+    {
+      "file": "overnight-guide13-buyer-matching.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 4553
+    },
+    {
+      "file": "overnight-guide26-loss-hold.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5335
+    },
+    {
+      "file": "overnight-guide26-membership-edges.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 7370
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "active": {
+    "file": "overnight-guide26-membership.test.mjs",
+    "pid": 11032,
+    "started": "2026-12-05T13:28:46.429Z"
+  }
+}

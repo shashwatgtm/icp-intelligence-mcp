@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points
+ok 1 - R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points
+  ---
+  duration_ms: 17.5333
+  type: 'test'
+  ...
+# Subtest: R10 live 04: chief executive, president and chief officer roles in filing text permit leadership points
+ok 2 - R10 live 04: chief executive, president and chief officer roles in filing text permit leadership points
+  ---
+  duration_ms: 1.5838
+  type: 'test'
+  ...
+# Subtest: R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role
+ok 3 - R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role
+  ---
+  duration_ms: 0.5076
+  type: 'test'
+  ...
+# Subtest: R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance
+ok 4 - R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance
+  ---
+  duration_ms: 51.3789
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.7519

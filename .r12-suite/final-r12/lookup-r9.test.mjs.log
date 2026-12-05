@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+ok 1 - R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+  ---
+  duration_ms: 28.8428
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: no evidence contributes neither points nor weight nor tier
+ok 2 - R9 fix 1: no evidence contributes neither points nor weight nor tier
+  ---
+  duration_ms: 68.105
+  type: 'test'
+  ...
+# Subtest: R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+ok 3 - R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+  ---
+  duration_ms: 24.0904
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+ok 4 - R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+  ---
+  duration_ms: 8.3742
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: who they sell to uses customer evidence and requests customer pages
+ok 5 - R9 fix 2: who they sell to uses customer evidence and requests customer pages
+  ---
+  duration_ms: 5.6958
+  type: 'test'
+  ...
+# Subtest: R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+ok 6 - R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+  ---
+  duration_ms: 40.4948
+  type: 'test'
+  ...
+# Subtest: R9 fix 5: article title or body types a trigger, never its URL words
+ok 7 - R9 fix 5: article title or body types a trigger, never its URL words
+  ---
+  duration_ms: 241.3663
+  type: 'test'
+  ...
+# Subtest: R9 fix 5: fictional personal names in titles or URL slugs are excluded
+ok 8 - R9 fix 5: fictional personal names in titles or URL slugs are excluded
+  ---
+  duration_ms: 1.2291
+  type: 'test'
+  ...
+# Subtest: R9 fix 6: timeout means could not check, never website not live
+ok 9 - R9 fix 6: timeout means could not check, never website not live
+  ---
+  duration_ms: 18.2855
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+ok 10 - R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+  ---
+  duration_ms: 5.3354
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: a tied job board preserves a dated AI hiring burst
+ok 11 - R9 fix 7: a tied job board preserves a dated AI hiring burst
+  ---
+  duration_ms: 23.6114
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: scoring requests dated source pages and filing content
+ok 12 - R9 fix 7: scoring requests dated source pages and filing content
+  ---
+  duration_ms: 1.6923
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+ok 13 - R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+  ---
+  duration_ms: 12.1485
+  type: 'test'
+  ...
+# Subtest: R9 fix 9: shared region expansion covers requested countries in scoring and search
+ok 14 - R9 fix 9: shared region expansion covers requested countries in scoring and search
+  ---
+  duration_ms: 24.6573
+  type: 'test'
+  ...
+# Subtest: R9 fix 10: every displayed industry fact cites its own source URL
+ok 15 - R9 fix 10: every displayed industry fact cites its own source URL
+  ---
+  duration_ms: 3.0292
+  type: 'test'
+  ...
+# Subtest: R9 fix 11: computed weights and points are labelled as calculations
+ok 16 - R9 fix 11: computed weights and points are labelled as calculations
+  ---
+  duration_ms: 1.1058
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+ok 17 - R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+  ---
+  duration_ms: 4.4342
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: company customer logos provide named customer evidence
+ok 18 - R9 fix 8: company customer logos provide named customer evidence
+  ---
+  duration_ms: 1.4491
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+ok 19 - R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+  ---
+  duration_ms: 5.9343
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: two shared named customers discover a peer from recent public lookups
+ok 20 - R9 fix 8: two shared named customers discover a peer from recent public lookups
+  ---
+  duration_ms: 2.4215
+  type: 'test'
+  ...
+# Subtest: R9 budget: Wikidata stops within three seconds when a source never answers
+ok 21 - R9 budget: Wikidata stops within three seconds when a source never answers
+  ---
+  duration_ms: 1611.752
+  type: 'test'
+  ...
+# Subtest: R9 budget: whole tool returns could not check before eight seconds
+ok 22 - R9 budget: whole tool returns could not check before eight seconds
+  ---
+  duration_ms: 7512.4664
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+ok 23 - R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+  ---
+  duration_ms: 10.3724
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+ok 24 - R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+  ---
+  duration_ms: 3.1733
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10030.4163

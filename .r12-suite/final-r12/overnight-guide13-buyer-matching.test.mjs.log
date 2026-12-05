@@ -1,0 +1,56 @@
+TAP version 13
+# (node:12952) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Guide 13: both captured orders recognise CIO as a technical hypothesis without claiming budget authority
+ok 1 - Guide 13: both captured orders recognise CIO as a technical hypothesis without claiming budget authority
+  ---
+  duration_ms: 1313.4739
+  type: 'test'
+  ...
+# Subtest: spelled out Chief Information Officer and CIO have the same technical meaning for this purchase
+ok 2 - spelled out Chief Information Officer and CIO have the same technical meaning for this purchase
+  ---
+  duration_ms: 84.9161
+  type: 'test'
+  ...
+# Subtest: a vertical SaaS CIO occupies its own sector technical seat
+ok 3 - a vertical SaaS CIO occupies its own sector technical seat
+  ---
+  duration_ms: 22.8317
+  type: 'test'
+  ...
+# Subtest: CIO and Head of IT remain separate people and both supplied titles stay visible
+ok 4 - CIO and Head of IT remain separate people and both supplied titles stay visible
+  ---
+  duration_ms: 30.3823
+  type: 'test'
+  ...
+# Subtest: telecom and IT services retain the sector budget hypothesis without confirming authority
+ok 5 - telecom and IT services retain the sector budget hypothesis without confirming authority
+  ---
+  duration_ms: 53.2623
+  type: 'test'
+  ...
+# Subtest: investment CIO keeps its distinct investment meaning
+ok 6 - investment CIO keeps its distinct investment meaning
+  ---
+  duration_ms: 61.8408
+  type: 'test'
+  ...
+# Subtest: CIO does not replace a named champion or turn explicit denial into a technical assignment
+ok 7 - CIO does not replace a named champion or turn explicit denial into a technical assignment
+  ---
+  duration_ms: 89.2642
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4376.9289

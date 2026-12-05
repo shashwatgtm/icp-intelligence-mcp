@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: R10 live 01: refused homepage resolves by P856 and shares its name within the same budget
+not ok 1 - R10 live 01: refused homepage resolves by P856 and shares its name within the same budget
+  ---
+  duration_ms: 2976.4734
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live01.test.mjs:6:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Date.now() - started < 1300)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live01.test.mjs:25:11
+    async network (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/r10-fixtures.mjs:16:16)
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live01.test.mjs:8:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget
+not ok 2 - R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget
+  ---
+  duration_ms: 1185.4466
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live01.test.mjs:6:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'Opal Meadow'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Opal Meadow'
+  operator: 'strictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live01.test.mjs:26:11
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processTimers (node:internal/timers:568:9)
+    async network (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/r10-fixtures.mjs:16:16)
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live01.test.mjs:8:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7708.6725

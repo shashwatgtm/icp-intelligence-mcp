@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: R11 live 04: a shared industry class can pass with buyer side explicitly unchecked
+ok 1 - R11 live 04: a shared industry class can pass with buyer side explicitly unchecked
+  ---
+  duration_ms: 4.9562
+  type: 'test'
+  ...
+# Subtest: R11 live 04: vendor wording and consumer services conflict even with the same industry class
+ok 2 - R11 live 04: vendor wording and consumer services conflict even with the same industry class
+  ---
+  duration_ms: 1.7889
+  type: 'test'
+  ...
+# Subtest: R11 live 04: software companies serving the same customer industry are peers
+ok 3 - R11 live 04: software companies serving the same customer industry are peers
+  ---
+  duration_ms: 0.5066
+  type: 'test'
+  ...
+# Subtest: R11 live 04: candidate query requires business ancestry, official site, industry membership and country or headquarters
+ok 4 - R11 live 04: candidate query requires business ancestry, official site, industry membership and country or headquarters
+  ---
+  duration_ms: 0.6928
+  type: 'test'
+  ...
+# Subtest: R11 live 04: discovery keeps local companies with unknown buyer side and drops association, token, vendor, consumer and foreign candidates
+ok 5 - R11 live 04: discovery keeps local companies with unknown buyer side and drops association, token, vendor, consumer and foreign candidates
+  ---
+  duration_ms: 126.3212
+  type: 'test'
+  ...
+# Subtest: R11 live 04: cached lookalikes cannot bypass company or region requirements
+ok 6 - R11 live 04: cached lookalikes cannot bypass company or region requirements
+  ---
+  duration_ms: 6.1275
+  type: 'test'
+  ...
+# Subtest: R11 live 04: every country in the tools expanded regions has country codes and main city vocabulary
+ok 7 - R11 live 04: every country in the tools expanded regions has country codes and main city vocabulary
+  ---
+  duration_ms: 11.7462
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406.6826

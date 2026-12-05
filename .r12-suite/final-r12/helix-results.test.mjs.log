@@ -1,0 +1,1853 @@
+TAP version 13
+# (node:2504) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta
+not ok 1 - tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta
+  ---
+  duration_ms: 116.7995
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\helix-results.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        [
+          'icp_deep_dive',
+    +     'Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile. Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.',
+    -     'Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up.',
+          {
+            properties: {
+              business_model: {
+    +           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".',
+    -           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out',
+                enum: [
+                  'saas',
+                  'services',
+                  'connectivity',
+                  'transactions',
+    ...
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              customer_descriptions: {
+    +           description: 'Alternative: Describe your best customers in text format. Format is text. For example, "manufacturers with 200 to 500 employees".',
+    -           description: 'Alternative: Describe your best customers in text format',
+                type: 'string'
+              },
+              customers: {
+    +           description: 'List of customer objects with available attributes. Format is a JSON array. For example, [{"name":"an approved anonymous manufacturer","industry":"manufacturing","size":"200 to 500 employees"}].',
+    -           description: 'List of customer objects with available attributes',
+                items: {
+    +             description: 'Format is a JSON object. For example, {"name":"an approved anonymous manufacturer","industry":"manufacturing","size":"200 to 500 employees"}.',
+                  properties: {
+                    acv: {
+    +                 description: 'Format is a JSON number. For example, 24000.',
+                      minimum: 0,
+                      type: 'number'
+                    },
+                    buying_trigger: {
+    +                 description: 'Format is text. For example, "an audit review due next quarter".',
+                      type: 'string'
+                    },
+                    champion_title: {
+    +                 description: 'Format is text. For example, "finance director".',
+                      type: 'string'
+                    },
+                    industry: {
+    +                 description: 'Format is text. For example, "manufacturing".',
+                      type: 'string'
+                    },
+                    name: {
+    +                 description: 'Format is text. For example, "an approved anonymous manufacturer".',
+                      type: 'string'
+                    },
+                    sales_cycle_days: {
+    +                 description: 'Format is a JSON number. For example, 12.',
+                      minimum: 0,
+                      type: 'number'
+                    },
+                    size: {
+    +                 description: 'Format is text. For example, "200 to 500 employees".',
+                      type: 'string'
+                    },
+                    tech_stack: {
+    +                 description: 'Format is a JSON array. For example, ["existing accounting system"].',
+                      items: {
+    +                   description: 'Format is text. For example, "existing accounting system".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    }
+                  },
+    ...
+              product_category: {
+    +           description: 'What type of product you sell. Format is text. For example, "invoice review service".',
+    -           description: 'What type of product you sell',
+                type: 'string'
+              },
+    +         seller_domain: {
+    +           description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`,
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+    +         time_window: {
+    +           description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         }
+            },
+            type: 'object'
+          }
+        ],
+        [
+          'icp_scoring_model',
+    +     "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested. For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata P452, Wikipedia infobox, SEC SIC or homepage title/meta description; headcount from dated Wikidata P1128, Wikipedia infobox or an explicit company-page statement; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a dated funding round from its own account-specific announcement, Wikidata significant event, Wikipedia infobox or SEC filing; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no relevant fact shows MISSING and contributes 0 to the full criterion denominator; too little verified evidence is not scored. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.",
+    -     "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested.",
+          {
+            properties: {
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              correlation_direction: {
+    +           description: 'Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, "positive".',
+    -           description: 'Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation.',
+                enum: [
+                  'positive',
+                  'negative',
+                  'unknown'
+                ],
+    ...
+              held_back_test: {
+    +           description: 'Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {"wins_tested":20,"wins_passing":17,"non_wins_tested":20,"non_wins_passing":3,"minimum_win_pass_percent":80,"maximum_non_win_pass_percent":20}.',
+    -           description: 'Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set.',
+                properties: {
+                  maximum_non_win_pass_percent: {
+    +               description: 'Format is a JSON number. For example, 20.',
+                    maximum: 100,
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  minimum_win_pass_percent: {
+    +               description: 'Format is a JSON number. For example, 80.',
+                    maximum: 100,
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  non_wins_passing: {
+    +               description: 'Format is a whole number. For example, 3.',
+                    minimum: 0,
+                    type: 'integer'
+                  },
+                  non_wins_tested: {
+    +               description: 'Format is a whole number. For example, 20.',
+                    minimum: 0,
+                    type: 'integer'
+                  },
+                  wins_passing: {
+    +               description: 'Format is a whole number. For example, 17.',
+                    minimum: 0,
+                    type: 'integer'
+                  },
+                  wins_tested: {
+    +               description: 'Format is a whole number. For example, 20.',
+                    minimum: 0,
+                    type: 'integer'
+                  }
+                },
+                required: [
+    ...
+              product_category: {
+    +           description: 'Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: what you sell, as a product category, so the scoring notes use your sector',
+                type: 'string'
+              },
+              scoring_criteria: {
+    +           description: 'Criteria for scoring with importance levels. Format is a JSON array. For example, [{"criterion":"company size","importance":"critical","values":["200 to 500 employees"]}].',
+    -           description: 'Criteria for scoring with importance levels',
+                items: {
+    +             description: 'Format is a JSON object. For example, {"criterion":"company size","importance":"critical","values":["200 to 500 employees"]}.',
+                  properties: {
+                    criterion: {
+    +                 description: 'Format is text. For example, "company size".',
+                      type: 'string'
+                    },
+                    importance: {
+    +                 description: 'Format is text using one of the listed labels. For example, "critical".',
+                      enum: [
+                        'critical',
+                        'important',
+                        'nice_to_have'
+                      ],
+    ...
+                    values: {
+    +                 description: 'Format is a JSON array. For example, ["200 to 500 employees"].',
+                      items: {
+    +                   description: 'Format is text. For example, "200 to 500 employees".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    }
+                  },
+    ...
+              },
+    +         seller_domain: {
+    +           description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`,
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+              success_correlation: {
+    +           description: 'What correlates with success? (e.g., "deals with VP Sales champion close 2x faster"). Format is text.',
+    -           description: 'What correlates with success? (e.g., "deals with VP Sales champion close 2x faster")',
+                type: 'string'
+              },
+    +         test_accounts: {
+    +           description: 'Up to 5 real company website domains to score (or give seller_domain to check your own customer evidence). Each criterion of your model is filled from a dated public fact about that company, looked up at call time, and a score and tier are computed from the facts. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].',
+    +           items: {
+    +             description: 'A real company website domain. Format is text.',
+    +             maxLength: 300,
+    +             type: 'string'
+    +           },
+    +           maxItems: 5,
+    +           type: 'array'
+    +         },
+    +         time_window: {
+    +           description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         }
+            },
+            type: 'object'
+          }
+        ],
+        [
+          'buyer_group_analyzer',
+    +     "Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_identify_champions when you need a deal buying-group map covering budget, technical and review roles. Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix's HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for). Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.",
+    -     "Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm.",
+          {
+            properties: {
+              business_model: {
+    +           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".',
+    -           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out',
+                enum: [
+                  'saas',
+                  'services',
+                  'connectivity',
+                  'transactions',
+    ...
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              confirmed_budget_owner: {
+    +           description: 'Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering. Format is text. For example, "finance director".',
+    -           description: 'Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering.',
+                type: 'string'
+              },
+              deal_size: {
+    +           description: 'ACV range (e.g., "$50K-100K"). Format is text.',
+    -           description: 'ACV range (e.g., "$50K-100K")',
+                type: 'string'
+              },
+              known_stakeholders: {
+    +           description: 'Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget. Format is a JSON array. For example, ["finance director and procurement lead"].',
+    -           description: 'Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget.',
+                items: {
+    +             description: 'Format is text. For example, "finance director and procurement lead".',
+                  type: 'string'
+                },
+                type: 'array'
+              },
+              product_category: {
+    +           description: 'What you sell. Format is text. For example, "invoice review service".',
+    -           description: 'What you sell',
+                type: 'string'
+              },
+    +         target_company: {
+    +           description: `The target account's company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.`,
+    +           maxLength: 200,
+    +           type: 'string'
+    +         },
+              target_company_size: {
+    +           description: 'Company size (e.g., "500-1000 employees"). Format is text.',
+    -           description: 'Company size (e.g., "500-1000 employees")',
+                type: 'string'
+              },
+    +         target_domain: {
+    +           description: `The target account's own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`,
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+    +         time_window: {
+    +           description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         },
+              typical_champion: {
+    +           description: 'Your typical champion role. Format is text. For example, "finance director".',
+    -           description: 'Your typical champion role',
+                type: 'string'
+              }
+            },
+            required: [
+              'product_category'
+    ...
+          'tam_sam_som_calculator',
+    +     'Helps you decide how big your market is, counted bottom up. Give your annual contract value in USD and either a company count or a buyers? industry, country and optional employee band for an official count. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. Official counts come from Nomis, Eurostat SBS or national Census SUSB rows; a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic. When total_potential_companies is omitted, reads free official firm counts: ONS UK Business Counts via Nomis (SIC 2007), Eurostat Structural Business Statistics (NACE Rev. 2), or US Census SUSB national rows via HTTP Range (2017 NAICS, 2021 data). Uses no API keys. Unsupported countries need the seller’s figure. Every count, share and arithmetic assumption is labelled; no count is invented.',
+    -     'Helps you decide how big your market is, counted bottom up. Use when someone says size my market, market sizing, or how big is my market. Before calling, ask what they sell, how many companies could buy and the annual contract value; never estimate these. Clarify what unlabelled numbers mean. You get TAM, SAM and SOM calculated from the supplied figures, not market research. Values are displayed in USD only; for rupees ask for a USD amount the user confirms, never relabel or invent a conversion. Rates use 0 to 100 percentage points: ask whether 0.2 means 0.2% or a fraction meaning 20%. Omitted rates are labelled examples.',
+          {
+            properties: {
+              average_contract_value: {
+    +           description: 'Your average ACV in dollars. Format is a JSON number. For example, 12.',
+    -           description: 'Annual contract value in USD, confirmed by the user. This tool displays dollars only. Do not pass rupees as dollars or invent an exchange rate; ask for a confirmed USD amount.',
+                exclusiveMinimum: 0,
+                type: 'number'
+              },
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+    +         company_size: {
+    +           description: 'Exact employee band, for example 50 to 249 employees. An unavailable band is reported without rounding the boundaries.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         },
+    +         country_or_region: {
+    +           description: 'Country for free official company counts: UK via ONS Nomis, EU countries via Eurostat SBS, US via national Census SUSB HTTP ranges. Other countries require a seller figure.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         },
+              data_sources: {
+    +           description: 'Where you got your numbers (for documentation). Format is text. For example, "internal customer records reviewed in October 2026".',
+    -           description: 'Where you got your numbers (for documentation)',
+                type: 'string'
+              },
+              icp_percentage: {
+    +           description: 'Percentage of those companies that match your ICP, from 0 to 100. Left out, 30 is used and marked as an example. Format is a JSON number.',
+    -           description: 'Percentage of potential companies that match the ideal customer profile, from 0 to 100. A value of 0.2 means 0.2%, not 20%. Clarify fraction notation first; convert an explicitly confirmed fraction to percentage points. Omitted: 30%, labelled as an example.',
+                maximum: 100,
+                minimum: 0,
+                type: 'number'
+              },
+    +         industry: {
+    +           description: 'The buyers’ industry in the seller’s words. Maps only supported industries to SIC 2007, NACE Rev. 2 or NAICS for official counts.',
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+    +         named_accounts: {
+    +           description: 'Optional company names or domains. Counts the distinct list and verifies accounts using existing company sources only while lookup time remains.',
+    +           items: {
+    +             maxLength: 300,
+    +             type: 'string'
+    +           },
+    +           maxItems: 100,
+    +           type: 'array'
+    +         },
+              product_category: {
+    +           description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it. Format is text.',
+    -           description: 'Ask what they sell before calling. Use their words for the product or service; do not invent a category. Used for context, not arithmetic.',
+                type: 'string'
+              },
+              segment_name: {
+    +           description: 'Name of the market segment. Format is text. For example, "manufacturers with 200 to 500 employees".',
+    -           description: 'Name of the market segment',
+                type: 'string'
+              },
+              total_potential_companies: {
+    +           description: 'Optional seller figure for companies that could buy. If omitted, an official count is looked up for supported industry, country and size inputs. Format is a JSON number. For example, 12.',
+    -           description: 'Number of companies that could buy, supplied by the user or a source they identify. Ask if missing; never estimate.',
+                minimum: 0,
+                type: 'number'
+              },
+              year1_market_share_target: {
+    +           description: 'Assumed Year 1 share percentage, from 0 to 100. This is a planning assumption, not evidence of attainable share. Left out, 3 is used and marked as an example. Format is a JSON number.',
+    -           description: 'Year 1 share as percentage points from 0 to 100. Clarify fractions: 0.03 means 0.03%, not 3%. Use only a confirmed value; omitted: 3%, labelled as an example.',
+                maximum: 100,
+                minimum: 0,
+                type: 'number'
+              }
+            },
+            required: [
+    -         'total_potential_companies',
+              'average_contract_value'
+            ],
+            type: 'object'
+          }
+        ],
+        [
+          'lookalike_signal_generator',
+    +     "Helps you decide how to find more accounts like your best ones. You give your ICP's company profile, technologies, champion titles and buying triggers, and optionally what you sell and the platforms you use. You get targeting criteria and search queries for each platform, one signal for each trigger, and search keywords from what you sell and the sector. It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_deep_dive when you already have an ICP and need search criteria and trigger signals. Looks up your best customer at call time (Wikidata industry, country and dated size; technology seen on its homepage) and lists real lookalike companies (count, default 10) from a Wikidata query on the same industries, most shared industries first (in its country or your typed location, or worldwide when that gives too few); each website is checked live and parked, dead or redirected sites are left out. With no industry on Wikidata, the industries in icp_firmographics.industries, or the industry its own homepage names, are matched to Wikidata first; when nothing matches the list shows MISSING with the reason. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.",
+    -     "Helps you decide how to find more accounts like your best ones. You give your ICP's company profile, technologies, champion titles and buying triggers, and optionally what you sell and the platforms you use. You get targeting criteria and search queries for each platform, one signal for each trigger, and search keywords from what you sell and the sector. It writes criteria, not data: it finds no companies or contacts.",
+          {
+            properties: {
+    +         best_customer_domain: {
+    +           description: `The best customer's own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`,
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+    +         best_customer_name: {
+    +           description: `The best customer's company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.`,
+    +           maxLength: 200,
+    +           type: 'string'
+    +         },
+              buying_triggers: {
+    +           description: 'Events that trigger buying. Format is a JSON array. For example, ["upcoming audit"].',
+    -           description: 'Events that trigger buying',
+                items: {
+    +             description: 'Format is text. For example, "upcoming audit".',
+                  type: 'string'
+                },
+                type: 'array'
+              },
+              champion_titles: {
+    +           description: 'Job titles of your champions. Format is a JSON array. For example, ["finance director"].',
+    -           description: 'Job titles of your champions',
+                items: {
+    +             description: 'Format is text. For example, "finance director".',
+                  type: 'string'
+                },
+                type: 'array'
+              },
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+    +         count: {
+    +           description: 'How many real lookalike companies to list (1 to 20; left out, 10). Format is a JSON number. For example, 15.',
+    +           maximum: 20,
+    +           minimum: 1,
+    +           type: 'integer'
+    +         },
+              icp_firmographics: {
+    +           description: 'Firmographic criteria. Format is a JSON object. For example, {"industries":["manufacturing"],"company_sizes":["200 to 500 employees"],"locations":["India"]}.',
+    -           description: 'Firmographic criteria',
+                properties: {
+                  company_sizes: {
+    +               description: 'Format is a JSON array. For example, ["200 to 500 employees"].',
+                    items: {
+    +                 description: 'Format is text. For example, "200 to 500 employees".',
+                      type: 'string'
+                    },
+                    type: 'array'
+                  },
+                  funding_stages: {
+    +               description: 'Format is a JSON array. For example, ["series-a"].',
+                    items: {
+    +                 description: 'Format is text. For example, "series-a".',
+                      type: 'string'
+                    },
+                    type: 'array'
+                  },
+                  industries: {
+    +               description: 'Format is a JSON array. For example, ["manufacturing"].',
+                    items: {
+    +                 description: 'Format is text. For example, "manufacturing".',
+                      type: 'string'
+                    },
+                    type: 'array'
+                  },
+                  locations: {
+    +               description: 'Format is a JSON array. For example, ["India"].',
+                    items: {
+    +                 description: 'Format is text. For example, "India".',
+                      type: 'string'
+                    },
+                    type: 'array'
+                  }
+                },
+    ...
+              icp_technographics: {
+    +           description: 'Technologies your ICP typically uses. Format is a JSON array. For example, ["existing accounting system"].',
+    -           description: 'Technologies your ICP typically uses',
+                items: {
+    +             description: 'Format is text. For example, "existing accounting system".',
+                  type: 'string'
+                },
+                type: 'array'
+              },
+              platforms: {
+    +           description: 'Optional: the sections to include (linkedin, google_ads, 6sense, zoominfo). Left out, every section is included. Format is a JSON array. For example, ["linkedin"].',
+    -           description: 'Optional: the sections to include (linkedin, google_ads, 6sense, zoominfo). Left out, every section is included',
+                items: {
+    +             description: 'Format is text. For example, "linkedin".',
+                  type: 'string'
+                },
+                type: 'array'
+              },
+              product_category: {
+    +           description: 'Optional: what you sell (for example "spend management software"), used for search keywords and sector notes. Format is text.',
+    -           description: 'Optional: what you sell (for example "spend management software"), used for search keywords and sector notes',
+                type: 'string'
+              }
+            },
+            required: [
+              'champion_titles'
+    ...
+          'account_prioritization',
+    +     'Helps you decide which accounts to work first. You give your accounts with fit, intent and relationship scores from 0 to 100 and a timing, plus optional weights. You get a ranked list from a weighted score, with a tier for each account, the points its timing earned and the factor that added the most points. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without accounts, it returns the scoring framework and an example input. A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone. Invalid ranges or all-zero weights return an error. Use this instead of icp_scoring_model when you have accounts and numeric scores ready to rank. For accounts given with a website domain, looks up dated public signals at call time (roles opened on its job board in 30 days; posts on its own feed and pages changed in its sitemap; SEC 8-K, 6-K and late filing notices in the last 90 days) and ranks the accounts on your fit_score plus points per trigger kind (funding 20; acquisition 15; leadership change, material agreement or expansion 10; a hiring burst 8 to 15; routine 10-Q, 10-K, 20-F and earnings filings 0), each trigger with its link and points. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.',
+    -     'Helps you decide which accounts to work first. You give your accounts with fit, intent and relationship scores from 0 to 100 and a timing, plus optional weights. You get a ranked list from a weighted score, with a tier for each account, the points its timing earned and the factor that added the most points.',
+          {
+            properties: {
+              accounts: {
+    +           description: 'List of accounts to prioritize. Each account: name, fit score (0 to 100), intent signals (0 to 100), relationship (0 to 100), timing (now, soon, later or unknown). Format is a JSON array. For example, [{"name":"an approved anonymous manufacturer","fit_score":30,"intent_signals":30}].',
+    -           description: 'List of accounts to prioritize. Each account: name, fit score (0 to 100), intent signals (0 to 100), relationship (0 to 100), timing (now, soon, later or unknown)',
+                items: {
+    +             description: 'Format is a JSON object. For example, {"name":"an approved anonymous manufacturer","fit_score":30,"intent_signals":30}.',
+                  properties: {
+    +               domain: {
+    +                 description: "The account's own website domain (needed to rank it), used to look up dated public signals at call time: roles opened on its public job board, posts on its own feed, pages changed in its sitemap, SEC filings (8-K, 6-K, late filing notices) in the last 90 days, Wikidata and GLEIF. Format is text.",
+    +                 maxLength: 300,
+    +                 type: 'string'
+    +               },
+                    fit_score: {
+    +                 description: 'Your own fit score, 0 to 100. With a domain, the account is ranked on this score plus the points of its dated public triggers; left out, the account is ranked after the scored ones on its trigger points alone (no default is filled in). Format is a JSON number. For example, 70.',
+    -                 description: '0 to 100. Left out, 50 is used',
+                      maximum: 100,
+                      minimum: 0,
+                      type: 'number'
+                    },
+                    intent_signals: {
+    +                 description: '0 to 100 (0 scores zero). Left out, 50 is used. Format is a JSON number. For example, 30.',
+    -                 description: '0 to 100 (0 scores zero). Left out, 50 is used',
+                      maximum: 100,
+                      minimum: 0,
+                      type: 'number'
+                    },
+                    name: {
+    +                 description: 'Format is text. For example, "an approved anonymous manufacturer".',
+                      type: 'string'
+                    },
+                    relationship: {
+    +                 description: '0 to 100, based on existing connections. Left out, 50 is used. Format is a JSON number. For example, 30.',
+    -                 description: '0 to 100, based on existing connections. Left out, 50 is used',
+                      maximum: 100,
+                      minimum: 0,
+                      type: 'number'
+                    },
+                    timing: {
+    +                 description: 'Buying horizon: now, soon, later or unknown (100, 70, 40 and 50 points respectively). Equivalent phrases are read by clause; denied or conflicting horizons remain unknown. Confirm the horizon with the user. Format is text. For example, "soon".',
+    -                 description: 'Buying horizon: now, soon, later or unknown (100, 70, 40 and 50 points respectively). Equivalent phrases are read by clause; denied or conflicting horizons remain unknown. Confirm the horizon with the user.',
+                      type: 'string'
+                    }
+                  },
+                  type: 'object'
+                },
+    ...
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              prioritization_weights: {
+    +           description: 'Optional custom weights in percent for fit, intent, relationship and timing. A missing weight uses its default (40, 30, 15, 15); the tool does not check that the weights sum to 100. Format is a JSON object. For example, {"fit":30,"intent":30,"relationship":30}.',
+    -           description: 'Optional custom weights in percent for fit, intent, relationship and timing. A missing weight uses its default (40, 30, 15, 15); the tool does not check that the weights sum to 100',
+                properties: {
+                  fit: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  },
+                  intent: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  },
+                  relationship: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  },
+                  timing: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  }
+                },
+                type: 'object'
+              },
+              product_category: {
+    +           description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it. Format is text.',
+    -           description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it',
+                type: 'string'
+              },
+    +         time_window: {
+    +           description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.',
+    +           maxLength: 200,
+    +           type: 'string'
+    +         }
+            },
+            type: 'object'
+          }
+        ],
+        [
+          'icp_gap_analysis',
+    +     'Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_evolution_tracker when you need to compare the current customer base with a stated ideal profile. Looks up your public customer evidence at call time (your website customers, case study, industries and solutions pages) and shows where the industries it names differ from the ICP you wrote. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.',
+    -     'Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector.',
+          {
+            properties: {
+              business_model: {
+    +           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".',
+    -           description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out',
+                enum: [
+                  'saas',
+                  'services',
+                  'connectivity',
+                  'transactions',
+    ...
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              current_customers: {
+    +           description: 'Description of your current customer base. Format is text. For example, "manufacturers with 200 to 500 employees".',
+    -           description: 'Description of your current customer base',
+                type: 'string'
+              },
+              current_metrics: {
+    +           description: 'Current performance metrics. Format is a JSON object. For example, {"avg_acv":24000,"avg_sales_cycle":12,"win_rate":30}.',
+    -           description: 'Current performance metrics',
+                properties: {
+                  avg_acv: {
+    +               description: 'Format is a JSON number. For example, 24000.',
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  avg_sales_cycle: {
+    +               description: 'Format is a JSON number. For example, 12.',
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  churn_rate: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  },
+                  nps: {
+    +               description: 'Format is a JSON number. For example, 12.',
+                    type: 'number'
+                  },
+                  win_rate: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  }
+                },
+                type: 'object'
+              },
+              ideal_icp: {
+    +           description: 'Description of your ideal customer profile. Format is text. For example, "manufacturers with 200 to 500 employees".',
+    -           description: 'Description of your ideal customer profile',
+                type: 'string'
+              },
+              product_category: {
+    +           description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: what you sell, used for sector notes',
+                type: 'string'
+              },
+    +         seller_domain: {
+    +           description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`,
+    +           maxLength: 300,
+    +           type: 'string'
+    +         },
+              target_metrics: {
+    +           description: 'Target performance metrics. Format is a JSON object. For example, {"avg_acv":24000,"avg_sales_cycle":12,"win_rate":30}.',
+    -           description: 'Target performance metrics',
+                properties: {
+                  avg_acv: {
+    +               description: 'Format is a JSON number. For example, 24000.',
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  avg_sales_cycle: {
+    +               description: 'Format is a JSON number. For example, 12.',
+                    minimum: 0,
+                    type: 'number'
+                  },
+                  churn_rate: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  },
+                  nps: {
+    +               description: 'Format is a JSON number. For example, 12.',
+                    type: 'number'
+                  },
+                  win_rate: {
+    +               description: 'Format is a JSON number. For example, 30.',
+                    type: 'number'
+                  }
+                },
+                type: 'object'
+              }
+    ...
+          'icp_evolution_tracker',
+    +     'Helps you decide whether your ICP should change after recent wins and losses. You give your current ICP, recent wins, recent losses and market changes. You get a candidate change for each (an addition to test, a disqualifier to test, an implication to check), a draft of the updated ICP, the roles your ICP does not name, the loss reasons to tag and what to pull from your CRM. It does not compute win rates; check each candidate against your CRM. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_gap_analysis when you need candidate ICP changes from recent wins, losses and market shifts.',
+    -     'Helps you decide whether your ICP should change after recent wins and losses. You give your current ICP, recent wins, recent losses and market changes. You get a candidate change for each (an addition to test, a disqualifier to test, an implication to check), a draft of the updated ICP, the roles your ICP does not name, the loss reasons to tag and what to pull from your CRM. It does not compute win rates; check each candidate against your CRM.',
+          {
+            properties: {
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              current_icp: {
+    +           description: 'Your current ICP definition. Format is text. For example, "manufacturers with 200 to 500 employees".',
+    -           description: 'Your current ICP definition',
+                type: 'string'
+              },
+              market_changes: {
+    +           description: 'Recent market or competitive changes. Format is text. For example, "buyers added procurement review this quarter".',
+    -           description: 'Recent market or competitive changes',
+                type: 'string'
+              },
+              product_category: {
+    +           description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: what you sell, used for sector notes',
+                type: 'string'
+              },
+              recent_losses: {
+    +           description: 'Description of recent lost deals. Format is text. For example, "two deals paused after budget review".',
+    -           description: 'Description of recent lost deals',
+                type: 'string'
+              },
+              recent_wins: {
+    +           description: 'Description of recent successful customers. Format is text. For example, "finance teams chose the documented exception process".',
+    -           description: 'Description of recent successful customers',
+                type: 'string'
+              },
+              time_period: {
+    +           description: 'Time period you are reviewing, in your own words (for example "last quarter"). Format is text.',
+    -           description: 'Time period you are reviewing, in your own words (for example "last quarter")',
+                type: 'string'
+              }
+            },
+            required: [
+              'current_icp'
+    ...
+          'icp_interview_synthesizer',
+    +     'Helps you decide what your customer interviews mean for your ICP. You give structured notes, one per interview: the customer, the role, pain points, buying triggers, value realized and key quotes. You get the pain points, objections, buying triggers, value realized and champion roles across the interviews, quotes kept word for word, discovery questions and sector notes. It does not take full transcripts; give only the points and quotes you want analyzed. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without interview_notes, it returns the structured-notes format to supply. Invalid typed values return a correction error. Use this instead of customer_interview_kit when you already have structured interview notes to analyze.',
+    -     'Helps you decide what your customer interviews mean for your ICP. You give structured notes, one per interview: the customer, the role, pain points, buying triggers, value realized and key quotes. You get the pain points, objections, buying triggers, value realized and champion roles across the interviews, quotes kept word for word, discovery questions and sector notes. It does not take full transcripts; give only the points and quotes you want analyzed.',
+          {
+            properties: {
+              company: {
+    +           description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: your company or product name, so the answer can name it',
+                type: 'string'
+              },
+              interview_notes: {
+    +           description: 'Structured interview notes: one object per interview with the customer (company or segment), the role of the person interviewed and the points and quotes to analyze. Format is a JSON array. For example, [{"customer":"an approved anonymous manufacturer","role":"finance director","key_quotes":["Approval handoffs take too long."]}].',
+    -           description: 'Structured interview notes: one object per interview with the customer (company or segment), the role of the person interviewed and the points and quotes to analyze',
+                items: {
+    +             description: 'Format is a JSON object. For example, {"customer":"an approved anonymous manufacturer","role":"finance director","key_quotes":["Approval handoffs take too long."]}.',
+                  properties: {
+                    buying_triggers: {
+    +                 description: 'Format is a JSON array. For example, ["upcoming audit"].',
+                      items: {
+    +                   description: 'Format is text. For example, "upcoming audit".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    },
+                    customer: {
+    +                 description: 'Format is text. For example, "an approved anonymous manufacturer".',
+                      type: 'string'
+                    },
+                    key_quotes: {
+    +                 description: 'Format is a JSON array. For example, ["Approval handoffs take too long."].',
+                      items: {
+    +                   description: 'Format is text. For example, "Approval handoffs take too long.".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    },
+                    pain_points: {
+    +                 description: 'Format is a JSON array. For example, ["invoice exceptions delay close"].',
+                      items: {
+    +                   description: 'Format is text. For example, "invoice exceptions delay close".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    },
+                    role: {
+    +                 description: 'Format is text. For example, "finance director".',
+                      type: 'string'
+                    },
+                    value_realized: {
+    +                 description: 'Format is a JSON array. For example, ["200 to 500 employees"].',
+                      items: {
+    +                   description: 'Format is text. For example, "200 to 500 employees".',
+                        type: 'string'
+                      },
+                      type: 'array'
+                    }
+                  },
+    ...
+              product_category: {
+    +           description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".',
+    -           description: 'Optional: what you sell, used for sector notes',
+                type: 'string'
+              }
+            },
+            type: 'object'
+          }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'icp_deep_dive'
+      1: 'Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up.'
+      2:
+        type: 'object'
+        properties:
+          customers:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                name:
+                  type: 'string'
+                industry:
+                  type: 'string'
+                size:
+                  type: 'string'
+                acv:
+                  type: 'number'
+                  minimum: 0
+                sales_cycle_days:
+                  type: 'number'
+                  minimum: 0
+                tech_stack:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                buying_trigger:
+                  type: 'string'
+                champion_title:
+                  type: 'string'
+            description: 'List of customer objects with available attributes'
+          customer_descriptions:
+            type: 'string'
+            description: 'Alternative: Describe your best customers in text format'
+          product_category:
+            type: 'string'
+            description: 'What type of product you sell'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out'
+    1:
+      0: 'icp_scoring_model'
+      1: "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested."
+      2:
+        type: 'object'
+        properties:
+          scoring_criteria:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                criterion:
+                  type: 'string'
+                importance:
+                  type: 'string'
+                  enum:
+                    0: 'critical'
+                    1: 'important'
+                    2: 'nice_to_have'
+                values:
+                  type: 'array'
+                  items:
+                    type: 'string'
+            description: 'Criteria for scoring with importance levels'
+          correlation_direction:
+            type: 'string'
+            enum:
+              0: 'positive'
+              1: 'negative'
+              2: 'unknown'
+            description: 'Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation.'
+          success_correlation:
+            type: 'string'
+            description: 'What correlates with success? (e.g., "deals with VP Sales champion close 2x faster")'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, as a product category, so the scoring notes use your sector'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+          held_back_test:
+            type: 'object'
+            description: 'Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set.'
+            properties:
+              wins_tested:
+                type: 'integer'
+                minimum: 0
+              wins_passing:
+                type: 'integer'
+                minimum: 0
+              non_wins_tested:
+                type: 'integer'
+                minimum: 0
+              non_wins_passing:
+                type: 'integer'
+                minimum: 0
+              minimum_win_pass_percent:
+                type: 'number'
+                minimum: 0
+                maximum: 100
+              maximum_non_win_pass_percent:
+                type: 'number'
+                minimum: 0
+                maximum: 100
+            required:
+              0: 'wins_tested'
+              1: 'wins_passing'
+              2: 'non_wins_tested'
+              3: 'non_wins_passing'
+              4: 'minimum_win_pass_percent'
+              5: 'maximum_non_win_pass_percent'
+    2:
+      0: 'buyer_group_analyzer'
+      1: "Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm."
+      2:
+        type: 'object'
+        properties:
+          deal_size:
+            type: 'string'
+            description: 'ACV range (e.g., "$50K-100K")'
+          target_company_size:
+            type: 'string'
+            description: 'Company size (e.g., "500-1000 employees")'
+          product_category:
+            type: 'string'
+            description: 'What you sell'
+          known_stakeholders:
+            type: 'array'
+            items:
+              type: 'string'
+            description: 'Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget.'
+          confirmed_budget_owner:
+            type: 'string'
+            description: 'Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering.'
+          typical_champion:
+            type: 'string'
+            description: 'Your typical champion role'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out'
+        required:
+          0: 'product_category'
+    3:
+      0: 'tam_sam_som_calculator'
+      1: 'Helps you decide how big your market is, counted bottom up. Use when someone says size my market, market sizing, or how big is my market. Before calling, ask what they sell, how many companies could buy and the annual contract value; never estimate these. Clarify what unlabelled numbers mean. You get TAM, SAM and SOM calculated from the supplied figures, not market research. Values are displayed in USD only; for rupees ask for a USD amount the user confirms, never relabel or invent a conversion. Rates use 0 to 100 percentage points: ask whether 0.2 means 0.2% or a fraction meaning 20%. Omitted rates are labelled examples.'
+      2:
+        type: 'object'
+        properties:
+          total_potential_companies:
+            type: 'number'
+            minimum: 0
+            description: 'Number of companies that could buy, supplied by the user or a source they identify. Ask if missing; never estimate.'
+          average_contract_value:
+            type: 'number'
+            exclusiveMinimum: 0
+            description: 'Annual contract value in USD, confirmed by the user. This tool displays dollars only. Do not pass rupees as dollars or invent an exchange rate; ask for a confirmed USD amount.'
+          icp_percentage:
+            type: 'number'
+            minimum: 0
+            maximum: 100
+            description: 'Percentage of potential companies that match the ideal customer profile, from 0 to 100. A value of 0.2 means 0.2%, not 20%. Clarify fraction notation first; convert an explicitly confirmed fraction to percentage points. Omitted: 30%, labelled as an example.'
+          year1_market_share_target:
+            type: 'number'
+            minimum: 0
+            maximum: 100
+            description: 'Year 1 share as percentage points from 0 to 100. Clarify fractions: 0.03 means 0.03%, not 3%. Use only a confirmed value; omitted: 3%, labelled as an example.'
+          data_sources:
+            type: 'string'
+            description: 'Where you got your numbers (for documentation)'
+          segment_name:
+            type: 'string'
+            description: 'Name of the market segment'
+          product_category:
+            type: 'string'
+            description: 'Ask what they sell before calling. Use their words for the product or service; do not invent a category. Used for context, not arithmetic.'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+        required:
+          0: 'total_potential_companies'
+          1: 'average_contract_value'
+    4:
+      0: 'lookalike_signal_generator'
+      1: "Helps you decide how to find more accounts like your best ones. You give your ICP's company profile, technologies, champion titles and buying triggers, and optionally what you sell and the platforms you use. You get targeting criteria and search queries for each platform, one signal for each trigger, and search keywords from what you sell and the sector. It writes criteria, not data: it finds no companies or contacts."
+      2:
+        type: 'object'
+        properties:
+          icp_firmographics:
+            type: 'object'
+            properties:
+              industries:
+                type: 'array'
+                items:
+                  type: 'string'
+              company_sizes:
+                type: 'array'
+                items:
+                  type: 'string'
+              locations:
+                type: 'array'
+                items:
+                  type: 'string'
+              funding_stages:
+                type: 'array'
+                items:
+                  type: 'string'
+            description: 'Firmographic criteria'
+          icp_technographics:
+            type: 'array'
+            items:
+              type: 'string'
+            description: 'Technologies your ICP typically uses'
+          champion_titles:
+            type: 'array'
+            items:
+              type: 'string'
+            description: 'Job titles of your champions'
+          buying_triggers:
+            type: 'array'
+            items:
+              type: 'string'
+            description: 'Events that trigger buying'
+          platforms:
+            type: 'array'
+            items:
+              type: 'string'
+            description: 'Optional: the sections to include (linkedin, google_ads, 6sense, zoominfo). Left out, every section is included'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell (for example "spend management software"), used for search keywords and sector notes'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+        required:
+          0: 'champion_titles'
+    5:
+      0: 'account_prioritization'
+      1: 'Helps you decide which accounts to work first. You give your accounts with fit, intent and relationship scores from 0 to 100 and a timing, plus optional weights. You get a ranked list from a weighted score, with a tier for each account, the points its timing earned and the factor that added the most points.'
+      2:
+        type: 'object'
+        properties:
+          accounts:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                name:
+                  type: 'string'
+                fit_score:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: '0 to 100. Left out, 50 is used'
+                intent_signals:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: '0 to 100 (0 scores zero). Left out, 50 is used'
+                relationship:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: '0 to 100, based on existing connections. Left out, 50 is used'
+                timing:
+                  type: 'string'
+                  description: 'Buying horizon: now, soon, later or unknown (100, 70, 40 and 50 points respectively). Equivalent phrases are read by clause; denied or conflicting horizons remain unknown. Confirm the horizon with the user.'
+            description: 'List of accounts to prioritize. Each account: name, fit score (0 to 100), intent signals (0 to 100), relationship (0 to 100), timing (now, soon, later or unknown)'
+          prioritization_weights:
+            type: 'object'
+            properties:
+              fit:
+                type: 'number'
+              intent:
+                type: 'number'
+              relationship:
+                type: 'number'
+              timing:
+                type: 'number'
+            description: 'Optional custom weights in percent for fit, intent, relationship and timing. A missing weight uses its default (40, 30, 15, 15); the tool does not check that the weights sum to 100'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+    6:
+      0: 'icp_gap_analysis'
+      1: 'Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector.'
+      2:
+        type: 'object'
+        properties:
+          current_customers:
+            type: 'string'
+            description: 'Description of your current customer base'
+          ideal_icp:
+            type: 'string'
+            description: 'Description of your ideal customer profile'
+          current_metrics:
+            type: 'object'
+            properties:
+              avg_acv:
+                type: 'number'
+                minimum: 0
+              avg_sales_cycle:
+                type: 'number'
+                minimum: 0
+              win_rate:
+                type: 'number'
+              churn_rate:
+                type: 'number'
+              nps:
+                type: 'number'
+            description: 'Current performance metrics'
+          target_metrics:
+            type: 'object'
+            properties:
+              avg_acv:
+                type: 'number'
+                minimum: 0
+              avg_sales_cycle:
+                type: 'number'
+                minimum: 0
+              win_rate:
+                type: 'number'
+              churn_rate:
+                type: 'number'
+              nps:
+                type: 'number'
+            description: 'Target performance metrics'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out'
+        required:
+          0: 'current_customers'
+          1: 'ideal_icp'
+    7:
+      0: 'icp_evolution_tracker'
+      1: 'Helps you decide whether your ICP should change after recent wins and losses. You give your current ICP, recent wins, recent losses and market changes. You get a candidate change for each (an addition to test, a disqualifier to test, an implication to check), a draft of the updated ICP, the roles your ICP does not name, the loss reasons to tag and what to pull from your CRM. It does not compute win rates; check each candidate against your CRM.'
+      2:
+        type: 'object'
+        properties:
+          current_icp:
+            type: 'string'
+            description: 'Your current ICP definition'
+          recent_wins:
+            type: 'string'
+            description: 'Description of recent successful customers'
+          recent_losses:
+            type: 'string'
+            description: 'Description of recent lost deals'
+          market_changes:
+            type: 'string'
+            description: 'Recent market or competitive changes'
+          time_period:
+            type: 'string'
+            description: 'Time period you are reviewing, in your own words (for example "last quarter")'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+        required:
+          0: 'current_icp'
+    8:
+      0: 'icp_interview_synthesizer'
+      1: 'Helps you decide what your customer interviews mean for your ICP. You give structured notes, one per interview: the customer, the role, pain points, buying triggers, value realized and key quotes. You get the pain points, objections, buying triggers, value realized and champion roles across the interviews, quotes kept word for word, discovery questions and sector notes. It does not take full transcripts; give only the points and quotes you want analyzed.'
+      2:
+        type: 'object'
+        properties:
+          interview_notes:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                customer:
+                  type: 'string'
+                role:
+                  type: 'string'
+                key_quotes:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                pain_points:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                buying_triggers:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                value_realized:
+                  type: 'array'
+                  items:
+                    type: 'string'
+            description: 'Structured interview notes: one object per interview with the customer (company or segment), the role of the person interviewed and the points and quotes to analyze'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it'
+  actual:
+    0:
+      0: 'icp_deep_dive'
+      1: 'Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile. Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.'
+      2:
+        type: 'object'
+        properties:
+          customers:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                name:
+                  type: 'string'
+                  description: 'Format is text. For example, "an approved anonymous manufacturer".'
+                industry:
+                  type: 'string'
+                  description: 'Format is text. For example, "manufacturing".'
+                size:
+                  type: 'string'
+                  description: 'Format is text. For example, "200 to 500 employees".'
+                acv:
+                  type: 'number'
+                  minimum: 0
+                  description: 'Format is a JSON number. For example, 24000.'
+                sales_cycle_days:
+                  type: 'number'
+                  minimum: 0
+                  description: 'Format is a JSON number. For example, 12.'
+                tech_stack:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "existing accounting system".'
+                  description: 'Format is a JSON array. For example, ["existing accounting system"].'
+                buying_trigger:
+                  type: 'string'
+                  description: 'Format is text. For example, "an audit review due next quarter".'
+                champion_title:
+                  type: 'string'
+                  description: 'Format is text. For example, "finance director".'
+              description: 'Format is a JSON object. For example, {"name":"an approved anonymous manufacturer","industry":"manufacturing","size":"200 to 500 employees"}.'
+            description: 'List of customer objects with available attributes. Format is a JSON array. For example, [{"name":"an approved anonymous manufacturer","industry":"manufacturing","size":"200 to 500 employees"}].'
+          customer_descriptions:
+            type: 'string'
+            description: 'Alternative: Describe your best customers in text format. Format is text. For example, "manufacturers with 200 to 500 employees".'
+          product_category:
+            type: 'string'
+            description: 'What type of product you sell. Format is text. For example, "invoice review service".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".'
+          seller_domain:
+            type: 'string'
+            maxLength: 300
+            description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`
+          time_window:
+            type: 'string'
+            maxLength: 200
+            description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.'
+    1:
+      0: 'icp_scoring_model'
+      1: "Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested. For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata P452, Wikipedia infobox, SEC SIC or homepage title/meta description; headcount from dated Wikidata P1128, Wikipedia infobox or an explicit company-page statement; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a dated funding round from its own account-specific announcement, Wikidata significant event, Wikipedia infobox or SEC filing; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no relevant fact shows MISSING and contributes 0 to the full criterion denominator; too little verified evidence is not scored. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped."
+      2:
+        type: 'object'
+        properties:
+          scoring_criteria:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                criterion:
+                  type: 'string'
+                  description: 'Format is text. For example, "company size".'
+                importance:
+                  type: 'string'
+                  enum:
+                    0: 'critical'
+                    1: 'important'
+                    2: 'nice_to_have'
+                  description: 'Format is text using one of the listed labels. For example, "critical".'
+                values:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "200 to 500 employees".'
+                  description: 'Format is a JSON array. For example, ["200 to 500 employees"].'
+              description: 'Format is a JSON object. For example, {"criterion":"company size","importance":"critical","values":["200 to 500 employees"]}.'
+            description: 'Criteria for scoring with importance levels. Format is a JSON array. For example, [{"criterion":"company size","importance":"critical","values":["200 to 500 employees"]}].'
+          correlation_direction:
+            type: 'string'
+            enum:
+              0: 'positive'
+              1: 'negative'
+              2: 'unknown'
+            description: 'Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, "positive".'
+          success_correlation:
+            type: 'string'
+            description: 'What correlates with success? (e.g., "deals with VP Sales champion close 2x faster"). Format is text.'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, "invoice review service".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          held_back_test:
+            type: 'object'
+            description: 'Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {"wins_tested":20,"wins_passing":17,"non_wins_tested":20,"non_wins_passing":3,"minimum_win_pass_percent":80,"maximum_non_win_pass_percent":20}.'
+            properties:
+              wins_tested:
+                type: 'integer'
+                minimum: 0
+                description: 'Format is a whole number. For example, 20.'
+              wins_passing:
+                type: 'integer'
+                minimum: 0
+                description: 'Format is a whole number. For example, 17.'
+              non_wins_tested:
+                type: 'integer'
+                minimum: 0
+                description: 'Format is a whole number. For example, 20.'
+              non_wins_passing:
+                type: 'integer'
+                minimum: 0
+                description: 'Format is a whole number. For example, 3.'
+              minimum_win_pass_percent:
+                type: 'number'
+                minimum: 0
+                maximum: 100
+                description: 'Format is a JSON number. For example, 80.'
+              maximum_non_win_pass_percent:
+                type: 'number'
+                minimum: 0
+                maximum: 100
+                description: 'Format is a JSON number. For example, 20.'
+            required:
+              0: 'wins_tested'
+              1: 'wins_passing'
+              2: 'non_wins_tested'
+              3: 'non_wins_passing'
+              4: 'minimum_win_pass_percent'
+              5: 'maximum_non_win_pass_percent'
+          seller_domain:
+            type: 'string'
+            maxLength: 300
+            description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`
+          test_accounts:
+            type: 'array'
+            maxItems: 5
+            items:
+              type: 'string'
+              maxLength: 300
+              description: 'A real company website domain. Format is text.'
+            description: 'Up to 5 real company website domains to score (or give seller_domain to check your own customer evidence). Each criterion of your model is filled from a dated public fact about that company, looked up at call time, and a score and tier are computed from the facts. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].'
+          time_window:
+            type: 'string'
+            maxLength: 200
+            description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.'
+    2:
+      0: 'buyer_group_analyzer'
+      1: "Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_identify_champions when you need a deal buying-group map covering budget, technical and review roles. Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix's HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for). Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped."
+      2:
+        type: 'object'
+        properties:
+          deal_size:
+            type: 'string'
+            description: 'ACV range (e.g., "$50K-100K"). Format is text.'
+          target_company_size:
+            type: 'string'
+            description: 'Company size (e.g., "500-1000 employees"). Format is text.'
+          product_category:
+            type: 'string'
+            description: 'What you sell. Format is text. For example, "invoice review service".'
+          known_stakeholders:
+            type: 'array'
+            items:
+              type: 'string'
+              description: 'Format is text. For example, "finance director and procurement lead".'
+            description: 'Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget. Format is a JSON array. For example, ["finance director and procurement lead"].'
+          confirmed_budget_owner:
+            type: 'string'
+            description: 'Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering. Format is text. For example, "finance director".'
+          typical_champion:
+            type: 'string'
+            description: 'Your typical champion role. Format is text. For example, "finance director".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".'
+          target_company:
+            type: 'string'
+            maxLength: 200
+            description: `The target account's company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.`
+          target_domain:
+            type: 'string'
+            maxLength: 300
+            description: `The target account's own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`
+          time_window:
+            type: 'string'
+            maxLength: 200
+            description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.'
+        required:
+          0: 'product_category'
+    3:
+      0: 'tam_sam_som_calculator'
+      1: 'Helps you decide how big your market is, counted bottom up. Give your annual contract value in USD and either a company count or a buyers? industry, country and optional employee band for an official count. You get TAM, SAM and SOM with the arithmetic and assumptions shown and a summary for an investor deck. Official counts come from Nomis, Eurostat SBS or national Census SUSB rows; a rate you leave out is filled with a labelled example, and sector notes are added when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_anchor_market when you have a chosen market and need bottom-up market arithmetic. When total_potential_companies is omitted, reads free official firm counts: ONS UK Business Counts via Nomis (SIC 2007), Eurostat Structural Business Statistics (NACE Rev. 2), or US Census SUSB national rows via HTTP Range (2017 NAICS, 2021 data). Uses no API keys. Unsupported countries need the seller’s figure. Every count, share and arithmetic assumption is labelled; no count is invented.'
+      2:
+        type: 'object'
+        properties:
+          total_potential_companies:
+            type: 'number'
+            minimum: 0
+            description: 'Optional seller figure for companies that could buy. If omitted, an official count is looked up for supported industry, country and size inputs. Format is a JSON number. For example, 12.'
+          average_contract_value:
+            type: 'number'
+            exclusiveMinimum: 0
+            description: 'Your average ACV in dollars. Format is a JSON number. For example, 12.'
+          icp_percentage:
+            type: 'number'
+            minimum: 0
+            maximum: 100
+            description: 'Percentage of those companies that match your ICP, from 0 to 100. Left out, 30 is used and marked as an example. Format is a JSON number.'
+          year1_market_share_target:
+            type: 'number'
+            minimum: 0
+            maximum: 100
+            description: 'Assumed Year 1 share percentage, from 0 to 100. This is a planning assumption, not evidence of attainable share. Left out, 3 is used and marked as an example. Format is a JSON number.'
+          data_sources:
+            type: 'string'
+            description: 'Where you got your numbers (for documentation). Format is text. For example, "internal customer records reviewed in October 2026".'
+          segment_name:
+            type: 'string'
+            description: 'Name of the market segment. Format is text. For example, "manufacturers with 200 to 500 employees".'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it. Format is text.'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          industry:
+            type: 'string'
+            maxLength: 300
+            description: 'The buyers’ industry in the seller’s words. Maps only supported industries to SIC 2007, NACE Rev. 2 or NAICS for official counts.'
+          country_or_region:
+            type: 'string'
+            maxLength: 200
+            description: 'Country for free official company counts: UK via ONS Nomis, EU countries via Eurostat SBS, US via national Census SUSB HTTP ranges. Other countries require a seller figure.'
+          company_size:
+            type: 'string'
+            maxLength: 200
+            description: 'Exact employee band, for example 50 to 249 employees. An unavailable band is reported without rounding the boundaries.'
+          named_accounts:
+            type: 'array'
+            maxItems: 100
+            items:
+              type: 'string'
+              maxLength: 300
+            description: 'Optional company names or domains. Counts the distinct list and verifies accounts using existing company sources only while lookup time remains.'
+        required:
+          0: 'average_contract_value'
+    4:
+      0: 'lookalike_signal_generator'
+      1: "Helps you decide how to find more accounts like your best ones. You give your ICP's company profile, technologies, champion titles and buying triggers, and optionally what you sell and the platforms you use. You get targeting criteria and search queries for each platform, one signal for each trigger, and search keywords from what you sell and the sector. It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_deep_dive when you already have an ICP and need search criteria and trigger signals. Looks up your best customer at call time (Wikidata industry, country and dated size; technology seen on its homepage) and lists real lookalike companies (count, default 10) from a Wikidata query on the same industries, most shared industries first (in its country or your typed location, or worldwide when that gives too few); each website is checked live and parked, dead or redirected sites are left out. With no industry on Wikidata, the industries in icp_firmographics.industries, or the industry its own homepage names, are matched to Wikidata first; when nothing matches the list shows MISSING with the reason. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped."
+      2:
+        type: 'object'
+        properties:
+          icp_firmographics:
+            type: 'object'
+            properties:
+              industries:
+                type: 'array'
+                items:
+                  type: 'string'
+                  description: 'Format is text. For example, "manufacturing".'
+                description: 'Format is a JSON array. For example, ["manufacturing"].'
+              company_sizes:
+                type: 'array'
+                items:
+                  type: 'string'
+                  description: 'Format is text. For example, "200 to 500 employees".'
+                description: 'Format is a JSON array. For example, ["200 to 500 employees"].'
+              locations:
+                type: 'array'
+                items:
+                  type: 'string'
+                  description: 'Format is text. For example, "India".'
+                description: 'Format is a JSON array. For example, ["India"].'
+              funding_stages:
+                type: 'array'
+                items:
+                  type: 'string'
+                  description: 'Format is text. For example, "series-a".'
+                description: 'Format is a JSON array. For example, ["series-a"].'
+            description: 'Firmographic criteria. Format is a JSON object. For example, {"industries":["manufacturing"],"company_sizes":["200 to 500 employees"],"locations":["India"]}.'
+          icp_technographics:
+            type: 'array'
+            items:
+              type: 'string'
+              description: 'Format is text. For example, "existing accounting system".'
+            description: 'Technologies your ICP typically uses. Format is a JSON array. For example, ["existing accounting system"].'
+          champion_titles:
+            type: 'array'
+            items:
+              type: 'string'
+              description: 'Format is text. For example, "finance director".'
+            description: 'Job titles of your champions. Format is a JSON array. For example, ["finance director"].'
+          buying_triggers:
+            type: 'array'
+            items:
+              type: 'string'
+              description: 'Format is text. For example, "upcoming audit".'
+            description: 'Events that trigger buying. Format is a JSON array. For example, ["upcoming audit"].'
+          platforms:
+            type: 'array'
+            items:
+              type: 'string'
+              description: 'Format is text. For example, "linkedin".'
+            description: 'Optional: the sections to include (linkedin, google_ads, 6sense, zoominfo). Left out, every section is included. Format is a JSON array. For example, ["linkedin"].'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell (for example "spend management software"), used for search keywords and sector notes. Format is text.'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          best_customer_domain:
+            type: 'string'
+            maxLength: 300
+            description: `The best customer's own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`
+          best_customer_name:
+            type: 'string'
+            maxLength: 200
+            description: `The best customer's company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.`
+          count:
+            type: 'integer'
+            minimum: 1
+            maximum: 20
+            description: 'How many real lookalike companies to list (1 to 20; left out, 10). Format is a JSON number. For example, 15.'
+        required:
+          0: 'champion_titles'
+    5:
+      0: 'account_prioritization'
+      1: 'Helps you decide which accounts to work first. You give your accounts with fit, intent and relationship scores from 0 to 100 and a timing, plus optional weights. You get a ranked list from a weighted score, with a tier for each account, the points its timing earned and the factor that added the most points. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without accounts, it returns the scoring framework and an example input. A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone. Invalid ranges or all-zero weights return an error. Use this instead of icp_scoring_model when you have accounts and numeric scores ready to rank. For accounts given with a website domain, looks up dated public signals at call time (roles opened on its job board in 30 days; posts on its own feed and pages changed in its sitemap; SEC 8-K, 6-K and late filing notices in the last 90 days) and ranks the accounts on your fit_score plus points per trigger kind (funding 20; acquisition 15; leadership change, material agreement or expansion 10; a hiring burst 8 to 15; routine 10-Q, 10-K, 20-F and earnings filings 0), each trigger with its link and points. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.'
+      2:
+        type: 'object'
+        properties:
+          accounts:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                name:
+                  type: 'string'
+                  description: 'Format is text. For example, "an approved anonymous manufacturer".'
+                fit_score:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: 'Your own fit score, 0 to 100. With a domain, the account is ranked on this score plus the points of its dated public triggers; left out, the account is ranked after the scored ones on its trigger points alone (no default is filled in). Format is a JSON number. For example, 70.'
+                intent_signals:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: '0 to 100 (0 scores zero). Left out, 50 is used. Format is a JSON number. For example, 30.'
+                relationship:
+                  type: 'number'
+                  minimum: 0
+                  maximum: 100
+                  description: '0 to 100, based on existing connections. Left out, 50 is used. Format is a JSON number. For example, 30.'
+                timing:
+                  type: 'string'
+                  description: 'Buying horizon: now, soon, later or unknown (100, 70, 40 and 50 points respectively). Equivalent phrases are read by clause; denied or conflicting horizons remain unknown. Confirm the horizon with the user. Format is text. For example, "soon".'
+                domain:
+                  type: 'string'
+                  maxLength: 300
+                  description: "The account's own website domain (needed to rank it), used to look up dated public signals at call time: roles opened on its public job board, posts on its own feed, pages changed in its sitemap, SEC filings (8-K, 6-K, late filing notices) in the last 90 days, Wikidata and GLEIF. Format is text."
+              description: 'Format is a JSON object. For example, {"name":"an approved anonymous manufacturer","fit_score":30,"intent_signals":30}.'
+            description: 'List of accounts to prioritize. Each account: name, fit score (0 to 100), intent signals (0 to 100), relationship (0 to 100), timing (now, soon, later or unknown). Format is a JSON array. For example, [{"name":"an approved anonymous manufacturer","fit_score":30,"intent_signals":30}].'
+          prioritization_weights:
+            type: 'object'
+            properties:
+              fit:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              intent:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              relationship:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              timing:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+            description: 'Optional custom weights in percent for fit, intent, relationship and timing. A missing weight uses its default (40, 30, 15, 15); the tool does not check that the weights sum to 100. Format is a JSON object. For example, {"fit":30,"intent":30,"relationship":30}.'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell (for example "spend management software"), used for sector notes. The arithmetic does not use it. Format is text.'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          time_window:
+            type: 'string'
+            maxLength: 200
+            description: 'Fill this whenever the seller states a period, for example last 12 months, since March 2026 or this year. Overrides periods inferred from other text and applies to dated source collection and trigger scoring.'
+    6:
+      0: 'icp_gap_analysis'
+      1: 'Helps you decide whether you are selling to the customers you meant to. You give your current customer base, your ideal customer profile and, if you have them, current and target metrics. You get what the ideal profile has that the current base lacks, metric gaps from your own figures, causes to check and actions that fit your business model, with sector notes when your inputs name a supported sector. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_evolution_tracker when you need to compare the current customer base with a stated ideal profile. Looks up your public customer evidence at call time (your website customers, case study, industries and solutions pages) and shows where the industries it names differ from the ICP you wrote. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.'
+      2:
+        type: 'object'
+        properties:
+          current_customers:
+            type: 'string'
+            description: 'Description of your current customer base. Format is text. For example, "manufacturers with 200 to 500 employees".'
+          ideal_icp:
+            type: 'string'
+            description: 'Description of your ideal customer profile. Format is text. For example, "manufacturers with 200 to 500 employees".'
+          current_metrics:
+            type: 'object'
+            properties:
+              avg_acv:
+                type: 'number'
+                minimum: 0
+                description: 'Format is a JSON number. For example, 24000.'
+              avg_sales_cycle:
+                type: 'number'
+                minimum: 0
+                description: 'Format is a JSON number. For example, 12.'
+              win_rate:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              churn_rate:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              nps:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 12.'
+            description: 'Current performance metrics. Format is a JSON object. For example, {"avg_acv":24000,"avg_sales_cycle":12,"win_rate":30}.'
+          target_metrics:
+            type: 'object'
+            properties:
+              avg_acv:
+                type: 'number'
+                minimum: 0
+                description: 'Format is a JSON number. For example, 24000.'
+              avg_sales_cycle:
+                type: 'number'
+                minimum: 0
+                description: 'Format is a JSON number. For example, 12.'
+              win_rate:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              churn_rate:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 30.'
+              nps:
+                type: 'number'
+                description: 'Format is a JSON number. For example, 12.'
+            description: 'Target performance metrics. Format is a JSON object. For example, {"avg_acv":24000,"avg_sales_cycle":12,"win_rate":30}.'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+          business_model:
+            type: 'string'
+            enum:
+              0: 'saas'
+              1: 'services'
+              2: 'connectivity'
+              3: 'transactions'
+              4: 'marketplace'
+              5: 'hardware_software'
+              6: 'investment'
+            description: 'Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, "saas".'
+          seller_domain:
+            type: 'string'
+            maxLength: 300
+            description: `The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.`
+        required:
+          0: 'current_customers'
+          1: 'ideal_icp'
+    7:
+      0: 'icp_evolution_tracker'
+      1: 'Helps you decide whether your ICP should change after recent wins and losses. You give your current ICP, recent wins, recent losses and market changes. You get a candidate change for each (an addition to test, a disqualifier to test, an implication to check), a draft of the updated ICP, the roles your ICP does not name, the loss reasons to tag and what to pull from your CRM. It does not compute win rates; check each candidate against your CRM. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of icp_gap_analysis when you need candidate ICP changes from recent wins, losses and market shifts.'
+      2:
+        type: 'object'
+        properties:
+          current_icp:
+            type: 'string'
+            description: 'Your current ICP definition. Format is text. For example, "manufacturers with 200 to 500 employees".'
+          recent_wins:
+            type: 'string'
+            description: 'Description of recent successful customers. Format is text. For example, "finance teams chose the documented exception process".'
+          recent_losses:
+            type: 'string'
+            description: 'Description of recent lost deals. Format is text. For example, "two deals paused after budget review".'
+          market_changes:
+            type: 'string'
+            description: 'Recent market or competitive changes. Format is text. For example, "buyers added procurement review this quarter".'
+          time_period:
+            type: 'string'
+            description: 'Time period you are reviewing, in your own words (for example "last quarter"). Format is text.'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+        required:
+          0: 'current_icp'
+    8:
+      0: 'icp_interview_synthesizer'
+      1: 'Helps you decide what your customer interviews mean for your ICP. You give structured notes, one per interview: the customer, the role, pain points, buying triggers, value realized and key quotes. You get the pain points, objections, buying triggers, value realized and champion roles across the interviews, quotes kept word for word, discovery questions and sector notes. It does not take full transcripts; give only the points and quotes you want analyzed. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without interview_notes, it returns the structured-notes format to supply. Invalid typed values return a correction error. Use this instead of customer_interview_kit when you already have structured interview notes to analyze.'
+      2:
+        type: 'object'
+        properties:
+          interview_notes:
+            type: 'array'
+            items:
+              type: 'object'
+              properties:
+                customer:
+                  type: 'string'
+                  description: 'Format is text. For example, "an approved anonymous manufacturer".'
+                role:
+                  type: 'string'
+                  description: 'Format is text. For example, "finance director".'
+                key_quotes:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "Approval handoffs take too long.".'
+                  description: 'Format is a JSON array. For example, ["Approval handoffs take too long."].'
+                pain_points:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "invoice exceptions delay close".'
+                  description: 'Format is a JSON array. For example, ["invoice exceptions delay close"].'
+                buying_triggers:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "upcoming audit".'
+                  description: 'Format is a JSON array. For example, ["upcoming audit"].'
+                value_realized:
+                  type: 'array'
+                  items:
+                    type: 'string'
+                    description: 'Format is text. For example, "200 to 500 employees".'
+                  description: 'Format is a JSON array. For example, ["200 to 500 employees"].'
+              description: 'Format is a JSON object. For example, {"customer":"an approved anonymous manufacturer","role":"finance director","key_quotes":["Approval handoffs take too long."]}.'
+            description: 'Structured interview notes: one object per interview with the customer (company or segment), the role of the person interviewed and the points and quotes to analyze. Format is a JSON array. For example, [{"customer":"an approved anonymous manufacturer","role":"finance director","key_quotes":["Approval handoffs take too long."]}].'
+          product_category:
+            type: 'string'
+            description: 'Optional: what you sell, used for sector notes. Format is text. For example, "invoice review service".'
+          company:
+            type: 'string'
+            description: 'Optional: your company or product name, so the answer can name it. Format is text. For example, "invoice review service".'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/helix-results.test.mjs:26:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: the view resource is listed once with Helix host metadata and a strict CSP whose hashes match the inline code
+ok 2 - the view resource is listed once with Helix host metadata and a strict CSP whose hashes match the inline code
+  ---
+  duration_ms: 25.6583
+  type: 'test'
+  ...
+# Subtest: a successful answer keeps its text and gains a deterministic view that carries the text once
+ok 3 - a successful answer keeps its text and gains a deterministic view that carries the text once
+  ---
+  duration_ms: 1481.878
+  type: 'test'
+  ...
+# Subtest: an input error answer carries no view
+ok 4 - an input error answer carries no view
+  ---
+  duration_ms: 4.4909
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5459.1496
