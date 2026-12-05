@@ -52,3 +52,31 @@ test('R9 fix 3: perfect critical partial fit ranks above a fully covered tier D 
     assert.match(answer.text, /2\. Basalt Systems \(0 of 45, 0%, tier D/);
   } finally { L.companyLookup = original; }
 });
+
+test('R9 fix 2: name and values route credit and usage based pricing to pricing evidence', () => {
+  for (const value of ['credit based', 'usage based']) {
+    const criterion = { criterion: 'Business model', importance: 'critical', values: [value] };
+    const c = co({ facts: [fact('industry', 'credit services')], pages: [page('pricing', `Our ${value.replace(' ', '-')} pricing scales with consumption.`)] });
+    assert.equal(T.scoreCriterion(c, criterion).points, 25);
+    assert.equal(T.scoreCriterion(c, criterion).fact.url, 'https://amber.test/pricing');
+    assert.match(T.scoreCriterion(co({ facts: [fact('industry', 'credit services')] }), criterion).missing, /no evidence/i);
+  }
+});
+
+test('R9 fix 2: who they sell to uses customer evidence and requests customer pages', async () => {
+  const k = { criterion: 'Who they sell to', importance: 'critical', values: ['banks', 'insurers'] };
+  assert.match(T.scoreCriterion(co({ facts: [fact('industry', 'banking')] }), k).missing, /no evidence/i);
+  const c = co({ facts: [fact('industry', 'software')], pages: [page('customers', 'Our customers include banks and insurers.')] });
+  const cell = T.scoreCriterion(c, k);
+  assert.equal(cell.points, 25);
+  assert.equal(cell.fact.url, 'https://amber.test/customers');
+  const original = L.companyLookup;
+  let options;
+  L.companyLookup = async (_n, _d, o) => { options = o; return c; };
+  try {
+    await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [k, { criterion: 'Pricing', values: ['usage based'] }] });
+    assert.ok(options.pages.includes('customers'));
+    assert.ok(options.pages.includes('pricing'));
+    assert.ok(options.maxPages > 0);
+  } finally { L.companyLookup = original; }
+});

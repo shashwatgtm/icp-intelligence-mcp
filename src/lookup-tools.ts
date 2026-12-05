@@ -359,6 +359,37 @@ const HIRE_CRIT = /\b(hir(e|es|ing)|recruit|talent|workforce|where (it|they) (hi
 // branch, which then counts the open roles whose place lies in the region or country named.
 const HIRE_WHERE = /\b(where (it|they) (hires?|works?)|hir(?:e|es|ing) (?:mostly |mainly |primarily |largely |chiefly )?(?:in|from|across)|team locations?|staff locations?|roles? (?:are |based )?(?:mostly |mainly )?in)\b/;
 const MOSTLY = /\b(mostly|mainly|primarily|largely|chiefly|majority|predominantly)\b/i;
+type Criterion = { criterion?: string; importance?: string; values?: string[] };
+// Name gives the subject; values resolve ambiguous labels such as "business model".
+function criterionKind(k: Criterion): 'pricing' | 'customer industry' | 'other' {
+  const n = String(k.criterion || ''), all = [n, ...(k.values || [])].join(' ');
+  if (/\b(pric(?:e|es|ing)|billing|moneti[sz]ation)\b|\b(?:credit|usage|consumption)[- ]based\b|pay[- ]as[- ]you[- ]go/i.test(all)) return 'pricing';
+  if (/\bwho (?:they|it) sell(?:s)? to\b|\b(?:their|its) customers?\b|customer (?:industr|vertical|sector)|industr(?:y|ies) (?:served|of (?:their|its) customers)/i.test(n)) return 'customer industry';
+  return 'other';
+}
+function scopedEvidence(c: Company, cell: Cell, vals: string[], kind: 'pricing' | 'customer industry', pts: (i: number) => number): Cell {
+  const pool = c.facts.filter(f => kind === 'pricing' ? /pricing|billing model/i.test(f.field) : /customer industr|industries served/i.test(f.field));
+  for (const p of c.pages) {
+    const scoped = kind === 'pricing' ? p.kind === 'pricing' : ['customers', 'industries', 'solutions'].includes(p.kind);
+    for (const text of [p.title, p.description, ...(scoped ? p.blocks : [])].filter(Boolean)) {
+      if (!scoped && !(p.kind === 'home' && (kind === 'pricing' ? /pricing|billing|pay[- ]as|credits? per/i.test(text) : /customers?|serv(?:e|es|ing)|sell(?:s)? to|built for|solutions? for/i.test(text)))) continue;
+      pool.push({ field: kind, value: text, ...pageRef(p) });
+    }
+  }
+  const normalized = (s: string) => s.toLowerCase().replace(/[-–]/g, ' ');
+  const pricingMatch = (text: string, value: string) => {
+    const v = normalized(value), t = normalized(text);
+    const modes = [/\bcredits? based\b|\bcredits? per\b/, /\b(?:usage|consumption) based\b|\bpay as you go\b/, /\bsubscription\b/, /\bper seat\b|\bseat based\b/];
+    const re = modes.find(r => r.test(v));
+    return re ? re.test(t) : industrySupports(t, v) === 2;
+  };
+  for (let i = 0; i < vals.length; i++) {
+    const f = pool.find(f => !/\b(?:not|no|never|without)\b/i.test(f.value) && (kind === 'pricing' ? pricingMatch(f.value, vals[i]) : industrySupports(f.value, vals[i]) === 2));
+    if (f) { cell.fact = f; cell.shown = `${kind}: ${f.value}`; cell.points = pts(i); cell.matched = vals[i]; return cell; }
+  }
+  cell.missing = `no evidence supporting or contradicting the ${kind} values you listed`;
+  return cell;
+}
 export function scoreCriterion(c: Company, k: { criterion?: string; importance?: string; values?: string[] }): Cell {
   const criterion = String(k.criterion || 'criterion'), n = criterion.toLowerCase();
   const weight = WEIGHT[String(k.importance || 'important')] ?? 15;
@@ -367,6 +398,8 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   // The same points per value as the scoring matrix in the typed answer (named lists score each value in full, ordered lists in steps).
   const pf = pointsFor(criterion, vals, weight, true);
   const pts = (i: number) => pf.points[i] ?? 0;
+  const kind = criterionKind(k);
+  if (kind !== 'other') return scopedEvidence(c, cell, vals, kind, pts);
   const pick = (test: (v: string) => boolean) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else cell.points = 0; };
   const techNamed = TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
   if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
@@ -542,7 +575,9 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
   // and a name that cannot be tied to one company is reported as such, never left blank.
   const ctx = [a.product_category, a.product_description].map(x => typeof x === 'string' ? x : '').join(' ').slice(0, 200);
   const sb = doms.length >= 3 ? 4500 : 6000; // Round 8: the same shorter budget when 3 or more companies are scored.
-  const cs = await Promise.all(doms.map(d => /\./.test(d) ? companyLookup(undefined, d, { pages: [], maxPages: 0, budgetMs: sb }) : companyLookupOrGuess(d, undefined, { pages: [], maxPages: 0, budgetMs: sb }, ctx)));
+  const pages = [...new Set(crit.flatMap(k => criterionKind(k) === 'pricing' ? ['pricing'] : criterionKind(k) === 'customer industry' ? ['customers', 'industries', 'solutions'] : []))];
+  const options = { pages, maxPages: Math.min(3, pages.length), budgetMs: sb };
+  const cs = await Promise.all(doms.map(d => /\./.test(d) ? companyLookup(undefined, d, options) : companyLookupOrGuess(d, undefined, options, ctx)));
   const blocks: string[] = [];
   const ranked: { label: string; pct: number; got: number; max: number; tier: string; cover: number }[] = [];
   for (const c of cs) {
