@@ -229,3 +229,17 @@ test('R9 fix 9: shared region expansion covers requested countries in scoring an
     assert.match(answer.text, /EMEA:[^\n]*Nigeria[^\n]*Kenya/);
   } finally { L.companyLookup = original; }
 });
+
+test('R9 fix 10: every displayed industry fact cites its own source URL', async () => {
+  const original = L.companyLookup;
+  L.companyLookup = async () => co({ facts: [
+    { ...fact('description', 'British IT company', 'https://www.wikidata.org/wiki/Q900201'), source: 'Wikidata' },
+    { ...fact('SEC industry code', '7371 Services-Computer Programming Services', 'https://filings.test/amber-sector'), source: 'SEC EDGAR' },
+  ] });
+  try {
+    const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [{ criterion: 'Industry', values: ['IT company'] }] });
+    const row = answer.text.split('\n').find(s => s.startsWith('| Industry |'));
+    assert.match(row, /Wikidata description: British IT company[^;]+\(https:\/\/www.wikidata.org\/wiki\/Q900201\)/);
+    assert.match(row, /SEC industry code: 7371 Services-Computer Programming Services[^;]+\(https:\/\/filings.test\/amber-sector\)/);
+  } finally { L.companyLookup = original; }
+});

@@ -353,7 +353,11 @@ function sizeFits(n: number, v: string): boolean {
   if (ns.length >= 2) return n >= ns[0] && n <= ns[1];
   return false;
 }
-type Cell = { criterion: string; weight: number; fact?: Fact; shown?: string; points?: number; matched?: string; missing?: string };
+type Cell = { criterion: string; weight: number; fact?: Fact; shown?: string; evidence?: { label: string; fact: Fact }[]; points?: number; matched?: string; missing?: string };
+function cellEvidence(cell: Cell): string {
+  return cell.evidence?.length ? cell.evidence.map(x => `${e(x.label)} (${cite(x.fact)})`).join('; ')
+    : `${e(String(cell.shown).slice(0, 240))}${cell.fact ? ` (${cite(cell.fact)})` : ''}`;
+}
 // Round 6: a criterion about where the company hires (the only kind for which where it hires may stand in for a region).
 const HIRE_CRIT = /\b(hir(e|es|ing)|recruit|talent|workforce|where (it|they) (hire|work)|team location|staff location)/;
 // Round 7 (red team round 4, R10: "hires mostly in Europe" came back MISSING): wording about WHERE it hires goes to the region
@@ -585,12 +589,13 @@ function industryCell(c: Company, cell: Cell, vals: string[], pick: (test: (v: s
   const pool = core.some(f => families(f.value).size) ? core : [...core, ...(homeFact && families(homeWords).size ? [homeFact] : [])].filter(f => families(f.value).size || f.field !== 'homepage');
   if (!pool.length || !pool.some(f => families(f.value).size || vals.some(v => industrySupports(f.value, v)))) { cell.missing = 'no industry on Wikidata or EDGAR, and neither its Wikidata description nor its homepage title and description names one'; return cell; }
   if (!vals.some(v => families(v).size || pool.some(f => industrySupports(f.value, v)))) { cell.missing = 'the values you listed name no industry this tool can compare'; return cell; }
-  const label = (f: Fact) => f.field === 'industry' ? `Wikidata industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `Wikidata description: ${f.value}` : `its homepage says "${f.value.slice(0, 160)}"`;
+  const label = (f: Fact) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its homepage says "${f.value.slice(0, 160)}"`;
   let support: Fact | undefined;
   pick(v => { const f = pool.find(x => industrySupports(x.value, v) === 2) || pool.find(x => industrySupports(x.value, v) > 0); if (f) support = f; return !!f; });
   if (!support) { delete cell.points; cell.missing = 'no evidence supporting or contradicting the industry values you listed'; }
   const shown = support ? [support, ...pool.filter(f => f !== support)] : pool;
   cell.fact = shown[0]; cell.shown = shown.map(label).join('; ');
+  cell.evidence = shown.map(f => ({ label: label(f), fact: f }));
   return cell;
 }
 async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
@@ -619,7 +624,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
     const got = filled.reduce((s, x) => s + (x.points || 0), 0), max = filled.reduce((s, x) => s + x.weight, 0);
     const cover = total ? max / total : 0, pct = max ? Math.round(100 * got / max) : 0;
     const tier = cover < 0.6 ? 'no tier' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 40 ? 'C' : 'D';
-    const rows = cells.map(x => `| ${e(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : `${e(String(x.shown).slice(0, 240))}${x.fact ? ` (${cite(x.fact)})` : ''}`} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
+    const rows = cells.map(x => `| ${e(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
     const verdict = !max ? `**No score:** none of the ${cells.length} criteria has a public fact, so ${label} cannot be scored from public data. Score it from discovery.`
       : cover < 0.6 ? `**Partial score: ${got} of ${max}** on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight). No tier: facts cover less than 60% of the weight, and MISSING is not 0.`
       : `**Score: ${got} of ${max} (${pct}%), tier ${tier}**, on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight)${filled.length < cells.length ? '; the rest are MISSING and left out, not scored 0' : ''}.`;
