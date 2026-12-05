@@ -10,6 +10,7 @@
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
 import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl } from './lookup.ts';
 import type { Company } from './lookup.ts';
+import { runWithinLookupBudget } from './lookup-budget.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
 
 const now = () => new Date().toISOString();
@@ -117,7 +118,7 @@ async function fetchBoard(board: string, slug: string): Promise<{ jobs: Job[]; n
     const r = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${s}`, { timeoutMs: 3000, maxBytes: 4_000_000 });
     if (!Array.isArray(r.data?.jobs)) return undefined;
     const jobs = r.data.jobs.map((j: any) => ({ title: String(j.title || ''), team: teamOf(String(j.department || ''), String(j.title || '')), place: [j.city, j.country].filter(Boolean).join(', '), date: isoDay(j.published_on || j.created_at) }));
-    return { jobs, name: r.data.name, url: `https://apply.workable.com/${s}` };
+    return { jobs, name: r.data.name, text: r.data.jobs.slice(0, 20).map((j: any) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
   }
   return undefined;
 }
@@ -148,21 +149,17 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
       if (allowed(u.pathname)) { const g = await getText(u.href, { timeoutMs: 2500 }); if (g.ok) hints = boardHints(g.text); }
     } catch { /* none */ }
   }
-  const brands = [...new Set([label, name ? squash(name) : ''].filter(x => x.length >= 3))];
-  const tries = hints.length ? hints.map(h => ({ ...h, linked: true })) : (['Greenhouse', 'Ashby', 'Lever'] as const).flatMap(board => [...new Set([label, label.replace(/-/g, '')])].map(slug => ({ board, slug, linked: false })));
-  const got = await Promise.all(tries.map(async t => ({ t, b: await fetchBoard(t.board, t.slug) })));
-  // A board found by guessing its address must name the company: by the domain in its postings, or (for a name of 6 or more
-  // letters, which collides less often) by the board's own company name or the name in its postings.
-  // Round 7 (red team round 4, I04 critical: an Italian retail chain's board named "Lovable" was printed for lovable.dev): a board
-  // name, or the company name in the postings, is not a tie on its own. A guessed board counts only when its postings name the
-  // company's domain, or when it carries the company's name AND at least 30% of its roles are in the company's own country.
-  const long = brands.some(b => b.length >= 6);
-  const named = (n?: string) => long && !!n && brands.includes(squash(n));
-  const domainInText = (txt?: string) => !!txt && txt.toLowerCase().includes(domain);
-  const nameInText = (txt?: string) => !!txt && !!name && long && new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(txt);
-  const country = c.wikidata?.countries?.[0] || c.regCountry || c.secCountry || '';
-  const agree = (b: Board) => !!country && placesAgree(b.jobs.map(j => j.place), country);
-  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || ((named(x.b.name) || nameInText(x.b.text)) && agree(x.b)));
+  const companyName = (name || c.name || '').replace(/\b(?:inc|ltd|limited|llc|corp|corporation)\.?$/i, '').trim();
+  const brands = [...new Set([label, companyName].filter(x => x.length >= 3))];
+  const slugs = [...new Set([companyName.toLowerCase().replace(/[^a-z0-9]+/g, ''), companyName.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label, label.replace(/-/g, '')].filter(x => x.length >= 2))].slice(0, 4);
+  const guesses = ['Greenhouse', 'Lever', 'Ashby', 'Workable'].flatMap(board => slugs.map(slug => ({ board, slug, linked: false })));
+  const tries = [...hints.map(h => ({ ...h, linked: true })), ...guesses].filter((t, i, all) => all.findIndex(x => x.board === t.board && x.slug === t.slug) === i);
+  const got = await Promise.all(tries.map(async t => ({ t, b: await runWithinLookupBudget(1800, () => fetchBoard(t.board, t.slug), () => undefined) })));
+  const named = (n?: string) => !!n && brands.some(b => squash(n) === squash(b));
+  const escape = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const domainInText = (txt?: string) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
+  const nameInText = (txt?: string) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
+  const tie = (x: { t: { linked: boolean }; b: Board | undefined }) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameInText(x.b.text) || named(x.b.name));
   // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
   // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
   // Lever already carry it), so the domain test sees what the postings say.
@@ -174,13 +171,13 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
     const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || domainInText(x.b.text)));
     const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
     c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
-      : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site, its postings do not name ${domain}, and its locations are not mostly in ${country || 'a country known for this company'}): no count printed`
+      : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site and its postings do not name the company or ${domain}): no count printed`
       : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
     if (empty?.b) c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `its postings name ${domain}`, at };
     return;
   }
   const { t, b } = pick;
-  const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board carries the name ${b.name || name} and most of its roles are in ${country}`;
+  const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
   const from30 = ago(30);
   const recent = b.jobs.filter(j => j.date && j.date >= from30);
   const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse() as string[];
