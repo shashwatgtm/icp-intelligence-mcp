@@ -51,7 +51,7 @@ export type Company = {
 };
 
 const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';
-const SEC_UA = 'Helix GTM Consulting research tools (https://gtmhelix.com)';
+const SEC_UA = UA;
 const now = () => new Date().toISOString();
 const publicCompanies = new Map<string, { at: number; company: Company }>();
 export function rememberPublicCompany(c: Company): void {
@@ -99,6 +99,18 @@ async function hostAllowed(url: string): Promise<boolean> {
   return ok;
 }
 export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> } = {}): Promise<Got> {
+  const timeout = opts.timeoutMs ?? 5000;
+  const fallback = (): Got => ({ ok: false, status: 0, url, text: '', error: 'could not check within the time budget' });
+  return runWithinLookupBudget(timeout, async () => {
+    const started = Date.now();
+    const first = await getTextOnce(url, opts);
+    // One retry for a fast transient failure, within this request's original deadline.
+    if (!first.ok && (first.status >= 500 || first.status === 0 && !/address not allowed|budget|timed out/.test(first.error || ''))
+      && Date.now() - started < 1000 && remainingLookupMs(timeout) >= 50) return getTextOnce(url, opts);
+    return first;
+  }, fallback);
+}
+async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> }): Promise<Got> {
   const timeoutMs = remainingLookupMs(opts.timeoutMs ?? 5000);
   if (timeoutMs <= 0) return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };
   const ctl = new AbortController();
@@ -108,7 +120,9 @@ export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?
     for (let hop = 0; hop < 5; hop++) {
       if (!(await hostAllowed(at))) return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };
       if (ctl.signal.aborted || remainingLookupMs(1) <= 0) return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
-      res = await fetch(at, { headers: { 'User-Agent': UA, Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) }, redirect: 'manual', signal: ctl.signal });
+      const headers = new Headers({ Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) });
+      headers.set('User-Agent', UA);
+      res = await fetch(at, { headers, redirect: 'manual', signal: ctl.signal });
       const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
       if (!loc) break;
       try { await res.body?.cancel(); } catch { /* ignore */ }
@@ -371,7 +385,7 @@ export function techHints(html: string): string[] {
   return [...found].sort();
 }
 
-export async function website(domain: string, want: string[], c: Company, maxPages = 3): Promise<string> {
+export async function website(domain: string, want: string[], c: Company, maxPages = 3, homeReady?: () => void): Promise<string> {
   const at = now();
   let allowed = await robotsAllows(domain);
   if (!allowed('/')) { c.sources.push({ source: 'Company website', status: 'skipped', detail: 'robots.txt disallows', url: `https://${domain}/robots.txt`, at }); return ''; }
@@ -398,6 +412,8 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   // Plain homepage text, kept only to confirm a registry legal name through the domain (never printed).
   c.homeText = flat(decode(home.text.slice(0, 600_000).replace(/<(script|style)[^>]*>[^]*?<\/(script|style)>/gi, ' ').replace(/<[^>]+>/g, ' ')));
   c.pages.push({ url: home.url, kind: 'home', title: p.title, description: p.description, blocks: p.blocks.slice(0, 8), dates: p.dates, fetched_at: at });
+  c.name ||= homepageName(c);
+  homeReady?.();
   for (const t of techHints(home.text)) c.tech.push({ field: 'technology seen on homepage', value: t, source: 'Company website', url: home.url, fetched_at: at });
   // Pick linked pages of the wanted kinds, same site only, robots respected.
   const picked = new Map<string, string>();
@@ -453,20 +469,29 @@ export async function officialSiteIds(domain: string): Promise<string[]> {
   const r = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 3000, headers: { Accept: 'application/sparql-results+json' } });
   return ((r.data?.results?.bindings || []) as any[]).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
 }
-export async function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
-  return runWithinLookupBudget(3000, () => wikidataWork(c, name, domain), () => {
+// A domain-only lookup searches the company title, never an unrelated domain stem.
+export function homepageName(c: Company): string | undefined {
+  const title = c.pages.find(p => p.kind === 'home')?.title || '';
+  const parts = title.split(/\s*[|:??]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
+  const stem = (c.domain || '').split('.')[0].replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const candidate = parts.find(x => stem.length >= 3 && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(stem)) || parts[0];
+  return candidate && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
+}
+export async function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
+  return runWithinLookupBudget(3500, () => wikidataWork(c, name, domain, identity), () => {
     c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
   });
 }
-async function wikidataWork(c: Company, name: string | undefined, domain: string | undefined): Promise<void> {
+async function wikidataWork(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
   const at = now();
-  const term = name || (domain ? domain.split('.')[0] : '');
-  if (!term) { c.sources.push({ source: 'Wikidata', status: 'skipped', detail: 'no company name or domain', at }); return; }
+  const siteIds = domain ? officialSiteIds(domain) : Promise.resolve([] as string[]);
+  if (!name && identity) await identity;
+  const term = name || c.name || homepageName(c) || '';
+  if (!term && !domain) { c.sources.push({ source: 'Wikidata', status: 'skipped', detail: 'no company name or domain', at }); return; }
   // Round 8 (red team round 5, R13: mistral.ai gave "no company entity whose official website is mistral.ai", though Wikidata
   // lists it): with a domain, the entities whose official website is exactly that site are asked for directly, alongside the
   // name search, so a common word name (mistral, the wind) cannot hide the company. Every tool resolves through this one lookup.
-  const siteIds = domain ? officialSiteIds(domain) : Promise.resolve([] as string[]);
-  const s = await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 4000 });
+  const s = term ? await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 4000 }) : { data: undefined, got: { ok: false, status: 0, url: WD, text: '', error: 'no company name from the homepage' } };
   const byUrl = await siteIds;
   if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
   const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
@@ -808,40 +833,59 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
   if (typeof domainIn === 'string' && domainIn.trim() && !domain) c.refused = (c.refused ? c.refused + '; ' : '') + 'the domain is not a public company website domain (private, local, numeric or malformed addresses are refused), so it was not looked up';
   // A refused input stops the whole lookup (no fallback to the other field), so a bad value is never half used.
   if (c.refused || (!name && !domain)) return c;
-  const budgetMs = plan.budgetMs ?? 6000;
-  let budgetTimer: ReturnType<typeof setTimeout> | undefined;
-  const budget = new Promise<void>(res => { budgetTimer = setTimeout(res, budgetMs); });
-  const site = (d: string | undefined) => plan.site !== false && d ? website(d, plan.pages || [], c, plan.maxPages ?? 3) : Promise.resolve(void c.sources.push({ source: 'Company website', status: 'skipped', detail: 'no website domain given or found', at: now() }));
-  const work = (async () => {
-    // With a domain, the website is read at the same time as Wikidata; without one, Wikidata first finds the official website.
-    const siteEarly = domain ? site(domain) : null;
-    const waitHome = (ms: number) => new Promise<void>(res => { const t0 = Date.now(); const tick = () => (c.homeText !== undefined || Date.now() - t0 > ms ? res() : void setTimeout(tick, 100)); tick(); });
-    if (plan.wikidata !== false) await wikidata(c, name, domain);
-    if (!domain && c.wikidata?.website) { domain = cleanDomain(c.wikidata.website); c.domain = domain; }
-    const nm = c.name || name;
-    // SEC first, then GLEIF: a tied SEC registrant gives the exact legal name to look for (Chime is "Chime Financial, Inc.").
-    const siteP = siteEarly ?? site(domain);
+  const budgetMs = Math.min(7500, plan.budgetMs ?? 6000);
+  await runWithinLookupBudget(budgetMs, async () => {
+    let ready!: () => void;
+    const home = new Promise<void>(resolve => { ready = resolve; });
+    const source = (label: string, work: () => Promise<unknown>, ms = 4500) => runWithinLookupBudget(ms, async () => {
+      try { await work(); } catch { c.sources.push({ source: label, status: 'unavailable', detail: 'source could not be read', at: now() }); }
+    }, () => { c.sources.push({ source: label, status: 'unavailable', detail: 'could not check within the source time budget', at: now() }); });
+    const site = (d: string | undefined) => source('Company website', async () => {
+      try { if (plan.site !== false && d) await website(d, plan.pages || [], c, plan.maxPages ?? 3, ready); }
+      finally { ready(); }
+    });
+    const siteP = domain ? site(domain) : Promise.resolve();
+    // Identity waits only for the first page, not its linked pages or another registry.
+    const identity = domain ? runWithinLookupBudget(1800, () => home, () => undefined) : Promise.resolve();
+    const wdP = plan.wikidata !== false ? source('Wikidata', () => wikidata(c, name, domain, identity)) : Promise.resolve();
+    const tickerP = plan.edgar !== false ? secTickers() : Promise.resolve(undefined);
+    const secP = plan.edgar !== false ? source('SEC EDGAR', async () => {
+      await tickerP;
+      if (!name) await identity;
+      await edgar(c, name || c.name || homepageName(c), plan.datedEvidence);
+    }) : Promise.resolve();
+    const gleifP = plan.gleif !== false ? source('GLEIF', async () => {
+      if (!name || !c.homeText) await identity;
+      await gleif(c, name || c.name || homepageName(c));
+    }) : Promise.resolve();
+    const signals = (d: string) => plan.signals === false ? [] : [
+      source('Job boards', () => jobBoards(c, d, c.name || name)),
+      source('Company feed', () => siteActivity(c, d)),
+      source('GitHub', () => githubOrg(c, d)),
+      source('National registers', () => registers(c, d, c.name || name)),
+    ];
+    const signalPs = domain ? signals(domain) : [];
+    await Promise.all([siteP, wdP, secP, gleifP, ...signalPs]);
+    if (!domain && c.wikidata?.website) {
+      domain = cleanDomain(c.wikidata.website); c.domain = domain;
+      if (domain) await Promise.all([site(domain), ...signals(domain)]);
+    }
+    // Newly discovered links or legal names can rescue an early miss, without delaying any first attempt.
+    const retry = (label: string, work: () => Promise<unknown>) => {
+      if (remainingLookupMs(1200) < 300 || c.sources.some(s => s.source === label && s.status === 'found')) return Promise.resolve();
+      c.sources = c.sources.filter(s => s.source !== label);
+      return source(label, work, 1200);
+    };
     await Promise.all([
-      siteP,
-      (async () => {
-        // Up to 2.5 seconds for the homepage text, which can confirm a registry legal name through the domain.
-        if (domain) await Promise.race([siteP, waitHome(2500)]);
-        if (plan.edgar !== false) await edgar(c, nm, plan.datedEvidence);
-        const legal = c.facts.find(f => f.field === 'SEC registrant')?.value.replace(/\s*\(CIK[\s\S]*$/, '');
-        if (plan.gleif !== false) await gleif(c, legal || nm);
-      })(),
-      // Round 4: sources that cover private companies, once the homepage has given its links (job board, feed, GitHub).
-      (async () => {
-        if (plan.signals === false || !domain) return;
-        await Promise.race([siteP, waitHome(3000)]);
-        const d = c.domain && c.pages.length ? (() => { try { return new URL(c.pages[0].url).hostname.replace(/^www\./, ''); } catch { return domain!; } })() : domain!;
-        await Promise.all([jobBoards(c, d, c.name || name), siteActivity(c, d), githubOrg(c, d), registers(c, d, c.name || name)]);
-      })(),
+      plan.edgar !== false ? retry('SEC EDGAR', () => edgar(c, c.name || name, plan.datedEvidence)) : Promise.resolve(),
+      plan.gleif !== false ? retry('GLEIF', () => gleif(c, c.name || name || homepageName(c))) : Promise.resolve(),
+      ...(domain && plan.signals !== false ? [
+        retry('Job boards', () => jobBoards(c, domain!, c.name || name)),
+        retry('GitHub', () => githubOrg(c, domain!)),
+        retry('Company feed', () => siteActivity(c, domain!)),
+      ] : []),
     ]);
-  })();
-  await Promise.race([work, budget]);
-  if (budgetTimer) clearTimeout(budgetTimer);
-  // A source still running when the 6 second budget ends says so, rather than leaving no status at all.
+  }, () => undefined);
   const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : '', ...(plan.signals !== false && domain ? ['Job boards', 'Company feed', 'Company sitemap', 'GitHub'] : [])].filter(Boolean);
   for (const src of planned) if (!c.sources.some(s => s.source === src)) c.sources.push({ source: src, status: 'unavailable', detail: `no answer within the ${budgetMs / 1000} second lookup budget`, at: now() });
   // A name with no domain that Wikidata could not settle: US registrants whose name starts with it are candidates too.
@@ -853,8 +897,9 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `SEC registrant, ticker ${r.ticker}, ${exchangeLabel(r.exchange)}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
     if (!c.ambiguous.length) delete c.ambiguous;
   }
-  rememberPublicCompany(c);
-  return c;
+  const snapshot = structuredClone(c);
+  rememberPublicCompany(snapshot);
+  return snapshot;
 }
 // Round 4 (red team: for an ambiguous name, state the assumption and still answer): a name with no domain that the registries
 // cannot settle is tried as name.com. It is used only when that homepage answers on its own domain and its title names the
