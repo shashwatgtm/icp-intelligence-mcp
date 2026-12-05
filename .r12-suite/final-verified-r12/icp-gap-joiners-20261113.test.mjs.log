@@ -1,0 +1,32 @@
+TAP version 13
+# (node:2852) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact: the public example keeps every word
+ok 1 - exact: the public example keeps every word
+  ---
+  duration_ms: 1885.1271
+  type: 'test'
+  ...
+# Subtest: same meaning: the title in other places of the list
+ok 2 - same meaning: the title in other places of the list
+  ---
+  duration_ms: 149.2175
+  type: 'test'
+  ...
+# Subtest: opposite: no title or a buyer clause leaves the description as written
+ok 3 - opposite: no title or a buyer clause leaves the description as written
+  ---
+  duration_ms: 50.8198
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4821.5302

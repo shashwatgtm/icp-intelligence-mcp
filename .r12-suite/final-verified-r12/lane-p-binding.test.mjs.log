@@ -1,0 +1,554 @@
+TAP version 13
+# (node:10024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_deep_dive M106 receipts then selling
+ok 1 - icp_deep_dive M106 receipts then selling
+  ---
+  duration_ms: 1403.1847
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M107 another denied product
+ok 2 - icp_deep_dive M107 another denied product
+  ---
+  duration_ms: 111.2007
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M107 denied product first
+ok 3 - icp_deep_dive M107 denied product first
+  ---
+  duration_ms: 90.9723
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M077 denied offering
+ok 4 - icp_deep_dive M077 denied offering
+  ---
+  duration_ms: 70.6831
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M077 reversed
+ok 5 - icp_deep_dive M077 reversed
+  ---
+  duration_ms: 73.657
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M097 inability
+ok 6 - icp_deep_dive M097 inability
+  ---
+  duration_ms: 87.6861
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M098 denomination
+ok 7 - icp_deep_dive M098 denomination
+  ---
+  duration_ms: 76.904
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M098 account
+ok 8 - icp_deep_dive M098 account
+  ---
+  duration_ms: 66.5139
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M099 membership
+ok 9 - icp_deep_dive M099 membership
+  ---
+  duration_ms: 80.0689
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive M078 separate offerings and country subtypes
+ok 10 - icp_deep_dive M078 separate offerings and country subtypes
+  ---
+  duration_ms: 94.8076
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M106 receipts then selling
+ok 11 - icp_scoring_model M106 receipts then selling
+  ---
+  duration_ms: 119.9199
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M107 another denied product
+ok 12 - icp_scoring_model M107 another denied product
+  ---
+  duration_ms: 94.9942
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M107 denied product first
+ok 13 - icp_scoring_model M107 denied product first
+  ---
+  duration_ms: 86.9988
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M077 denied offering
+ok 14 - icp_scoring_model M077 denied offering
+  ---
+  duration_ms: 86.1688
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M077 reversed
+ok 15 - icp_scoring_model M077 reversed
+  ---
+  duration_ms: 101.4191
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M097 inability
+ok 16 - icp_scoring_model M097 inability
+  ---
+  duration_ms: 77.781
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M098 denomination
+ok 17 - icp_scoring_model M098 denomination
+  ---
+  duration_ms: 83.8302
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M098 account
+ok 18 - icp_scoring_model M098 account
+  ---
+  duration_ms: 86.1603
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M099 membership
+ok 19 - icp_scoring_model M099 membership
+  ---
+  duration_ms: 95.9391
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model M078 separate offerings and country subtypes
+ok 20 - icp_scoring_model M078 separate offerings and country subtypes
+  ---
+  duration_ms: 86.9588
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M106 receipts then selling
+ok 21 - buyer_group_analyzer M106 receipts then selling
+  ---
+  duration_ms: 108.058
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M107 another denied product
+ok 22 - buyer_group_analyzer M107 another denied product
+  ---
+  duration_ms: 105.4425
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M107 denied product first
+ok 23 - buyer_group_analyzer M107 denied product first
+  ---
+  duration_ms: 112.3023
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M077 denied offering
+ok 24 - buyer_group_analyzer M077 denied offering
+  ---
+  duration_ms: 109.9266
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M077 reversed
+ok 25 - buyer_group_analyzer M077 reversed
+  ---
+  duration_ms: 92.1328
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M097 inability
+ok 26 - buyer_group_analyzer M097 inability
+  ---
+  duration_ms: 104.6253
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M098 denomination
+ok 27 - buyer_group_analyzer M098 denomination
+  ---
+  duration_ms: 111.0016
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M098 account
+ok 28 - buyer_group_analyzer M098 account
+  ---
+  duration_ms: 96.9
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M099 membership
+ok 29 - buyer_group_analyzer M099 membership
+  ---
+  duration_ms: 77.8693
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer M078 separate offerings and country subtypes
+ok 30 - buyer_group_analyzer M078 separate offerings and country subtypes
+  ---
+  duration_ms: 93.5352
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M106 receipts then selling
+ok 31 - tam_sam_som_calculator M106 receipts then selling
+  ---
+  duration_ms: 100.7692
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M107 another denied product
+ok 32 - tam_sam_som_calculator M107 another denied product
+  ---
+  duration_ms: 126.2996
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M107 denied product first
+ok 33 - tam_sam_som_calculator M107 denied product first
+  ---
+  duration_ms: 85.9164
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M077 denied offering
+ok 34 - tam_sam_som_calculator M077 denied offering
+  ---
+  duration_ms: 76.1107
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M077 reversed
+ok 35 - tam_sam_som_calculator M077 reversed
+  ---
+  duration_ms: 96.5802
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M097 inability
+ok 36 - tam_sam_som_calculator M097 inability
+  ---
+  duration_ms: 97.9666
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M098 denomination
+ok 37 - tam_sam_som_calculator M098 denomination
+  ---
+  duration_ms: 75.783
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M098 account
+ok 38 - tam_sam_som_calculator M098 account
+  ---
+  duration_ms: 86.259
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M099 membership
+ok 39 - tam_sam_som_calculator M099 membership
+  ---
+  duration_ms: 69.1614
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator M078 separate offerings and country subtypes
+ok 40 - tam_sam_som_calculator M078 separate offerings and country subtypes
+  ---
+  duration_ms: 110.7001
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M106 receipts then selling
+ok 41 - lookalike_signal_generator M106 receipts then selling
+  ---
+  duration_ms: 86.949
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M107 another denied product
+ok 42 - lookalike_signal_generator M107 another denied product
+  ---
+  duration_ms: 83.4636
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M107 denied product first
+ok 43 - lookalike_signal_generator M107 denied product first
+  ---
+  duration_ms: 76.7195
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M077 denied offering
+ok 44 - lookalike_signal_generator M077 denied offering
+  ---
+  duration_ms: 87.5046
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M077 reversed
+ok 45 - lookalike_signal_generator M077 reversed
+  ---
+  duration_ms: 77.4945
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M097 inability
+ok 46 - lookalike_signal_generator M097 inability
+  ---
+  duration_ms: 75.7546
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M098 denomination
+ok 47 - lookalike_signal_generator M098 denomination
+  ---
+  duration_ms: 73.1681
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M098 account
+ok 48 - lookalike_signal_generator M098 account
+  ---
+  duration_ms: 91.8437
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M099 membership
+ok 49 - lookalike_signal_generator M099 membership
+  ---
+  duration_ms: 79.2447
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator M078 separate offerings and country subtypes
+ok 50 - lookalike_signal_generator M078 separate offerings and country subtypes
+  ---
+  duration_ms: 103.5377
+  type: 'test'
+  ...
+# Subtest: account_prioritization M106 receipts then selling
+ok 51 - account_prioritization M106 receipts then selling
+  ---
+  duration_ms: 103.8382
+  type: 'test'
+  ...
+# Subtest: account_prioritization M107 another denied product
+ok 52 - account_prioritization M107 another denied product
+  ---
+  duration_ms: 87.7169
+  type: 'test'
+  ...
+# Subtest: account_prioritization M107 denied product first
+ok 53 - account_prioritization M107 denied product first
+  ---
+  duration_ms: 99.1259
+  type: 'test'
+  ...
+# Subtest: account_prioritization M077 denied offering
+ok 54 - account_prioritization M077 denied offering
+  ---
+  duration_ms: 93.5079
+  type: 'test'
+  ...
+# Subtest: account_prioritization M077 reversed
+ok 55 - account_prioritization M077 reversed
+  ---
+  duration_ms: 98.1872
+  type: 'test'
+  ...
+# Subtest: account_prioritization M097 inability
+ok 56 - account_prioritization M097 inability
+  ---
+  duration_ms: 84.737
+  type: 'test'
+  ...
+# Subtest: account_prioritization M098 denomination
+ok 57 - account_prioritization M098 denomination
+  ---
+  duration_ms: 66.2727
+  type: 'test'
+  ...
+# Subtest: account_prioritization M098 account
+ok 58 - account_prioritization M098 account
+  ---
+  duration_ms: 90.124
+  type: 'test'
+  ...
+# Subtest: account_prioritization M099 membership
+ok 59 - account_prioritization M099 membership
+  ---
+  duration_ms: 82.3828
+  type: 'test'
+  ...
+# Subtest: account_prioritization M078 separate offerings and country subtypes
+ok 60 - account_prioritization M078 separate offerings and country subtypes
+  ---
+  duration_ms: 86.7351
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M106 receipts then selling
+ok 61 - icp_gap_analysis M106 receipts then selling
+  ---
+  duration_ms: 102.1019
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M107 another denied product
+ok 62 - icp_gap_analysis M107 another denied product
+  ---
+  duration_ms: 85.7791
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M107 denied product first
+ok 63 - icp_gap_analysis M107 denied product first
+  ---
+  duration_ms: 66.192
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M077 denied offering
+ok 64 - icp_gap_analysis M077 denied offering
+  ---
+  duration_ms: 75.3662
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M077 reversed
+ok 65 - icp_gap_analysis M077 reversed
+  ---
+  duration_ms: 87.1641
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M097 inability
+ok 66 - icp_gap_analysis M097 inability
+  ---
+  duration_ms: 70.9017
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M098 denomination
+ok 67 - icp_gap_analysis M098 denomination
+  ---
+  duration_ms: 76.1296
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M098 account
+ok 68 - icp_gap_analysis M098 account
+  ---
+  duration_ms: 69.2379
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M099 membership
+ok 69 - icp_gap_analysis M099 membership
+  ---
+  duration_ms: 64.8274
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis M078 separate offerings and country subtypes
+ok 70 - icp_gap_analysis M078 separate offerings and country subtypes
+  ---
+  duration_ms: 102.6236
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M106 receipts then selling
+ok 71 - icp_evolution_tracker M106 receipts then selling
+  ---
+  duration_ms: 96.4518
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M107 another denied product
+ok 72 - icp_evolution_tracker M107 another denied product
+  ---
+  duration_ms: 100.3167
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M107 denied product first
+ok 73 - icp_evolution_tracker M107 denied product first
+  ---
+  duration_ms: 86.1019
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M077 denied offering
+ok 74 - icp_evolution_tracker M077 denied offering
+  ---
+  duration_ms: 99.867
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M077 reversed
+ok 75 - icp_evolution_tracker M077 reversed
+  ---
+  duration_ms: 80.4567
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M097 inability
+ok 76 - icp_evolution_tracker M097 inability
+  ---
+  duration_ms: 99.6707
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M098 denomination
+ok 77 - icp_evolution_tracker M098 denomination
+  ---
+  duration_ms: 77.344
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M098 account
+ok 78 - icp_evolution_tracker M098 account
+  ---
+  duration_ms: 82.2192
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M099 membership
+ok 79 - icp_evolution_tracker M099 membership
+  ---
+  duration_ms: 84.8114
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker M078 separate offerings and country subtypes
+ok 80 - icp_evolution_tracker M078 separate offerings and country subtypes
+  ---
+  duration_ms: 108.6111
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M106 receipts then selling
+ok 81 - icp_interview_synthesizer M106 receipts then selling
+  ---
+  duration_ms: 82.5545
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M107 another denied product
+ok 82 - icp_interview_synthesizer M107 another denied product
+  ---
+  duration_ms: 57.1191
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M107 denied product first
+ok 83 - icp_interview_synthesizer M107 denied product first
+  ---
+  duration_ms: 58.3774
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M077 denied offering
+ok 84 - icp_interview_synthesizer M077 denied offering
+  ---
+  duration_ms: 58.6331
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M077 reversed
+ok 85 - icp_interview_synthesizer M077 reversed
+  ---
+  duration_ms: 66.301
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M097 inability
+ok 86 - icp_interview_synthesizer M097 inability
+  ---
+  duration_ms: 79.0716
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M098 denomination
+ok 87 - icp_interview_synthesizer M098 denomination
+  ---
+  duration_ms: 69.632
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M098 account
+ok 88 - icp_interview_synthesizer M098 account
+  ---
+  duration_ms: 66.4812
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M099 membership
+ok 89 - icp_interview_synthesizer M099 membership
+  ---
+  duration_ms: 124.3656
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer M078 separate offerings and country subtypes
+ok 90 - icp_interview_synthesizer M078 separate offerings and country subtypes
+  ---
+  duration_ms: 146.5445
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11482.3272

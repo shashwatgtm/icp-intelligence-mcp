@@ -1,0 +1,41 @@
+{
+  "label": "headcount-red-r12",
+  "started": "2026-12-05T14:23:56.674Z",
+  "files": [
+    {
+      "file": "lookup-r12-reuse.test.mjs",
+      "code": 1,
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R12 reuse: an employee statement already read on the company page fills headcount"
+      ],
+      "ms": 1963
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T14:23:58.640Z",
+  "totals": {
+    "files": 1,
+    "tests": 7,
+    "pass": 6,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}

@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: R12 reuse: infobox and SEC industry facts answer industry and customer-type criteria
+ok 1 - R12 reuse: infobox and SEC industry facts answer industry and customer-type criteria
+  ---
+  duration_ms: 347.836
+  type: 'test'
+  ...
+# Subtest: R12 reuse: an employee statement already read on the company page fills headcount
+not ok 2 - R12 reuse: an employee statement already read on the company page fills headcount
+  ---
+  duration_ms: 231.866
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r12-reuse.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    We have 240 customers.
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r12-reuse.test.mjs:16:248)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: R12 reuse: undated Wikidata headcount is not a dated count
+ok 3 - R12 reuse: undated Wikidata headcount is not a dated count
+  ---
+  duration_ms: 27.3404
+  type: 'test'
+  ...
+# Subtest: R12 reuse: a Wikipedia official-site tie precedes article-name and country rules
+ok 4 - R12 reuse: a Wikipedia official-site tie precedes article-name and country rules
+  ---
+  duration_ms: 158.8331
+  type: 'test'
+  ...
+# Subtest: R12 reuse: Wikidata website identity and dated employee/funding claims survive differing typed context
+ok 5 - R12 reuse: Wikidata website identity and dated employee/funding claims survive differing typed context
+  ---
+  duration_ms: 69.9256
+  type: 'test'
+  ...
+# Subtest: R12 reuse: no exchange record requires all three completed source checks
+ok 6 - R12 reuse: no exchange record requires all three completed source checks
+  ---
+  duration_ms: 0.9494
+  type: 'test'
+  ...
+# Subtest: R12 reuse: a dated round already in a filing fact can supply funding stage
+ok 7 - R12 reuse: a dated round already in a filing fact can supply funding stage
+  ---
+  duration_ms: 1.2718
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1789.7977

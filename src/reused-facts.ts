@@ -5,7 +5,7 @@ export function employeeFacts(c:Company):Fact[] {
   for(const p of c.pages)for(const text of [p.title,p.description,...p.blocks]){
     if(!text||/\b(?:for|companies with|businesses with)\b[^.;]{0,60}\bemployees?\b/i.test(text)||/\b(?:customers?|clients?|partners?|users?|members?)\b[^.;]{0,60}\b(?:employees?|staff|team)\b/i.test(text))continue;
     const match=text.match(/\b(\d[\d,]*(?:\s*(?:to|[-–—])\s*\d[\d,]*)?)\s+(?:full[- ]time\s+)?employees?\b/i)
-      ||text.match(/\b(?:we (?:employ|have)|our (?:team|workforce|headcount)(?: of| is|:)?|team of)\s+(\d[\d,]*(?:\s*(?:to|[-–—])\s*\d[\d,]*)?)(?:\s+(?:people|staff|employees))?\b/i);
+      ||text.match(/\b(?:we (?:employ|have)|our (?:team|workforce|headcount)(?: of| is|:)?)\s+(\d[\d,]*(?:\s*(?:to|[-–—])\s*\d[\d,]*)?)\s+(?:people|staff|employees)\b/i);
     if(!match)continue;
     // A lower/upper bound or approximation is not an exact count or closed band.
     if(/\b(?:over|under|more than|fewer than|less than|about|around|approximately|nearly|at least|up to)\s*$/i.test(text.slice(0,match.index)))continue;

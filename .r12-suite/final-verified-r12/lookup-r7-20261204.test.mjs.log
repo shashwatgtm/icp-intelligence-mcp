@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed
+ok 1 - round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed
+  ---
+  duration_ms: 180.7835
+  type: 'test'
+  ...
+# Subtest: round 7 (R8): a GitHub link that is a personal account is dropped and the handle is never printed
+ok 2 - round 7 (R8): a GitHub link that is a personal account is dropped and the handle is never printed
+  ---
+  duration_ms: 2.8259
+  type: 'test'
+  ...
+# Subtest: round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds
+ok 3 - round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds
+  ---
+  duration_ms: 47.5017
+  type: 'test'
+  ...
+# Subtest: round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe
+ok 4 - round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe
+  ---
+  duration_ms: 10.233
+  type: 'test'
+  ...
+# Subtest: round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country
+ok 5 - round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country
+  ---
+  duration_ms: 879.375
+  type: 'test'
+  ...
+# Subtest: round 7 (C0): a site that answers 200 with a block page is not confirmed live
+ok 6 - round 7 (C0): a site that answers 200 with a block page is not confirmed live
+  ---
+  duration_ms: 34.747
+  type: 'test'
+  ...
+# Subtest: round 7 (S17 I08 Chainguard): advice stays consistent with the facts
+ok 7 - round 7 (S17 I08 Chainguard): advice stays consistent with the facts
+  ---
+  duration_ms: 147.1604
+  type: 'test'
+  ...
+# Subtest: round 7 (R8): a name Wikidata settles must still fit the seller context
+ok 8 - round 7 (R8): a name Wikidata settles must still fit the seller context
+  ---
+  duration_ms: 24.6908
+  type: 'test'
+  ...
+# Subtest: round 7 (fix 7): prose pipes lose their escape, table rows keep it, an empty input label is dropped
+ok 9 - round 7 (fix 7): prose pipes lose their escape, table rows keep it, an empty input label is dropped
+  ---
+  duration_ms: 24.6724
+  type: 'test'
+  ...
+# Subtest: round 7 on the draft (R8): body words alone do not fit; the homepage headline must name the context
+ok 10 - round 7 on the draft (R8): body words alone do not fit; the homepage headline must name the context
+  ---
+  duration_ms: 218.0751
+  type: 'test'
+  ...
+# Subtest: round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address
+ok 11 - round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address
+  ---
+  duration_ms: 16.6239
+  type: 'test'
+  ...
+# Subtest: round 7 on the draft: a candidate website is shown as a bare host with no escape
+ok 12 - round 7 on the draft: a candidate website is shown as a bare host with no escape
+  ---
+  duration_ms: 46.111
+  type: 'test'
+  ...
+# Subtest: round 7: one candidate is never called "several companies"
+ok 13 - round 7: one candidate is never called "several companies"
+  ---
+  duration_ms: 3.4866
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3535.4856

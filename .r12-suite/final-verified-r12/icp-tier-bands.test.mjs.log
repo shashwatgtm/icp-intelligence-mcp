@@ -1,0 +1,26 @@
+TAP version 13
+# (node:20568) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_scoring_model: default weights (M = 100) print today's exact fixed bands
+ok 1 - icp_scoring_model: default weights (M = 100) print today's exact fixed bands
+  ---
+  duration_ms: 848.3299
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: M = 40 (one critical + one important criterion) gives A 32-40, B 24-31, C 16-23, D 0-15
+ok 2 - icp_scoring_model: M = 40 (one critical + one important criterion) gives A 32-40, B 24-31, C 16-23, D 0-15
+  ---
+  duration_ms: 968.7087
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5309.2333

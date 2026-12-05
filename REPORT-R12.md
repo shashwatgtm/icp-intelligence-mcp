@@ -6,7 +6,7 @@ Resumed 5 December 2026 on `codex/icp-r12-20261205`, baseline `1087a84`.
 
 The preserved baseline run is `.r12-suite/baseline-r12/receipt.json`. Its first 65 test files ran against unchanged R11 source. The interrupted `ph3-local.mjs` harness is excluded from test totals. The runner now selects only `tests/*.test.mjs`, recovers failing names from saved Unicode or TAP logs, and resumes unfinished files serially. The three RAM exclusions are explicitly NOT RUN. `PH3_BASE` is set to the worktree specified in the brief. No test runs concurrently with another test file.
 
-The baseline and second full suite are complete. All 64 executable names in the supplied triage passed the second run; the two harness labels remain NOT RUN as instructed. Final source and dist are committed at fc2b9a5. TypeScript/build and focused cleanup tests passed. The third full run completed (141 files, 7,257 tests, 7,125 passed, 126 failed, 6 skipped). The capitalization follow-up is being validated before the final full run in .r12-suite/final-verified-r12/.
+The baseline and second full suite are complete, as is the third verification run. Final source and dist, including the reproduced product-declaration fix, are committed at 25f83dc. TypeScript/build and all focused tests passed. The final full serial run is in progress in .r12-suite/final-verified-r12/; resume with node scripts/r12-suite.mjs final-verified-r12 if interrupted. After completion, set R12_FINAL_LABEL=final-verified-r12 for scripts/r12-suite-report.mjs and R12_SOURCE_COMMIT=25f83dc for scripts/r12-finalize-report.mjs. No further source edits are planned.
 
 ## Scope
 
@@ -25,11 +25,11 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 |---|---|---|
 | 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; d6a57db |
 | 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; 1ea2989 |
-| 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; 34e1028 |
+| 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; 34e1028; capitalization follow-up 25f83dc (18/18) |
 | 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; 95b4c73 |
 | 4. Filings and status before scoring | Complete | status 8/8; events 8/8; R11 gate 10/10; a3f6185 |
-| 5. Reuse same-call facts | Complete | lookup-r12-reuse 7/7; 71e5dc6 |
-| 6. Shared roles path | Complete | lookup-r12-roles 3/3; dd49183 |
+| 5. Reuse same-call facts | Complete | lookup-r12-reuse 7/7; 71e5dc6; employment-units follow-up 25/25 |
+| 6. Shared roles path | Complete | lookup-r12-roles 4/4; dd49183; cleanup fc2b9a5 |
 
 ## 66-name triage
 
@@ -429,3 +429,7 @@ A source review found that product declarations in event-reader.ts match lowerca
 ### Fix 2 capitalization follow-up
 
 The new fixture reproduced a false funding event (20 points, expected 0) for Our product is Series X. The matcher now reads declaration phrases case-insensitively, then extracts the product name separately to preserve title-case boundaries. Hand-written fixtures cover Our product is, uppercase OUR PRODUCT IS, Product named and Announcing. This repairs the general product-name exclusion rule; no holdout material was read. The final type check and production build passed.
+
+## Fix 5 follow-up: employee units
+
+A final audit reproduced a genuine regression: the company-page fallback accepted "We have 240 customers" as 240 employees. The headcount-red-r12 receipt records 6 passed and 1 failed test. The fallback now requires people, staff or employees after the count and explicit first-person employment wording. Added hand-written negative assertions for customers, offices and customer-team counts, plus positive staff/people assertions. The superseded final-verified-r12 receipt preserves 74 completed files and the interrupted file; it is not counted as a complete suite. Validation: headcount-green-r12 passed 25/25 across reuse, events and R11 gate tests. npx --no-install tsc --noEmit -p . and npm run build passed. Source and dist are included in the R12 wip fix 5 employment-units commit; next is the final-release-r12 complete serial suite.

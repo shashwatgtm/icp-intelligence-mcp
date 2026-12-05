@@ -1,0 +1,38 @@
+TAP version 13
+# (node:18572) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: M082 exact customer counts and bank type stay distinct
+ok 1 - M082 exact customer counts and bank type stay distinct
+  ---
+  duration_ms: 2077.601
+  type: 'test'
+  ...
+# Subtest: M083 Risk lead is participation, not advocacy
+ok 2 - M083 Risk lead is participation, not advocacy
+  ---
+  duration_ms: 77.5234
+  type: 'test'
+  ...
+# Subtest: M083 Procurement analyst is participation, not advocacy
+ok 3 - M083 Procurement analyst is participation, not advocacy
+  ---
+  duration_ms: 62.3133
+  type: 'test'
+  ...
+# Subtest: M083 Compliance reviewer is participation, not advocacy
+ok 4 - M083 Compliance reviewer is participation, not advocacy
+  ---
+  duration_ms: 51.2654
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5153.5789

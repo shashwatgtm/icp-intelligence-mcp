@@ -1,0 +1,68 @@
+TAP version 13
+# (node:8476) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Guide 26: the Indian private bank matches four recorded parts and is not proposed as an addition
+ok 1 - Guide 26: the Indian private bank matches four recorded parts and is not proposed as an addition
+  ---
+  duration_ms: 1018.3005
+  type: 'test'
+  ...
+# Subtest: exact and equivalent recorded places and role spellings produce the same bounded comparison
+ok 2 - exact and equivalent recorded places and role spellings produce the same bounded comparison
+  ---
+  duration_ms: 5.1014
+  type: 'test'
+  ...
+# Subtest: a UAE bank retains the bank match and identifies the country and champion differences
+ok 3 - a UAE bank retains the bank match and identifies the country and champion differences
+  ---
+  duration_ms: 25.9093
+  type: 'test'
+  ...
+# Subtest: same segment with another champion or trigger is a candidate change, not a new segment
+ok 4 - same segment with another champion or trigger is a candidate change, not a new segment
+  ---
+  duration_ms: 19.9532
+  type: 'test'
+  ...
+# Subtest: a champion role never supplies missing signer evidence
+ok 5 - a champion role never supplies missing signer evidence
+  ---
+  duration_ms: 3.343
+  type: 'test'
+  ...
+# Subtest: missing or denied details stay unknown and never confirm complete fit
+ok 6 - missing or denied details stay unknown and never confirm complete fit
+  ---
+  duration_ms: 51.4291
+  type: 'test'
+  ...
+# Subtest: a broad bank criterion does not make a bank-facing software seller or a role title into a matching bank
+ok 7 - a broad bank criterion does not make a bank-facing software seller or a role title into a matching bank
+  ---
+  duration_ms: 3.9298
+  type: 'test'
+  ...
+# Subtest: line reordering preserves each record classification and missing fields
+ok 8 - line reordering preserves each record classification and missing fields
+  ---
+  duration_ms: 29.3075
+  type: 'test'
+  ...
+# Subtest: multiple candidate changes do not get ranked by the order of the supplied win lines
+ok 9 - multiple candidate changes do not get ranked by the order of the supplied win lines
+  ---
+  duration_ms: 44.1961
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2620.2747

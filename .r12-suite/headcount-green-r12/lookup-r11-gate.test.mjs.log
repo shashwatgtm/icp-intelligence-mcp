@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: R11 a: unrelated facts cannot fill business/product criteria; precise missing kinds and zero points
+ok 1 - R11 a: unrelated facts cannot fill business/product criteria; precise missing kinds and zero points
+  ---
+  duration_ms: 25.3997
+  type: 'test'
+  ...
+# Subtest: R11 gate: B2B model requires buyer-side evidence; an announcement cannot stand in for job postings
+ok 2 - R11 gate: B2B model requires buyer-side evidence; an announcement cannot stand in for job postings
+  ---
+  duration_ms: 34.1046
+  type: 'test'
+  ...
+# Subtest: R11 b: one of four verified criteria suppresses total; unknowns never inflate denominator
+ok 3 - R11 b: one of four verified criteria suppresses total; unknowns never inflate denominator
+  ---
+  duration_ms: 1.3515
+  type: 'test'
+  ...
+# Subtest: R11 c: compliance notices and unproved event labels score zero for an unrelated seller
+ok 4 - R11 c: compliance notices and unproved event labels score zero for an unrelated seller
+  ---
+  duration_ms: 22.2008
+  type: 'test'
+  ...
+# Subtest: R11 d: last six months applies to source collection and trigger scoring, with default labelled
+ok 5 - R11 d: last six months applies to source collection and trigger scoring, with default labelled
+  ---
+  duration_ms: 278.4065
+  type: 'test'
+  ...
+# Subtest: R11 e: industry vendor and consumer service fail the shared peer gate
+ok 6 - R11 e: industry vendor and consumer service fail the shared peer gate
+  ---
+  duration_ms: 5.7184
+  type: 'test'
+  ...
+# Subtest: R11 f: role and hiring triggers follow seller buyer, never dental clinic customers or busiest team
+ok 7 - R11 f: role and hiring triggers follow seller buyer, never dental clinic customers or busiest team
+  ---
+  duration_ms: 4.0352
+  type: 'test'
+  ...
+# Subtest: R11 hiring: undated board entries cannot inflate a criterion; explicit role in notes overrides default
+ok 8 - R11 hiring: undated board entries cannot inflate a criterion; explicit role in notes overrides default
+  ---
+  duration_ms: 4.3363
+  type: 'test'
+  ...
+# Subtest: R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted
+ok 9 - R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted
+  ---
+  duration_ms: 22.2251
+  type: 'test'
+  ...
+# Subtest: R11 integration: live scoring prints not scored with one of four verified and source fact beside points
+ok 10 - R11 integration: live scoring prints not scored with one of four verified and source fact beside points
+  ---
+  duration_ms: 79.8004
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 923.9491

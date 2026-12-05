@@ -1,0 +1,44 @@
+TAP version 13
+# (node:9332) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_scoring_model: seller-listed absence values score full weight in either order
+ok 1 - icp_scoring_model: seller-listed absence values score full weight in either order
+  ---
+  duration_ms: 1526.4223
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: a named list keeps full points for every seller target, including absence
+ok 2 - icp_scoring_model: a named list keeps full points for every seller target, including absence
+  ---
+  duration_ms: 37.3
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: a hypothesis and a no-evidence note are not read as a claim or a result
+ok 3 - icp_scoring_model: a hypothesis and a no-evidence note are not read as a claim or a result
+  ---
+  duration_ms: 41.8286
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: a real result is still read as a result
+ok 4 - icp_scoring_model: a real result is still read as a result
+  ---
+  duration_ms: 43.9261
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer: 'Not measured' is left out of the outcomes and named as missing
+ok 5 - icp_interview_synthesizer: 'Not measured' is left out of the outcomes and named as missing
+  ---
+  duration_ms: 105.66
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4452.795

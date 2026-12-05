@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: R10 fix 02: exact SEC name, country and recent filings establish a listing without Wikidata
+ok 1 - R10 fix 02: exact SEC name, country and recent filings establish a listing without Wikidata
+  ---
+  duration_ms: 144.4023
+  type: 'test'
+  ...
+# Subtest: R10 fix 02: ticker requires the submissions website; an unrelated website is rejected
+ok 2 - R10 fix 02: ticker requires the submissions website; an unrelated website is rejected
+  ---
+  duration_ms: 8.6009
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 488.9503

@@ -13,6 +13,8 @@ test('R12 reuse: an employee statement already read on the company page fills he
  const c=co({pages:[page('about','About Velvet Orbit','We have 240 employees as of 2026.')]});
  const cell=T.scoreCriterion(c,{criterion:'Employees',values:['200 to 500']});assert.equal(cell.points,15);assert.equal(cell.fact.source,'Company website');assert.equal(cell.fact.url,'https://velvet-orbit.test/about');assert.match(cell.shown,/240.*2026/);
  const client=co({pages:[page('home','Our customers','Software for companies with 240 employees.')]});assert.equal(T.scoreCriterion(client,{criterion:'Employees',values:['200 to 500']}).verified,false);
+ for(const text of ['We have 240 customers.','We have 240 offices.','Our team of 240 customers.']){const c=co({pages:[page('about','About Velvet Orbit',text)]});const result=T.scoreCriterion(c,{criterion:'Employees',values:['200 to 500']});assert.equal(result.verified,false,text);assert.equal(result.points,0,text);}
+ for(const text of ['We have 240 staff.','We employ 240 people.']){const c=co({pages:[page('about','About Velvet Orbit',text)]});assert.equal(T.scoreCriterion(c,{criterion:'Employees',values:['200 to 500']}).points,15,text);}
  const range=co({pages:[page('about','Our team','We have 200 to 300 employees.')]});assert.equal(T.scoreCriterion(range,{criterion:'Employees',values:['250 to 400']}).verified,false);
  const bound=co({pages:[page('about','Our team','We have over 240 employees.')]});assert.equal(T.scoreCriterion(bound,{criterion:'Employees',values:['200 to 500']}).verified,false);
 });

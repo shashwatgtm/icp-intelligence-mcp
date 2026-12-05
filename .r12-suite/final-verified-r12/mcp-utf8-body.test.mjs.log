@@ -1,0 +1,20 @@
+TAP version 13
+# (node:6068) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: multi-byte UTF-8 body: under the byte limit runs, over the byte limit gets 413, both counted in bytes not characters
+ok 1 - multi-byte UTF-8 body: under the byte limit runs, over the byte limit gets 413, both counted in bytes not characters
+  ---
+  duration_ms: 159.7691
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3252.1873
