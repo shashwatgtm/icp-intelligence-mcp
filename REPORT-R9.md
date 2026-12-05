@@ -26,6 +26,8 @@ Fix 9: scoring and lookalikes share country expansion, printed in the answer. Co
 
 Fix 10: every industry fact in a scoring cell has its own citation; source labels come from the actual fact. Proof: `R9 fix 10: every displayed industry fact cites its own source URL` checks the rendered row for separate Wikidata and filing links. TypeScript clean; 82/82 relevant tests passed.
 
+Fix 11: computed scoring matrices appear under `Calculated scoring model`, with their preset-rule origin explained. Other derived sections are labelled as analysis. Proof: `R9 fix 11: computed weights and points are labelled as calculations`. Updated the old attribution assertion. TypeScript clean; 83/83 relevant tests passed.
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -34,4 +36,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fixes 8 and 11 pending. Final build and full-suite receipt pending.
+Fix 8 pending. Final build and full-suite receipt pending.

@@ -197,8 +197,8 @@ test('trimToCore keeps the core typed sections and drops sector notes and the re
   assert.equal(T.trimToCore('account_prioritization', t), '');
   const sm = '# ICP Scoring Model\n\n## Scoring Criteria & Weights\n\nThe weights below are preset.\n\n### Weight Distribution\n| a |\n\n### Scoring Matrix\n\n| Criterion | Weight |\n|---|---|\n| **region** | 15 pts |\n\nFor region, you listed the customers you want.\n\n## Qualification Tiers\nnoise\n';
   const out = T.trimToCore('icp_scoring_model', sm);
-  assert.match(out, /From your typed inputs/); assert.match(out, /\| \*\*region\*\* \| 15 pts \|/);
-  assert.doesNotMatch(out, /noise|you listed the customers|Weight Distribution|preset/);
+  assert.match(out, /Calculated scoring model/); assert.match(out, /\| \*\*region\*\* \| 15 pts \|/);
+  assert.doesNotMatch(out, /noise|you listed the customers|Weight Distribution|The weights below are preset/);
   // Filler lines for fields the caller did not give are dropped.
   assert.doesNotMatch(T.trimToCore('buyer_group_analyzer', '## First unconfirmed decision role\nBudget authority\n- **Target Company**: not given (add target company size)\n'), /not given/);
   assert.doesNotMatch(out, /noise/);

@@ -998,5 +998,8 @@ export function trimToCore(tool: string, text: string): string {
     out.push(ln);
   }
   const core = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-  return core ? `## From your typed inputs (not looked up)\n\n${core.replace(/^## /gm, '### ')}\n` : '';
+  const attribution = tool === 'icp_scoring_model'
+    ? '## Calculated scoring model\n\nWeights and points are calculated by the tool from preset rules applied to your criteria and values.'
+    : '## Analysis derived from your typed inputs (not looked up)';
+  return core ? `${attribution}\n\n${core.replace(/^## /gm, '### ')}\n` : '';
 }

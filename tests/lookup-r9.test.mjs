@@ -243,3 +243,12 @@ test('R9 fix 10: every displayed industry fact cites its own source URL', async 
     assert.match(row, /SEC industry code: 7371 Services-Computer Programming Services[^;]+\(https:\/\/filings.test\/amber-sector\)/);
   } finally { L.companyLookup = original; }
 });
+
+test('R9 fix 11: computed weights and points are labelled as calculations', () => {
+  const draft = '# ICP Scoring Model\n\n## Scoring Criteria & Weights\n\n### Scoring Matrix\n\n| Criterion | Weight | Points |\n|---|---|---|\n| Industry | 25 | 25 |\n';
+  const answer = T.trimToCore('icp_scoring_model', draft);
+  assert.match(answer, /^## Calculated scoring model/);
+  assert.match(answer, /Weights and points are calculated by the tool/);
+  assert.match(answer, /\| Industry \| 25 \| 25 \|/);
+  assert.doesNotMatch(answer, /^## From your typed inputs/m);
+});
