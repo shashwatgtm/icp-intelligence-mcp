@@ -1,0 +1,300 @@
+{
+  "id": "r11-final",
+  "started": "2026-12-05T04:39:05.003Z",
+  "results": [
+    {
+      "file": "tests/lookup-r11-gate.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 10,
+        "failed": 0,
+        "passed": 10,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 10,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-identity.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 5,
+        "failed": 0,
+        "passed": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 5,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-ownership.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r11-boards.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix02.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix03.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix04.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix05.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 5,
+        "failed": 0,
+        "passed": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 5,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix06.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix07.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 3,
+        "failed": 0,
+        "passed": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 3,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix08.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 1,
+        "failed": 0,
+        "passed": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 1,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix10.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix11.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 1,
+        "failed": 0,
+        "passed": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 1,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix12.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 3,
+        "failed": 0,
+        "passed": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 3,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-fix13.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 6,
+        "failed": 0,
+        "passed": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 6,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-live01.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 2,
+        "failed": 0,
+        "passed": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 2,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-live03.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 6,
+        "failed": 0,
+        "passed": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 6,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/lookup-r10-live04.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 4,
+        "failed": 0,
+        "passed": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 4,
+        "suites": 0
+      },
+      "failures": []
+    },
+    {
+      "file": "tests/account-prioritization-shared.test.mjs",
+      "code": 0,
+      "counts": {
+        "tests": 3,
+        "failed": 0,
+        "passed": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 3,
+        "suites": 0
+      },
+      "failures": []
+    }
+  ],
+  "typecheck": 0,
+  "emit": 0,
+  "finished": "2026-12-05T04:39:20.637Z",
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "profile": "current"
+  },
+  "full_suite_run": false
+}

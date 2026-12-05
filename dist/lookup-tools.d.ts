@@ -63,13 +63,15 @@ type Cell = {
     points?: number;
     matched?: string;
     missing?: string;
+    verified?: boolean;
 };
-export declare function datedEvidence(c: Company): Fact[];
-export declare function scoreCriterion(c: Company, k: {
+type Criterion = {
     criterion?: string;
     importance?: string;
     values?: string[];
-}): Cell;
+};
+export declare function datedEvidence(c: Company): Fact[];
+export declare function scoreCriterion(c: Company, k: Criterion): Cell;
 export declare function industrySupports(text: string, v: string): number;
 type Trig = {
     kind: string;

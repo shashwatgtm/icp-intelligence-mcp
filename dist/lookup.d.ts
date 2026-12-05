@@ -6,6 +6,7 @@ export type Fact = {
     fetched_at: string;
     listing?: boolean;
     event_date?: string;
+    kind?: import('./evidence-gate.ts').FactKind;
 };
 export declare function canonicalNewsUrl(raw: string): string;
 export declare function uniqueNews(news: Fact[]): Fact[];
@@ -43,6 +44,7 @@ export type FundingRound = {
     at: string;
 };
 export type Company = {
+    ownership?: import('./ownership.ts').Ownership;
     query: string;
     domain?: string;
     name?: string;
@@ -59,6 +61,7 @@ export type Company = {
     };
     secListed?: boolean;
     secCountry?: string;
+    wikipediaTitle?: string;
     homeText?: string;
     ambiguous?: Candidate[];
     hints?: {
@@ -173,10 +176,14 @@ export declare function website(domain: string, want: string[], c: Company, maxP
 export declare function hostOf(u: string): string;
 export declare function officialSiteIds(domain: string): Promise<string[]>;
 export declare function homepageName(c: Company): string | undefined;
+export declare function identityCountries(c: Company): string[];
+export declare const identityCountryNames: (c: Company) => string[];
+export declare function sameBrandDomain(a: string, b: string): boolean;
 export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void>;
 export declare function wikipediaListing(c: Company, title: string): Promise<void>;
 export declare function listingFact(c: Company): Fact | undefined;
 export declare function reconcileSources(c: Company): void;
+export declare function gleifParents(c: Company, lei: string): Promise<void>;
 export declare const flat: (s: string) => string;
 export declare function nameOnSite(c: Company, legal: string): boolean;
 export declare function gleif(c: Company, name: string | undefined, identity?: Promise<void>): Promise<void>;

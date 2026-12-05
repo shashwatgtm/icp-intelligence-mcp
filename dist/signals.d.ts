@@ -13,6 +13,9 @@ export type Hiring = {
     places: [string, number][];
     recent30: number;
     recentTeams: [string, number][];
+    datedTotal?: number;
+    datedTeams?: [string, number][];
+    window?: string;
     newest?: string;
     how: string;
     at: string;
@@ -46,5 +49,6 @@ export declare function liveSite(site: string): Promise<{
     url: string;
     why: string;
     unconfirmed?: boolean;
+    page?: import('./lookup.ts').Page;
 }>;
 //# sourceMappingURL=signals.d.ts.map

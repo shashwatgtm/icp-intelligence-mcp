@@ -6,6 +6,7 @@ exports.evidencePeers = evidencePeers;
 // Additional public lookalike evidence. The pool is an expiring in-memory cache of
 // company lookups, never caller-written customer lists. Cold discovery uses SEC SIC.
 const lookup_ts_1 = require("./lookup.js");
+const evidence_gate_ts_1 = require("./evidence-gate.js");
 const signals_ts_1 = require("./signals.js");
 async function withinBudget(work, ms, fallback) {
     let timer;
@@ -30,18 +31,21 @@ const boardFacts = (c) => {
 };
 const key = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function compareLookalikeEvidence(a, b) {
+    const gate = (0, evidence_gate_ts_1.peerGate)(a, b);
+    if (!gate.verified)
+        return { strong: false, score: 0, reasons: [], why: gate.reason };
     const ac = customerFacts(a), bc = customerFacts(b);
     const shared = ac.filter(x => bc.some(y => key(x.value) === key(y.value)));
     const ab = boardFacts(a), bb = boardFacts(b), board = ab.find(x => bb.some(y => y.value === x.value));
     const sa = sector(a), sb = sector(b), sameSector = !!sa && !!sb && sa.value.slice(0, 4) === sb.value.slice(0, 4);
-    const reasons = [];
+    const reasons = [`${gate.shared}; ${gate.facts.map(f => `${(0, lookup_ts_1.e)(f.value)} (${(0, lookup_ts_1.cite)(f)})`).join('; ')}`];
     if (shared.length)
         reasons.push(`shared named customers: ${shared.map(f => (0, lookup_ts_1.e)(f.value)).join(', ')} (${(0, lookup_ts_1.cite)(shared[0])}; ${(0, lookup_ts_1.cite)(bc.find(f => key(f.value) === key(shared[0].value)))})`);
     if (board)
         reasons.push(`same job board stack: ${(0, lookup_ts_1.e)(board.value)} (${(0, lookup_ts_1.cite)(board)}; ${(0, lookup_ts_1.cite)(bb.find(f => f.value === board.value))})`);
     if (sameSector)
         reasons.push(`same filings sector: ${(0, lookup_ts_1.e)(sa.value.slice(0, 4))} (${(0, lookup_ts_1.cite)(sa)}; ${(0, lookup_ts_1.cite)(sb)})`);
-    const strong = shared.length >= 2 || shared.length >= 1 && (!!board || sameSector) || sameSector && !!board;
+    const strong = gate.verified;
     return { strong, score: shared.length * 3 + (sameSector ? 2 : 0) + (board ? 1 : 0), reasons,
         why: strong ? '' : board && !shared.length && !sameSector ? 'a shared job board alone is too weak' : sameSector ? 'a shared filing sector alone is too weak' : shared.length ? 'one shared customer without corroboration is too weak' : 'no shared named customers, job board or filing sector was verified' };
 }

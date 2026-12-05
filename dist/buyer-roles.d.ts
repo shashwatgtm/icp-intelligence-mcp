@@ -6,5 +6,6 @@ export type PurchaseRoles = {
     blocker: string;
     teams: string[];
 };
-export declare function buyerRolesFor(product: string): PurchaseRoles;
+export declare const safeBuyerRole: (s?: string) => string | undefined;
+export declare function buyerRolesFor(product: string, statedRole?: string | undefined): PurchaseRoles;
 //# sourceMappingURL=buyer-roles.d.ts.map

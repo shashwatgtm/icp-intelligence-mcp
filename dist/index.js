@@ -1462,9 +1462,9 @@ ${SUGGESTED}
             const companySize = args.target_company_size ? args.target_company_size.trim() : 'not given (add target company size)';
             const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
             const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
-            const directPurchase = args.target_domain || args.target_company ? (0, buyer_roles_ts_1.buyerRolesFor)(args.product_category) : undefined;
+            const directPurchase = (0, buyer_roles_ts_1.buyerRolesFor)(args.product_category, args.typical_champion);
             const v = directPurchase ? null : ctx.v;
-            const typedChampion = args.typical_champion && args.typical_champion.trim() ? args.typical_champion.trim() : '';
+            const typedChampion = (0, buyer_roles_ts_1.safeBuyerRole)(args.typical_champion) || '';
             const lower1 = (t) => lowerFirstIfCommon(t);
             const stripEnd = (t) => t.replace(/[.\s]+$/, '');
             const objectionFor = (re) => (v ? v.objections.find(o => re.test(o.objection)) : undefined);

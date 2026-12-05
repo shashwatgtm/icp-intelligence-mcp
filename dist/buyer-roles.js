@@ -1,7 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.safeBuyerRole = void 0;
 exports.buyerRolesFor = buyerRolesFor;
-function buyerRolesFor(product) {
+const evidence_gate_ts_1 = require("./evidence-gate.js");
+// Only role vocabulary is accepted; arbitrary proper names are never echoed as titles.
+const safeBuyerRole = (s) => s && /^(?:(?:head|director|vp|vice president|chief|manager|lead|owner|senior|global|of|and|the|sales|revenue|marketing|engineering|data|security|information|technology|finance|financial|operations|operating|people|human|resources|talent|customer|success|support|product|it|hr|officer|procurement|legal|compliance|clinical|cfo|cto|cio|ciso|coo|cmo|cro|ceo)\s*)+$/i.test(s.trim()) ? s.trim() : undefined;
+exports.safeBuyerRole = safeBuyerRole;
+function buyerRolesFor(product, statedRole = (0, evidence_gate_ts_1.currentScope)().role) {
     const purpose = product.split(/\s+(?:for|sold to|serving|used by)\s+/i)[0];
     const common = { technical: 'IT and security evaluator', blocker: 'Procurement and legal reviewer' };
     const rows = [
@@ -14,6 +19,8 @@ function buyerRolesFor(product) {
         [/data|analytics|warehouse|observab|devops|developer|\bapi\b|database|cloud|infrastructure|monitoring|testing|\bai\b/i, { economic: 'Engineering or data budget owner', champion: 'Engineering or Data Lead', technical: 'Engineering evaluator', user: 'Engineering or data team', teams: ['Engineering', 'Product and design'] }],
     ];
     const selected = rows.find(([re]) => re.test(purpose))?.[1];
-    return selected ? { ...common, ...selected } : { ...common, economic: 'Budget owner for this purchase', champion: 'Owner of the affected business process', user: 'Team using this purchase', teams: [] };
+    const role = (0, exports.safeBuyerRole)(statedRole);
+    const proof = (0, evidence_gate_ts_1.evidenceGate)('role', [{ field: 'seller buyer', kind: role ? 'seller role' : 'seller buyer function', value: role || (selected ? purpose : ''), source: 'Seller input', url: '', fetched_at: new Date().toISOString() }]);
+    return proof.verified ? { ...common, ...(selected || { economic: 'Budget owner for this purchase', champion: role, user: 'Team using this purchase', teams: [] }), ...(role ? { champion: role } : {}) } : { economic: 'no evidence: missing seller buyer function', champion: 'no evidence: missing seller buyer function', technical: 'no evidence: missing seller buyer function', user: 'no evidence: missing seller buyer function', blocker: 'no evidence: missing seller buyer function', teams: [] };
 }
 //# sourceMappingURL=buyer-roles.js.map

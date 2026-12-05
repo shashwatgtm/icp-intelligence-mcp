@@ -41,7 +41,7 @@ export declare function computeAccountPrioritization(args: AccountArgs): {
     tierC: number;
     next: {
         account: string | undefined;
-        key: "timing" | "relationship" | "fit" | "intent";
+        key: "relationship" | "timing" | "fit" | "intent";
         swing: number;
         overlap: boolean;
     };
@@ -50,8 +50,8 @@ export declare function computeAccountPrioritization(args: AccountArgs): {
         rank: number | null;
         inputIndex: number;
         account: AccountInput;
-        values: Record<"timing" | "relationship" | "fit" | "intent", number | undefined>;
-        unknown: ("timing" | "relationship" | "fit" | "intent")[];
+        values: Record<"relationship" | "timing" | "fit" | "intent", number | undefined>;
+        unknown: ("relationship" | "timing" | "fit" | "intent")[];
         low: number;
         high: number;
     }[];

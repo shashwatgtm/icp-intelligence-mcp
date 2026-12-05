@@ -28,6 +28,8 @@ exports.liveSite = liveSite;
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
 const lookup_ts_1 = require("./lookup.js");
 const lookup_budget_ts_1 = require("./lookup-budget.js");
+const evidence_gate_ts_1 = require("./evidence-gate.js");
+const lookup_ts_2 = require("./lookup.js");
 const escape_inputs_ts_1 = require("./escape-inputs.js");
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
@@ -216,7 +218,10 @@ async function jobBoards(c, domain, name) {
     const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const domainInText = (txt) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
     const nameInText = (txt) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
-    const tie = (x) => !!x.b && (x.t.linked || named(x.b.metadataName) || domainInText(x.b.text) || nameInText(x.b.text));
+    const countries = (0, lookup_ts_2.identityCountryNames)(c);
+    const countryTie = (b) => countries.some(country => b.jobs.some(j => placeCountry(j.place) === country));
+    const nameTie = (b) => named(b.metadataName) || named(b.name) || nameInText(b.text);
+    const tie = (x) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameTie(x.b) && countryTie(x.b));
     // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
     // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
     // Lever already carry it), so the domain test sees what the postings say.
@@ -231,31 +236,33 @@ async function jobBoards(c, domain, name) {
     const pick = got.find(x => x.b && x.b.jobs.length && tie(x));
     if (!pick || !pick.b) {
         const empty = got.find(x => x.b && !x.b.jobs.length && tie(x));
-        const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
+        const untied = got.find(x => x.b && x.b.jobs.length && nameTie(x.b));
         c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
-                : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site and its postings do not name the company or ${domain}): no count printed`
+                : untied ? `a ${untied.t.board} board under this name exists, but the board was not tied to ${domain}: missing a domain, careers link or matching posting country as the second tie; no count printed`
                     : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
         if (empty?.b)
             c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : named(empty.b.metadataName) ? `its board metadata names ${empty.b.metadataName}` : `its postings name ${domain}`, at };
         return;
     }
     const { t, b } = pick;
-    const how = t.linked ? 'linked from its own website' : named(b.metadataName) ? `its board metadata names ${b.metadataName}` : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
-    const from30 = ago(30);
-    const recent = b.jobs.filter(j => j.date && j.date >= from30);
+    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `${named(b.metadataName) ? `its board metadata names ${b.metadataName}` : `the board or its postings name ${b.name || companyName || label}`}; posting country agrees with ${countries.join(', ')}`;
+    const from30 = (0, evidence_gate_ts_1.currentScope)().explicit ? (0, evidence_gate_ts_1.currentScope)().from : ago(30);
+    const dated = b.jobs.filter(j => j.date && (!(0, evidence_gate_ts_1.currentScope)().explicit || j.date >= (0, evidence_gate_ts_1.currentScope)().from && j.date <= (0, evidence_gate_ts_1.currentScope)().to));
+    const recent = b.jobs.filter(j => j.date && j.date >= from30 && j.date <= (0, evidence_gate_ts_1.currentScope)().to);
     const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse();
     const places = count(b.jobs.map(j => j.place.split(/[;|]/)[0].trim()).filter(Boolean));
-    const h = { board: t.board, url: b.url, total: b.jobs.length, capped: !!b.capped, teams: count(b.jobs.map(j => j.team)), places, recent30: recent.length, recentTeams: count(recent.map(j => j.team)), newest: dates[0], how, at };
+    const h = { board: t.board, url: b.url, total: b.jobs.length, capped: !!b.capped, teams: count(b.jobs.map(j => j.team)), places, recent30: recent.length, recentTeams: count(recent.map(j => j.team)), datedTotal: dated.length, datedTeams: count(dated.map(j => j.team)), window: (0, evidence_gate_ts_1.currentScope)().explicit ? (0, evidence_gate_ts_1.currentScope)().label : '30 days', newest: dates[0], how, at };
     c.hiring = h;
     const top = (xs, n) => xs.slice(0, n).map(([k, v]) => `${k} ${v}`).join(', ');
-    c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in the 30 days from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+    c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); ${dated.length} have posting dates; by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in ${h.window} from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
     c.tech.push({ field: 'job board in use', value: t.board, source: `${t.board} job board`, url: b.url, fetched_at: at });
     if (h.recent30 >= 3)
         c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
     const ai = recent.filter(j => /\b(ai|artificial intelligence|machine learning|llms?)\b/i.test(j.title));
     if (ai.length >= 3)
         c.facts.push({ field: 'AI hiring burst', value: `${ai.length} AI roles first published in 30 days, newest ${ai.map(j => j.date).sort().pop()}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
-    c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles`, url: b.url, at });
+    const rejected = got.filter(x => x.b && nameTie(x.b) && !tie(x)).length;
+    c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles${rejected ? `; ${rejected} same-name boards were not tied by domain, careers link or country and were rejected` : ''}`, url: b.url, at });
 }
 function parseFeed(xml) {
     const items = [];
@@ -336,7 +343,7 @@ function sitemapEntries(text, tag) {
 async function siteActivity(c, domain) {
     const at = now();
     const allowed = await (0, lookup_ts_1.robotsAllows)(domain);
-    const from90 = ago(90), from30 = ago(30);
+    const from90 = (0, evidence_gate_ts_1.currentScope)().from, from30 = ago(30);
     // Feed: the one the homepage declares, else /feed or /rss.xml (robots respected).
     const feeds = (c.hints?.feeds || []).filter(u => { try {
         const x = new URL(u);
@@ -592,7 +599,7 @@ async function liveSite(site) {
             return { ok: false, unconfirmed: true, url: href, why: 'shows a block page (not available in this region, or access denied)' };
         if (base(fin.hostname) !== base(new URL(href).hostname))
             return { ok: false, url: href, why: `redirects to ${fin.hostname.replace(/^www\./, '')}` };
-        return { ok: true, url: g.url, why: '' };
+        return { ok: true, url: g.url, why: '', page: { ...(0, lookup_ts_1.readPage)(g.text), kind: 'home', url: g.url, fetched_at: now() } };
     };
     const first = await tryOne(u.href);
     if (first.ok)
