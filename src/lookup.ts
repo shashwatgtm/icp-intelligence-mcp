@@ -507,20 +507,23 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|descriptions|sitelinks&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
   if (!g.data) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(g.got), at }); return; }
   const ents: any[] = ids.map(id => g.data.entities?.[id]).filter(Boolean);
-  const isBiz = (e: any) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0;
+  const isBiz = (e: any) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0 || claimIds(e, 'P414').length > 0;
   let pick: any;
+  let listingEntities: any[] = [];
   // With a domain: the official website (P856) must be that site. A company typed entity is enough; otherwise the entity's
   // label must be the company's own name (so a software package that links to the same site is not taken). The same brand
   // on another top level domain (backmarket.fr for backmarket.com) counts only with that name match.
   const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const brand = domain ? domain.split('.')[0] : '';
   const named = (e: any) => { const l = squash(e.labels?.en?.value || ''); return !!l && (l === squash(term) || l === squash(brand)); };
-  // Among entities tied to the domain, a company entity with registry ids (CIK, LEI, a listing) wins over a product entity.
-  const tied = (e: any) => claimStr(e, 'P5531').length + claimStr(e, 'P1278').length + (e.claims?.P414 || []).length;
-  const rank = (e: any) => (isBiz(e) ? 2 : 0) + (tied(e) ? 4 : 0) + (named(e) ? 1 : 0);
+  const activeListings = (e: any): any[] => (e.claims?.P414 || []).filter((cl: any) => !cl?.qualifiers?.P582 && cl?.rank !== 'deprecated');
+  const statements = (e: any) => Object.values(e.claims || {}).reduce<number>((n, claims) => n + (Array.isArray(claims) ? claims.length : 0), 0);
+  const listedSite = (e: any) => Number(claimStr(e, 'P856').length > 0 && activeListings(e).length > 0);
+  const prefer = (a: any, b: any) => listedSite(b) - listedSite(a) || statements(b) - statements(a) || Number(isBiz(b)) - Number(isBiz(a));
   if (domain) {
     const onSite = ents.filter(e => claimStr(e, 'P856').some(u => { const h = hostOf(u); return h && (h === domain || sameSite(h, domain)); }) && (isBiz(e) || named(e)));
-    pick = onSite.sort((a, b) => rank(b) - rank(a))[0]
+    listingEntities = onSite;
+    pick = [...onSite].sort(prefer)[0]
       || ents.find(e => named(e) && isBiz(e) && claimStr(e, 'P856').some(u => hostOf(u).split('.')[0] === brand));
     if (pick) c.ties.how.push(`Wikidata official website is ${domain}`);
   } else {
@@ -529,7 +532,12 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
     const lc = term.toLowerCase();
     const exact = ents.filter(e => isBiz(e) && (e.labels?.en?.value || '').toLowerCase() === lc);
     const starts = ents.filter(e => isBiz(e) && !exact.includes(e) && (e.labels?.en?.value || '').toLowerCase().startsWith(lc + ' '));
-    if (exact.length === 1 && !starts.length) { pick = exact[0]; c.ties.how.push(`the only company on Wikidata named "${term}"`); }
+    const sites = new Set(exact.flatMap(e => claimStr(e, 'P856').map(cleanDomain).filter(Boolean)));
+    if (exact.length && !starts.length && (exact.length === 1 || sites.size === 1)) {
+      pick = [...exact].sort(prefer)[0];
+      listingEntities = exact.filter(e => claimStr(e, 'P856').some(u => cleanDomain(u) === cleanDomain(claimStr(pick, 'P856')[0])));
+      c.ties.how.push(exact.length === 1 ? `the only company on Wikidata named "${term}"` : `same-name Wikidata entities share one official website`);
+    }
     else {
       for (const e of [...exact, ...starts].slice(0, 6)) (c.ambiguous ||= []).push({ label: e.labels?.en?.value || e.id, description: e.descriptions?.en?.value || '', source: 'Wikidata', url: `https://www.wikidata.org/wiki/${e.id}`, website: claimStr(e, 'P856')[0] });
       c.sources.push({ source: 'Wikidata', status: 'not found', detail: exact.length + starts.length ? `${exact.length + starts.length === 1 ? "1 company answers" : `${exact.length + starts.length} companies answer`} to "${term}"; give the website domain to pick one` : `no company entity named "${term}"; give the website domain`, at });
@@ -538,7 +546,8 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   if (!pick) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no company entity whose official website is ${domain}`, at }); return; }
   const id = pick.id, url = `https://www.wikidata.org/wiki/${id}`;
-  const refs = [...new Set(['P31', 'P452', 'P17', 'P159', 'P414', 'P749', 'P355'].flatMap(p => claimIds(pick, p)))].slice(0, 50);
+  if (!listingEntities.length) listingEntities = [pick];
+  const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P17', 'P159', 'P749', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
   const labels: Record<string, string> = {};
   if (refs.length) {
     const l = await getJson(`${WD}?action=wbgetentities&ids=${refs.join('|')}&props=labels&languages=en&format=json&origin=*`, { timeoutMs: 3500, maxBytes: 2_000_000 });
@@ -550,7 +559,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
     .filter((x: any) => x.n).sort((a: any, b: any) => String(b.t || '').localeCompare(String(a.t || '')))[0];
   const inc = pick.claims?.P571?.[0]?.mainsnak?.datavalue?.value?.time;
   // A listing with an end date on Wikidata is history, not a current listing; each listing keeps its own ticker.
-  const live414 = (pick.claims?.P414 || []).filter((cl: any) => !cl?.qualifiers?.P582);
+  const live414 = listingEntities.flatMap(activeListings);
   const listed = live414.map((cl: any) => { const q = cl?.mainsnak?.datavalue?.value?.id; const tk = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return q && labels[q] && labels[q] !== q ? `${labels[q]}${tk ? ` (${tk})` : ''}` : ''; }).filter(Boolean);
   const usTicker = live414.filter((cl: any) => ['Q13677', 'Q82059'].includes(cl?.mainsnak?.datavalue?.value?.id)).map((cl: any) => cl?.qualifiers?.P249?.[0]?.datavalue?.value).filter(Boolean)[0];
   const empYear = emp?.t ? Number(String(emp.t).slice(1, 5)) : undefined;
@@ -570,7 +579,11 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const add = (field: string, value: string | undefined) => { if (value) c.facts.push({ field, value, source: 'Wikidata', url, fetched_at: at }); };
   add('name', pick.labels?.en?.value); add('description', pick.descriptions?.en?.value);
   add('industry', w.industries.join(', ')); add('country', w.countries.join(', ')); add('headquarters', lab('P159', 2).join(', '));
-  add('employees', w.employees); add('founded', w.inception); add('stock exchange (as listed on Wikidata)', w.listed.join(', '));
+  add('employees', w.employees); add('founded', w.inception);
+  for (const entity of listingEntities) {
+    const values = activeListings(entity).map(cl => { const q = cl?.mainsnak?.datavalue?.value?.id, ticker = cl?.qualifiers?.P249?.[0]?.datavalue?.value; return labels[q] && labels[q] !== q ? `${labels[q]}${ticker ? ` (${ticker})` : ''}` : ''; }).filter(Boolean);
+    if (values.length) c.facts.push({ field: 'stock exchange (as listed on Wikidata)', value: [...new Set(values)].join(', '), source: 'Wikidata', url: `https://www.wikidata.org/wiki/${entity.id}`, fetched_at: at });
+  }
   add('parent organisation', w.parent.join(', ')); add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
   c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
   if (!listed.length && pick.sitelinks?.enwiki?.title) await wikipediaListing(c, String(pick.sitelinks.enwiki.title));
