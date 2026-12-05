@@ -11,6 +11,7 @@
 import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate, fullDate, cleanPageQuote } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
+import { currentScope } from './evidence-gate.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
 
 const now = () => new Date().toISOString();
@@ -75,7 +76,7 @@ export const TEAMS: [string, RegExp][] = [
 ];
 export const teamOf = (dept: string, title: string) => (TEAMS.find(([, re]) => re.test(dept)) || TEAMS.find(([, re]) => re.test(title)) || ['Other'])[0];
 type Job = { title: string; team: string; place: string; date?: string };
-export type Hiring = { board: string; url: string; total: number; capped: boolean; teams: [string, number][]; places: [string, number][]; recent30: number; recentTeams: [string, number][]; newest?: string; how: string; at: string };
+export type Hiring = { board: string; url: string; total: number; capped: boolean; teams: [string, number][]; places: [string, number][]; recent30: number; recentTeams: [string, number][]; datedTotal?: number; datedTeams?: [string, number][]; window?: string; newest?: string; how: string; at: string };
 const BOARD_RE: [string, RegExp][] = [
   ['Greenhouse', /(?:boards|job-boards)(?:-api)?\.greenhouse\.io\/(?:v1\/boards\/|embed\/job_board(?:\/js)?\?for=)?([a-z0-9_-]{2,60})/gi],
   ['Lever', /jobs\.lever\.co\/([a-z0-9_.-]{2,60})/gi],
@@ -195,14 +196,15 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   }
   const { t, b } = pick;
   const how = t.linked ? 'linked from its own website' : named(b.metadataName) ? `its board metadata names ${b.metadataName}` : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
-  const from30 = ago(30);
-  const recent = b.jobs.filter(j => j.date && j.date >= from30);
+  const from30 = currentScope().explicit ? currentScope().from : ago(30);
+  const dated = b.jobs.filter(j => j.date && (!currentScope().explicit || j.date >= currentScope().from && j.date <= currentScope().to));
+  const recent = b.jobs.filter(j => j.date && j.date >= from30 && j.date <= currentScope().to);
   const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse() as string[];
   const places = count(b.jobs.map(j => j.place.split(/[;|]/)[0].trim()).filter(Boolean));
-  const h: Hiring = { board: t.board, url: b.url, total: b.jobs.length, capped: !!b.capped, teams: count(b.jobs.map(j => j.team)), places, recent30: recent.length, recentTeams: count(recent.map(j => j.team)), newest: dates[0], how, at };
+  const h: Hiring = { board: t.board, url: b.url, total: b.jobs.length, capped: !!b.capped, teams: count(b.jobs.map(j => j.team)), places, recent30: recent.length, recentTeams: count(recent.map(j => j.team)), datedTotal: dated.length, datedTeams: count(dated.map(j => j.team)), window: currentScope().explicit ? currentScope().label : '30 days', newest: dates[0], how, at };
   c.hiring = h;
   const top = (xs: [string, number][], n: number) => xs.slice(0, n).map(([k, v]) => `${k} ${v}`).join(', ');
-  c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in the 30 days from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+  c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); ${dated.length} have posting dates; by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in ${h.window} from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
   c.tech.push({ field: 'job board in use', value: t.board, source: `${t.board} job board`, url: b.url, fetched_at: at });
   if (h.recent30 >= 3) c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
   const ai = recent.filter(j => /\b(ai|artificial intelligence|machine learning|llms?)\b/i.test(j.title));
@@ -280,7 +282,7 @@ export function sitemapEntries(text: string, tag: 'url' | 'sitemap'): { loc: str
 export async function siteActivity(c: Company, domain: string): Promise<void> {
   const at = now();
   const allowed = await robotsAllows(domain);
-  const from90 = ago(90), from30 = ago(30);
+  const from90 = currentScope().from, from30 = ago(30);
   // Feed: the one the homepage declares, else /feed or /rss.xml (robots respected).
   const feeds = (c.hints?.feeds || []).filter(u => { try { const x = new URL(u); return sameSite(x.hostname, domain) && allowed(x.pathname); } catch { return false; } }).slice(0, 2);
   const fallback = ['/feed', '/rss.xml', '/blog/rss.xml'].filter(p => allowed(p)).map(p => `https://${domain}${p}`);
@@ -436,9 +438,9 @@ const PARKED_TEXT = /(this domain (?:is|may be) for sale|buy this domain|domain 
 const BLOCK_TEXT = /(not available in your (?:country|region|location|area)|unavailable in your (?:country|region|location)|not accessible (?:from|in) your (?:country|region|location)|access (?:to this (?:site|website|page) )?(?:is )?(?:denied|restricted|blocked)|you have been blocked|website is not available (?:in|to visitors from)|only available (?:to|for) (?:visitors|users|residents) (?:in|from) the|error 1009|this site can.?t be reached from your)/i;
 // Round 5: a site that only answers 403, 429 or 503 is not confirmed live (a parked domain can block data centre
 // addresses too: Mozido did from Netlify), so it is returned with ok false and unconfirmed true and never listed as live.
-export async function liveSite(site: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> {
+export async function liveSite(site: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean; page?: import('./lookup.ts').Page }> {
   let u: URL; try { u = new URL(site); } catch { return { ok: false, url: site, why: 'no valid address' }; }
-  const tryOne = async (href: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean }> => {
+  const tryOne = async (href: string): Promise<{ ok: boolean; url: string; why: string; unconfirmed?: boolean; page?: import('./lookup.ts').Page }> => {
     const g = await getText(href, { timeoutMs: 2200, maxBytes: 150_000 });
     if (!g.ok && (g.status === 403 || g.status === 429 || g.status === 503)) return { ok: false, unconfirmed: true, url: href, why: `answers HTTP ${g.status} to automated checks` };
     if (!g.ok && (!g.status || g.status >= 500)) return { ok: false, unconfirmed: true, url: href, why: `could not check: ${g.error || `HTTP ${g.status}`}` };
@@ -451,7 +453,7 @@ export async function liveSite(site: string): Promise<{ ok: boolean; url: string
     // access is blocked or not available in the visitor's country or region is not confirmed live.
     if (g.text.length < 40_000 && BLOCK_TEXT.test(g.text.replace(/<[^>]+>/g, ' ').slice(0, 20000))) return { ok: false, unconfirmed: true, url: href, why: 'shows a block page (not available in this region, or access denied)' };
     if (base(fin.hostname) !== base(new URL(href).hostname)) return { ok: false, url: href, why: `redirects to ${fin.hostname.replace(/^www\./, '')}` };
-    return { ok: true, url: g.url, why: '' };
+    return { ok: true, url: g.url, why: '', page: { ...readPage(g.text), kind: 'home', url: g.url, fetched_at: now() } };
   };
   const first = await tryOne(u.href);
   if (first.ok) return first;

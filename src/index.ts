@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { buyerRolesFor } from './buyer-roles.ts';
+import { buyerRolesFor, safeBuyerRole } from './buyer-roles.ts';
 import { guardInputs, holdBuyerCopy, isPlaceholder, isDenial } from './input-evidence.ts';
 import {regionNotes} from './region-reader.ts';
 import { LOOKUP_INSTRUCTIONS, lookupsEnabled, LOOKUP_TOOLS, LOOKUP_INPUTS, LOOKUP_DESCRIPTIONS, DESCRIPTION_FIXES, ACCOUNT_DOMAIN, FIT_SCORE, lookupSection, trimToCore, tidyProse, overLongField } from './lookup-tools.ts';
@@ -1417,9 +1417,9 @@ ${SUGGESTED}
       const companySize = args.target_company_size ? args.target_company_size.trim() : 'not given (add target company size)';
       const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
       const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
-      const directPurchase = args.target_domain || args.target_company ? buyerRolesFor(args.product_category) : undefined;
+      const directPurchase = buyerRolesFor(args.product_category, args.typical_champion);
       const v = directPurchase ? null : ctx.v;
-      const typedChampion = args.typical_champion && args.typical_champion.trim() ? args.typical_champion.trim() : '';
+      const typedChampion = safeBuyerRole(args.typical_champion) || '';
 
       // Run 20 round 1 (quality): the group is built from the champion and the stakeholders the user typed, then from the sector's own
       // roles (src/verticals.ts). No bracket placeholder is left: where the input cannot supply a line, the line says what to ask or what

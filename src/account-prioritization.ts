@@ -2,6 +2,7 @@
 // The arithmetic, ordering, reasons and next steps were moved here unchanged from the tool's execute function, so the
 // text and the widget read the same model object and cannot disagree. No text is written here except the reason and
 // next step lines the text answer already printed.
+import { suppliedScore } from './evidence-gate.ts';
 import { timingFact } from './text-signals.ts';
 
 // A percentage typed by the user and printed back: one decimal at most, no trailing ".0" (20 stays 20, 23.456789 prints 23.5).
@@ -48,7 +49,7 @@ export function computeAccountPrioritization(args: AccountArgs) {
   // Unknown signals remain ranges; supplied zero is evidence, never a default.
   const intervals = args.accounts.map((account, inputIndex) => {
     const tf = timingFact(account.timing || 'unknown');
-    const values: Record<keyof typeof weights, number | undefined> = {fit: account.fit_score, intent: account.intent_signals, relationship: account.relationship, timing: tf.state === 'affirmed' ? tf.score : undefined};
+    const values: Record<keyof typeof weights, number | undefined> = {fit: suppliedScore(account.fit_score, 'fit'), intent: suppliedScore(account.intent_signals, 'intent'), relationship: suppliedScore(account.relationship, 'relationship'), timing: tf.state === 'affirmed' ? suppliedScore(tf.score, 'timing') : undefined};
     const keys = Object.keys(weights) as Array<keyof typeof weights>;
     const unknown = keys.filter(k => values[k] == null);
     const low = keys.reduce((n,k) => n + (values[k] ?? 0) * weights[k] / 100, 0);

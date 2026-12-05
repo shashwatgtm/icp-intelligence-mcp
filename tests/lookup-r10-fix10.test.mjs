@@ -12,10 +12,10 @@ test('R10 fix 10: the same dated AI partnership reaches triggers, HEART and scor
   try { const answer = await T.lookupSection('icp_scoring_model', { test_accounts: ['velvet-orbit.test'], scoring_criteria: [{ criterion: 'AI investment', values: ['yes'] }] }); assert.doesNotMatch(answer.text, /MISSING:/); } finally { L.companyLookup = lookup; }
 });
 test('R10 fix 10: dated hiring facts score even without a board model; old event dates do not', () => {
-  const c = co({ news: [fact('hiring', `12 engineering roles opened in a hiring burst (published ${day})`)] });
+  const c = co({ news: [fact('hiring', `12 engineering roles opened in a hiring burst (published ${day})`, {source:'Lever job board'})] });
   assert.equal(T.scoreCriterion(c, { criterion: 'Hiring burst', values: ['10+ roles'] }).points, 15);
   c.news[0].event_date = '2021-01-01';
-  assert.equal(T.scoreCriterion(c, { criterion: 'Hiring burst', values: ['yes'] }).points, undefined);
+  assert.equal(T.scoreCriterion(c, { criterion: 'Hiring burst', values: ['yes'] }).points, 0);
   const ai = co({ news: [fact('partnership', `AI partnership launched in 2021 (published ${day})`)] });
-  assert.equal(T.scoreCriterion(ai, { criterion: 'AI investment', values: ['yes'] }).points, undefined);
+  assert.equal(T.scoreCriterion(ai, { criterion: 'AI investment', values: ['yes'] }).points, 0);
 });

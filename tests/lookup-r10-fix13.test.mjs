@@ -19,7 +19,7 @@ test('R10 fix 13: old round is dated and labelled, and a later round wins regard
 });
 test('R10 fix 13: an undated later stage prevents scoring an older stage as current', () => {
   const c = co(); record(c, 'Velvet Orbit raised Series B on May 12, 2022.'); record(c, 'Velvet Orbit raised Series D.');
-  assert.equal(T.scoreCriterion(c, { criterion: 'Funding stage', values: ['Series B'] }).points, undefined);
+  assert.equal(T.scoreCriterion(c, { criterion: 'Funding stage', values: ['Series B'] }).points, 0);
 });
 test('R10 fix 13: homepage round text is read with its own event date', async () => {
   await network(async url => new Response(url.endsWith('/robots.txt') ? '' : '<title>Velvet Orbit</title><p>Velvet Orbit raised Series B on May 12, 2022 to develop workflow software.</p>'), async () => {

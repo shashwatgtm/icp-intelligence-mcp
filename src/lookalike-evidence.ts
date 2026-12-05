@@ -2,6 +2,7 @@
 // company lookups, never caller-written customer lists. Cold discovery uses SEC SIC.
 import { companyLookupOrGuess, getText, website, recentPublicCompanies, cite, e, safeUrl, namesPerson, namesPersonUrl } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
+import { peerGate } from './evidence-gate.ts';
 import { liveSite } from './signals.ts';
 
 export async function withinBudget<T>(work: Promise<T>, ms: number, fallback: T): Promise<T> {
@@ -19,15 +20,17 @@ const boardFacts = (c: Company): Fact[] => {
 };
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export function compareLookalikeEvidence(a: Company, b: Company): { strong: boolean; score: number; reasons: string[]; why: string } {
+  const gate = peerGate(a, b);
+  if (!gate.verified) return { strong: false, score: 0, reasons: [], why: gate.reason };
   const ac = customerFacts(a), bc = customerFacts(b);
   const shared = ac.filter(x => bc.some(y => key(x.value) === key(y.value)));
   const ab = boardFacts(a), bb = boardFacts(b), board = ab.find(x => bb.some(y => y.value === x.value));
   const sa = sector(a), sb = sector(b), sameSector = !!sa && !!sb && sa.value.slice(0, 4) === sb.value.slice(0, 4);
-  const reasons: string[] = [];
+  const reasons: string[] = [`${gate.shared}; ${gate.facts.map(f => `${e(f.value)} (${cite(f)})`).join('; ')}`];
   if (shared.length) reasons.push(`shared named customers: ${shared.map(f => e(f.value)).join(', ')} (${cite(shared[0])}; ${cite(bc.find(f => key(f.value) === key(shared[0].value))!)})`);
   if (board) reasons.push(`same job board stack: ${e(board.value)} (${cite(board)}; ${cite(bb.find(f => f.value === board.value)!)})`);
   if (sameSector) reasons.push(`same filings sector: ${e(sa!.value.slice(0, 4))} (${cite(sa!)}; ${cite(sb!)})`);
-  const strong = shared.length >= 2 || shared.length >= 1 && (!!board || sameSector) || sameSector && !!board;
+  const strong = gate.verified;
   return { strong, score: shared.length * 3 + (sameSector ? 2 : 0) + (board ? 1 : 0), reasons,
     why: strong ? '' : board && !shared.length && !sameSector ? 'a shared job board alone is too weak' : sameSector ? 'a shared filing sector alone is too weak' : shared.length ? 'one shared customer without corroboration is too weak' : 'no shared named customers, job board or filing sector was verified' };
 }

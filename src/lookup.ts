@@ -5,8 +5,9 @@ import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers, observeFunding } from './signals.ts';
 import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
+import { currentScope } from './evidence-gate.ts';
 
-export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string };
+export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string; kind?: import('./evidence-gate.ts').FactKind };
 export function canonicalNewsUrl(raw: string): string {
   try {
     const u = new URL(raw);
@@ -796,7 +797,7 @@ const secCountry = (st: string) => US_STATES.has(st) ? 'United States' : SEC_COU
 // The SEC's own 8-K item titles, shortened.
 const ITEM: Record<string, string> = { '1.01': 'entry into a material definitive agreement', '1.02': 'termination of a material definitive agreement', '2.01': 'completion of acquisition or disposition of assets', '2.02': 'results of operations and financial condition', '2.03': 'creation of a direct financial obligation', '2.05': 'costs associated with exit or disposal activities', '2.06': 'material impairments', '3.01': 'notice of delisting or failure to satisfy a listing rule', '4.01': 'change in certifying accountant', '5.02': 'departure or election of directors or certain officers', '5.03': 'amendments to articles or bylaws', '5.07': 'submission of matters to a vote of security holders', '7.01': 'Regulation FD disclosure', '8.01': 'other events', '9.01': 'financial statements and exhibits' };
 export const DAY = 86_400_000;
-export const windowStart = () => new Date(Date.now() - 90 * DAY).toISOString().slice(0, 10);
+export const windowStart = () => currentScope().from;
 async function submissions(cik: string): Promise<any | undefined> {
   return cached('sec:sub:' + cik, async () => (await getJson(`https://data.sec.gov/submissions/CIK${cik.padStart(10, '0')}.json`, { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
 }
