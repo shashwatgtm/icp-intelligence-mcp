@@ -23,7 +23,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 
 | Fix | State | Tests and commit |
 |---|---|---|
-| 0. Classify 66 failures and preserve typed champion | Implementation and expectation updates complete; final targeted rerun pending | fix0-first and fix0-second receipts; final two files pending |
+| 0. Classify 66 failures and preserve typed champion | Complete: 64 PASS, 2 harness names NOT RUN | 32135c5 checkpoint; fix0-confirm 34/34; final commit named R12 fix 0 |
 | 1. Official market sizing | Not started | Pending |
 | 2. Events from completed actions | Not started | Pending |
 | 3. Seller time window | Not started | Pending |
@@ -33,7 +33,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 
 ## 66-name triage
 
-Decisions below are based on source and saved baseline assertions; validation is pending. Original test names are retained for comparison.
+Decisions below are validated against the latest per-file targeted receipts: 64 PASS, two harness names NOT RUN. Original test names are retained for comparison.
 
 | File | Test | Decision | Reason |
 |---|---|---|---|
@@ -293,3 +293,5 @@ NOT RUN:
 ## Fix 0 checkpoint
 
 Restored legitimate typed champion titles and product-specific role hypotheses. Aligned claim routing for industry, pricing and dated hiring geography; direct official-domain ties no longer require a missing P31. Preserved strict peer classes with synthetic positive/live/region/403/timeout fixtures. Older logo/stack-only peer expectations now explicitly refuse unverified peers. Updated full-denominator, zero-point and claim-specific MISSING expectations. The unclear-product test now checks the missing seller function and unresolved budget authority. New regression file lookup-r12-fix0.test.mjs: 3/3 passed. Fix0-second: lookup-r10-fix09 4/4; lookup-r7 13/13; lookup-r8 11/11; lookup-uniq 43/43. A customer-claim routing regression found during this run has been corrected; its rerun is pending. The two ph3-local harness names remain NOT RUN by instruction, with corresponding champion cases covered in real test files.
+
+Fix 0 validation complete: fix0-confirm passed 24/24 R9 tests and 10/10 R11 gate tests. The last R1b run retains only its two pre-existing failures outside the 66. One attempted non-existent file name (lookup-r11-evidence-gate.test.mjs) executed zero tests; the correct lookup-r11-gate.test.mjs subsequently passed. One timing assertion exceeded 8 seconds under host scheduling delay, then passed unchanged on the isolated rerun. No executable name from the supplied 66 remains failing. Next: Fix 1 official sizing.

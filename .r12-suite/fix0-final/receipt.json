@@ -1,0 +1,64 @@
+{
+  "label": "fix0-final",
+  "started": "2026-12-05T12:16:10.896Z",
+  "files": [
+    {
+      "file": "lookup-r11-evidence-gate.test.mjs",
+      "code": 1,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 254
+    },
+    {
+      "file": "lookup-r9.test.mjs",
+      "code": 1,
+      "tests": 24,
+      "pass": 23,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R9 budget: whole tool returns could not check before eight seconds"
+      ],
+      "ms": 18409
+    },
+    {
+      "file": "run20-r1b-quality.test.mjs",
+      "code": 1,
+      "tests": 25,
+      "pass": 23,
+      "fail": 2,
+      "skipped": 0,
+      "failing": [
+        "the repo has one sector reader: src/verticals.ts (byte copy of the shared one) and no own sellerSector rule",
+        "the seller's words decide the sector; the buyer's industry does not outrank them"
+      ],
+      "ms": 9033
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:16:38.606Z",
+  "totals": {
+    "files": 3,
+    "tests": 49,
+    "pass": 46,
+    "fail": 3,
+    "failedFiles": 3
+  }
+}
