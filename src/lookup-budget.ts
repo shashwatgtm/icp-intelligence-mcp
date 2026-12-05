@@ -1,17 +1,32 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-const deadlines = new AsyncLocalStorage<number>();
-export const remainingLookupMs = (cap: number): number => Math.max(0, Math.min(cap, (deadlines.getStore() ?? Infinity) - Date.now()));
+type Budget = { deadline: number; controller: AbortController; children: Set<Budget>; stop: () => void; memo: Map<string, Promise<unknown>> };
+const deadlines = new AsyncLocalStorage<Budget>();
+export const remainingLookupMs = (cap: number): number => {
+  const scope = deadlines.getStore();
+  return scope?.controller.signal.aborted ? 0 : Math.max(0, Math.min(cap, (scope?.deadline ?? Infinity) - Date.now()));
+};
+export const lookupSignal = (): AbortSignal | undefined => deadlines.getStore()?.controller.signal;
+export function memoLookup<T>(key: string, work: () => Promise<T>): Promise<T> {
+  const memo = deadlines.getStore()?.memo;
+  if (!memo) return work();
+  const old = memo.get(key); if (old) return old as Promise<T>;
+  const pending = work(); memo.set(key, pending); return pending;
+}
 
-// Nested sources inherit the earlier deadline. The timer also bounds misbehaving
-// transports that ignore AbortSignal; subsequent requests cannot start after it.
+// Arm the deadline before work starts. Completion, timeout and ancestor expiry
+// all cancel descendants, including fetches whose caller stopped waiting early.
 export async function runWithinLookupBudget<T>(ms: number, work: () => Promise<T>, fallback: () => T): Promise<T> {
-  const left = remainingLookupMs(ms);
+  const parent = deadlines.getStore(), left = remainingLookupMs(ms);
   if (left <= 0) return fallback();
-  return deadlines.run(Date.now() + left, async () => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    try {
-      return await Promise.race([work(), new Promise<T>(resolve => { timer = setTimeout(() => resolve(fallback()), left); })]);
-    } finally { if (timer) clearTimeout(timer); }
+  const scope: Budget = { deadline: Date.now() + left, controller: new AbortController(), children: new Set(), stop: () => {}, memo: parent?.memo || new Map() };
+  const cancel = () => { scope.controller.abort(); for (const child of scope.children) child.stop(); };
+  let timer: ReturnType<typeof setTimeout> | undefined, stopped = false;
+  const expired = new Promise<T>(resolve => {
+    scope.stop = () => { if (stopped) return; stopped = true; cancel(); resolve(fallback()); };
+    timer = setTimeout(scope.stop, left);
   });
+  parent?.children.add(scope);
+  try { return await deadlines.run(scope, () => Promise.race([Promise.resolve().then(work), expired])); }
+  finally { if (timer) clearTimeout(timer); cancel(); parent?.children.delete(scope); }
 }

@@ -11,7 +11,7 @@ import type { Company, Fact } from './lookup.ts';
 import { pointsFor, EXPLICIT_DISQUALIFIER } from './rw-icp.ts';
 import { liveSite, placeCountry, latestFunding, fundingIsOld } from './signals.ts';
 import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
-import { runWithinLookupBudget } from './lookup-budget.ts';
+import { runWithinLookupBudget, remainingLookupMs } from './lookup-budget.ts';
 import { BUSINESS } from './company-types.ts';
 import { locationQs, locationCountries, COUNTRY_LABELS } from './identity-regions.ts';
 export { locationQs, locationCountries } from './identity-regions.ts';
@@ -850,7 +850,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   const country: string | string[] | undefined = locQ || w?.countryIds[0];
   const queryMs = Math.max(0, Math.min(3000, deadline - Date.now()));
   const emptyQuery = { rows: [] as Candidate[], ok: true, why: '' };
-  const queryP = inds.length && !(typedLoc.length && !locQs.length) ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), queryMs) : Promise.resolve(emptyQuery), typedLoc.length ? Promise.resolve(emptyQuery) : sparqlRows(lookQuery(inds, w?.id || ''), queryMs)]) : undefined;
+  const queryP = remainingLookupMs(1000) >= 1000 && inds.length && !(typedLoc.length && !locQs.length) ? Promise.all([country ? sparqlRows(lookQuery(inds, w?.id || '', country), queryMs) : Promise.resolve(emptyQuery), typedLoc.length ? Promise.resolve(emptyQuery) : sparqlRows(lookQuery(inds, w?.id || ''), queryMs)]) : undefined;
   const peerP = siteP.then(() => typedLoc.length && !locQs.length
     ? { rows: [], dropped: ['Additional public evidence: required location could not be expanded to countries'] }
     : evidencePeers(c, deadline, locQs, locationQs));
@@ -864,6 +864,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
   if (!lines.length) lines.push(MISSING_LINE('Firmographic and technology signals for this customer'));
   let looks = '', extra = 0;
   const listedDomains = new Set<string>();
+  if (!queryP && remainingLookupMs(1000) < 1000) c.sources.push({source:'Wikidata lookalike query',status:'skipped',detail:'extra candidates skipped: less than one second of lookup budget remains',at});
   if (!queryP) {
     looks = `\n**Real lookalike companies:** 0 candidates passed: ${typedLoc.length && !locQs.length ? 'the asked region could not be expanded to countries' : 'no evidence: the seed needs a verified industry class'}.\n`;
     c.sources.push({ source: 'Wikidata lookalike query', status: 'skipped', detail: 'missing verified industry class or asked country', at });
@@ -873,6 +874,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
     const kept: { label: string; url: string; reasons: string }[] = [];
     const dropped: string[] = [];
     await withinBudget(Promise.all(candidates.map(async r => {
+      if (remainingLookupMs(1000) < 1000) { dropped.push(`${e(r.label)}: extra candidate skipped: less than one second of lookup budget remains`); return; }
       if (!r.businessIds.some(q => BUSINESS.has(q)) || !safeUrl(r.site)) { dropped.push(`${e(r.label)}: company instance and official website required`); return; }
       if (typedLoc.length && !r.countryIds.some(q => locQs.includes(q))) { dropped.push(`${e(r.label)}: outside the asked region or country not verified`); return; }
       const sharedIds = r.industryIds.filter(q => wdIds.includes(q));
@@ -913,7 +915,7 @@ async function lookalike(a: Record<string, unknown>): Promise<LookupResult> {
 }
 
 export async function lookupSection(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null> {
-  return withSellerScope(args, () => runWithinLookupBudget(7500, () => lookupSectionWork(tool, args), () => ({ text: '## Lookup\n\nCould not check all public evidence within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n', found: 0, companies: 1 })));
+  return withSellerScope(args, () => runWithinLookupBudget(7500, () => lookupSectionWork(tool, args), () => ({ text: '## Lookup\n\nCompany website, Wikidata, Wikipedia, GLEIF, SEC EDGAR and job boards: unavailable within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n', found: 0, companies: 1 })));
 }
 async function lookupSectionWork(tool: string, args: Record<string, unknown> | undefined): Promise<LookupResult | null> {
   const a = args || {};

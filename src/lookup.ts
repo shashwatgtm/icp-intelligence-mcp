@@ -4,7 +4,7 @@
 import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { boardHints, jobBoards, siteActivity, githubOrg, registers, observeFunding } from './signals.ts';
-import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
+import { remainingLookupMs, runWithinLookupBudget, lookupSignal, memoLookup } from './lookup-budget.ts';
 import { COUNTRY_ISO as ISO2, countryName, locationCountries as countriesForLocation } from './country-evidence.ts';
 import { currentScope } from './evidence-gate.ts';
 import { observeOwnership, setOwnership, infoboxOwner } from './ownership.ts';
@@ -109,14 +109,14 @@ async function hostAllowed(url: string): Promise<boolean> {
   hostChecks.set(h, { at: Date.now(), ok });
   return ok;
 }
-export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> } = {}): Promise<Got> {
+export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string>; retry?: boolean } = {}): Promise<Got> {
   const timeout = opts.timeoutMs ?? 5000;
   const fallback = (): Got => ({ ok: false, status: 0, url, text: '', error: 'could not check within the time budget' });
   return runWithinLookupBudget(timeout, async () => {
     const started = Date.now();
     const first = await getTextOnce(url, opts);
     // One retry for a fast transient failure, within this request's original deadline.
-    if (!first.ok && (first.status >= 500 || first.status === 0 && !/address not allowed|budget|timed out/.test(first.error || ''))
+    if (opts.retry !== false && !first.ok && (first.status >= 500 || first.status === 0 && !/address not allowed|budget|timed out/.test(first.error || ''))
       && Date.now() - started < 1000 && remainingLookupMs(timeout) >= 50) return getTextOnce(url, opts);
     return first;
   }, fallback);
@@ -124,16 +124,15 @@ export async function getText(url: string, opts: { timeoutMs?: number; maxBytes?
 async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: number; headers?: Record<string, string> }): Promise<Got> {
   const timeoutMs = remainingLookupMs(opts.timeoutMs ?? 5000);
   if (timeoutMs <= 0) return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  const signal = lookupSignal()!;
   try {
     let res: Response | undefined, at = url;
     for (let hop = 0; hop < 5; hop++) {
       if (!(await hostAllowed(at))) return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };
-      if (ctl.signal.aborted || remainingLookupMs(1) <= 0) return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
+      if (signal.aborted || remainingLookupMs(1) <= 0) return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
       const headers = new Headers({ Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) });
       headers.set('User-Agent', UA);
-      res = await fetch(at, { headers, redirect: 'manual', signal: ctl.signal });
+      res = await fetch(at, { headers, redirect: 'manual', signal });
       const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
       if (!loc) break;
       try { await res.body?.cancel(); } catch { /* ignore */ }
@@ -148,6 +147,7 @@ async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: n
       let n = 0;
       for (;;) {
         const { done, value } = await reader.read();
+        if (signal.aborted) return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };
         if (done) break;
         n += value.byteLength;
         text += dec.decode(value, { stream: true });
@@ -158,7 +158,7 @@ async function getTextOnce(url: string, opts: { timeoutMs?: number; maxBytes?: n
   } catch (e) {
     const msg = e instanceof Error ? (e.name === 'AbortError' ? 'timed out' : e.message) : 'error';
     return { ok: false, status: 0, url, text: '', error: msg.slice(0, 80) };
-  } finally { clearTimeout(t); }
+  }
 }
 export async function getJson(url: string, opts: Parameters<typeof getText>[1] = {}): Promise<{ data?: any; got: Got }> {
   const got = await getText(url, { ...opts, headers: { Accept: 'application/json', ...(opts?.headers || {}) } });
@@ -168,10 +168,14 @@ export async function getJson(url: string, opts: Parameters<typeof getText>[1] =
 const why = (g: Got) => g.error || (g.status ? `HTTP ${g.status}` : 'no answer');
 
 const cache = new Map<string, { at: number; value: unknown }>();
+const inFlight = new Map<string, Promise<unknown>>();
 async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < 600_000) return hit.value as T;
-  const value = await fn();
+  const existing = inFlight.get(key); if (existing) return existing as Promise<T>;
+  const pending = fn(); inFlight.set(key, pending);
+  let value: T;
+  try { value = await pending; } finally { inFlight.delete(key); }
   if (value !== undefined) cache.set(key, { at: Date.now(), value });
   if (cache.size > 200) cache.delete(cache.keys().next().value as string);
   return value;
@@ -614,6 +618,11 @@ function recordDomain(c: Company, domain: string, source: string, url: string, a
     c.facts.push({ field: 'record domain', value, source, url, fetched_at: at });
   }
 }
+export function optionalLookupAllowed(c: Company, source: string, purpose: string): boolean {
+  if (remainingLookupMs(1000) >= 1000) return true;
+  c.sources.push({ source, status: 'skipped', detail: `${purpose} skipped: less than one second of lookup budget remains`, at: now() });
+  return false;
+}
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
   await runWithinLookupBudget(3000, () => wikidataWork(c, name, domain, identity), () => {
     c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: 'could not check within the 3 second Wikidata budget', at: now() });
@@ -629,8 +638,12 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   // Round 8 (red team round 5, R13: mistral.ai gave "no company entity whose official website is mistral.ai", though Wikidata
   // lists it): with a domain, the entities whose official website is exactly that site are asked for directly, alongside the
   // name search, so a common word name (mistral, the wind) cannot hide the company. Every tool resolves through this one lookup.
-  const s = term ? await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 4000 }) : { data: undefined, got: { ok: false, status: 0, url: WD, text: '', error: 'no company name from the homepage' } };
-  const byUrl = await runWithinLookupBudget(s.data?.search?.length ? 250 : 1500, () => siteIds, () => [] as string[]);
+  let search: Awaited<ReturnType<typeof getJson>> | undefined, byUrl: string[] = [];
+  const nameSearch = term ? getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(term)}&language=en&type=item&limit=${domain ? 7 : 15}&format=json&origin=*`, { timeoutMs: 1600 }).then(r => { search = r; return (r.data?.search || []).map((x: any) => x.id) as string[]; }) : Promise.resolve([] as string[]);
+  const sites = siteIds.then(ids => { byUrl = ids; return ids; });
+  // A slow name search must not hide an entity already tied by its official site.
+  await Promise.any([nameSearch, sites].map(async p => { const ids = await p; if (!ids.length) throw Error('no candidates'); return ids; })).catch(() => undefined);
+  const s = search || { data: undefined, got: { ok: false, status: 0, url: WD, text: '', error: 'name search unavailable within the time budget' } };
   if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
   const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
   if (!ids.length) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no entity for "${term}"`, at }); return; }
@@ -645,10 +658,10 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   // on another top level domain (backmarket.fr for backmarket.com) counts only with that name match.
   const entityNames = (e: any): string[] => [e.labels?.en?.value, ...(e.aliases?.en || []).map((x: any) => x.value), ...['P1448', 'P1449'].flatMap(p => (e.claims?.[p] || []).map((x: any) => x.mainsnak?.datavalue?.value?.text))].filter(Boolean);
   const named = (e: any) => !!term && entityNames(e).some(l => norm(l) === norm(term));
-  const geoIds = [...new Set(ents.flatMap(e => [...claimIds(e, 'P17'), ...claimIds(e, 'P159')]))];
+  const geoIds = [...new Set(ents.flatMap(e => ['P17','P159','P31','P452','P414','P127','P749','P1366','P355'].flatMap(p => claimIds(e, p))))].slice(0, 50);
   const geo = geoIds.length ? await getJson(`${WD}?action=wbgetentities&ids=${geoIds.join('|')}&props=labels&languages=en&format=json`, { timeoutMs: 700 }) : undefined;
   const label = (q: string) => geo?.data?.entities?.[q]?.labels?.en?.value || COUNTRY_LABELS.get(q) || '';
-  const hqIds = [...new Set(ents.flatMap(e => claimIds(e, 'P159')))].filter(q => !countriesForLocation(label(q)).length);
+  const hqIds = [...new Set(ents.filter(e => !claimIds(e, 'P17').length).flatMap(e => claimIds(e, 'P159')))].filter(q => !countriesForLocation(label(q)).length);
   const hqs = hqIds.length ? await getJson(`${WD}?action=wbgetentities&ids=${hqIds.join('|')}&props=claims|labels&languages=en&format=json`, { timeoutMs: 700 }) : undefined;
   const hqCountryIds = [...new Set(hqIds.flatMap(q => claimIds(hqs?.data?.entities?.[q], 'P17')))];
   const hqLabels = hqCountryIds.length ? await getJson(`${WD}?action=wbgetentities&ids=${hqCountryIds.join('|')}&props=labels&languages=en&format=json`, { timeoutMs: 700 }) : undefined;
@@ -677,9 +690,10 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   const id = pick.id, url = `https://www.wikidata.org/wiki/${id}`;
   if (!listingEntities.length) listingEntities = [pick];
   const refs = [...new Set([...listingEntities.flatMap(e => claimIds(e, 'P414')), ...['P31', 'P452', 'P17', 'P159', 'P127', 'P749', 'P1366', 'P355'].flatMap(p => claimIds(pick, p))])].slice(0, 50);
-  const labels: Record<string, string> = {};
-  if (refs.length) {
-    const l = await getJson(`${WD}?action=wbgetentities&ids=${refs.join('|')}&props=labels&languages=en&format=json&origin=*`, { timeoutMs: 3500, maxBytes: 2_000_000 });
+  const labels: Record<string, string> = Object.fromEntries(Object.entries<any>(geo?.data?.entities || {}).map(([q, e]) => [q, e?.labels?.en?.value || q]));
+  const missingRefs = refs.filter(q => !labels[q]);
+  if (missingRefs.length) {
+    const l = await getJson(`${WD}?action=wbgetentities&ids=${missingRefs.join('|')}&props=labels&languages=en&format=json&origin=*`, { timeoutMs: 3500, maxBytes: 2_000_000 });
     for (const [q, e] of Object.entries<any>(l.data?.entities || {})) labels[q] = e?.labels?.en?.value || q;
   }
   // A referenced item with no English label is left out (never printed as a bare Q number).
@@ -717,7 +731,8 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   add('parent organisation', w.parent.join(', ')); add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
   const parentProp = ['P127', 'P749', 'P1366'].find(p => (pick.claims?.[p] || []).some((x: any) => !x.qualifiers?.P582 && x.rank !== 'deprecated'));
-  if (parentProp) {
+  if (parentProp && !optionalLookupAllowed(c, 'Wikidata', 'ownership detail')) setOwnership(c, { status: 'ownership review required', fact: {field:'ownership', value:'Wikidata reports an ownership relationship; parent details skipped within the time budget', source:'Wikidata', url, fetched_at:at} });
+  if (parentProp && remainingLookupMs(1000) >= 1000) {
     const cl = (pick.claims[parentProp] || []).find((x: any) => !x.qualifiers?.P582 && x.rank !== 'deprecated');
     const parentId = cl?.mainsnak?.datavalue?.value?.id, parent = labels[parentId];
     const parentRecord = parentId ? await getJson(`${WD}?action=wbgetentities&ids=${parentId}&props=claims|labels&languages=en&format=json`, { timeoutMs: 900 }) : undefined;
@@ -726,7 +741,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
       const date = (cl.qualifiers?.P580 || cl.qualifiers?.P585)?.[0]?.datavalue?.value?.time?.slice(1,11);
       setOwnership(c, { parent, status: parentProp === 'P1366' ? 'merged' : parentProp === 'P127' ? 'acquired' : 'subsidiary', date, fact: { field: 'ownership', value: `${parentProp}: ${parent}${date ? ` since ${date}` : ''}`, source: 'Wikidata', url, fetched_at: at } });
       const exchanges = (pe?.claims?.P414 || []).filter((x: any) => !x.qualifiers?.P582 && x.rank !== 'deprecated');
-      if (exchanges.length) {
+      if (exchanges.length && optionalLookupAllowed(c, 'Wikidata', 'parent exchange detail')) {
         const exIds = exchanges.map((x: any) => x.mainsnak?.datavalue?.value?.id).filter(Boolean);
         const ex = await getJson(`${WD}?action=wbgetentities&ids=${exIds.join('|')}&props=labels&languages=en&format=json`, { timeoutMs: 700 });
         const values = exIds.map((q: string) => ex.data?.entities?.[q]?.labels?.en?.value).filter((v: string) => v && !/^Q\d+$/.test(v));
@@ -736,7 +751,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   }
   c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
   if (pick.sitelinks?.enwiki?.title) c.wikipediaTitle = String(pick.sitelinks.enwiki.title);
-  if (c.wikipediaTitle) await wikipediaListing(c, c.wikipediaTitle);
+  if (c.wikipediaTitle && optionalLookupAllowed(c, 'Wikipedia', 'linked infobox')) await wikipediaListing(c, c.wikipediaTitle);
 }
 
 // A Wikipedia infobox must be tied by its website or the already-resolved Wikidata entity.
@@ -744,7 +759,7 @@ export async function wikipediaListing(c: Company, title: string): Promise<void>
   const at = now(), source = 'Wikipedia';
   const get = async (name: string) => {
     const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(name)}&prop=wikitext&format=json`;
-    const r = await getJson(url, { timeoutMs: 900, maxBytes: 500_000 });
+    const r = await memoLookup('wikipedia:' + url, () => getJson(url, { timeoutMs: 900, maxBytes: 500_000 }));
     return { r, url, title: name, text: String(r.data?.parse?.wikitext?.['*'] || '') };
   };
   const field = (text: string, key: string) => text.match(new RegExp('\\|\\s*(?:' + key + ')\\s*=([^]*?)(?=\\n\\s*\\|\\s*[a-z_]+\\s*=|\\n}})', 'i'))?.[1]?.trim() || '';
@@ -759,13 +774,13 @@ export async function wikipediaListing(c: Company, title: string): Promise<void>
     return { ok: !conflict && (!!c.domain && !!site && (sameSite(site, c.domain) || sameBrandDomain(site, c.domain)) || exact && countryOK || !!c.ties.wikidata && c.wikipediaTitle === item.title), site };
   };
   let item = await get(title), match = tie(item);
-  if (!match.ok) {
+  if (!match.ok && optionalLookupAllowed(c, source, 'title search')) {
     const country = identityCountries(c)[0] || '';
     const search = await getJson(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(`${title} ${country}`)}&srlimit=3&format=json`, { timeoutMs: 900 });
-    for (const row of (search.data?.query?.search || []).slice(0, 3)) {
-      if (!row.title || row.title === title) continue;
-      const next = await get(String(row.title)), nextMatch = tie(next);
-      if (nextMatch.ok) { item = next; match = nextMatch; break; }
+    if (optionalLookupAllowed(c, source, 'extra title candidates')) {
+      const candidates = await Promise.all((search.data?.query?.search || []).slice(0, 3).filter((row: any) => row.title && row.title !== title).map((row: any) => get(String(row.title))));
+      const next = candidates.find((candidate: Awaited<ReturnType<typeof get>>) => tie(candidate).ok);
+      if (next) { item = next; match = tie(next); }
     }
   }
   if (!match.ok) { c.sources.push({ source, status: item.r.got.ok ? 'not found' : 'unavailable', detail: 'no infobox tied by website, brand domain or exact name and country', at }); return; }
@@ -782,10 +797,11 @@ export async function wikipediaListing(c: Company, title: string): Promise<void>
     const owner = infoboxOwner(field(item.text, key), key);
     if (!owner) continue;
     let corporate = owner.corporate;
+    if (!corporate && !optionalLookupAllowed(c, source, 'owner company verification')) continue;
     if (!corporate) {
       const search = await getJson(`${WD}?action=wbsearchentities&search=${encodeURIComponent(owner.parent)}&language=en&type=item&limit=3&format=json`, { timeoutMs: 600 });
       const ids = (search.data?.search || []).map((x: any) => x.id).filter((id: string) => /^Q\d+$/.test(id));
-      if (ids.length) {
+      if (ids.length && optionalLookupAllowed(c, source, 'owner entity detail')) {
         const records = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels&languages=en&format=json`, { timeoutMs: 600 });
         corporate = Object.values<any>(records.data?.entities || {}).some(e => norm(e.labels?.en?.value || '') === norm(owner.parent) && claimIds(e, 'P31').some(q => BUSINESS.has(q)) && !claimIds(e, 'P31').includes('Q5'));
       }
@@ -806,7 +822,9 @@ export function listingFact(c: Company): Fact | undefined {
 export function reconcileSources(c: Company): void {
   const weights = { skipped: 0, 'not found': 1, unavailable: 2, found: 3 };
   const statuses = new Map<string, SourceStatus>();
+  const skips = new Map<string, Set<string>>();
   for (const status of c.sources) {
+    if (status.status === 'skipped' && /skipped:/.test(status.detail)) { if (!skips.has(status.source)) skips.set(status.source, new Set()); skips.get(status.source)!.add(status.detail); }
     const old = statuses.get(status.source);
     if (!old || weights[status.status] >= weights[old.status]) statuses.set(status.source, status);
   }
@@ -815,7 +833,7 @@ export function reconcileSources(c: Company): void {
     if (statuses.get(source)?.status !== 'found') statuses.set(source, { source, status: 'found', detail: 'evidence read in this call', url: f.url, at: f.fetched_at });
   }
   if (listingFact(c)) c.facts = c.facts.filter(f => f.field !== 'listing status');
-  c.sources = [...statuses.values()];
+  c.sources = [...statuses.values()].map(s => ({ ...s, detail:[s.detail, ...[...(skips.get(s.source) || [])].filter(note => !s.detail.includes(note))].join('; ') }));
 }
 
 // --------------------------------------------------------------------------------------------------------------- GLEIF
@@ -836,6 +854,7 @@ async function gleifFacts(c: Company, rec: any, at: string, how: string, depends
   await gleifParents(c, String(lei));
 }
 export async function gleifParents(c: Company, lei: string): Promise<void> {
+  if (!optionalLookupAllowed(c, 'GLEIF', 'parent relationships')) return;
   const results = await Promise.all(['direct', 'ultimate'].map(async kind => {
     const base = `https://api.gleif.org/api/v1/lei-records/${encodeURIComponent(lei)}/${kind}-parent`;
     const [parent, relationship] = await Promise.all([getJson(base, {timeoutMs:700}), getJson(`${base}-relationship`, {timeoutMs:700})]);
@@ -956,16 +975,17 @@ export async function gdelt(c: Company, name: string | undefined): Promise<void>
 // ----------------------------------------------------------------------------------------------------------- SEC EDGAR
 // The SEC ticker list with each ticker's exchange (OTC is shown as OTC, never as a listing).
 type SecRow = { cik_str: number; ticker: string; title: string; exchange: string };
+let tickersOnce: Promise<Record<string, SecRow> | undefined> | undefined;
 async function secTickers(): Promise<Record<string, SecRow> | undefined> {
-  return cached('sec:tickers', async () => {
-    const primary = (await getJson('https://www.sec.gov/files/company_tickers.json', { timeoutMs: 2500, maxBytes: 6_000_000 })).data;
+  return tickersOnce ||= (async () => {
+    const primary = (await getJson('https://www.sec.gov/files/company_tickers.json', { retry: false, timeoutMs: 2500, maxBytes: 6_000_000 })).data;
     if (primary && Object.values(primary).some((r: any) => r?.cik_str && r?.title)) return Object.fromEntries(Object.entries(primary).filter(([, r]: [string, any]) => r?.cik_str && r?.title).map(([k, r]: [string, any]) => [k, { cik_str: Number(r.cik_str), title: String(r.title), ticker: String(r.ticker || ''), exchange: '' }]));
-    const d = (await getJson('https://www.sec.gov/files/company_tickers_exchange.json', { timeoutMs: 4000, maxBytes: 4_000_000, headers: { 'User-Agent': SEC_UA } })).data;
+    const d = (await getJson('https://www.sec.gov/files/company_tickers_exchange.json', { retry: false, timeoutMs: 2500, maxBytes: 4_000_000, headers: { 'User-Agent': SEC_UA } })).data;
     if (!Array.isArray(d?.data)) return undefined;
     const out: Record<string, SecRow> = {};
     d.data.forEach((r: any[], i: number) => { out[i] = { cik_str: Number(r[0]), title: String(r[1] || ''), ticker: String(r[2] || ''), exchange: String(r[3] || '') }; });
     return out;
-  });
+  })();
 }
 export const exchangeLabel = (x: string) => !x || x === 'null' ? 'exchange not given' : /^otc/i.test(x) ? 'OTC, over the counter, not a stock exchange listing' : x;
 const US_STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' '));
@@ -1045,6 +1065,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
       const prefix = uniq(rows.filter(r => !exact.includes(r) && names.some(n => norm(r.title).startsWith(n + ' '))));
       const tickerMatches = uniq(rows.filter(r => name && r.ticker.toUpperCase() === name.trim().toUpperCase()));
       const cands = exact.length ? exact : tickerMatches.length ? tickerMatches : prefix;
+      if (cands.length > 1 && !optionalLookupAllowed(c, 'SEC EDGAR', 'ambiguity candidates')) return;
       const examined = await Promise.all(cands.slice(0, 12).map(async row => {
         const sb = await submissions(String(row.cik_str));
         const website = cleanDomain(sb?.website), country = secBusinessCountry(sb);
@@ -1052,6 +1073,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
         const tie = sb ? identityTie(c, 'SEC EDGAR', sb.name || '', exact.length, country ? [country] : [], website ? [website] : []) : undefined;
         return { row, sb, website, tie: exactName || tie === 'website on record' ? tie : undefined };
       }));
+      if (examined.length && examined.every(x => !x.sb)) { c.sources.push({ source:'SEC EDGAR', status:'unavailable', detail:'submissions unavailable within the lookup budget', at }); return; }
       const tied = examined.filter(x => x.tie);
       if (tied.length !== 1) { identityNotFound(c, 'SEC EDGAR', at); return; }
       const hit = tied[0];
@@ -1110,7 +1132,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
     const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
       ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
     const needsRole = tr.field === 'governance';
-    if ((datedEvidence || needsRole) && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
+    if ((datedEvidence || needsRole) && optionalLookupAllowed(c, 'SEC EDGAR', 'filing detail') && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
       documentsRead++;
       const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
       if (document.ok) {
@@ -1151,6 +1173,8 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       try { if (plan.site !== false && d) await website(d, plan.pages || [], c, plan.maxPages ?? 3, ready); }
       finally { ready(); }
     });
+    const identityKey = () => JSON.stringify([c.name, c.domain, c.ties, identityCountries(c), c.hints]);
+    const firstIdentity = identityKey();
     const siteP = domain ? site(domain) : Promise.resolve();
     // Identity waits only for the first page, not its linked pages or another registry.
     const identity = domain ? runWithinLookupBudget(1800, () => home, () => undefined) : Promise.resolve();
@@ -1184,7 +1208,8 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     }
     // Newly discovered links or legal names can rescue an early miss, without delaying any first attempt.
     const retry = (label: string, work: () => Promise<unknown>) => {
-      if (remainingLookupMs(1200) < 300 || c.sources.some(s => s.source === label && s.status === 'found')) return Promise.resolve();
+      if (c.sources.some(s => s.source === label && s.status === 'found') || identityKey() === firstIdentity) return Promise.resolve();
+      if (!optionalLookupAllowed(c, label, 'retry with new identity')) return Promise.resolve();
       c.sources = c.sources.filter(s => s.source !== label);
       return source(label, work, 1200);
     };
@@ -1202,7 +1227,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
   const planned = [plan.site !== false ? 'Company website' : '', plan.wikidata !== false ? 'Wikidata' : '', plan.gleif !== false ? 'GLEIF' : '', plan.edgar !== false ? 'SEC EDGAR' : '', ...(plan.signals !== false && domain ? ['Job boards', 'Company feed', 'Company sitemap', 'GitHub'] : [])].filter(Boolean);
   for (const src of planned) if (!c.sources.some(s => s.source === src)) c.sources.push({ source: src, status: 'unavailable', detail: `no answer within the ${budgetMs / 1000} second lookup budget`, at: now() });
   // A name with no domain that Wikidata could not settle: US registrants whose name starts with it are candidates too.
-  if (!domain && name && !c.wikidata) {
+  if (!domain && name && !c.wikidata && budgetMs - (Date.now() - started) >= 1000 && optionalLookupAllowed(c, 'SEC EDGAR', 'additional ambiguous names')) {
     c.ambiguous ||= [];
     const t = await runWithinLookupBudget(Math.min(1500, budgetMs - (Date.now() - started)), secTickers, () => undefined);
     const want = norm(name);
@@ -1210,6 +1235,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       if (!c.ambiguous!.some(a => norm(a.label) === norm(r.title))) c.ambiguous!.push({ label: r.title, description: `SEC registrant, ticker ${r.ticker}, ${exchangeLabel(r.exchange)}`, source: 'SEC EDGAR', url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${String(r.cik_str).padStart(10, '0')}` });
     if (!c.ambiguous.length) delete c.ambiguous;
   }
+  else if (!domain && name && !c.wikidata && budgetMs - (Date.now() - started) < 1000) c.sources.push({source:'SEC EDGAR', status:'skipped', detail:'additional ambiguous names skipped: less than one second of lookup budget remains', at:now()});
   for (const f of c.news) if (/acquisition|merger/.test(f.field)) observeOwnership(c, f.value, f);
   const snapshot = structuredClone(c);
   reconcileIdentity(snapshot);

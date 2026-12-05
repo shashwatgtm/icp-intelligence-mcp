@@ -3,6 +3,7 @@
 import { companyLookupOrGuess, getText, website, recentPublicCompanies, cite, e, safeUrl, namesPerson, namesPersonUrl } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
 import { peerGate } from './evidence-gate.ts';
+import { remainingLookupMs } from './lookup-budget.ts';
 import { liveSite } from './signals.ts';
 
 export async function withinBudget<T>(work: Promise<T>, ms: number, fallback: T): Promise<T> {
@@ -37,11 +38,12 @@ export function compareLookalikeEvidence(a: Company, b: Company): { strong: bool
 
 type PeerRow = { company: Company; reasons: string[]; score: number; url: string };
 export async function evidencePeers(reference: Company, deadline: number, locations: string[], locationIds: (s: string) => string[]): Promise<{ rows: PeerRow[]; dropped: string[] }> {
-  const remaining = (cap: number) => Math.max(0, Math.min(cap, deadline - Date.now()));
+  const remaining = (cap: number) => remainingLookupMs(Math.max(0, Math.min(cap, deadline - Date.now())));
   const pool = recentPublicCompanies().filter(c => c.domain !== reference.domain && compareLookalikeEvidence(reference, c).reasons.length).slice(0, 8);
   const dropped: string[] = [];
   const sic = sector(reference);
-  if (sic && remaining(1000) > 0) {
+  if (sic && remaining(1000) < 1000) dropped.push('Additional sector candidates skipped: less than one second of lookup budget remains');
+  if (sic && remaining(1000) >= 1000) {
     const url = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=${sic.value.slice(0, 4)}&owner=exclude&count=20`;
     const directory = await withinBudget(getText(url, { timeoutMs: remaining(1000), maxBytes: 250_000 }), remaining(1000), undefined);
     const seeds: { name: string; cik: string }[] = [];
@@ -52,18 +54,18 @@ export async function evidencePeers(reference: Company, deadline: number, locati
       if (cik && name && !namesPerson(name) && name.length < 120 && !seeds.some(s => s.cik === cik)) seeds.push({ name, cik });
       if (seeds.length >= 4) break;
     }
-    for (const seed of seeds) {
-      if (remaining(1200) <= 0) break;
+    await Promise.all(seeds.map(async seed => {
+      if (remaining(1200) < 1000) { dropped.push(`${e(seed.name)}: extra candidate skipped: less than one second of lookup budget remains`); return; }
       const peer = await withinBudget(companyLookupOrGuess(seed.name, undefined, { site: false, edgar: false, gleif: false, signals: false, budgetMs: remaining(1200) }), remaining(1200), undefined);
-      if (!peer?.domain || Number(peer.wikidata?.cik || peer.ties.cik) !== Number(seed.cik)) { dropped.push(`${e(seed.name)}: could not tie the sector record to an official website`); continue; }
-      if (peer.domain === reference.domain || pool.some(c => c.domain === peer.domain)) continue;
+      if (!peer?.domain || Number(peer.wikidata?.cik || peer.ties.cik) !== Number(seed.cik)) { dropped.push(`${e(seed.name)}: could not tie the sector record to an official website`); return; }
+      if (peer.domain === reference.domain || pool.some(c => c.domain === peer.domain)) return;
       peer.facts.push({ field: 'SEC industry code', value: sic.value, source: 'SEC same-sector directory', url, fetched_at: new Date().toISOString() });
       pool.push(peer);
-    }
+    }));
   }
   const rows: PeerRow[] = [];
   await withinBudget(Promise.all(pool.slice(0, 6).map(async peer => {
-    if (remaining(1600) <= 0) return;
+    if (remaining(1600) < 1000) { dropped.push(`${e(peer.name || peer.domain)}: extra candidate skipped: less than one second of lookup budget remains`); return; }
     if (!peer.pages.some(p => p.kind === 'customers')) await withinBudget(website(peer.domain!, ['customers'], peer, 1), remaining(1600), '');
     if (locations.length) {
       const countries = peer.wikidata?.countries || peer.facts.filter(f => f.field === 'country').flatMap(f => f.value.split(/[,;]/));
@@ -71,7 +73,7 @@ export async function evidencePeers(reference: Company, deadline: number, locati
     }
     const match = compareLookalikeEvidence(reference, peer);
     if (!match.strong) { dropped.push(`${e(peer.name || peer.domain)}: ${match.why}`); return; }
-    if (namesPersonUrl(`https://${peer.domain}/`) || remaining(1500) <= 0) { dropped.push(`${e(peer.name || peer.domain)}: could not check within the time budget`); return; }
+    if (namesPersonUrl(`https://${peer.domain}/`) || remaining(1500) < 1000) { dropped.push(`${e(peer.name || peer.domain)}: could not check within the time budget`); return; }
     const live = await withinBudget(liveSite(`https://${peer.domain}/`), remaining(1500), { ok: false, unconfirmed: true, url: '', why: 'could not check within the time budget' });
     if (!live.ok) { dropped.push(`${e(peer.name || peer.domain)}: ${live.unconfirmed ? 'could not check' : 'website not live'} (${e(live.why)})`); return; }
     rows.push({ company: peer, reasons: match.reasons, score: match.score, url: safeUrl(live.url) });
