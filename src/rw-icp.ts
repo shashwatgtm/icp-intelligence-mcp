@@ -825,35 +825,16 @@ function plan(d: GapDeps, cur: ProfileRead, idl: ProfileRead, curSeg: string[], 
 // ---------------------------------------------------------------------------
 // the scoring model: points per value
 // ---------------------------------------------------------------------------
-const GRADED_NAME = /\b(?:size|employees?|headcount|revenue|budget|timeline|timing|urgency|stage|tier|volume|spend|score|maturity|authority|readiness|priority|level|number|count|sites?|branches|locations?|stores?|outlets?|age|years?|months?|days?|quarter|deal value|acv|arr|growth)\b/i;
-// A value is ordered by nature when it holds a standalone number or range, or is one of the plain grading words as a whole value
-// ("D2C", "B2B" and "3PL" are names, not numbers; "Large omnichannel brands" is a customer type, not a grade).
-const GRADED_NUMBER = /(?<![A-Za-z0-9])\d[\d,.]*\+?(?![A-Za-z])/;
-const GRADED_WORD = /^(?:yes|no|partly|partial|none|high|medium|low|large|small|mid|midsize|mid-size|active|active project|planned|planning|exploring|confirmed|unknown|this (?:quarter|year|month)|next (?:quarter|year)|immediate|urgent|soon|later|always|sometimes|never|strong|weak|good|poor|full|some|high fit|medium fit|low fit|budget planned|no budget|confirmed budget)$/i;
-const NONE_VALUE = /^(?:none|no|other|others|none of (?:these|the above)|not applicable|n\/a|unknown|not (?:sure|known|listed))\b/i;
-// Host review 30 Oct 2026: a value that says the thing is missing ("Not documented", "Absent", "Without a sponsor") never scores points.
-const DISQUALIFIER = /\b(?:competitor|competing|rival|in-house|homegrown|own (?:product|tool|platform|solution)|built (?:its|their) own)\b/i;
-const NEGATIVE_VALUE = /^(?:not|no|non|without|absent|missing|lacking|never|none|undocumented|unconfirmed|unqualified|unknown)\b/i;
-
 export type PointKind = 'single' | 'graded' | 'named';
-// Every seller-listed matching value receives the same criterion weight. Order is not preference.
-export function pointsFor(criterion: string, values: string[], weight: number, userGiven: boolean): { kind: PointKind; points: number[]; closing: boolean } {
-  if (!userGiven) return { kind: 'graded', points: [], closing: false };
-  // Uniqueness round 3: a value or criterion that reads as a competing or in-house product is a disqualifier and scores 0.
-  // Round 4 (ICP red team round 2: "own product exists" and "no own product" both scored 0): a value that negates the disqualifier
-  // ("no own product", "no competitor in place") is the good value and scores; for a disqualifier criterion ("Uses a competing
-  // product"), a plain "no" is the good value and a plain "yes" scores 0.
-  const disqCrit = DISQUALIFIER.test(criterion);
-  const bad = (v: string) => { const t = v.trim(); const neg = NEGATIVE_VALUE.test(t); if (DISQUALIFIER.test(t)) return !neg; return disqCrit ? !neg : neg; };
-  if (values.length === 1) return { kind: 'single', points: [bad(values[0]) ? 0 : weight], closing: false };
-  const negative = values.map(bad);
-  if (values.length === 2 && negative.filter(Boolean).length === 1) return { kind: 'graded', points: negative.map((n) => (n ? 0 : weight)), closing: false };
-  const graded = GRADED_NAME.test(criterion) || values.filter((v) => GRADED_NUMBER.test(v) || GRADED_WORD.test(v.trim())).length * 2 >= values.length;
-  // R10: all stated ranges and stages score flat; no positional discount.
-  if (graded) return { kind: 'named', points: values.map((v, i) => (negative[i] || NONE_VALUE.test(v.trim()) ? 0 : weight)), closing: false };
-  const last = values.length - 1;
-  const closing = NONE_VALUE.test(values[last].trim());
-  return { kind: 'named', points: values.map((_v, i) => ((closing && i === last) || negative[i] ? 0 : weight)), closing };
+export const EXPLICIT_DISQUALIFIER = /\b(?:exclude|excludes|excluded|disqualify|disqualifies|disqualified|not a fit)\b/i;
+export function pointsFor(criterion: string, values: string[], weight: number, userGiven: boolean): { kind: PointKind; points: number[]; closing: boolean; rule: string } {
+  if (!userGiven) return { kind: 'graded', points: [], closing: false, rule: 'example model' };
+  const excluded = EXPLICIT_DISQUALIFIER.test(criterion);
+  const bad = (value: string) => EXPLICIT_DISQUALIFIER.test(value) || excluded && !/^(?:no|none|without|not yet|not using)\b/i.test(value.trim());
+  return { kind: values.length === 1 ? 'single' : 'named', points: values.map(v => bad(v) ? 0 : weight), closing: false,
+    rule: excluded || values.some(v => EXPLICIT_DISQUALIFIER.test(v))
+      ? 'explicit seller exclusion: matching excluded values score 0; other listed matches score full weight'
+      : 'seller-listed matches score full weight, including stated absence or need; unlisted values score 0' };
 }
 
 // ---------------------------------------------------------------------------

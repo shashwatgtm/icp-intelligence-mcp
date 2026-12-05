@@ -1163,7 +1163,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
         const pf = kindOf(c);
         const labels = c.values.map(v2 => valueLabel(c, v2));
         const inFull = (l: string) => l.endsWith('(full wording below)');
-        if (pf.kind === 'single' && pf.points[0] === 0) return [`${labels[0]} (0 pts: reads as a disqualifier, such as a competing or in-house product; screen these out)`];
+        if (pf.kind === 'single' && pf.points[0] === 0) return [`${labels[0]} (0 pts: explicit seller exclusion)`];
         if (pf.kind === 'single') return [inFull(labels[0]) ? `${labels[0]}: ${c.weight} pts if it applies, 0 if not` : `${labels[0]} (${c.weight} pts; 0 if not)`];
         const out = labels.map((l, i) => (inFull(l) ? `${l}: ${pf.points[i]} pts` : `${l} (${pf.points[i]} pts)`));
         return pf.kind === 'named' && !pf.closing ? [...out, 'Anything not listed above (0 pts)'] : out;
@@ -1275,7 +1275,7 @@ ${EXAMPLES} Every point value and band below is an example.
 
 | Criterion | Weight | Scoring Values |
 |-----------|--------|----------------|
-${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${c.values.length ? escapePiece(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} |`).join('\n')}
+${criteria.map(c => `| **${c.criterion}**${userGiven ? `; Rule: ${escapePiece(kindOf(c).rule)}` : ''} | ${c.weight} pts | ${c.values.length ? escapePiece(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} |`).join('\n')}
 ${pointsExplained ? `\n${pointsExplained} All of these points are examples to adjust.\n` : ''}${longValues.length ? `\n**Full wording of the long values**:\n${longValues.map(x => `- ${x.criterion}: ${x.value}`).join('\n')}\n` : ''}
 **Maximum Score**: ${maxScore} points ${EXAMPLE}
 

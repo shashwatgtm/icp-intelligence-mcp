@@ -5,7 +5,7 @@
 // Relationship is never read from public data, it is asked from the seller.
 import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews, listingFact, triggerOf, newsDate, olderNews } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
-import { pointsFor } from './rw-icp.ts';
+import { pointsFor, EXPLICIT_DISQUALIFIER } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
 import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
@@ -326,7 +326,7 @@ async function sellerEvidence(tool: string, a: Record<string, unknown>, title: s
 // disqualifier (no, none, a competing or in-house product) scores 0. A criterion with no public fact is MISSING: it is left out
 // of the score, never counted as 0. A tier is given only when facts cover at least 60% of the weight.
 const WEIGHT: Record<string, number> = { critical: 25, important: 15, nice_to_have: 10 };
-const DISQUALIFY = /^(?:not|no|non|none|without|never)\b|\b(?:competitor|competing|rival|in-house|homegrown|own (?:product|tool|platform|solution))\b/i;
+const DISQUALIFY = EXPLICIT_DISQUALIFIER;
 const REGION: [RegExp, RegExp][] = [
   [/\b(north america|usa?|united states|americas)\b/i, /^United States|^Canada|^Mexico/], [/\b(uk|united kingdom|britain|england)\b/i, /^United Kingdom/],
   [/\b(europe|eu|emea)\b/i, /^(United Kingdom|Germany|France|Spain|Italy|Netherlands|Kingdom of the Netherlands|Sweden|Norway|Denmark|Finland|Ireland|Belgium|Austria|Switzerland|Poland|Portugal|Estonia|Czech Republic|Greece|Luxembourg)$/],
@@ -365,7 +365,7 @@ function sizeBounds(v: string): [number, number] | undefined {
   if (/^\s*(<|under|below|less than|fewer than)/i.test(v)) return [0, ns[0] - 1];
   return ns.length >= 2 ? [ns[0], ns[1]] : [ns[0], ns[0]];
 }
-type Cell = { criterion: string; weight: number; fact?: Fact; shown?: string; evidence?: { label: string; fact: Fact }[]; points?: number; matched?: string; missing?: string };
+type Cell = { criterion: string; weight: number; rule?: string; fact?: Fact; shown?: string; evidence?: { label: string; fact: Fact }[]; points?: number; matched?: string; missing?: string };
 function cellEvidence(cell: Cell): string {
   return cell.evidence?.length ? cell.evidence.map(x => `${e(x.label)} (${cite(x.fact)})`).join('; ')
     : `${e(String(cell.shown).slice(0, 240))}${cell.fact ? ` (${cite(cell.fact)})` : ''}`;
@@ -430,14 +430,35 @@ function scopedEvidence(c: Company, cell: Cell, vals: string[], kind: 'pricing' 
   cell.missing = `no evidence supporting or contradicting the ${kind} values you listed`;
   return cell;
 }
+// Absence must be stated in evidence; a missing page tag is never proof of absence.
+function polarityCell(c: Company, cell: Cell, vals: string[], pts: (i: number) => number): Cell | undefined {
+  const polarity = (t: string) => /\b(?:no|without|not yet using|not using)\b/i.test(t) ? 'absent' : /\bneeds?\b/i.test(t) ? 'need' : 'present';
+  const target = polarity(cell.criterion);
+  if (target === 'present' && !vals.some(v => polarity(v) !== 'present' && v.trim().split(/\s+/).length > 1)) return undefined;
+  const pool = [...c.facts, ...c.tech, ...c.pages.flatMap(p => [p.title, p.description, ...p.blocks].filter(Boolean).map(value => ({ field: 'stated company condition', value, ...pageRef(p) })))];
+  const subject = (t: string) => t.toLowerCase().replace(/\b(?:no|without|not|yet|using|uses?|needs?|has|have|with|a|an|the|companies|company|currently|existing|in|place)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(w => w.length > 1);
+  for (let i = 0; i < vals.length; i++) {
+    const value = /^(yes|present|true|confirmed|matches)$/i.test(vals[i]) ? cell.criterion : vals[i];
+    const words = subject(value);
+    if (!words.length) continue;
+    const f = pool.find(f => polarity(f.value) === polarity(value) && words.every(w => new RegExp(`\\b${w}\\b`, 'i').test(f.value)));
+    if (f) { cell.fact = f; cell.shown = f.value; cell.points = pts(i); cell.matched = vals[i]; return cell; }
+  }
+  if (target !== 'present') { cell.missing = 'no explicit public evidence of the seller-stated absence or need'; return cell; }
+  return undefined;
+}
 export function scoreCriterion(c: Company, k: { criterion?: string; importance?: string; values?: string[] }): Cell {
   const criterion = String(k.criterion || 'criterion'), n = criterion.toLowerCase();
   const weight = WEIGHT[String(k.importance || 'important')] ?? 15;
-  const vals = (k.values || []).map(String).filter(Boolean);
+  const offered = (k.values || []).map(String).filter(Boolean);
+  const vals = offered.map(v => v.replace(/^(?:exclude|disqualify|not a fit)\s*[: -]?\s*/i, ''));
   const cell: Cell = { criterion, weight };
   // The public facts and the typed matrix use the same flat points per listed value.
-  const pf = pointsFor(criterion, vals, weight, true);
+  const pf = pointsFor(criterion, offered, weight, true);
+  cell.rule = pf.rule;
   const pts = (i: number) => pf.points[i] ?? 0;
+  const polarity = polarityCell(c, cell, vals, pts);
+  if (polarity) return polarity;
   const kind = criterionKind(k);
   if (kind !== 'other') return scopedEvidence(c, cell, vals, kind, pts);
   const topic = signalTopic(k);
@@ -639,7 +660,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
     const got = filled.reduce((s, x) => s + (x.points || 0), 0), max = filled.reduce((s, x) => s + x.weight, 0);
     const cover = total ? max / total : 0, pct = max ? Math.round(100 * got / max) : 0;
     const tier = cover < 0.6 ? 'no tier' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 40 ? 'C' : 'D';
-    const rows = cells.map(x => `| ${e(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
+    const rows = cells.map(x => `| ${e(x.criterion)}; Rule: ${e(x.rule || '')} | ${x.weight} | ${x.missing ? `MISSING: ${e(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${e(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
     const verdict = !max ? `**No score:** none of the ${cells.length} criteria has a public fact, so ${label} cannot be scored from public data. Score it from discovery.`
       : cover < 0.6 ? `**Partial score: ${got} of ${max}** on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight). No tier: facts cover less than 60% of the weight, and MISSING is not 0.`
       : `**Score: ${got} of ${max} (${pct}%), tier ${tier}**, on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight)${filled.length < cells.length ? '; the rest are MISSING and left out, not scored 0' : ''}.`;
