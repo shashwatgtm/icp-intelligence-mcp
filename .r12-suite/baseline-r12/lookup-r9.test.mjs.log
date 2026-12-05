@@ -1,0 +1,388 @@
+✖ R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero (6.0321ms)
+✖ R9 fix 1: no evidence contributes neither points nor weight nor tier (33.9122ms)
+✖ R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account (11.2534ms)
+✖ R9 fix 2: name and values route credit and usage based pricing to pricing evidence (1.1306ms)
+✔ R9 fix 2: who they sell to uses customer evidence and requests customer pages (2.1669ms)
+✔ R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page (11.7649ms)
+✔ R9 fix 5: article title or body types a trigger, never its URL words (87.8132ms)
+✔ R9 fix 5: fictional personal names in titles or URL slugs are excluded (0.5694ms)
+✖ R9 fix 6: timeout means could not check, never website not live (5.237ms)
+✖ R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment (3.0588ms)
+✖ R9 fix 7: a tied job board preserves a dated AI hiring burst (12.0593ms)
+✔ R9 fix 7: scoring requests dated source pages and filing content (0.7476ms)
+✔ R9 fix 7: tied filing document supplies its own dated AI evidence and URL (6.4662ms)
+✖ R9 fix 9: shared region expansion covers requested countries in scoring and search (2.1299ms)
+✖ R9 fix 10: every displayed industry fact cites its own source URL (6.903ms)
+✔ R9 fix 11: computed weights and points are labelled as calculations (1.0373ms)
+✖ R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak (3.2653ms)
+✔ R9 fix 8: company customer logos provide named customer evidence (0.9541ms)
+✖ R9 fix 8: same-sector discovery returns a corroborated peer without industry tags (4.1138ms)
+✖ R9 fix 8: two shared named customers discover a peer from recent public lookups (1.6083ms)
+✔ R9 budget: Wikidata stops within three seconds when a source never answers (1607.3477ms)
+✖ R9 budget: whole tool returns could not check before eight seconds (7515.6158ms)
+✖ R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence (2.9626ms)
+✖ R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict (1.8767ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 9
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9520.2148
+
+✖ failing tests:
+
+test at tests\lookup-r9.test.mjs:14:1
+✖ R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero (6.0321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:17:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:23:1
+✖ R9 fix 1: no evidence contributes neither points nor weight nor tier (33.9122ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Partial score: 15 of 15/. Input:
+  
+  '## Your model applied to real companies\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Amber Systems** (amber.test): Company website found (evidence read in this call)\n' +
+    '\n' +
+    'Weights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n' +
+    '\n' +
+    '**Amber Systems**\n' +
+    '\n' +
+    '| Criterion | Weight | Public fact | Points | Rule |\n' +
+    '|---|---|---|---|---|\n' +
+    '| Industry | 25 | no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Employee count | 15 | employees 120 (not a current count: check before you rely on it) ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 15 (matches "100-200") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '\n' +
+    '**Score: 15 of 40; 1 of 2 criteria verified** (38%), tier D.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:31:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Your model applied to real companies\n\n**Looked up at call time** (public company facts only):\n- **Amber Systems** (amber.test): Company website found (evidence read in this call)\n\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n\n**Amber Systems**\n\n| Criterion | Weight | Public fact | Points | Rule |\n|---|---|---|---|---|\n| Industry | 25 | no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Employee count | 15 | employees 120 (not a current count: check before you rely on it) ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 15 (matches "100-200") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n\n**Score: 15 of 40; 1 of 2 criteria verified** (38%), tier D.\n',
+    expected: /Partial score: 15 of 15/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:38:1
+✖ R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account (11.2534ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Ranking from public facts:\*\* 1\. Amber Systems \(25 of 25, 100%/. Input:
+  
+  '## Your model applied to real companies\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Basalt Systems** (basalt.test): Company website found (evidence read in this call)\n' +
+    '- **Amber Systems** (amber.test): Company website found (evidence read in this call)\n' +
+    '\n' +
+    'Weights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n' +
+    '\n' +
+    '**Basalt Systems**\n' +
+    '\n' +
+    '| Criterion | Weight | Public fact | Points | Rule |\n' +
+    '|---|---|---|---|---|\n' +
+    '| Industry | 25 | no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Employee count | 15 | employees 20 (not a current count: check before you rely on it) ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Founded | 15 | founded 1980 ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Funding | 15 | Seed, from "Seed funding" (2026-12-05) ([Company feed](https://basalt.test/news), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '\n' +
+    '**Score: 0 of 70; 3 of 4 criteria verified** (0%), tier D.\n' +
+    '\n' +
+    '**Amber Systems**\n' +
+    '\n' +
+    '| Criterion | Weight | Public fact | Points | Rule |\n' +
+    '|---|---|---|---|---|\n' +
+    '| Industry | 25 | Company website industry: developer tools ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 25 (matches "developer tools") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Employee count | 15 | no evidence: missing employee count supporting this employees claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Founded | 15 | no evidence: missing founding date supporting this founded claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '| Funding | 15 | no evidence: missing dated funding round supporting this stage claim (the round needs its own date) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    '\n' +
+    '**not scored: too few verified criteria; 1 of 4 criteria verified**.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:50:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Your model applied to real companies\n\n**Looked up at call time** (public company facts only):\n- **Basalt Systems** (basalt.test): Company website found (evidence read in this call)\n- **Amber Systems** (amber.test): Company website found (evidence read in this call)\n\nWeights are the example weights by importance (critical 25, important 15, nice to have 10), not calculated from your data. Each matching value scores the points shown for it in the scoring matrix below; a criterion with no relevant public fact has no evidence and contributes 0 points. Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n\n**Basalt Systems**\n\n| Criterion | Weight | Public fact | Points | Rule |\n|---|---|---|---|---|\n| Industry | 25 | no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Employee count | 15 | employees 20 (not a current count: check before you rely on it) ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Founded | 15 | founded 1980 ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Funding | 15 | Seed, from "Seed funding" (2026-12-05) ([Company feed](https://basalt.test/news), fetched 2026-12-05 11:14 UTC) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n\n**Score: 0 of 70; 3 of 4 criteria verified** (0%), tier D.\n\n**Amber Systems**\n\n| Criterion | Weight | Public fact | Points | Rule |\n|---|---|---|---|---|\n| Industry | 25 | Company website industry: developer tools ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC) | 25 (matches "developer tools") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Employee count | 15 | no evidence: missing employee count supporting this employees claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Founded | 15 | no evidence: missing founding date supporting this founded claim | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n| Funding | 15 | no evidence: missing dated funding round supporting this stage claim (the round needs its own date) | 0 | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n\n**not scored: too few verified criteria; 1 of 4 criteria verified**.\n',
+    expected: /Ranking from public facts:\*\* 1\. Amber Systems \(25 of 25, 100%/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:56:1
+✖ R9 fix 2: name and values route credit and usage based pricing to pricing evidence (1.1306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://amber.test/about'
+  - 'https://amber.test/pricing'
+                        ^
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:61:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://amber.test/about',
+    expected: 'https://amber.test/pricing',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:129:1
+✖ R9 fix 6: timeout means could not check, never website not live (5.237ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not check/i. Input:
+  
+  '## Lookalike signals from Amber Systems\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Amber Systems** (amber.test): Wikidata lookalike query not found (0 candidates passed)\n' +
+    '\n' +
+    '- Industry: **workflow orchestration**\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 of 1 candidates passed the evidence gate (10 requested).\n' +
+    '\n' +
+    'Candidates left out: Basalt Systems: company instance and official website required.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:142:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from Amber Systems\n\n**Looked up at call time** (public company facts only):\n- **Amber Systems** (amber.test): Wikidata lookalike query not found (0 candidates passed)\n\n- Industry: **workflow orchestration**\n\n**Real lookalike companies:** 0 of 1 candidates passed the evidence gate (10 requested).\n\nCandidates left out: Basalt Systems: company instance and official website required.\n',
+    expected: /could not check/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:147:1
+✖ R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment (3.0588ms)
+  AssertionError [ERR_ASSERTION]: Greenhouse job board
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:156:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:169:1
+✖ R9 fix 7: a tied job board preserves a dated AI hiring burst (12.0593ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:179:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:212:1
+✖ R9 fix 9: shared region expansion covers requested countries in scoring and search (2.1299ms)
+  AssertionError [ERR_ASSERTION]: EMEA: Nigeria
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:218:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:233:1
+✖ R9 fix 10: every displayed industry fact cites its own source URL (6.903ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Wikidata description: British IT company[^;]+\(https:\/\/www.wikidata.org\/wiki\/Q900201\)/. Input:
+  
+  '| Industry | 15 | SEC industry code: 7371 Services-Computer Programming Services ([SEC EDGAR](https://filings.test/amber-sector), fetched 2026-12-05 11:14 UTC) | 15 (matches "IT company") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:242:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '| Industry | 15 | SEC industry code: 7371 Services-Computer Programming Services ([SEC EDGAR](https://filings.test/amber-sector), fetched 2026-12-05 11:14 UTC) | 15 (matches "IT company") | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |',
+    expected: /Wikidata description: British IT company[^;]+\(https:\/\/www.wikidata.org\/wiki\/Q900201\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:256:1
+✖ R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak (3.2653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:260:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:274:1
+✖ R9 fix 8: same-sector discovery returns a corroborated peer without industry tags (4.1138ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Basalt Systems: \[basalt-r9.test\]/. Input:
+  
+  '## Lookalike signals from Amber Systems\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country); SEC EDGAR found (evidence read in this call); Company website found (evidence read in this call)\n' +
+    '\n' +
+    '- Technology seen on its homepage: **Ashby** ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC)\n' +
+    '- Filings sector: **7372 Prepackaged software** ([SEC EDGAR](https://amber.test/about), fetched 2026-12-05 11:14 UTC)\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n' +
+    '\n' +
+    'Additional candidates left out: Basalt Systems: no evidence: company instance and official website required.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:284:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from Amber Systems\n\n**Looked up at call time** (public company facts only):\n- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country); SEC EDGAR found (evidence read in this call); Company website found (evidence read in this call)\n\n- Technology seen on its homepage: **Ashby** ([Company website](https://amber.test/about), fetched 2026-12-05 11:14 UTC)\n- Filings sector: **7372 Prepackaged software** ([SEC EDGAR](https://amber.test/about), fetched 2026-12-05 11:14 UTC)\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n\nAdditional candidates left out: Basalt Systems: no evidence: company instance and official website required.\n',
+    expected: /Basalt Systems: \[basalt-r9.test\]/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:291:1
+✖ R9 fix 8: two shared named customers discover a peer from recent public lookups (1.6083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Slate Systems: \[slate-r9.test\]/. Input:
+  
+  '## Lookalike signals from Amber Systems\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+    '\n' +
+    '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:301:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from Amber Systems\n\n**Looked up at call time** (public company facts only):\n- **Amber Systems** (amber.test): Wikidata lookalike query skipped (missing verified industry class or asked country)\n\n- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n',
+    expected: /Slate Systems: \[slate-r9.test\]/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:317:1
+✖ R9 budget: whole tool returns could not check before eight seconds (7515.6158ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not check.*time budget/i. Input:
+  
+  '## Lookup\n' +
+    '\n' +
+    'Company website, Wikidata, Wikipedia, GLEIF, SEC EDGAR and job boards: unavailable within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:324:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookup\n\nCompany website, Wikidata, Wikipedia, GLEIF, SEC EDGAR and job boards: unavailable within the 7.5 second time budget. Unchecked facts are not evidence of poor fit or an inactive website.\n',
+    expected: /could not check.*time budget/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:328:1
+✖ R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence (2.9626ms)
+  AssertionError [ERR_ASSERTION]: Funding maturity
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:337:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r9.test.mjs:342:1
+✖ R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict (1.8767ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:345:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

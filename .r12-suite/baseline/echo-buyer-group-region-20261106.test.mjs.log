@@ -1,0 +1,15 @@
+(node:13372) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buyer_group_analyzer: India in target_company_size gives an India section and no question (629.3265ms)
+✔ buyer_group_analyzer: a negated country gives no India section (14.7641ms)
+✔ buyer_group_analyzer: a company name never selects a region (12.083ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1549.2779

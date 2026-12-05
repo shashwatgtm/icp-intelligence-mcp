@@ -1,0 +1,22 @@
+(node:18956) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/escape-inputs.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D39: account_prioritization: the same accounts box gives the same answer with JavaScript off and on (1310.4095ms)
+✔ D39: icp_scoring_model: the same scoring_criteria box gives the same answer with JavaScript off and on (72.5468ms)
+✔ D39: icp_interview_synthesizer: the same interview_notes box gives the same answer with JavaScript off and on (23.9247ms)
+✔ D39: icp_deep_dive: the same customers box gives the same answer with JavaScript off and on (40.1896ms)
+✔ D39: a JSON value in the box still works as today (19.758ms)
+✔ D39: a wrong line gets the browser's own message (1.5276ms)
+✔ D39: the weight boxes fill prioritization_weights with JavaScript off, as the browser does (25.2536ms)
+✔ pilot JS-off paths for https://gtmhelix.com (19.4563ms)
+✔ pilot JS-off paths for https://subfolder-pilot--gtmhelix-main.netlify.app (12.2168ms)
+✔ pilot missing Origin uses only an allowed Referer with the mirror path (1.8518ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2835.8726

@@ -1,0 +1,12 @@
+✔ R10 fix 03: listed company values score from every supported exchange evidence field (8.5336ms)
+✔ R10 fix 03: one source status survives an earlier miss and timeout (0.6958ms)
+✔ R10 fix 03: tied Wikipedia infobox listing becomes a scoring fact (50.9253ms)
+✔ R10 fix 03: Wikipedia infobox website establishes identity without Wikidata (5.7236ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 718.5701

@@ -1,0 +1,21 @@
+(node:3892) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Guide 26: the Indian private bank matches four recorded parts and is not proposed as an addition (3268.9376ms)
+✔ exact and equivalent recorded places and role spellings produce the same bounded comparison (6.9736ms)
+✔ a UAE bank retains the bank match and identifies the country and champion differences (34.8267ms)
+✔ same segment with another champion or trigger is a candidate change, not a new segment (26.6014ms)
+✔ a champion role never supplies missing signer evidence (5.1516ms)
+✔ missing or denied details stay unknown and never confirm complete fit (77.1087ms)
+✔ a broad bank criterion does not make a bank-facing software seller or a role title into a matching bank (6.8704ms)
+✔ line reordering preserves each record classification and missing fields (38.4141ms)
+✔ multiple candidate changes do not get ranked by the order of the supplied win lines (66.8105ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6170.6493

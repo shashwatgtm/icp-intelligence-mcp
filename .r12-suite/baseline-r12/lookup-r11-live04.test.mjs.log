@@ -1,0 +1,15 @@
+✔ R11 live 04: a shared industry class can pass with buyer side explicitly unchecked (4.662ms)
+✔ R11 live 04: vendor wording and consumer services conflict even with the same industry class (1.3727ms)
+✔ R11 live 04: software companies serving the same customer industry are peers (0.4728ms)
+✔ R11 live 04: candidate query requires business ancestry, official site, industry membership and country or headquarters (0.5808ms)
+✔ R11 live 04: discovery keeps local companies with unknown buyer side and drops association, token, vendor, consumer and foreign candidates (106.2446ms)
+✔ R11 live 04: cached lookalikes cannot bypass company or region requirements (3.8549ms)
+✔ R11 live 04: every country in the tools expanded regions has country codes and main city vocabulary (10.2355ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.61

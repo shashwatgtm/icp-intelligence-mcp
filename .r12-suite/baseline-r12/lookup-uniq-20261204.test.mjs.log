@@ -1,0 +1,348 @@
+✔ cleanDomain keeps company domains and refuses person profile hosts, local, numeric and malformed hosts (3.489ms)
+✔ privateAddress refuses private, loopback, link local, shared and reserved addresses (0.8226ms)
+✔ a host that resolves to a private address is never fetched (1.2585ms)
+✔ cleanName refuses instructions and links, and the refused text is not echoed (20.6316ms)
+✔ readPage drops contact data, cookie text, person names and script blocks, and keeps short verbatim text (9.4658ms)
+✔ techHints names only known vendors seen in script and link tags (1.3084ms)
+✔ safeUrl passes only http(s) and encodes characters that could break a link (0.3194ms)
+✔ triggerOf tags news titles by type (0.7198ms)
+✖ buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source (65.7373ms)
+✖ Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record (22.58ms)
+✖ a bare name shared by several companies lists the candidates and prints no facts (2.7455ms)
+✔ with no company to look up, the section says so and looks nothing up (0.5418ms)
+✔ round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read (1.1047ms)
+✖ round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full (8.3542ms)
+✖ round 3: the lookalike query has no company type filter and can run worldwide (0.38ms)
+✔ trimToCore keeps the core typed sections and drops sector notes and the reading guide (0.9188ms)
+✔ round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression) (1.1775ms)
+✔ round 4: own feed posts are dated and a funding stage is read only from a post that says it raised (16.2336ms)
+✔ round 4: job board links are read from the page and titles are counted by team (2.2592ms)
+✖ round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger (3.4783ms)
+✔ round 4: a guessed job board for a short common name is not used (wrong company risk) (2.3795ms)
+✖ round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5) (4.7833ms)
+✔ round 4: R10 explicit seller choices score full unless excluded (0.5543ms)
+✔ round 4: OTC is never shown as a listing (0.1865ms)
+✔ round 4: a parked domain is not a live lookalike (1.9431ms)
+✖ round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites (5.8907ms)
+✔ round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike (0.3824ms)
+✖ round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed (2.8191ms)
+✔ round 5: escapes that only matter at a line start are removed inside a line, kept at a line start (0.703ms)
+✖ round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles (0.8226ms)
+✔ round 5: a sitemap news page scores only with a publication date on the page itself (4.6036ms)
+✔ round 6: partnership wording wins over expand (0.1061ms)
+✔ round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address (1.5267ms)
+✔ round 6 (I03): a newsroom that lists many items with few readable dates says it could not read them (0.6092ms)
+✔ round 6 (I08): a report or study page is not a product launch (0.2428ms)
+✔ round 6 (I08): "IT services firm" is compared with an IT services company (3.3443ms)
+✔ round 6 (I01): a feed that lists only its latest 10 posts says "at least 10" (3.3547ms)
+✔ round 6 (S12): a name guess whose homepage does not fit the product context is not used (0.3936ms)
+✖ round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why (3.0167ms)
+✔ round 6 (I10): hiring advice says when the hiring team is not the team that buys the product (0.764ms)
+✔ round 6: a name typed in test_accounts is reported, never a blank line (7.9531ms)
+✔ round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context (0.1765ms)
+✖ round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped (2.9286ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 31
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 391.861
+
+✖ failing tests:
+
+test at tests\lookup-uniq-20261204.test.mjs:80:1
+✖ buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source (65.7373ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /GLEIF not found \(no active record tied by a legal name on its homepage or an exact legal name in IN\)/. Input:
+  
+  '## Buying group signals at ICICI Bank\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **ICICI Bank** (icicibank.com): Wikipedia unavailable (no infobox tied by website, brand domain or exact name and country); Wikidata found (ICICI Bank (Q1653258)); Company sitemap unavailable (sitemap unavailable within the lookup budget); Company website unavailable (HTTP 503); SEC EDGAR unavailable (the SEC ticker list did not load); GLEIF not found (several records share this name; none tied); GitHub unavailable (HTTP 503); Company feed not found (no RSS or Atom feed answered); Job boards unavailable (boards unavailable within the lookup budget)\n' +
+    '\n' +
+    'Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n' +
+    '**Seller input:** external threat monitoring. **Role hypotheses for this purchase at the target account:** Champion: Security Lead; economic buyer: Security budget owner; technical evaluator: Security Architect; end users: Security Operations team. Derived from what you sell; validate authority with the account.\n' +
+    '- **Listed on New York Stock Exchange (IBN)**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority. HEART E, economic buyer. ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n' +
+    '\n' +
+    '**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n' +
+    '\n' +
+    '| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n' +
+    '|---|---|---|---|---|\n' +
+    '| Economic buyer | E, Expert Authority | approve spend on external threat monitoring that holds up to finance, audit and group review | thin | listed (New York Stock Exchange (IBN)) ([Wikidata](https://www.wikidata.org/wiki/Q1653258), 2026-12-05 11:14 UTC) |\n' +
+    '\n' +
+    'MISSING public signal for: Champion (H), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.\n' +
+    '\n' +
+    '**Company facts used:**\n' +
+    '1. **country:** India ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n' +
+    '2. **stock exchange (as listed on Wikidata):** New York Stock Exchange (IBN) ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:97:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Buying group signals at ICICI Bank\n\n**Looked up at call time** (public company facts only):\n- **ICICI Bank** (icicibank.com): Wikipedia unavailable (no infobox tied by website, brand domain or exact name and country); Wikidata found (ICICI Bank (Q1653258)); Company sitemap unavailable (sitemap unavailable within the lookup budget); Company website unavailable (HTTP 503); SEC EDGAR unavailable (the SEC ticker list did not load); GLEIF not found (several records share this name; none tied); GitHub unavailable (HTTP 503); Company feed not found (no RSS or Atom feed answered); Job boards unavailable (boards unavailable within the lookup budget)\n\nTrigger window: default 90 days (2026-09-06 to 2026-12-05).\n**Seller input:** external threat monitoring. **Role hypotheses for this purchase at the target account:** Champion: Security Lead; economic buyer: Security budget owner; technical evaluator: Security Architect; end users: Security Operations team. Derived from what you sell; validate authority with the account.\n- **Listed on New York Stock Exchange (IBN)**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority. HEART E, economic buyer. ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n\n**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n\n| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n|---|---|---|---|---|\n| Economic buyer | E, Expert Authority | approve spend on external threat monitoring that holds up to finance, audit and group review | thin | listed (New York Stock Exchange (IBN)) ([Wikidata](https://www.wikidata.org/wiki/Q1653258), 2026-12-05 11:14 UTC) |\n\nMISSING public signal for: Champion (H), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.\n\n**Company facts used:**\n1. **country:** India ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n2. **stock exchange (as listed on Wikidata):** New York Stock Exchange (IBN) ([Wikidata](https://www.wikidata.org/wiki/Q1653258), fetched 2026-12-05 11:14 UTC)\n',
+    expected: /GLEIF not found \(no active record tied by a legal name on its homepage or an exact legal name in IN\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:108:1
+✖ Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record (22.58ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /tied by its legal name, VANTA INC\., shown on its own homepage \(vanta\.com\)/. Input:
+  
+  '## Buying group signals at Vanta\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **Vanta** (vanta.com): Company website found (pages read: home; none of the wanted pages linked from the homepage); GLEIF found (exact name (VANTA INC.) tied by legal name on the company website); Company sitemap not found (no sitemap.xml answered); Wikipedia unavailable (no infobox tied by website, brand domain or exact name and country); SEC EDGAR unavailable (the SEC ticker list did not load); GitHub unavailable (HTTP 503); Company feed not found (no RSS or Atom feed answered); Job boards unavailable (boards unavailable within the lookup budget); Wikidata not found (no entity for "Vanta")\n' +
+    '\n' +
+    'Trigger window: default 90 days (2026-09-06 to 2026-12-05).\n' +
+    '**Seller input:** x. **Role hypotheses for this purchase at the target account:** Champion: no evidence: missing seller buyer function; economic buyer: no evidence: missing seller buyer function; technical evaluator: no evidence: missing seller buyer function; end users: no evidence: missing seller buyer function. Derived from what you sell; validate authority with the account.\n' +
+    '- **Contracting entity on record:** VANTA INC., LEI 5493TESTVANTAINC0001, registered in US-DE, status ACTIVE. Put this name on the order form and the security questionnaire. ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n' +
+    '\n' +
+    '**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n' +
+    '\n' +
+    '| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n' +
+    '|---|---|---|---|---|\n' +
+    '| Economic buyer | E, Expert Authority | approve spend on x that holds up to finance, audit and group review | thin | contracting entity on record ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), 2026-12-05 11:14 UTC) |\n' +
+    '\n' +
+    'MISSING public signal for: Champion (H), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.\n' +
+    '\n' +
+    '**Company facts used:**\n' +
+    '1. **legal entity:** VANTA INC., LEI 5493TESTVANTAINC0001, registered in US-DE, status ACTIVE ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n' +
+    '2. **country:** United States ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:129:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Buying group signals at Vanta\n\n**Looked up at call time** (public company facts only):\n- **Vanta** (vanta.com): Company website found (pages read: home; none of the wanted pages linked from the homepage); GLEIF found (exact name (VANTA INC.) tied by legal name on the company website); Company sitemap not found (no sitemap.xml answered); Wikipedia unavailable (no infobox tied by website, brand domain or exact name and country); SEC EDGAR unavailable (the SEC ticker list did not load); GitHub unavailable (HTTP 503); Company feed not found (no RSS or Atom feed answered); Job boards unavailable (boards unavailable within the lookup budget); Wikidata not found (no entity for "Vanta")\n\nTrigger window: default 90 days (2026-09-06 to 2026-12-05).\n**Seller input:** x. **Role hypotheses for this purchase at the target account:** Champion: no evidence: missing seller buyer function; economic buyer: no evidence: missing seller buyer function; technical evaluator: no evidence: missing seller buyer function; end users: no evidence: missing seller buyer function. Derived from what you sell; validate authority with the account.\n- **Contracting entity on record:** VANTA INC., LEI 5493TESTVANTAINC0001, registered in US-DE, status ACTIVE. Put this name on the order form and the security questionnaire. ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n\n**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n\n| Role | HEART letter | Job this role hires the purchase for (JTBD) | Evidence | Cited public signals |\n|---|---|---|---|---|\n| Economic buyer | E, Expert Authority | approve spend on x that holds up to finance, audit and group review | thin | contracting entity on record ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), 2026-12-05 11:14 UTC) |\n\nMISSING public signal for: Champion (H), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.\n\n**Company facts used:**\n1. **legal entity:** VANTA INC., LEI 5493TESTVANTAINC0001, registered in US-DE, status ACTIVE ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n2. **country:** United States ([GLEIF](https://search.gleif.org/#/record/5493TESTVANTAINC0001), fetched 2026-12-05 11:14 UTC)\n',
+    expected: /tied by its legal name, VANTA INC\., shown on its own homepage \(vanta\.com\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:132:1
+✖ a bare name shared by several companies lists the candidates and prints no facts (2.7455ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Zeta Global/. Input:
+  
+  '## Buying group signals at Zeta\n' +
+    '\n' +
+    '**Which company do you mean?** "Zeta" could not be tied to one company for certain, so no facts were printed; the closest record is:\n' +
+    '- Zeta ([Wikidata](https://www.wikidata.org/wiki/Q1))\n' +
+    '\n' +
+    "Call again with the company's website domain to look up the right one.\n"
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:145:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `## Buying group signals at Zeta\n\n**Which company do you mean?** "Zeta" could not be tied to one company for certain, so no facts were printed; the closest record is:\n- Zeta ([Wikidata](https://www.wikidata.org/wiki/Q1))\n\nCall again with the company's website domain to look up the right one.\n`,
+    expected: /Zeta Global/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:169:1
+✖ round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full (8.3542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no funding round with its own date/. Input:
+  
+  'no evidence: missing dated funding round supporting this stage claim (the round needs its own date)'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:176:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing dated funding round supporting this stage claim (the round needs its own date)',
+    expected: /no funding round with its own date/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:186:1
+✖ round 3: the lookalike query has no company type filter and can run worldwide (0.38ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /wdt:P17/. Input:
+  
+  'SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (SAMPLE(?d) AS ?desc) (COUNT(DISTINCT ?ind) AS ?n) (GROUP_CONCAT(DISTINCT STR(?ind); separator="|") AS ?industryIds) (GROUP_CONCAT(DISTINCT STR(?businessClass); separator="|") AS ?businessIds) (GROUP_CONCAT(DISTINCT STR(?ctry); separator="|") AS ?countryIds) WHERE { VALUES ?ind { wd:Q16319025 } VALUES ?businessClass { wd:Q4830453 wd:Q783794 wd:Q6881511 wd:Q891723 wd:Q1058914 wd:Q18388277 wd:Q161726 wd:Q1589009 wd:Q167037 wd:Q219577 wd:Q2659904 wd:Q22687 wd:Q658255 wd:Q15911314 wd:Q1331793 wd:Q1320047 wd:Q210167 } ?item wdt:P31/wdt:P279* ?businessClass; wdt:P452/wdt:P279* ?ind; wdt:P856 ?s. OPTIONAL { ?item (wdt:P17|wdt:P159/wdt:P131*/wdt:P17|wdt:P159) ?ctry. } OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") } FILTER(?item != wd:Q1) FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 wd:Q5 wd:Q201296 wd:Q131569 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:190:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SELECT ?item ?itemLabel (SAMPLE(?s) AS ?site) (SAMPLE(?d) AS ?desc) (COUNT(DISTINCT ?ind) AS ?n) (GROUP_CONCAT(DISTINCT STR(?ind); separator="|") AS ?industryIds) (GROUP_CONCAT(DISTINCT STR(?businessClass); separator="|") AS ?businessIds) (GROUP_CONCAT(DISTINCT STR(?ctry); separator="|") AS ?countryIds) WHERE { VALUES ?ind { wd:Q16319025 } VALUES ?businessClass { wd:Q4830453 wd:Q783794 wd:Q6881511 wd:Q891723 wd:Q1058914 wd:Q18388277 wd:Q161726 wd:Q1589009 wd:Q167037 wd:Q219577 wd:Q2659904 wd:Q22687 wd:Q658255 wd:Q15911314 wd:Q1331793 wd:Q1320047 wd:Q210167 } ?item wdt:P31/wdt:P279* ?businessClass; wdt:P452/wdt:P279* ?ind; wdt:P856 ?s. OPTIONAL { ?item (wdt:P17|wdt:P159/wdt:P131*/wdt:P17|wdt:P159) ?ctry. } OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") } FILTER(?item != wd:Q1) FILTER NOT EXISTS { ?item wdt:P576 ?end } FILTER NOT EXISTS { ?item wdt:P1366 ?next } FILTER NOT EXISTS { VALUES ?no { wd:Q7397 wd:Q341 wd:Q1130645 wd:Q48204 wd:Q163740 wd:Q5 wd:Q201296 wd:Q131569 } ?item wdt:P31 ?no } ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "en") } GROUP BY ?item ?itemLabel ORDER BY DESC(?n) LIMIT 30',
+    expected: /wdt:P17/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:239:1
+✖ round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger (3.4783ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /12 open roles on its Greenhouse job board \(linked from its own website\); by team: Sales 8, Engineering 4; by location: London 6, Remote 6/. Input:
+  
+  '12 open roles on its Greenhouse job board (linked from its own website); 12 have posting dates; by team: Sales 8, Engineering 4; by location: London 6, Remote 6; 12 first published in 30 days from 2026-11-05, newest 2026-12-04'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:249:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '12 open roles on its Greenhouse job board (linked from its own website); 12 have posting dates; by team: Sales 8, Engineering 4; by location: London 6, Remote 6; 12 first published in 30 days from 2026-11-05, newest 2026-12-04',
+    expected: /12 open roles on its Greenhouse job board \(linked from its own website\); by team: Sales 8, Engineering 4; by location: London 6, Remote 6/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:267:1
+✖ round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5) (4.7833ms)
+  AssertionError [ERR_ASSERTION]: the 200 day old post is outside the window and left out
+  + actual - expected
+  
+    [
+      0,
+      0,
+  -   10,
+      0,
+  +   0
+    ]
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:273:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 0, 0, 0 ],
+    expected: [ 0, 0, 10, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:298:1
+✖ round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites (5.8907ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Realpay Company: \[realpay\.co\]/. Input:
+  
+  '## Lookalike signals from examplefin.com\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+    '\n' +
+    '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:311:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from examplefin.com\n\n**Looked up at call time** (public company facts only):\n- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n\n- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n',
+    expected: /Realpay Company: \[realpay\.co\]/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:328:1
+✖ round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed (2.8191ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Realpay Company: \[realpay\.co\]/. Input:
+  
+  '## Lookalike signals from examplefin.com\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+    '\n' +
+    '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:343:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from examplefin.com\n\n**Looked up at call time** (public company facts only):\n- **examplefin.com** (examplefin.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n\n- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n',
+    expected: /Realpay Company: \[realpay\.co\]/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:358:1
+✖ round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles (0.8226ms)
+  AssertionError [ERR_ASSERTION]: R1: hiring places never stand in for a headquarters
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:361:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing registered country supporting this region claim',
+    expected: /where it hires is not used for a headquarters or region criterion/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:451:1
+✖ round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why (3.0167ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /only industry to match on is a broad one \(fintech\)/. Input:
+  
+  '## Lookalike signals from examplebnpl.com\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **X** (examplebnpl.com): Wikidata unavailable (not JSON); SEC EDGAR unavailable (the SEC ticker list did not load); Company website found (pages read: home; none of the wanted pages linked from the homepage); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+    '\n' +
+    '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:457:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from examplebnpl.com\n\n**Looked up at call time** (public company facts only):\n- **X** (examplebnpl.com): Wikidata unavailable (not JSON); SEC EDGAR unavailable (the SEC ticker list did not load); Company website found (pages read: home; none of the wanted pages linked from the homepage); Wikidata lookalike query skipped (missing verified industry class or asked country)\n\n- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n',
+    expected: /only industry to match on is a broad one \(fintech\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-uniq-20261204.test.mjs:482:1
+✖ round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped (2.9286ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Payin3 Co: \[payin3\.example\]/. Input:
+  
+  '## Lookalike signals from examplebnpl2.com\n' +
+    '\n' +
+    '**Looked up at call time** (public company facts only):\n' +
+    '- **examplebnpl2.com** (examplebnpl2.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n' +
+    '\n' +
+    '- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n' +
+    '\n' +
+    '**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:494:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '## Lookalike signals from examplebnpl2.com\n\n**Looked up at call time** (public company facts only):\n- **examplebnpl2.com** (examplebnpl2.com): Wikidata unavailable (HTTP 404); SEC EDGAR unavailable (the SEC ticker list did not load); Company website unavailable (HTTP 404); Wikidata lookalike query skipped (missing verified industry class or asked country)\n\n- Firmographic and technology signals for this customer: MISSING (no public source found at call time).\n\n**Real lookalike companies:** 0 candidates passed: no evidence: the seed needs a verified industry class.\n',
+    expected: /Payin3 Co: \[payin3\.example\]/,
+    operator: 'match',
+    diff: 'simple'
+  }

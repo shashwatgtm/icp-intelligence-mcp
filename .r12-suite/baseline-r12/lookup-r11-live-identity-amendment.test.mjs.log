@@ -1,0 +1,32 @@
+✔ R11 identity amendment: wikidata refuses a dictionary name shared by two countries without a second tie (72.7579ms)
+✔ R11 identity amendment: wikidata selects only the exact name in the known country (7.3583ms)
+✔ R11 identity amendment: wikidata accepts one distinctive registrant without borrowing its own country as proof (4.3283ms)
+✔ R11 identity amendment: wikidata rejects a country contradicting a co.uk domain (3.8239ms)
+✔ R11 identity amendment: wikidata accepts a matching recorded website as the second tie (4.7947ms)
+✔ R11 identity amendment: gleif refuses a dictionary name shared by two countries without a second tie (2.128ms)
+✔ R11 identity amendment: gleif selects only the exact name in the known country (3.0711ms)
+✔ R11 identity amendment: gleif accepts one distinctive registrant without borrowing its own country as proof (2.2955ms)
+✔ R11 identity amendment: gleif rejects a country contradicting a co.uk domain (0.8709ms)
+✔ R11 identity amendment: gleif accepts a matching recorded website as the second tie (2.0545ms)
+✔ R11 identity amendment: edgar refuses a dictionary name shared by two countries without a second tie (3.8896ms)
+✔ R11 identity amendment: edgar selects only the exact name in the known country (2.7751ms)
+✔ R11 identity amendment: edgar accepts one distinctive registrant without borrowing its own country as proof (1.435ms)
+✔ R11 identity amendment: edgar rejects a country contradicting a co.uk domain (0.7167ms)
+✔ R11 identity amendment: edgar accepts a matching recorded website as the second tie (1.5642ms)
+✔ R11 identity amendment: seller country or region is checked even with an agreeing broader record (1.9839ms)
+✔ R11 identity amendment: a typed country disambiguates at the tool boundary without a schema addition (71.3156ms)
+✔ R11 identity amendment: same-call headquarters and country domain constraints cannot be masked by a broad region (1.6808ms)
+✔ R11 identity amendment: Wikidata checks headquarters country before accepting the entity (3.8138ms)
+✔ R11 identity amendment: tied identifiers still reject contradictory countries (5.9095ms)
+✔ R11 identity amendment: later duplicate hits invalidate an earlier name-only tie and its dependent facts (1.4832ms)
+✔ R11 identity amendment: an unresolved short name never becomes a guessed-domain company (5.137ms)
+✔ R11 identity amendment: SEC duplicate discovery invalidates a distinctive name provisionally tied in another source (1.6772ms)
+✔ R11 identity amendment: a provisional country cannot corroborate its own name through another register (2.8174ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 483.7752

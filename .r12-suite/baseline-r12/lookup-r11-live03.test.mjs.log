@@ -1,0 +1,14 @@
+✔ R11 live 03: infobox parent leads output, with year and no independent stage points (153.4352ms)
+✔ R11 live 03: infobox owner leads output, with year and no independent stage points (17.0035ms)
+✔ R11 live 03: infobox successor leads output, with year and no independent stage points (10.1493ms)
+✔ R11 live 03: shareholder percentage lists and historic parents do not become a current parent (43.7633ms)
+✔ R11 live 03: an unmarked owner name requires a company entity; a noncompany is never output (93.3725ms)
+✔ R11 live 03: exact-name Wikidata resolution reads infobox ownership even when entity has a listing and no owner (57.1159ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 653.3652

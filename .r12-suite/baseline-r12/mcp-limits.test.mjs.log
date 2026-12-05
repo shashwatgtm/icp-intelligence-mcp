@@ -1,0 +1,24 @@
+(node:18572) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tools/list answers with the security headers (262.487ms)
+✔ POST only: GET, PUT, DELETE and OPTIONS answer 405 with Allow: POST (239.3211ms)
+✔ body size: 262,144 bytes accepted, 262,145 bytes and 3 MB answer 413, counted in bytes (1664.6209ms)
+✔ bad JSON answers 400 -32700 (5.8247ms)
+✔ batches answer 400 -32600 (6.2424ms)
+✔ short text fields: 4,001 characters refused (also inside a list), 4,000 passes (343.3841ms)
+✔ long text icp_deep_dive.customer_descriptions: 20,000 and 99,000 characters answer within 8 seconds; 100,001 refused (763.7353ms)
+✔ wrong JSON types are refused before the tool runs, for every input of every tool (21.957ms)
+✔ a number sent as text is still passed to the tool (run 6 decision N2) (11.2155ms)
+✔ a tool name that is not text, or longer than 100 characters, answers Unknown tool and is never echoed (4.2132ms)
+✔ a thrown error answers 500 -32603 with a plain message (0.497ms)
+✔ config: path /mcp, rate limit 300 per 60 seconds by ip and domain (1.0418ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25047.6647

@@ -1,0 +1,632 @@
+(node:9676) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buyer group: a Head of IT the user named is never 'not in your list' (the reported case) (630.1097ms)
+✔ buyer group: titles match case-insensitively, and IT Head or IT Director count as the Head of IT (60.3127ms)
+✖ buyer group: a sector role the user did not name is still listed (11.6489ms)
+✔ buyer group: a champion named as a stakeholder's seat role is not listed again (6.7584ms)
+✖ buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager) (13.5854ms)
+✖ buyer group: an operations manager does not hide the Chief Operating Officer (7.1158ms)
+✔ buyer group: an acronym, a plural or a CIO in investment management counts as the sector role typed (15.7575ms)
+✔ lookalike: platforms linkedin shows only the LinkedIn checklist and subscription (11.5737ms)
+✔ lookalike: two platforms show their two checklists and subscriptions, numbered from 1 (8.8553ms)
+✔ lookalike: platforms left out or empty keeps the full checklist and every subscription, as before (14.4103ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 7
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1627.0967
+
+✖ failing tests:
+
+test at tests\fix-26oct-buyer-group-lookalike.test.mjs:39:1
+✖ buyer group: a sector role the user did not name is still listed (11.6489ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\*\*Usual in [^\n]*, not in your list\*\*: ([^\n]*)/. Input:
+  
+  '# Buyer Group Analysis\n' +
+    '\n' +
+    '## First unconfirmed decision role\n' +
+    'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '\n' +
+    'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '## Deal Context\n' +
+    '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+    '- **Product**: spend management software\n' +
+    '- **Deal Size**: $24,000 ACV\n' +
+    '- **Target Company**: 300-3000 employees\n' +
+    '- **Known Stakeholders**: CFO, Data Engineer, Head of Accounts Payable\n' +
+    '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+    '\n' +
+    '*What you sell: fintech, spend and expense (read from your product category).*\n' +
+    '\n' +
+    'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Buying Group Map\n' +
+    '\n' +
+    '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+    '**Role**: Finance Operations Lead\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+    '**Check to own**: The account owner should ask Finance Operations Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with their specific pain points\n' +
+    '- Provide ammo to sell internally\n' +
+    '- Make them look good to leadership\n' +
+    '- Give them early wins to share\n' +
+    '\n' +
+    '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+    '**Role**: CFO\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '**Check to own**: The account owner should ask CFO to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with business outcomes, not features\n' +
+    '- Provide clear ROI documentation\n' +
+    '- Connect to strategic priorities\n' +
+    '- Reference similar company results\n' +
+    '\n' +
+    '### Technical Evaluator (Implementation Voice)\n' +
+    '**Role**: Data Engineer\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+    '**Check to own**: The account owner should ask Data Engineer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Provide sandbox/POC access\n' +
+    '- Share integration documentation\n' +
+    '- Offer technical deep-dive call\n' +
+    '- Address security questionnaire proactively\n' +
+    '\n' +
+    '### End User (Day-to-Day User)\n' +
+    '**Role**: Head of Accounts Payable\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+    '**Check to own**: The account owner should ask Head of Accounts Payable to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Demo through their lens\n' +
+    '- Show quick wins possible\n' +
+    '- Minimize learning curve fear\n' +
+    '- Get pilot users as advocates\n' +
+    '\n' +
+    '### Potential Blocker (Reviewer)\n' +
+    '**Role**: Procurement and legal reviewer\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+    '**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Engage early, not late\n' +
+    '- Proactively share compliance info\n' +
+    '- Provide comparison to status quo risk\n' +
+    '- Have champion introduce you\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Influence Map\n' +
+    '\n' +
+    '```\n' +
+    '                           ┌────────────────────────────────┐                           \n' +
+    '                           │         ECONOMIC BUYER         │                           \n' +
+    '                           │ CFO                            │                           \n' +
+    '                           └────────────────┬───────────────┘                           \n' +
+    '                                            │ approves                                  \n' +
+    '                           ┌────────────────▼───────────────┐                           \n' +
+    '                influences │            CHAMPION            │ influences                \n' +
+    '                 ┌─────────│ Finance Operations Lead        │──────────┐                \n' +
+    '                 │         └────────────────┬───────────────┘          │                \n' +
+    '                 ▼                          │                          ▼                \n' +
+    '┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n' +
+    '│           TECHNICAL            │◄───────────────────│              USER              │\n' +
+    '│ Data Engineer                  │    validates       │ Head of Accounts Payable       │\n' +
+    '└────────────────────────────────┘                    └────────────────────────────────┘\n' +
+    '                 │                                                     │                \n' +
+    '                 │         ┌────────────────────────────────┐          │                \n' +
+    '                 └────────►│            BLOCKER             │◄─────────┘                \n' +
+    '                  reviews  │ Procurement and legal reviewer │  reviews                  \n' +
+    '                           └────────────────────────────────┘                           \n' +
+    '```\n' +
+    '\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Multi-Threading Checklist\n' +
+    '\n' +
+    'Track your coverage of the buying group:\n' +
+    '\n' +
+    '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+    '|------|-----------|-----------|--------------|---------|\n' +
+    '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+    '\n' +
+    '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Role-Specific Discovery Questions\n' +
+    '\n' +
+    '### For Champions\n' +
+    '1. "What would success look like for you personally?"\n' +
+    '2. "Who else needs to be convinced for this to move forward?"\n' +
+    `3. "What's blocked similar initiatives in the past?"\n` +
+    '\n' +
+    '### For Economic Buyers (CFO)\n' +
+    '1. "How does this connect to your top 3 priorities this year?"\n' +
+    '2. "What ROI would make this a clear yes?"\n' +
+    '3. "What other investments are you weighing this against?"\n' +
+    '\n' +
+    '### For Technical Evaluators (Data Engineer)\n' +
+    '1. "What would make implementation painful for your team?"\n' +
+    '2. "What does your current stack look like in this area?"\n' +
+    `3. "What's your timeline for the technical evaluation?"\n` +
+    '\n' +
+    '### For End Users (Head of Accounts Payable)\n' +
+    '1. "Walk me through your current workflow for this"\n' +
+    `2. "What's the most frustrating part of your day?"\n` +
+    '3. "What would make you actually use a new tool?"\n' +
+    '\n' +
+    '### For the Reviewer (Procurement and legal reviewer)\n' +
+    '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+    '2. "What has stopped similar purchases at the review stage before?"\n' +
+    '\n' +
+    '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+    '\n' +
+    'Suggested timings, lengths and counts: adjust them to your own.\n' +
+    '\n' +
+    '\n' +
+    '## Reading the answer\n' +
+    '\n' +
+    'For fintech, spend and expense case: This is a contact and approval hypothesis for spend management software. A title in CFO, Data Engineer, Head of Accounts Payable does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.\n' +
+    '\n' +
+    '## Decisions by role\n' +
+    '\n' +
+    'Proposed owners. Confirm the named person before acting.\n' +
+    '\n' +
+    'Founder: For fintech, spend and expense case, ask Finance Controller to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+    '\n' +
+    'CEO: For fintech, spend and expense case, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+    '\n' +
+    'CMO: For fintech, spend and expense case, collect one stated acceptance concern from CFO, Data Engineer, Head of Accounts Payable before preparing committee material; mark any missing concern as unconfirmed.\n' +
+    '\n' +
+    'CRO: For fintech, spend and expense case, ask Finance Controller to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+    '\n' +
+    'Demand generation head: For fintech, spend and expense case, distinguish CFO, Data Engineer, Head of Accounts Payable from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+    '\n' +
+    '\n' +
+    'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/fix-26oct-buyer-group-lookalike.test.mjs:42:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Buyer Group Analysis\n\n## First unconfirmed decision role\nBudget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n\nRole titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n\n\n\n## Deal Context\n- **Company**: not given (add the company input to name your company or product in this answer)\n- **Product**: spend management software\n- **Deal Size**: $24,000 ACV\n- **Target Company**: 300-3000 employees\n- **Known Stakeholders**: CFO, Data Engineer, Head of Accounts Payable\n- **Champion candidate you supplied**: not given (add typical champion)\n\n*What you sell: fintech, spend and expense (read from your product category).*\n\nThe deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n\n---\n\n## Buying Group Map\n\n### Champion (hypothesis; internal advocacy unconfirmed)\n**Role**: Finance Operations Lead\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n**Check to own**: The account owner should ask Finance Operations Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n\n**Strategy**:\n- Lead with their specific pain points\n- Provide ammo to sell internally\n- Make them look good to leadership\n- Give them early wins to share\n\n### Economic Buyer hypothesis (budget authority unconfirmed)\n**Role**: CFO\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n**Check to own**: The account owner should ask CFO to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n\n**Strategy**:\n- Lead with business outcomes, not features\n- Provide clear ROI documentation\n- Connect to strategic priorities\n- Reference similar company results\n\n### Technical Evaluator (Implementation Voice)\n**Role**: Data Engineer\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n**Check to own**: The account owner should ask Data Engineer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Name the systems involved and who on each side owns the integration.\n\n**Strategy**:\n- Provide sandbox/POC access\n- Share integration documentation\n- Offer technical deep-dive call\n- Address security questionnaire proactively\n\n### End User (Day-to-Day User)\n**Role**: Head of Accounts Payable\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n**Check to own**: The account owner should ask Head of Accounts Payable to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n\n**Strategy**:\n- Demo through their lens\n- Show quick wins possible\n- Minimize learning curve fear\n- Get pilot users as advocates\n\n### Potential Blocker (Reviewer)\n**Role**: Procurement and legal reviewer\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Prepare your standard terms and compliance answers and share them early.\n\n**Strategy**:\n- Engage early, not late\n- Proactively share compliance info\n- Provide comparison to status quo risk\n- Have champion introduce you\n\n---\n\n## Influence Map\n\n```\n                           ┌────────────────────────────────┐                           \n                           │         ECONOMIC BUYER         │                           \n                           │ CFO                            │                           \n                           └────────────────┬───────────────┘                           \n                                            │ approves                                  \n                           ┌────────────────▼───────────────┐                           \n                influences │            CHAMPION            │ influences                \n                 ┌─────────│ Finance Operations Lead        │──────────┐                \n                 │         └────────────────┬───────────────┘          │                \n                 ▼                          │                          ▼                \n┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n│           TECHNICAL            │◄───────────────────│              USER              │\n│ Data Engineer                  │    validates       │ Head of Accounts Payable       │\n└────────────────────────────────┘                    └────────────────────────────────┘\n                 │                                                     │                \n                 │         ┌────────────────────────────────┐          │                \n                 └────────►│            BLOCKER             │◄─────────┘                \n                  reviews  │ Procurement and legal reviewer │  reviews                  \n                           └────────────────────────────────┘                           \n```\n\n\n---\n\n## Multi-Threading Checklist\n\nTrack your coverage of the buying group:\n\n| Role | Identified | Contacted | Meeting Held | Aligned |\n|------|-----------|-----------|--------------|---------|\n| Champion | ☐ | ☐ | ☐ | ☐ |\n| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n| Technical | ☐ | ☐ | ☐ | ☐ |\n| End User | ☐ | ☐ | ☐ | ☐ |\n| Blocker | ☐ | ☐ | ☐ | ☐ |\n\n**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n\n---\n\n## Role-Specific Discovery Questions\n\n### For Champions\n1. "What would success look like for you personally?"\n2. "Who else needs to be convinced for this to move forward?"\n3. "What\'s blocked similar initiatives in the past?"\n\n### For Economic Buyers (CFO)\n1. "How does this connect to your top 3 priorities this year?"\n2. "What ROI would make this a clear yes?"\n3. "What other investments are you weighing this against?"\n\n### For Technical Evaluators (Data Engineer)\n1. "What would make implementation painful for your team?"\n2. "What does your current stack look like in this area?"\n3. "What\'s your timeline for the technical evaluation?"\n\n### For End Users (Head of Accounts Payable)\n1. "Walk me through your current workflow for this"\n2. "What\'s the most frustrating part of your day?"\n3. "What would make you actually use a new tool?"\n\n### For the Reviewer (Procurement and legal reviewer)\n1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n2. "What has stopped similar purchases at the review stage before?"\n\n**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n\nSuggested timings, lengths and counts: adjust them to your own.\n\n\n## Reading the answer\n\nFor fintech, spend and expense case: This is a contact and approval hypothesis for spend management software. A title in CFO, Data Engineer, Head of Accounts Payable does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.\n\n## Decisions by role\n\nProposed owners. Confirm the named person before acting.\n\nFounder: For fintech, spend and expense case, ask Finance Controller to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n\nCEO: For fintech, spend and expense case, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.\n\nCMO: For fintech, spend and expense case, collect one stated acceptance concern from CFO, Data Engineer, Head of Accounts Payable before preparing committee material; mark any missing concern as unconfirmed.\n\nCRO: For fintech, spend and expense case, ask Finance Controller to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n\nDemand generation head: For fintech, spend and expense case, distinguish CFO, Data Engineer, Head of Accounts Payable from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n\n\nRegion context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.',
+    expected: /\*\*Usual in [^\n]*, not in your list\*\*: ([^\n]*)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\fix-26oct-buyer-group-lookalike.test.mjs:54:1
+✖ buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager) (13.5854ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not in your list\*\*: [^\n]*Engineering Manager \(technical evaluation\)/. Input:
+  
+  '# Buyer Group Analysis\n' +
+    '\n' +
+    '## First unconfirmed decision role\n' +
+    'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '\n' +
+    'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '## Deal Context\n' +
+    '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+    '- **Product**: API testing\n' +
+    '- **Deal Size**: $6,300-\\$11,700\n' +
+    '- **Target Company**: 500-5000 employees\n' +
+    '- **Known Stakeholders**: VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers\n' +
+    '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+    '\n' +
+    '*What you sell: software, testing and QA tools (read from your product category).*\n' +
+    '\n' +
+    'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Buying Group Map\n' +
+    '\n' +
+    '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+    '**Role**: Engineering or Data Lead\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+    '**Check to own**: The account owner should ask Engineering or Data Lead to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with their specific pain points\n' +
+    '- Provide ammo to sell internally\n' +
+    '- Make them look good to leadership\n' +
+    '- Give them early wins to share\n' +
+    '\n' +
+    '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+    '**Role**: VP Engineering\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '**Check to own**: The account owner should ask VP Engineering to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with business outcomes, not features\n' +
+    '- Provide clear ROI documentation\n' +
+    '- Connect to strategic priorities\n' +
+    '- Reference similar company results\n' +
+    '\n' +
+    '### Technical Evaluator (Implementation Voice)\n' +
+    '**Role**: QA Lead\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+    '**Check to own**: The account owner should ask QA Lead to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Offer a pilot on their own data or sites\n' +
+    '- Share integration or setup documentation\n' +
+    '- Offer a technical session\n' +
+    '- Answer the security questionnaire before it is asked\n' +
+    '\n' +
+    '### End User (Day-to-Day User)\n' +
+    '**Role**: Developers\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+    '**Check to own**: The account owner should ask Developers to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Demo through their lens\n' +
+    '- Show quick wins possible\n' +
+    '- Minimize learning curve fear\n' +
+    '- Get pilot users as advocates\n' +
+    '\n' +
+    '### Potential Blocker (Reviewer)\n' +
+    '**Role**: Procurement and legal reviewer\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+    '**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Engage early, not late\n' +
+    '- Proactively share compliance info\n' +
+    '- Provide comparison to status quo risk\n' +
+    '- Have champion introduce you\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Influence Map\n' +
+    '\n' +
+    '```\n' +
+    '                           ┌────────────────────────────────┐                           \n' +
+    '                           │         ECONOMIC BUYER         │                           \n' +
+    '                           │ VP Engineering                 │                           \n' +
+    '                           └────────────────┬───────────────┘                           \n' +
+    '                                            │ approves                                  \n' +
+    '                           ┌────────────────▼───────────────┐                           \n' +
+    '                influences │            CHAMPION            │ influences                \n' +
+    '                 ┌─────────│ Engineering or Data Lead       │──────────┐                \n' +
+    '                 │         └────────────────┬───────────────┘          │                \n' +
+    '                 ▼                          │                          ▼                \n' +
+    '┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n' +
+    '│           TECHNICAL            │◄───────────────────│              USER              │\n' +
+    '│ QA Lead                        │    validates       │ Developers                     │\n' +
+    '└────────────────────────────────┘                    └────────────────────────────────┘\n' +
+    '                 │                                                     │                \n' +
+    '                 │         ┌────────────────────────────────┐          │                \n' +
+    '                 └────────►│            BLOCKER             │◄─────────┘                \n' +
+    '                  reviews  │ Procurement and legal reviewer │  reviews                  \n' +
+    '                           └────────────────────────────────┘                           \n' +
+    '```\n' +
+    '\n' +
+    '**Also in the group (your input)**: Platform Engineering Lead (technical evaluation); Security Engineer (technical evaluation).\n' +
+    '\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Multi-Threading Checklist\n' +
+    '\n' +
+    'Track your coverage of the buying group:\n' +
+    '\n' +
+    '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+    '|------|-----------|-----------|--------------|---------|\n' +
+    '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+    '\n' +
+    '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Role-Specific Discovery Questions\n' +
+    '\n' +
+    '### For Champions\n' +
+    '1. "What would success look like for you personally?"\n' +
+    '2. "Who else needs to be convinced for this to move forward?"\n' +
+    `3. "What's blocked similar initiatives in the past?"\n` +
+    '\n' +
+    '### For Economic Buyers (VP Engineering)\n' +
+    '1. "How does this connect to your top 3 priorities this year?"\n' +
+    '2. "What ROI would make this a clear yes?"\n' +
+    '3. "What other investments are you weighing this against?"\n' +
+    '\n' +
+    '### For Technical Evaluators (QA Lead)\n' +
+    '1. "What would make implementation painful for your team?"\n' +
+    '2. "What does your current stack look like in this area?"\n' +
+    `3. "What's your timeline for the technical evaluation?"\n` +
+    '\n' +
+    '### For End Users (Developers)\n' +
+    '1. "Walk me through your current workflow for this"\n' +
+    `2. "What's the most frustrating part of your day?"\n` +
+    '3. "What would make you actually use a new tool?"\n' +
+    '\n' +
+    '### For the Reviewer (Procurement and legal reviewer)\n' +
+    '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+    '2. "What has stopped similar purchases at the review stage before?"\n' +
+    '\n' +
+    '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+    '\n' +
+    'Suggested timings, lengths and counts: adjust them to your own.\n' +
+    '\n' +
+    '\n' +
+    '## Reading the answer\n' +
+    '\n' +
+    'For software, testing and QA tools case: This is a contact and approval hypothesis for API testing. A title in VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $6,300-\\$11,700.\n' +
+    '\n' +
+    '## Decisions by role\n' +
+    '\n' +
+    'Proposed owners. Confirm the named person before acting.\n' +
+    '\n' +
+    'Founder: For software, testing and QA tools case, ask QA Lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+    '\n' +
+    'CEO: For software, testing and QA tools case, confirm who can approve $6,300-\\$11,700 and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+    '\n' +
+    'CMO: For software, testing and QA tools case, collect one stated acceptance concern from VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers before preparing committee material; mark any missing concern as unconfirmed.\n' +
+    '\n' +
+    'CRO: For software, testing and QA tools case, ask QA Lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+    '\n' +
+    'Demand generation head: For software, testing and QA tools case, distinguish VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+    '\n' +
+    '\n' +
+    'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North A'... 45 more characters
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/fix-26oct-buyer-group-lookalike.test.mjs:58:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Buyer Group Analysis\n\n## First unconfirmed decision role\nBudget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n\nRole titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n\n\n\n## Deal Context\n- **Company**: not given (add the company input to name your company or product in this answer)\n- **Product**: API testing\n- **Deal Size**: $6,300-\\$11,700\n- **Target Company**: 500-5000 employees\n- **Known Stakeholders**: VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers\n- **Champion candidate you supplied**: not given (add typical champion)\n\n*What you sell: software, testing and QA tools (read from your product category).*\n\nThe deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n\n---\n\n## Buying Group Map\n\n### Champion (hypothesis; internal advocacy unconfirmed)\n**Role**: Engineering or Data Lead\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n**Check to own**: The account owner should ask Engineering or Data Lead to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n\n**Strategy**:\n- Lead with their specific pain points\n- Provide ammo to sell internally\n- Make them look good to leadership\n- Give them early wins to share\n\n### Economic Buyer hypothesis (budget authority unconfirmed)\n**Role**: VP Engineering\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n**Check to own**: The account owner should ask VP Engineering to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n\n**Strategy**:\n- Lead with business outcomes, not features\n- Provide clear ROI documentation\n- Connect to strategic priorities\n- Reference similar company results\n\n### Technical Evaluator (Implementation Voice)\n**Role**: QA Lead\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n**Check to own**: The account owner should ask QA Lead to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Name the systems involved and who on each side owns the integration.\n\n**Strategy**:\n- Offer a pilot on their own data or sites\n- Share integration or setup documentation\n- Offer a technical session\n- Answer the security questionnaire before it is asked\n\n### End User (Day-to-Day User)\n**Role**: Developers\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n**Check to own**: The account owner should ask Developers to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n\n**Strategy**:\n- Demo through their lens\n- Show quick wins possible\n- Minimize learning curve fear\n- Get pilot users as advocates\n\n### Potential Blocker (Reviewer)\n**Role**: Procurement and legal reviewer\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for API testing before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Prepare your standard terms and compliance answers and share them early.\n\n**Strategy**:\n- Engage early, not late\n- Proactively share compliance info\n- Provide comparison to status quo risk\n- Have champion introduce you\n\n---\n\n## Influence Map\n\n```\n                           ┌────────────────────────────────┐                           \n                           │         ECONOMIC BUYER         │                           \n                           │ VP Engineering                 │                           \n                           └────────────────┬───────────────┘                           \n                                            │ approves                                  \n                           ┌────────────────▼───────────────┐                           \n                influences │            CHAMPION            │ influences                \n                 ┌─────────│ Engineering or Data Lead       │──────────┐                \n                 │         └────────────────┬───────────────┘          │                \n                 ▼                          │                          ▼                \n┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n│           TECHNICAL            │◄───────────────────│              USER              │\n│ QA Lead                        │    validates       │ Developers                     │\n└────────────────────────────────┘                    └────────────────────────────────┘\n                 │                                                     │                \n                 │         ┌────────────────────────────────┐          │                \n                 └────────►│            BLOCKER             │◄─────────┘                \n                  reviews  │ Procurement and legal reviewer │  reviews                  \n                           └────────────────────────────────┘                           \n```\n\n**Also in the group (your input)**: Platform Engineering Lead (technical evaluation); Security Engineer (technical evaluation).\n\n\n---\n\n## Multi-Threading Checklist\n\nTrack your coverage of the buying group:\n\n| Role | Identified | Contacted | Meeting Held | Aligned |\n|------|-----------|-----------|--------------|---------|\n| Champion | ☐ | ☐ | ☐ | ☐ |\n| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n| Technical | ☐ | ☐ | ☐ | ☐ |\n| End User | ☐ | ☐ | ☐ | ☐ |\n| Blocker | ☐ | ☐ | ☐ | ☐ |\n\n**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n\n---\n\n## Role-Specific Discovery Questions\n\n### For Champions\n1. "What would success look like for you personally?"\n2. "Who else needs to be convinced for this to move forward?"\n3. "What\'s blocked similar initiatives in the past?"\n\n### For Economic Buyers (VP Engineering)\n1. "How does this connect to your top 3 priorities this year?"\n2. "What ROI would make this a clear yes?"\n3. "What other investments are you weighing this against?"\n\n### For Technical Evaluators (QA Lead)\n1. "What would make implementation painful for your team?"\n2. "What does your current stack look like in this area?"\n3. "What\'s your timeline for the technical evaluation?"\n\n### For End Users (Developers)\n1. "Walk me through your current workflow for this"\n2. "What\'s the most frustrating part of your day?"\n3. "What would make you actually use a new tool?"\n\n### For the Reviewer (Procurement and legal reviewer)\n1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n2. "What has stopped similar purchases at the review stage before?"\n\n**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n\nSuggested timings, lengths and counts: adjust them to your own.\n\n\n## Reading the answer\n\nFor software, testing and QA tools case: This is a contact and approval hypothesis for API testing. A title in VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $6,300-\\$11,700.\n\n## Decisions by role\n\nProposed owners. Confirm the named person before acting.\n\nFounder: For software, testing and QA tools case, ask QA Lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n\nCEO: For software, testing and QA tools case, confirm who can approve $6,300-\\$11,700 and what approval they require before committing delivery resources; do not assign that power from a job title.\n\nCMO: For software, testing and QA tools case, collect one stated acceptance concern from VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers before preparing committee material; mark any missing concern as unconfirmed.\n\nCRO: For software, testing and QA tools case, ask QA Lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n\nDemand generation head: For software, testing and QA tools case, distinguish VP Engineering, QA Lead, Platform Engineering Lead, Security Engineer, Developers from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n\n\nRegion context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North A'... 45 more characters,
+    expected: /not in your list\*\*: [^\n]*Engineering Manager \(technical evaluation\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\fix-26oct-buyer-group-lookalike.test.mjs:61:1
+✖ buyer group: an operations manager does not hide the Chief Operating Officer (7.1158ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not in your list\*\*: [^\n]*Chief Operating Officer \(budget or sign-off\)/. Input:
+  
+  '# Buyer Group Analysis\n' +
+    '\n' +
+    '## First unconfirmed decision role\n' +
+    'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '\n' +
+    'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '## Deal Context\n' +
+    '- **Company**: Parcelora\n' +
+    '- **Product**: ecommerce shipping platform for online sellers\n' +
+    '- **Deal Size**: not given (add deal size)\n' +
+    '- **Target Company**: not given (add target company size)\n' +
+    '- **Known Stakeholders**: Founder, Manager, Operations\n' +
+    '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+    '\n' +
+    '*What you sell: logistics tech, shipping for online sellers (read from your product category).*\n' +
+    '\n' +
+    'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Buying Group Map\n' +
+    '\n' +
+    '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+    '**Role**: no evidence: missing seller buyer function\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+    '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with their specific pain points\n' +
+    '- Provide ammo to sell internally\n' +
+    '- Make them look good to leadership\n' +
+    '- Give them early wins to share\n' +
+    '\n' +
+    '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+    '**Role**: Founder\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    '**Check to own**: The account owner should ask Founder to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Lead with business outcomes, not features\n' +
+    '- Provide clear ROI documentation\n' +
+    '- Connect to strategic priorities\n' +
+    '- Reference similar company results\n' +
+    '\n' +
+    '### Technical Evaluator (Implementation Voice)\n' +
+    '**Role**: no evidence: missing seller buyer function\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+    '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Offer a pilot on their own data or sites\n' +
+    '- Share integration or setup documentation\n' +
+    '- Offer a technical session\n' +
+    '- Answer the security questionnaire before it is asked\n' +
+    '\n' +
+    '### End User (Day-to-Day User)\n' +
+    '**Role**: Manager, Operations\n' +
+    '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+    '**Check to own**: The account owner should ask Manager, Operations to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Demo through their lens\n' +
+    '- Show quick wins possible\n' +
+    '- Minimize learning curve fear\n' +
+    '- Get pilot users as advocates\n' +
+    '\n' +
+    '### Potential Blocker (Reviewer)\n' +
+    '**Role**: no evidence: missing seller buyer function\n' +
+    '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+    '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+    '\n' +
+    '**Strategy**:\n' +
+    '- Engage early, not late\n' +
+    '- Proactively share compliance info\n' +
+    '- Provide comparison to status quo risk\n' +
+    '- Have champion introduce you\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Influence Map\n' +
+    '\n' +
+    '```\n' +
+    '                          ┌──────────────────────────────┐                          \n' +
+    '                          │        ECONOMIC BUYER        │                          \n' +
+    '                          │ Founder                      │                          \n' +
+    '                          └───────────────┬──────────────┘                          \n' +
+    '                                          │ approves                                \n' +
+    '                          ┌───────────────▼──────────────┐                          \n' +
+    '               influences │           CHAMPION           │ influences               \n' +
+    '                ┌─────────│ no evidence: missing seller  │──────────┐               \n' +
+    '                │         └───────────────┬──────────────┘          │               \n' +
+    '                ▼                         │                         ▼               \n' +
+    '┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐\n' +
+    '│          TECHNICAL           │◄───────────────────│             USER             │\n' +
+    '│ no evidence: missing seller  │    validates       │ Manager, Operations          │\n' +
+    '└──────────────────────────────┘                    └──────────────────────────────┘\n' +
+    '                │                                                   │               \n' +
+    '                │         ┌──────────────────────────────┐          │               \n' +
+    '                └────────►│           BLOCKER            │◄─────────┘               \n' +
+    '                 reviews  │ no evidence: missing seller  │  reviews                 \n' +
+    '                          └──────────────────────────────┘                          \n' +
+    '```\n' +
+    '\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Multi-Threading Checklist\n' +
+    '\n' +
+    'Track your coverage of the buying group:\n' +
+    '\n' +
+    '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+    '|------|-----------|-----------|--------------|---------|\n' +
+    '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+    '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+    '\n' +
+    '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+    '\n' +
+    '---\n' +
+    '\n' +
+    '## Role-Specific Discovery Questions\n' +
+    '\n' +
+    '### For Champions\n' +
+    '1. "What would success look like for you personally?"\n' +
+    '2. "Who else needs to be convinced for this to move forward?"\n' +
+    `3. "What's blocked similar initiatives in the past?"\n` +
+    '\n' +
+    '### For Economic Buyers (Founder)\n' +
+    '1. "How does this connect to your top 3 priorities this year?"\n' +
+    '2. "What ROI would make this a clear yes?"\n' +
+    '3. "What other investments are you weighing this against?"\n' +
+    '\n' +
+    '### For Technical Evaluators (no evidence: missing seller)\n' +
+    '1. "What would make implementation painful for your team?"\n' +
+    '2. "What does your current stack look like in this area?"\n' +
+    `3. "What's your timeline for the technical evaluation?"\n` +
+    '\n' +
+    '### For End Users (Manager, Operations)\n' +
+    '1. "Walk me through your current workflow for this"\n' +
+    `2. "What's the most frustrating part of your day?"\n` +
+    '3. "What would make you actually use a new tool?"\n' +
+    '\n' +
+    '### For the Reviewer (no evidence: missing seller)\n' +
+    '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+    '2. "What has stopped similar purchases at the review stage before?"\n' +
+    '\n' +
+    '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+    '\n' +
+    'Suggested timings, lengths and counts: adjust them to your own.\n' +
+    '\n' +
+    '\n' +
+    '## Reading the answer\n' +
+    '\n' +
+    'For Parcelora: This is a contact and approval hypothesis for ecommerce shipping platform for online sellers. A title in Founder, Manager, Operations does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.\n' +
+    '\n' +
+    '## Decisions by role\n' +
+    '\n' +
+    'Proposed owners. Confirm the named person before acting.\n' +
+    '\n' +
+    'Founder: For Parcelora, ask Manager, Operations to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+    '\n' +
+    'CEO: For Parcelora, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+    '\n' +
+    'CMO: For Parcelora, collect one stated acceptance concern from Founder, Manager, Operations before preparing committee material; mark any missing concern as unconfirmed.\n' +
+    '\n' +
+    'CRO: For Parcelora, ask Manager, Operations to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+    '\n' +
+    'Demand generation head: For Parcelora, distinguish Founder, Manager, Operations from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+    '\n' +
+    '\n' +
+    'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/fix-26oct-buyer-group-lookalike.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Buyer Group Analysis\n\n## First unconfirmed decision role\nBudget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n\nRole titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n\n\n\n## Deal Context\n- **Company**: Parcelora\n- **Product**: ecommerce shipping platform for online sellers\n- **Deal Size**: not given (add deal size)\n- **Target Company**: not given (add target company size)\n- **Known Stakeholders**: Founder, Manager, Operations\n- **Champion candidate you supplied**: not given (add typical champion)\n\n*What you sell: logistics tech, shipping for online sellers (read from your product category).*\n\nThe deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n\n---\n\n## Buying Group Map\n\n### Champion (hypothesis; internal advocacy unconfirmed)\n**Role**: no evidence: missing seller buyer function\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n\n**Strategy**:\n- Lead with their specific pain points\n- Provide ammo to sell internally\n- Make them look good to leadership\n- Give them early wins to share\n\n### Economic Buyer hypothesis (budget authority unconfirmed)\n**Role**: Founder\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n**Check to own**: The account owner should ask Founder to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n\n**Strategy**:\n- Lead with business outcomes, not features\n- Provide clear ROI documentation\n- Connect to strategic priorities\n- Reference similar company results\n\n### Technical Evaluator (Implementation Voice)\n**Role**: no evidence: missing seller buyer function\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Name the systems involved and who on each side owns the integration.\n\n**Strategy**:\n- Offer a pilot on their own data or sites\n- Share integration or setup documentation\n- Offer a technical session\n- Answer the security questionnaire before it is asked\n\n### End User (Day-to-Day User)\n**Role**: Manager, Operations\n**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n**Check to own**: The account owner should ask Manager, Operations to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n\n**Strategy**:\n- Demo through their lens\n- Show quick wins possible\n- Minimize learning curve fear\n- Get pilot users as advocates\n\n### Potential Blocker (Reviewer)\n**Role**: no evidence: missing seller buyer function\n**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for ecommerce shipping platform for online sellers before the next buyer meeting, then record the supporting evidence and who can approve it.\n**How to answer**: Prepare your standard terms and compliance answers and share them early.\n\n**Strategy**:\n- Engage early, not late\n- Proactively share compliance info\n- Provide comparison to status quo risk\n- Have champion introduce you\n\n---\n\n## Influence Map\n\n```\n                          ┌──────────────────────────────┐                          \n                          │        ECONOMIC BUYER        │                          \n                          │ Founder                      │                          \n                          └───────────────┬──────────────┘                          \n                                          │ approves                                \n                          ┌───────────────▼──────────────┐                          \n               influences │           CHAMPION           │ influences               \n                ┌─────────│ no evidence: missing seller  │──────────┐               \n                │         └───────────────┬──────────────┘          │               \n                ▼                         │                         ▼               \n┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐\n│          TECHNICAL           │◄───────────────────│             USER             │\n│ no evidence: missing seller  │    validates       │ Manager, Operations          │\n└──────────────────────────────┘                    └──────────────────────────────┘\n                │                                                   │               \n                │         ┌──────────────────────────────┐          │               \n                └────────►│           BLOCKER            │◄─────────┘               \n                 reviews  │ no evidence: missing seller  │  reviews                 \n                          └──────────────────────────────┘                          \n```\n\n\n---\n\n## Multi-Threading Checklist\n\nTrack your coverage of the buying group:\n\n| Role | Identified | Contacted | Meeting Held | Aligned |\n|------|-----------|-----------|--------------|---------|\n| Champion | ☐ | ☐ | ☐ | ☐ |\n| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n| Technical | ☐ | ☐ | ☐ | ☐ |\n| End User | ☐ | ☐ | ☐ | ☐ |\n| Blocker | ☐ | ☐ | ☐ | ☐ |\n\n**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n\n---\n\n## Role-Specific Discovery Questions\n\n### For Champions\n1. "What would success look like for you personally?"\n2. "Who else needs to be convinced for this to move forward?"\n3. "What\'s blocked similar initiatives in the past?"\n\n### For Economic Buyers (Founder)\n1. "How does this connect to your top 3 priorities this year?"\n2. "What ROI would make this a clear yes?"\n3. "What other investments are you weighing this against?"\n\n### For Technical Evaluators (no evidence: missing seller)\n1. "What would make implementation painful for your team?"\n2. "What does your current stack look like in this area?"\n3. "What\'s your timeline for the technical evaluation?"\n\n### For End Users (Manager, Operations)\n1. "Walk me through your current workflow for this"\n2. "What\'s the most frustrating part of your day?"\n3. "What would make you actually use a new tool?"\n\n### For the Reviewer (no evidence: missing seller)\n1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n2. "What has stopped similar purchases at the review stage before?"\n\n**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n\nSuggested timings, lengths and counts: adjust them to your own.\n\n\n## Reading the answer\n\nFor Parcelora: This is a contact and approval hypothesis for ecommerce shipping platform for online sellers. A title in Founder, Manager, Operations does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.\n\n## Decisions by role\n\nProposed owners. Confirm the named person before acting.\n\nFounder: For Parcelora, ask Manager, Operations to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n\nCEO: For Parcelora, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.\n\nCMO: For Parcelora, collect one stated acceptance concern from Founder, Manager, Operations before preparing committee material; mark any missing concern as unconfirmed.\n\nCRO: For Parcelora, ask Manager, Operations to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n\nDemand generation head: For Parcelora, distinguish Founder, Manager, Operations from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n\n\nRegion context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.',
+    expected: /not in your list\*\*: [^\n]*Chief Operating Officer \(budget or sign-off\)/,
+    operator: 'match',
+    diff: 'simple'
+  }

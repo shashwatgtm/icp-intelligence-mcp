@@ -1,0 +1,17 @@
+(node:1952) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ icp_scoring_model: seller-listed absence values score full weight in either order (1212.4819ms)
+✔ icp_scoring_model: a named list keeps full points for every seller target, including absence (36.9169ms)
+✔ icp_scoring_model: a hypothesis and a no-evidence note are not read as a claim or a result (29.9123ms)
+✔ icp_scoring_model: a real result is still read as a result (27.1154ms)
+✔ icp_interview_synthesizer: 'Not measured' is left out of the outcomes and named as missing (58.0309ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3206.6077

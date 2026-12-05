@@ -1,0 +1,191 @@
+✖ round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it (45.5811ms)
+✖ round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called (8.2216ms)
+✖ round 8 (R21 Figma): a value scores only when the fetched text supports it (0.664ms)
+✖ round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited (5.4488ms)
+✔ round 8 (fix 6): region words and phrases expand to their countries (1.4938ms)
+✔ round 8 (I03): posting text is read before a board is called not tied; the Lovable protection stays (12.9355ms)
+✔ round 8 (I03 on the draft): a posting that names the domain only in a link still ties the board (3.1377ms)
+✔ round 8 (R17): a context word in the homepage headline is enough; the law firm context still fails (0.5473ms)
+✖ round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget (1.7528ms)
+✔ round 8 (N3 timing): a large sitemap is read entry by entry, fast, and an entry never takes the next entry's date (42.9717ms)
+✔ round 8 (R17 Mercury): the growth advice names the team with the most new roles, the same team the first step names (1.6053ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 6
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 331.4641
+
+✖ failing tests:
+
+test at tests\lookup-r8-20261204.test.mjs:16:1
+✖ round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it (45.5811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Q119718658'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:32:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Q119718658',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r8-20261204.test.mjs:37:1
+✖ round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called (8.2216ms)
+  AssertionError [ERR_ASSERTION]: Company focus
+  + actual - expected
+  
+  + 'no evidence: missing explicit condition supporting this other claim'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:41:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing explicit condition supporting this other claim',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r8-20261204.test.mjs:46:1
+✖ round 8 (R21 Figma): a value scores only when the fetched text supports it (0.664ms)
+  AssertionError [ERR_ASSERTION]: "software company" does not support or contradict "developer tools"
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:50:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r8-20261204.test.mjs:58:1
+✖ round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited (5.4488ms)
+  AssertionError [ERR_ASSERTION]: the description holds the words, so Wikidata is cited
+  + actual - expected
+  
+  + 'SEC EDGAR'
+  - 'Wikidata'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:64:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'SEC EDGAR',
+    expected: 'Wikidata',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r8-20261204.test.mjs:117:1
+✖ round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget (1.7528ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /do not agree with what Wikidata says it is/. Input:
+  
+  '"use strict";\n' +
+    'Object.defineProperty(exports, "__esModule", { value: true });\n' +
+    'exports.lookQuery = exports.hostOnly = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = exports.compareLookalikeEvidence = exports.locationCountries = exports.locationQs = void 0;\n' +
+    'exports.assumedLine = assumedLine;\n' +
+    'exports.heartRead = heartRead;\n' +
+    'exports.datedEvidence = datedEvidence;\n' +
+    'exports.scoreCriterion = scoreCriterion;\n' +
+    'exports.industrySupports = industrySupports;\n' +
+    'exports.triggersOf = triggersOf;\n' +
+    'exports.lookupSection = lookupSection;\n' +
+    'exports.overLongField = overLongField;\n' +
+    'exports.tidyProse = tidyProse;\n' +
+    'exports.trimToCore = trimToCore;\n' +
+    'const buyer_roles_ts_1 = require("./buyer-roles.js");\n' +
+    'const ownership_ts_1 = require("./ownership.js");\n' +
+    'const evidence_gate_ts_1 = require("./evidence-gate.js");\n' +
+    '// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at\n' +
+    '// call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not\n' +
+    "// printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:\n" +
+    '// Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;\n' +
+    '// Relationship is never read from public data, it is asked from the seller.\n' +
+    'const lookup_ts_1 = require("./lookup.js");\n' +
+    'const rw_icp_ts_1 = require("./rw-icp.js");\n' +
+    'const signals_ts_1 = require("./signals.js");\n' +
+    'const lookalike_evidence_ts_1 = require("./lookalike-evidence.js");\n' +
+    'const lookup_budget_ts_1 = require("./lookup-budget.js");\n' +
+    'const company_types_ts_1 = require("./company-types.js");\n' +
+    'const identity_regions_ts_1 = require("./identity-regions.js");\n' +
+    'var identity_regions_ts_2 = require("./identity-regions.js");\n' +
+    'Object.defineProperty(exports, "locationQs", { enumerable: true, get: function () { return identity_regions_ts_2.locationQs; } });\n' +
+    'Object.defineProperty(exports, "locationCountries", { enumerable: true, get: function () { return identity_regions_ts_2.locationCountries; } });\n' +
+    'var lookalike_evidence_ts_2 = require("./lookalike-evidence.js");\n' +
+    'Object.defineProperty(exports, "compareLookalikeEvidence", { enumerable: true, get: function () { return lookalike_evidence_ts_2.compareLookalikeEvidence; } });\n' +
+    '// The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.\n' +
+    'const lookupsEnabled = () => !globalThis.__HELIX_LOOKUP_OFF__;\n' +
+    'exports.lookupsEnabled = lookupsEnabled;\n' +
+    "exports.LOOKUP_TOOLS = ['buyer_group_analyzer', 'icp_deep_dive', 'icp_scoring_model', 'account_prioritization', 'lookalike_signal_generator', 'icp_gap_analysis'];\n" +
+    'const DOMAIN = (what) => ({ type: \'string\', maxLength: 300, description: `The ${what}\'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.` });\n' +
+    'const NAME = (what) => ({ type: \'string\', maxLength: 200, description: `The ${what}\'s company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.` });\n' +
+    '// New optional inputs per tool (added to the input schema before the input guard reads it).\n' +
+    'exports.LOOKUP_INPUTS = {\n' +
+    "    buyer_group_analyzer: { target_company: NAME('target account'), target_domain: DOMAIN('target account') },\n" +
+    "    icp_deep_dive: { seller_domain: DOMAIN('seller (your company)') },\n" +
+    `    icp_scoring_model: { seller_domain: DOMAIN('seller (your company)'), test_accounts: { type: 'array', maxItems: 5, items: { type: 'string', maxLength: 300, description: 'A real company website domain. Format is text.' }, description: 'Up to 5 real company website domains to score (or give seller_domain to check your own customer evidence). Each criterion of your model is filled from a dated public fact about that company, looked up at call time, and a score and tier are computed from the facts. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].' } },\n` +
+    '    account_prioritization: {},\n' +
+    "    lookalike_signal_generator: { best_customer_domain: DOMAIN('best customer'), best_customer_name: NAME('best customer'), count: { type: 'integer', minimum: 1, maximum: 20, description: 'How many real lookalike companies to list (1 to 20; left out, 10). Format is a JSON number. For example, 15.' } },\n" +
+    "    icp_gap_analysis: { seller_domain: DOMAIN('seller (your company)') },\n" +
+    '};\n' +
+    '// The account list items take an optional domain too.\n' +
+    `exports.ACCOUNT_DOMAIN = { type: 'string', maxLength: 300, description: "The account's own website domain (needed to rank it), used to look up dated public signals at call time: roles opened on its public job board, posts on its own feed, pages changed in its sitemap, SEC filings (8-K, 6-K, late filing notices) in the last 90 days, Wikidata and GLEIF. Format is text." };\n` +
+    "exports.FIT_SCORE = { type: 'number', minimum: 0, maximum: 100, description: 'Your own fit score, 0 to 100. With a domain, the account is ranked on this score plus the points of its dated public triggers; left out, the account is ranked after the scored ones on its trigger points alone (no default is filled in). Format is a JSON number. For example, 70.' };\n" +
+    '// Sentences in the existing descriptions that a lookup would contradict, replaced for the kept tools.\n' +
+    'exports.DESCRIPTION_FIXES = {\n' +
+    "    icp_deep_dive: [['It works only from what you give and looks nothing up.', 'Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below.']],\n" +
+    "    lookalike_signal_generator: [['It writes criteria, not data: it finds no companies or contacts.', 'It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below.']],\n" +
+    "    account_prioritization: [['Missing account scores default to 50.', 'A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone.']],\n" +
+    '};\n' +
+    "const SOURCES_NOTE = ' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';\n" +
+    '// Server instructions for the directory build (initialize): what each tool fetches and what it needs.\n' +
+    "exports.LOOKUP_INSTRUCTIONS = 'Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.';\n" +
+    'exports.LOOKUP_DESCRIPTIONS = {\n' +
+    "    buyer_group_analyzer: ' Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix\\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for).' + SOURCES_NOTE,\n" +
+    "    icp_deep_dive: ' Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed.' + SOURCES_NOTE,\n" +
+    "    icp_scoring_model: ' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site say"... 110504 more characters
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r8-20261204.test.mjs:120:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.lookQuery = exports.hostOnly = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = exports.compareLookalikeEvidence = exports.locationCountries = exports.locationQs = void 0;\nexports.assumedLine = assumedLine;\nexports.heartRead = heartRead;\nexports.datedEvidence = datedEvidence;\nexports.scoreCriterion = scoreCriterion;\nexports.industrySupports = industrySupports;\nexports.triggersOf = triggersOf;\nexports.lookupSection = lookupSection;\nexports.overLongField = overLongField;\nexports.tidyProse = tidyProse;\nexports.trimToCore = trimToCore;\nconst buyer_roles_ts_1 = require("./buyer-roles.js");\nconst ownership_ts_1 = require("./ownership.js");\nconst evidence_gate_ts_1 = require("./evidence-gate.js");\n// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at\n// call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not\n// printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner\'s framework:\n// Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;\n// Relationship is never read from public data, it is asked from the seller.\nconst lookup_ts_1 = require("./lookup.js");\nconst rw_icp_ts_1 = require("./rw-icp.js");\nconst signals_ts_1 = require("./signals.js");\nconst lookalike_evidence_ts_1 = require("./lookalike-evidence.js");\nconst lookup_budget_ts_1 = require("./lookup-budget.js");\nconst company_types_ts_1 = require("./company-types.js");\nconst identity_regions_ts_1 = require("./identity-regions.js");\nvar identity_regions_ts_2 = require("./identity-regions.js");\nObject.defineProperty(exports, "locationQs", { enumerable: true, get: function () { return identity_regions_ts_2.locationQs; } });\nObject.defineProperty(exports, "locationCountries", { enumerable: true, get: function () { return identity_regions_ts_2.locationCountries; } });\nvar lookalike_evidence_ts_2 = require("./lookalike-evidence.js");\nObject.defineProperty(exports, "compareLookalikeEvidence", { enumerable: true, get: function () { return lookalike_evidence_ts_2.compareLookalikeEvidence; } });\n// The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.\nconst lookupsEnabled = () => !globalThis.__HELIX_LOOKUP_OFF__;\nexports.lookupsEnabled = lookupsEnabled;\nexports.LOOKUP_TOOLS = [\'buyer_group_analyzer\', \'icp_deep_dive\', \'icp_scoring_model\', \'account_prioritization\', \'lookalike_signal_generator\', \'icp_gap_analysis\'];\nconst DOMAIN = (what) => ({ type: \'string\', maxLength: 300, description: `The ${what}\'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.` });\nconst NAME = (what) => ({ type: \'string\', maxLength: 200, description: `The ${what}\'s company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.` });\n// New optional inputs per tool (added to the input schema before the input guard reads it).\nexports.LOOKUP_INPUTS = {\n    buyer_group_analyzer: { target_company: NAME(\'target account\'), target_domain: DOMAIN(\'target account\') },\n    icp_deep_dive: { seller_domain: DOMAIN(\'seller (your company)\') },\n    icp_scoring_model: { seller_domain: DOMAIN(\'seller (your company)\'), test_accounts: { type: \'array\', maxItems: 5, items: { type: \'string\', maxLength: 300, description: \'A real company website domain. Format is text.\' }, description: \'Up to 5 real company website domains to score (or give seller_domain to check your own customer evidence). Each criterion of your model is filled from a dated public fact about that company, looked up at call time, and a score and tier are computed from the facts. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].\' } },\n    account_prioritization: {},\n    lookalike_signal_generator: { best_customer_domain: DOMAIN(\'best customer\'), best_customer_name: NAME(\'best customer\'), count: { type: \'integer\', minimum: 1, maximum: 20, description: \'How many real lookalike companies to list (1 to 20; left out, 10). Format is a JSON number. For example, 15.\' } },\n    icp_gap_analysis: { seller_domain: DOMAIN(\'seller (your company)\') },\n};\n// The account list items take an optional domain too.\nexports.ACCOUNT_DOMAIN = { type: \'string\', maxLength: 300, description: "The account\'s own website domain (needed to rank it), used to look up dated public signals at call time: roles opened on its public job board, posts on its own feed, pages changed in its sitemap, SEC filings (8-K, 6-K, late filing notices) in the last 90 days, Wikidata and GLEIF. Format is text." };\nexports.FIT_SCORE = { type: \'number\', minimum: 0, maximum: 100, description: \'Your own fit score, 0 to 100. With a domain, the account is ranked on this score plus the points of its dated public triggers; left out, the account is ranked after the scored ones on its trigger points alone (no default is filled in). Format is a JSON number. For example, 70.\' };\n// Sentences in the existing descriptions that a lookup would contradict, replaced for the kept tools.\nexports.DESCRIPTION_FIXES = {\n    icp_deep_dive: [[\'It works only from what you give and looks nothing up.\', \'Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below.\']],\n    lookalike_signal_generator: [[\'It writes criteria, not data: it finds no companies or contacts.\', \'It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below.\']],\n    account_prioritization: [[\'Missing account scores default to 50.\', \'A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone.\']],\n};\nconst SOURCES_NOTE = \' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.\';\n// Server instructions for the directory build (initialize): what each tool fetches and what it needs.\nexports.LOOKUP_INSTRUCTIONS = \'Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.\';\nexports.LOOKUP_DESCRIPTIONS = {\n    buyer_group_analyzer: \' Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix\\\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for).\' + SOURCES_NOTE,\n    icp_deep_dive: \' Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed.\' + SOURCES_NOTE,\n    icp_scoring_model: \' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site say'... 110504 more characters,
+    expected: /do not agree with what Wikidata says it is/,
+    operator: 'match',
+    diff: 'simple'
+  }

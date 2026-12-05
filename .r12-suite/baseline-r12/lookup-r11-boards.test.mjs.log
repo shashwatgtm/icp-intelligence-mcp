@@ -1,0 +1,12 @@
+✔ R11 boards: name alone rejected when country is Germany (62.5682ms)
+✔ R11 boards: name alone rejected when country is missing (5.0473ms)
+✔ R11 boards: same name in two countries keeps only matching posting country (4.3443ms)
+✔ R11 boards: posting domain or company careers link corroborates globally remote roles (2.6957ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.7121

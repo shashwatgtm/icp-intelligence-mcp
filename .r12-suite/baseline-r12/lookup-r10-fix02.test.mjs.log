@@ -1,0 +1,10 @@
+✔ R10 fix 02: exact SEC name, country and recent filings establish a listing without Wikidata (60.7451ms)
+✔ R10 fix 02: ticker requires the submissions website; an unrelated website is rejected (3.824ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 283.5981

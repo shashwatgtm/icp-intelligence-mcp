@@ -1,0 +1,12 @@
+✔ R11 live 3: twenty-second sources return unavailable inside eight seconds and abort all requests (4575.2845ms)
+✔ R11 live 3: parent completion aborts detached requests; expiry prevents later requests (70.8503ms)
+✔ R11 live 3: optional ownership is explicitly skipped with less than one second remaining (9.1806ms)
+✔ R11 live 3: thousands of unknown posting locations do not block deadline timers (119.4397ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5012.2921

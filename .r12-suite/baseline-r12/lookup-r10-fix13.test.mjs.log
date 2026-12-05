@@ -1,0 +1,14 @@
+✔ R10 fix 13: a stage without the round date cannot borrow a page publication date (18.6908ms)
+✔ R10 fix 13: old round is dated and labelled, and a later round wins regardless of read order (23.4683ms)
+✔ R10 fix 13: an undated later stage prevents scoring an older stage as current (0.9292ms)
+✔ R10 fix 13: homepage round text is read with its own event date (76.5514ms)
+✔ R10 fix 13: a round date in the announcement summary belongs to its single named stage (0.5156ms)
+✔ R10 fix 13: two rounds in one sentence keep their separate event dates (0.7289ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 352.5086

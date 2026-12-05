@@ -1,0 +1,14 @@
+✔ R11 live 01: missing country and record website permit exact legal names in all three sources (58.9807ms)
+✔ R11 live 01: explicit country conflict rejects exact names across sources (6.354ms)
+✔ R11 live 01: explicit website conflict rejects exact names across sources (5.3128ms)
+✔ R11 live 01: industry or headquarters does not turn a nonbusiness entity into a company (1.6999ms)
+✔ R11 live 01: refusing homepage still permits SEC exact name in the complete lookup (20.7142ms)
+✔ R11 live 01: a later country fact in the same call invalidates an earlier exact-name tie (0.8876ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.4606

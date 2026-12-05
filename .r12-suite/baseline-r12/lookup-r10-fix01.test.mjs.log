@@ -1,0 +1,12 @@
+✔ R10 fix 01: stalled Wikidata cannot starve website, SEC, feeds, boards or GitHub (355.5946ms)
+✔ R10 fix 01: fast transient response is retried once with the honest client name (1.0522ms)
+✔ R10 fix 01: domain-only Wikidata searches the homepage company name and ties its website (9.5242ms)
+✔ R10 fix 01: slow official-site query cannot block a successful name search (2.8506ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 598.9479

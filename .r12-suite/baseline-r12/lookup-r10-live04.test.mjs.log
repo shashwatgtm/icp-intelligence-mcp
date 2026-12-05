@@ -1,0 +1,12 @@
+✔ R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points (62.2268ms)
+✔ R10 live 04: chief executive, president and chief officer roles in filing text permit leadership points (8.4471ms)
+✔ R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role (2.0787ms)
+✔ R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance (107.2656ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 477.6104

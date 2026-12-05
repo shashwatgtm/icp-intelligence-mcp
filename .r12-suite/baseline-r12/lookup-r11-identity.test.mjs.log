@@ -1,0 +1,13 @@
+✔ R11 identity: Wikidata resolves country domain through label, prints record domain (67.6116ms)
+✔ R11 identity: Wikidata resolves country domain through alias, prints record domain (5.1114ms)
+✔ R11 identity: Wikipedia searches titles then accepts same brand ending and country (11.6947ms)
+✔ R11 identity: GLEIF fulltext searches and accepts former legal name in the right country (3.8158ms)
+✔ R11 identity: same names in another country rejected by all three registers (4.1211ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.3078

@@ -1,0 +1,21 @@
+(node:15336) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/region-reader.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ source and compiled reader parity: We receive payments into our India bank account and sell lending software in Singapore. (791.0942ms)
+✔ source and compiled reader parity: We sell lending software in India. We do not sell payment gateway software in India. (43.4915ms)
+✔ source and compiled reader parity: We do not sell payment gateway software in India. We sell lending software in India. (37.7843ms)
+✔ source and compiled reader parity: We sell lending software in India and we do not sell payment gateway software in India. (31.4783ms)
+✔ source and compiled reader parity: We sell lending software in India. We do not sell lending software in India. (17.6684ms)
+✔ source and compiled reader parity: We sell lending software in India. We cannot sell in India. (15.0318ms)
+✔ source and compiled reader parity: We sell lending software in India and managed SOC services in Singapore. (60.8091ms)
+✔ source and compiled reader parity: We sell lending software in Singapore under contracts denominated in INR. (22.2518ms)
+✔ source and compiled reader parity: We sell lending software in the UK. The UK is not an EU member. (31.3429ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1493.285

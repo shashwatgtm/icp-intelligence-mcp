@@ -1,0 +1,60 @@
+(node:17900) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ R10 fix 09: absence, need and competing products are not implicit exclusions (2.9043ms)
+✖ R10 fix 09: matching explicit absence or need scores full; missing technology is not absence (6.4629ms)
+✖ R10 fix 09: observed technology cannot prove its stated absence (1.0647ms)
+✔ R10 fix 09: seller absence options survive the complete input guard in any position (1963.5254ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2204.7388
+
+✖ failing tests:
+
+test at tests\lookup-r10-fix09.test.mjs:9:1
+✖ R10 fix 09: matching explicit absence or need scores full; missing technology is not absence (6.4629ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no explicit/. Input:
+  
+  'no evidence: missing observed technology or explicit condition supporting this technology claim'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-fix09.test.mjs:14:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing observed technology or explicit condition supporting this technology claim',
+    expected: /no explicit/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r10-fix09.test.mjs:20:1
+✖ R10 fix 09: observed technology cannot prove its stated absence (1.0647ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-fix09.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

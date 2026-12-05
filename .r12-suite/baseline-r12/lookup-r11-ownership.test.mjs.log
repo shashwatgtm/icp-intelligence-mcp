@@ -1,0 +1,12 @@
+✔ R11 ownership: P127 and acquisition date lead output; stage excluded and parent listing used (98.3561ms)
+✔ R11 ownership: GLEIF ultimate parent is a subsidiary; child listing cannot leak (4.8145ms)
+✔ R11 ownership: homepage footer parent and acquisition statement are read; absence unchanged (15.6822ms)
+✔ R11 ownership: SEC takeover and delisting evidence triggers review without inventing an acquirer (3.2355ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.2128

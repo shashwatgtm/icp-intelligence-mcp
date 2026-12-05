@@ -1,0 +1,16 @@
+(node:16888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D41: default weights (W = 100) keep today's headings and tiers (962.4703ms)
+✔ D41: W = 50 gives A from 40, B 30-39, C 20-29, D below 20 (17.8979ms)
+✔ D41: W = 150 gives A from 120, B 90-119, C 60-89, D below 60 (16.1378ms)
+✔ D41: the cut-offs are exact for every whole W from 1 to 2,000 (integer arithmetic) (1.7688ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2742.0886

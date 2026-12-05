@@ -1,0 +1,22 @@
+(node:1164) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/evolution-membership.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a bank-facing vendor, platform or agency is not classified as a bank (47.0952ms)
+✔ a mix of matching and other locations requires clarification (6.0743ms)
+✔ a separate explicit location clause is recognised without borrowing a country from a role or trigger (3.9074ms)
+✔ mixed recorded signers or champions do not automatically establish a changed requirement (4.273ms)
+✔ an explicitly recorded signer is distinct from a champion, including a natural signing clause (4.6631ms)
+✔ a known place beyond the short demonym table is retained as a requirement (3.5842ms)
+✔ unknown or denied geography and role notes never confirm a requirement (4.9642ms)
+✔ a role fragment, empty observation or unknown segment is held (10.1481ms)
+✔ an unknown or denied criterion does not become a positive requirement (4.0648ms)
+✔ semicolons between labelled fields retain one observation in the actual handler (1229.2566ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2801.5765

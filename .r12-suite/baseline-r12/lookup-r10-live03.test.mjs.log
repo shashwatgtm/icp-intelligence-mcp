@@ -1,0 +1,14 @@
+✔ R10 live 03: Greenhouse organization metadata and country tie an otherwise anonymous job list (67.9731ms)
+✔ R10 live 03: Lever organization metadata and country tie an otherwise anonymous job list (6.2886ms)
+✔ R10 live 03: Ashby organization metadata and country tie an otherwise anonymous job list (5.0352ms)
+✔ R10 live 03: Greenhouse content=true supplies identity when board metadata is absent (6.6008ms)
+✔ R10 live 03: Lever board-page metadata is usable when the postings API omits organization (35.319ms)
+✔ R10 live 03: a guessed slug and unrelated metadata or content are still insufficient (3.7847ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.4379

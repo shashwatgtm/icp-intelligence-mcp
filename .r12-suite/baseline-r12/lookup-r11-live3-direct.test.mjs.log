@@ -1,0 +1,23 @@
+✔ R11 live 3: CIK arriving during the ticker fetch wins over an ambiguous name (143.7483ms)
+✔ R11 live 3: wikidata keeps direct websites for two UK dot-com companies with shared names (78.3045ms)
+✔ R11 live 3: wikidata accepts the exact legal name on the company's own site (6.1108ms)
+✔ R11 live 3: wikidata still rejects name-only ambiguity and conflicting country domains (29.3484ms)
+✔ R11 live 3: edgar keeps direct websites for two UK dot-com companies with shared names (5.7936ms)
+✔ R11 live 3: edgar accepts the exact legal name on the company's own site (1.1364ms)
+✔ R11 live 3: edgar still rejects name-only ambiguity and conflicting country domains (0.8575ms)
+✔ R11 live 3: gleif keeps direct websites for two UK dot-com companies with shared names (8.1261ms)
+✔ R11 live 3: gleif accepts the exact legal name on the company's own site (2.9904ms)
+✔ R11 live 3: gleif still rejects name-only ambiguity and conflicting country domains (1.6182ms)
+✔ R11 live 3: CIK, ticker and LEI on a tied entity override duplicate name hits (2.8931ms)
+✔ R11 live 3: GLEIF rechecks a newly tied LEI after its name request (2.1157ms)
+✔ R11 live 3: later direct websites detach records from rejected provisional name ties (1.2812ms)
+✔ R11 live 3: a tied identifier wins over another same-country name candidate in Wikidata (2.2194ms)
+✔ R11 live 3: concurrent complete lookup retains websites and linked register identifiers (31.4874ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.3324

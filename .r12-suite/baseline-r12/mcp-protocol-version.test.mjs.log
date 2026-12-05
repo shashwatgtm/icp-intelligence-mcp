@@ -1,0 +1,20 @@
+(node:15880) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tools/list with no header answers 200 with the tools (53.5166ms)
+✔ tools/list with 2025-11-25 answers 200 with the tools (4.006ms)
+✔ tools/list with 2025-06-18 answers 200 with the tools (3.4019ms)
+✔ tools/list with an unknown newer version answers 200 with the tools (2.8201ms)
+✔ tools/list with an unknown text answers 200 with the tools (5.6922ms)
+✔ a tools/call with an unknown version runs the tool (103.1525ms)
+✔ a notification with an unknown version is accepted (202) (4.3475ms)
+✔ the input checks still run first: bad JSON is still 400 -32700 (0.9838ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1085.1953

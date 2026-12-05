@@ -1,0 +1,35 @@
+Mirror: 11 pages; production; move date 2026-11-21
+✔ mirror home: reverse to exact live bytes and preserve all visible wording (58.4689ms)
+✔ mirror home: canonical, metadata and prefixed references (12.0794ms)
+✔ mirror icp-deep-dive/: reverse to exact live bytes and preserve all visible wording (41.2362ms)
+✔ mirror icp-deep-dive/: canonical, metadata and prefixed references (10.5414ms)
+✔ mirror icp-scoring-model/: reverse to exact live bytes and preserve all visible wording (40.5233ms)
+✔ mirror icp-scoring-model/: canonical, metadata and prefixed references (11.705ms)
+✔ mirror buyer-group-analyzer/: reverse to exact live bytes and preserve all visible wording (31.7276ms)
+✔ mirror buyer-group-analyzer/: canonical, metadata and prefixed references (24.8554ms)
+✔ mirror tam-sam-som-calculator/: reverse to exact live bytes and preserve all visible wording (33.669ms)
+✔ mirror tam-sam-som-calculator/: canonical, metadata and prefixed references (15.6875ms)
+✔ mirror lookalike-signal-generator/: reverse to exact live bytes and preserve all visible wording (24.8764ms)
+✔ mirror lookalike-signal-generator/: canonical, metadata and prefixed references (14.1972ms)
+✔ mirror account-prioritization/: reverse to exact live bytes and preserve all visible wording (16.5596ms)
+✔ mirror account-prioritization/: canonical, metadata and prefixed references (22.2559ms)
+✔ mirror icp-gap-analysis/: reverse to exact live bytes and preserve all visible wording (43.448ms)
+✔ mirror icp-gap-analysis/: canonical, metadata and prefixed references (7.1662ms)
+✔ mirror icp-evolution-tracker/: reverse to exact live bytes and preserve all visible wording (13.4181ms)
+✔ mirror icp-evolution-tracker/: canonical, metadata and prefixed references (6.7151ms)
+✔ mirror icp-interview-synthesizer/: reverse to exact live bytes and preserve all visible wording (16.7774ms)
+✔ mirror icp-interview-synthesizer/: canonical, metadata and prefixed references (9.8994ms)
+✔ mirror docs/: reverse to exact live bytes and preserve all visible wording (15.8198ms)
+✔ mirror docs/: canonical, metadata and prefixed references (15.1524ms)
+✔ mirror CSS root URLs have the prefix (4.9249ms)
+✔ mirror assistant distinguishes home and docs from all nine tool forms (1.7061ms)
+✔ mirror assistant selects ICP for every mirrored page and all hostname lookups (1.3349ms)
+✔ mirror assistant section selector retains connector sections beneath prefix (1.0945ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1116.5326

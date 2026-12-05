@@ -1,0 +1,13 @@
+✔ R10 fix 05: Greenhouse accepts name slug with posting domain corroboration (60.5814ms)
+✔ R10 fix 05: Lever accepts name slug with posting domain corroboration (8.4273ms)
+✔ R10 fix 05: Ashby accepts name slug with posting domain corroboration (6.0107ms)
+✔ R10 fix 05: Workable accepts name slug with posting domain corroboration (6.3323ms)
+✔ R10 fix 05: guessed board with no company identity is rejected (3.0237ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.9039

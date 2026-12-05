@@ -1,0 +1,10 @@
+✔ R10 fix 04: known names are searched even when identity evidence is incomplete (63.2848ms)
+✔ R10 fix 04: known country constrains lookup and a tied legal entity is retained (5.3377ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.4815

@@ -1,0 +1,18 @@
+✔ R11 a: unrelated facts cannot fill business/product criteria; precise missing kinds and zero points (10.6097ms)
+✔ R11 gate: B2B model requires buyer-side evidence; an announcement cannot stand in for job postings (15.3607ms)
+✔ R11 b: one of four verified criteria suppresses total; unknowns never inflate denominator (0.7006ms)
+✔ R11 c: compliance notices and unproved event labels score zero for an unrelated seller (10.342ms)
+✔ R11 d: last six months applies to source collection and trigger scoring, with default labelled (124.5966ms)
+✔ R11 e: industry vendor and consumer service fail the shared peer gate (5.8934ms)
+✔ R11 f: role and hiring triggers follow seller buyer, never dental clinic customers or busiest team (2.4756ms)
+✔ R11 hiring: undated board entries cannot inflate a criterion; explicit role in notes overrides default (4.269ms)
+✔ R11 live e integration: only in-region peers pass; vendor and consumer candidates are omitted (24.3917ms)
+✔ R11 integration: live scoring prints not scored with one of four verified and source fact beside points (82.5121ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.7901

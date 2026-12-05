@@ -1,0 +1,59 @@
+(node:2924) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Guide 13: both captured orders recognise CIO as a technical hypothesis without claiming budget authority (793.7552ms)
+✔ spelled out Chief Information Officer and CIO have the same technical meaning for this purchase (38.1621ms)
+✔ a vertical SaaS CIO occupies its own sector technical seat (11.0342ms)
+✔ CIO and Head of IT remain separate people and both supplied titles stay visible (10.4637ms)
+✖ telecom and IT services retain the sector budget hypothesis without confirming authority (9.4991ms)
+✖ investment CIO keeps its distinct investment meaning (10.8827ms)
+✔ CIO does not replace a named champion or turn explicit denial into a technical assignment (30.9499ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1932.277
+
+✖ failing tests:
+
+test at tests\overnight-guide13-buyer-matching.test.mjs:42:1
+✖ telecom and IT services retain the sector budget hypothesis without confirming authority (9.4991ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'no evidence: missing seller buyer function'
+  - 'CIO'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/overnight-guide13-buyer-matching.test.mjs:45:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing seller buyer function',
+    expected: 'CIO',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\overnight-guide13-buyer-matching.test.mjs:50:1
+✖ investment CIO keeps its distinct investment meaning (10.8827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Engineering or data budget owner'
+  - 'CIO'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/overnight-guide13-buyer-matching.test.mjs:52:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Engineering or data budget owner',
+    expected: 'CIO',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

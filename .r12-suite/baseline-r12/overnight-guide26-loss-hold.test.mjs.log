@@ -1,0 +1,17 @@
+(node:19992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Guide 26: unclear loss reasons are held out of disqualifiers in the draft and detailed rows (715.3911ms)
+✔ mixed losses keep the stated price candidate and exclude unclear cases from the proposed exclusion (24.5331ms)
+✔ negated or uncertain reasons never establish a trial disqualifier (33.3755ms)
+✔ an unresolved first line cannot take priority over a later stated reason (9.1342ms)
+✔ known bundle reasons remain bounded candidates and empty inputs ask for evidence (22.813ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1724.4704

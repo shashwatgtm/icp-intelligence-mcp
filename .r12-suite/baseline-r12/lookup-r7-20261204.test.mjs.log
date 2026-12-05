@@ -1,0 +1,375 @@
+✖ round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed (56.8298ms)
+✔ round 7 (R8): a GitHub link that is a personal account is dropped and the handle is never printed (1.4236ms)
+✖ round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds (3.8736ms)
+✖ round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe (7.1965ms)
+✖ round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country (35.3449ms)
+✔ round 7 (C0): a site that answers 200 with a block page is not confirmed live (1.7265ms)
+✖ round 7 (S17 I08 Chainguard): advice stays consistent with the facts (3.7569ms)
+✔ round 7 (R8): a name Wikidata settles must still fit the seller context (1.0863ms)
+✔ round 7 (fix 7): prose pipes lose their escape, table rows keep it, an empty input label is dropped (0.6157ms)
+✔ round 7 on the draft (R8): body words alone do not fit; the homepage headline must name the context (0.4992ms)
+✖ round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address (2.2411ms)
+✔ round 7 on the draft: a candidate website is shown as a bare host with no escape (0.3593ms)
+✖ round 7: one candidate is never called "several companies" (1.8044ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 6
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.4622
+
+✖ failing tests:
+
+test at tests\lookup-r7-20261204.test.mjs:15:1
+✖ round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed (56.8298ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not tied to lovable\.dev .*no count printed/. Input:
+  
+  'a Greenhouse board under this name exists, but the board was not tied to lovable.dev: missing a domain, careers link or matching posting country as the second tie; no count printed'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:25:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'a Greenhouse board under this name exists, but the board was not tied to lovable.dev: missing a domain, careers link or matching posting country as the second tie; no count printed',
+    expected: /not tied to lovable\.dev .*no count printed/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:47:1
+✖ round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds (3.8736ms)
+  AssertionError [ERR_ASSERTION]: the Wikidata description "British IT Company" is an IT services fact
+  + actual - expected
+  
+  + 'no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing homepage description or pricing page or Wikidata instance or industry record supporting this industry claim',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:68:1
+✖ round 7 (R10): "hires mostly in Europe" is scored from the share of open roles in Europe (7.1965ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'no evidence: missing registered country supporting this region claim'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:71:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing registered country supporting this region claim',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:83:1
+✖ round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country (35.3449ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /wd:Q145/. Input:
+  
+  'https://query.wikidata.org/sparql?format=json&query=SELECT DISTINCT ?item WHERE { VALUES ?u { <https://examplecredit.com/> <https://examplecredit.com> <http://examplecredit.com/> <http://examplecredit.com> <https://www.examplecredit.com/> <https://www.examplecredit.com> <http://www.examplecredit.com/> <http://www.examplecredit.com> } ?item wdt:P856 ?u. } LIMIT 12 ;; '
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:101:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://query.wikidata.org/sparql?format=json&query=SELECT DISTINCT ?item WHERE { VALUES ?u { <https://examplecredit.com/> <https://examplecredit.com> <http://examplecredit.com/> <http://examplecredit.com> <https://www.examplecredit.com/> <https://www.examplecredit.com> <http://www.examplecredit.com/> <http://www.examplecredit.com> } ?item wdt:P856 ?u. } LIMIT 12 ;; ',
+    expected: /wd:Q145/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:120:1
+✖ round 7 (S17 I08 Chainguard): advice stays consistent with the facts (3.7569ms)
+  AssertionError [ERR_ASSERTION]: S17: the first step names the buying team after a mismatch note
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:125:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.lookQuery = exports.hostOnly = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = exports.compareLookalikeEvidence = exports.locationCountries = exports.locationQs = void 0;\nexports.assumedLine = assumedLine;\nexports.heartRead = heartRead;\nexports.datedEvidence = datedEvidence;\nexports.scoreCriterion = scoreCriterion;\nexports.industrySupports = industrySupports;\nexports.triggersOf = triggersOf;\nexports.lookupSection = lookupSection;\nexports.overLongField = overLongField;\nexports.tidyProse = tidyProse;\nexports.trimToCore = trimToCore;\nconst buyer_roles_ts_1 = require("./buyer-roles.js");\nconst ownership_ts_1 = require("./ownership.js");\nconst evidence_gate_ts_1 = require("./evidence-gate.js");\n// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at\n// call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not\n// printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner\'s framework:\n// Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;\n// Relationship is never read from public data, it is asked from the seller.\nconst lookup_ts_1 = require("./lookup.js");\nconst rw_icp_ts_1 = require("./rw-icp.js");\nconst signals_ts_1 = require("./signals.js");\nconst lookalike_evidence_ts_1 = require("./lookalike-evidence.js");\nconst lookup_budget_ts_1 = require("./lookup-budget.js");\nconst company_types_ts_1 = require("./company-types.js");\nconst identity_regions_ts_1 = require("./identity-regions.js");\nvar identity_regions_ts_2 = require("./identity-regions.js");\nObject.defineProperty(exports, "locationQs", { enumerable: true, get: function () { return identity_regions_ts_2.locationQs; } });\nObject.defineProperty(exports, "locationCountries", { enumerable: true, get: function () { return identity_regions_ts_2.locationCountries; } });\nvar lookalike_evidence_ts_2 = require("./lookalike-evidence.js");\nObject.defineProperty(exports, "compareLookalikeEvidence", { enumerable: true, get: function () { return lookalike_evidence_ts_2.compareLookalikeEvidence; } });\n// The offline test suite sets this global (tests/setup-lookup-off.mjs) so no test reaches the network; runtime reads no environment.\nconst lookupsEnabled = () => !globalThis.__HELIX_LOOKUP_OFF__;\nexports.lookupsEnabled = lookupsEnabled;\nexports.LOOKUP_TOOLS = [\'buyer_group_analyzer\', \'icp_deep_dive\', \'icp_scoring_model\', \'account_prioritization\', \'lookalike_signal_generator\', \'icp_gap_analysis\'];\nconst DOMAIN = (what) => ({ type: \'string\', maxLength: 300, description: `The ${what}\'s own website domain (this or the company name is needed; the domain is the surer tie), for example "browserstack.com". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text.` });\nconst NAME = (what) => ({ type: \'string\', maxLength: 200, description: `The ${what}\'s company name (this or the website domain is needed) as registered or commonly written, for example "CloudSEK". Used to look up public company facts at call time; when several companies share the name and no domain is given, the answer lists them and asks which one. Format is text.` });\n// New optional inputs per tool (added to the input schema before the input guard reads it).\nexports.LOOKUP_INPUTS = {\n    buyer_group_analyzer: { target_company: NAME(\'target account\'), target_domain: DOMAIN(\'target account\') },\n    icp_deep_dive: { seller_domain: DOMAIN(\'seller (your company)\') },\n    icp_scoring_model: { seller_domain: DOMAIN(\'seller (your company)\'), test_accounts: { type: \'array\', maxItems: 5, items: { type: \'string\', maxLength: 300, description: \'A real company website domain. Format is text.\' }, description: \'Up to 5 real company website domains to score (or give seller_domain to check your own customer evidence). Each criterion of your model is filled from a dated public fact about that company, looked up at call time, and a score and tier are computed from the facts. Format is a JSON array. For example, ["shipsy.ai","delhivery.com"].\' } },\n    account_prioritization: {},\n    lookalike_signal_generator: { best_customer_domain: DOMAIN(\'best customer\'), best_customer_name: NAME(\'best customer\'), count: { type: \'integer\', minimum: 1, maximum: 20, description: \'How many real lookalike companies to list (1 to 20; left out, 10). Format is a JSON number. For example, 15.\' } },\n    icp_gap_analysis: { seller_domain: DOMAIN(\'seller (your company)\') },\n};\n// The account list items take an optional domain too.\nexports.ACCOUNT_DOMAIN = { type: \'string\', maxLength: 300, description: "The account\'s own website domain (needed to rank it), used to look up dated public signals at call time: roles opened on its public job board, posts on its own feed, pages changed in its sitemap, SEC filings (8-K, 6-K, late filing notices) in the last 90 days, Wikidata and GLEIF. Format is text." };\nexports.FIT_SCORE = { type: \'number\', minimum: 0, maximum: 100, description: \'Your own fit score, 0 to 100. With a domain, the account is ranked on this score plus the points of its dated public triggers; left out, the account is ranked after the scored ones on its trigger points alone (no default is filled in). Format is a JSON number. For example, 70.\' };\n// Sentences in the existing descriptions that a lookup would contradict, replaced for the kept tools.\nexports.DESCRIPTION_FIXES = {\n    icp_deep_dive: [[\'It works only from what you give and looks nothing up.\', \'Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below.\']],\n    lookalike_signal_generator: [[\'It writes criteria, not data: it finds no companies or contacts.\', \'It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below.\']],\n    account_prioritization: [[\'Missing account scores default to 50.\', \'A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone.\']],\n};\nconst SOURCES_NOTE = \' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.\';\n// Server instructions for the directory build (initialize): what each tool fetches and what it needs.\nexports.LOOKUP_INSTRUCTIONS = \'Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.\';\nexports.LOOKUP_DESCRIPTIONS = {\n    buyer_group_analyzer: \' Looks up the named target company at call time (its own careers, security, supplier, news and investor pages; Wikidata parent, subsidiaries, listing and country; the GLEIF legal entity; SEC EDGAR listing, fiscal year and dated filings: 8-K, 6-K and late filing notices, for US and foreign filers) and ties each buying role to a cited fact, then reads that evidence per role with Helix\\\'s HEART x JTBD framework (Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust; the job each role hires the purchase for).\' + SOURCES_NOTE,\n    icp_deep_dive: \' Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed.\' + SOURCES_NOTE,\n    icp_scoring_model: \' For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site say'... 110504 more characters,
+    expected: /the team that usually buys/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:154:1
+✖ round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address (2.2411ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /where it hires is unknown \(a registered or SEC address is not where it hires\)/. Input:
+  
+  'no evidence: missing registered country supporting this region claim'
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:157:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'no evidence: missing registered country supporting this region claim',
+    expected: /where it hires is unknown \(a registered or SEC address is not where it hires\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\lookup-r7-20261204.test.mjs:168:1
+✖ round 7: one candidate is never called "several companies" (1.8044ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /1 company answers/. Input:
+  
+  '"use strict";\n' +
+    'Object.defineProperty(exports, "__esModule", { value: true });\n' +
+    'exports.cite = exports.e = exports.windowStart = exports.DAY = exports.exchangeLabel = exports.triggerOf = exports.flat = exports.identityCountryNames = exports.identityCountries = exports.TECH_NAMES = exports.newsLabel = exports.namesPerson = exports.BUSINESS = void 0;\n' +
+    'exports.canonicalNewsUrl = canonicalNewsUrl;\n' +
+    'exports.uniqueNews = uniqueNews;\n' +
+    'exports.rememberPublicCompany = rememberPublicCompany;\n' +
+    'exports.recentPublicCompanies = recentPublicCompanies;\n' +
+    'exports.privateAddress = privateAddress;\n' +
+    'exports.getText = getText;\n' +
+    'exports.getJson = getJson;\n' +
+    'exports.cleanDomain = cleanDomain;\n' +
+    'exports.cleanName = cleanName;\n' +
+    'exports.cleanPageQuote = cleanPageQuote;\n' +
+    'exports.namesPersonUrl = namesPersonUrl;\n' +
+    'exports.fullDate = fullDate;\n' +
+    'exports.pageDates = pageDates;\n' +
+    'exports.newsItems = newsItems;\n' +
+    'exports.listedItems = listedItems;\n' +
+    'exports.customerNamesFromHtml = customerNamesFromHtml;\n' +
+    'exports.readPage = readPage;\n' +
+    'exports.robotsSitemaps = robotsSitemaps;\n' +
+    'exports.robotsAllows = robotsAllows;\n' +
+    'exports.techHints = techHints;\n' +
+    'exports.website = website;\n' +
+    'exports.hostOf = hostOf;\n' +
+    'exports.officialSiteIds = officialSiteIds;\n' +
+    'exports.homepageName = homepageName;\n' +
+    'exports.sameBrandDomain = sameBrandDomain;\n' +
+    'exports.identityConflict = identityConflict;\n' +
+    'exports.reconcileIdentity = reconcileIdentity;\n' +
+    'exports.optionalLookupAllowed = optionalLookupAllowed;\n' +
+    'exports.wikidata = wikidata;\n' +
+    'exports.wikipediaListing = wikipediaListing;\n' +
+    'exports.listingFact = listingFact;\n' +
+    'exports.reconcileSources = reconcileSources;\n' +
+    'exports.gleifParents = gleifParents;\n' +
+    'exports.nameOnSite = nameOnSite;\n' +
+    'exports.gleif = gleif;\n' +
+    'exports.statedEventDate = statedEventDate;\n' +
+    'exports.newsDate = newsDate;\n' +
+    'exports.olderNews = olderNews;\n' +
+    'exports.gdelt = gdelt;\n' +
+    'exports.filingTrigger = filingTrigger;\n' +
+    'exports.edgar = edgar;\n' +
+    'exports.companyLookup = companyLookup;\n' +
+    'exports.contextFits = contextFits;\n' +
+    'exports.companyLookupOrGuess = companyLookupOrGuess;\n' +
+    'exports.safeUrl = safeUrl;\n' +
+    'exports.sourcesBlock = sourcesBlock;\n' +
+    'exports.factsTable = factsTable;\n' +
+    'exports.found = found;\n' +
+    '// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): call time lookups of public company facts from free sources with no key.\n' +
+    '// Every fact carries its source link and fetch time. Nothing found prints as MISSING. Company facts only: no person pages,\n' +
+    '// no contact data, nothing behind a login. No disk or user data storage: a short in memory cache per instance only.\n' +
+    'const escape_inputs_ts_1 = require("./escape-inputs.js");\n' +
+    'const promises_1 = require("node:dns/promises");\n' +
+    'const signals_ts_1 = require("./signals.js");\n' +
+    'const lookup_budget_ts_1 = require("./lookup-budget.js");\n' +
+    'const country_evidence_ts_1 = require("./country-evidence.js");\n' +
+    'const evidence_gate_ts_1 = require("./evidence-gate.js");\n' +
+    'const ownership_ts_1 = require("./ownership.js");\n' +
+    'const company_types_ts_1 = require("./company-types.js");\n' +
+    'const identity_regions_ts_1 = require("./identity-regions.js");\n' +
+    'var company_types_ts_2 = require("./company-types.js");\n' +
+    'Object.defineProperty(exports, "BUSINESS", { enumerable: true, get: function () { return company_types_ts_2.BUSINESS; } });\n' +
+    'function canonicalNewsUrl(raw) {\n' +
+    '    try {\n' +
+    '        const u = new URL(raw);\n' +
+    '        for (const key of [...u.searchParams.keys()])\n' +
+    '            if (/^(utm_|gclid$|fbclid$|mc_cid$|mc_eid$)/i.test(key))\n' +
+    '                u.searchParams.delete(key);\n' +
+    '        u.searchParams.sort();\n' +
+    "        return u.hostname.toLowerCase().replace(/^www\\./, '') + u.pathname.replace(/\\/+$/, '') + u.search;\n" +
+    '    }\n' +
+    '    catch {\n' +
+    "        return '';\n" +
+    '    }\n' +
+    '}\n' +
+    'function uniqueNews(news) {\n' +
+    '    const urls = new Set(), titles = new Set();\n' +
+    "    return [...news].sort((a, b) => Number(a.source === 'Company sitemap') - Number(b.source === 'Company sitemap')).filter(n => {\n" +
+    "        const url = n.listing ? '' : canonicalNewsUrl(n.url);\n" +
+    `        const title = (n.value.match(/^"([^"]+)"/)?.[1] || '').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\n` +
+    '        const duplicate = !!((url && urls.has(url)) || (title && titles.has(title)));\n' +
+    '        if (url)\n' +
+    '            urls.add(url);\n' +
+    '        if (title)\n' +
+    '            titles.add(title);\n' +
+    '        return !duplicate;\n' +
+    '    });\n' +
+    '}\n' +
+    "const UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';\n" +
+    'const SEC_UA = UA;\n' +
+    'const now = () => new Date().toISOString();\n' +
+    'const publicCompanies = new Map();\n' +
+    'function rememberPublicCompany(c) {\n' +
+    '    if (!c.domain || c.refused || c.ambiguous?.length || !c.pages.length && !c.facts.length)\n' +
+    '        return;\n' +
+    '    publicCompanies.set(c.domain, { at: Date.now(), company: structuredClone(c) });\n' +
+    '    if (publicCompanies.size > 100)\n' +
+    '        publicCompanies.delete(publicCompanies.keys().next().value);\n' +
+    '}\n' +
+    'function recentPublicCompanies() {\n' +
+    '    return [...publicCompanies.values()].filter(v => Date.now() - v.at < 1_800_000).map(v => structuredClone(v.company));\n' +
+    '}\n' +
+    'const EMAIL = /[\\w.+-]+@[\\w-]+\\.[\\w.-]+/;\n' +
+    'const PHONE = /(\\+\\d[\\d\\s().-]{7,}\\d|\\(\\d{2,4}\\)\\s?\\d{3,4}[\\s-]\\d{3,4}|\\b\\d{3}[\\s.-]\\d{3}[\\s.-]\\d{4}\\b|\\b\\d{5}\\s\\d{5}\\b)/;\n' +
+    '// Address guard: a host a user typed is resolved first and refused when any address is private, loopback, link local,\n' +
+    '// shared (CGNAT), multicast or reserved; every redirect hop is checked the same way. The fixed registry hosts below are ours.\n' +
+    'const FIXED_HOSTS = /(^|\\.)(wikidata\\.org|gleif\\.org|sec\\.gov)$/;\n' +
+    'function privateAddress(ip) {\n' +
+    "    const v = ip.toLowerCase().replace(/^\\[|\\]$/g, '');\n" +
+    '    const m4 = v.match(/^(?:::ffff:)?(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);\n' +
+    '    if (m4) {\n' +
+    '        const [a, b] = [Number(m4[1]), Number(m4[2])];\n' +
+    '        return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31)\n' +
+    '            || (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224;\n' +
+    '    }\n' +
+    "    if (v.includes(':'))\n" +
+    "        return v === '::' || v === '::1' || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || /^ff/.test(v) || v.startsWith('::ffff:') || v.startsWith('64:ff9b:');\n" +
+    '    return true;\n' +
+    '}\n' +
+    'const hostChecks = new Map();\n' +
+    'async function hostAllowed(url) {\n' +
+    '    let u;\n' +
+    '    try {\n' +
+    '        u = new URL(url);\n' +
+    '    }\n' +
+    '    catch {\n' +
+    '        return false;\n' +
+    '    }\n' +
+    "    if (!/^https?:$/.test(u.protocol) || (u.port && u.port !== '443' && u.port !== '80'))\n" +
+    '        return false;\n' +
+    '    const h = u.hostname.toLowerCase();\n' +
+    '    if (FIXED_HOSTS.test(h))\n' +
+    '        return true;\n' +
+    "    if (/^[\\d.]+$/.test(h) || h.includes(':') || h.startsWith('['))\n" +
+    '        return false;\n' +
+    '    const hit = hostChecks.get(h);\n' +
+    '    if (hit && Date.now() - hit.at < 600_000)\n' +
+    '        return hit.ok;\n' +
+    '    const resolve = globalThis.__HELIX_DNS__ || ((x) => (0, promises_1.lookup)(x, { all: true }));\n' +
+    '    let ok = false;\n' +
+    '    try {\n' +
+    '        const addrs = await resolve(h);\n' +
+    '        ok = addrs.length > 0 && addrs.every(a => !privateAddress(a.address));\n' +
+    '    }\n' +
+    '    catch {\n' +
+    '        ok = false;\n' +
+    '    }\n' +
+    '    hostChecks.set(h, { at: Date.now(), ok });\n' +
+    '    return ok;\n' +
+    '}\n' +
+    'async function getText(url, opts = {}) {\n' +
+    '    const timeout = opts.timeoutMs ?? 5000;\n' +
+    "    const fallback = () => ({ ok: false, status: 0, url, text: '', error: 'could not check within the time budget' });\n" +
+    '    return (0, lookup_budget_ts_1.runWithinLookupBudget)(timeout, async () => {\n' +
+    '        const started = Date.now();\n' +
+    '        const first = await getTextOnce(url, opts);\n' +
+    "        // One retry for a fast transient failure, within this request's original deadline.\n" +
+    "        if (opts.retry !== false && !first.ok && (first.status >= 500 || first.status === 0 && !/address not allowed|budget|timed out/.test(first.error || ''))\n" +
+    '            && Date.now() - started < 1000 && (0, lookup_budget_ts_1.remainingLookupMs)(timeout) >= 50)\n' +
+    '            return getTextOnce(url, opts);\n' +
+    '        return first;\n' +
+    '    }, fallback);\n' +
+    '}\n' +
+    'async function getTextOnce(url, opts) {\n' +
+    '    const timeoutMs = (0, lookup_budget_ts_1.remainingLookupMs)(opts.timeoutMs ?? 5000);\n' +
+    '    if (timeoutMs <= 0)\n' +
+    "        return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };\n" +
+    '    const signal = (0, lookup_budget_ts_1.lookupSignal)();\n' +
+    '    try {\n' +
+    '        let res, at = url;\n' +
+    '        for (let hop = 0; hop < 5; hop++) {\n' +
+    '            if (!(await hostAllowed(at)))\n' +
+    "                return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };\n" +
+    '            if (signal.aborted || (0, lookup_budget_ts_1.remainingLookupMs)(1) <= 0)\n' +
+    "                return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };\n" +
+    "            const headers = new Headers({ Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) });\n" +
+    "            headers.set('User-Agent', UA);\n" +
+    "            res = await fetch(at, { headers, redirect: 'manual', signal });\n" +
+    "            const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;\n" +
+    '            if (!loc)\n' +
+    '                break;\n' +
+    '            try {\n' +
+    '                await res.body?.cancel();\n' +
+    '            }\n' +
+    '            catch { /* ignore */ }\n' +
+    '            at = new URL(loc, at).href;\n' +
+    '            res = undefined;\n' +
+    '        }\n' +
+    '        if (!res)\n' +
+    "            return { ok: false, status: 0, url: at, text: '', error: 'too many redirects' };\n" +
+    '        const max = opts.maxBytes ?? 1_000_000;\n' +
+    "        let text = '';\n" +
+    '        if (res.body) {\n' +
+    '            const reader = res.body.getReader();\n' +
+    "            const dec = new TextDecoder('utf-8');\n" +
+    '            let n = 0;\n' +
+    '            for (;;) {\n' +
+    '                const { done, value } = await reader.read();\n' +
+    '                if (signal.aborted)\n' +
+    "                    return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };\n" +
+    '                if (done)\n' +
+    '                    break;\n' +
+    '                n += value.byteLength;\n' +
+    '                text += dec.decode(value, { stream: true });\n' +
+    '                if (n >= max) {\n' +
+    '                    try {\n' +
+    '                        await reader.cancel();\n' +
+    '                    }\n' +
+    '                    catch { /* ignore */ }\n' +
+    '                    bre'... 114124 more characters
+  
+      at TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r7-20261204.test.mjs:170:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.cite = exports.e = exports.windowStart = exports.DAY = exports.exchangeLabel = exports.triggerOf = exports.flat = exports.identityCountryNames = exports.identityCountries = exports.TECH_NAMES = exports.newsLabel = exports.namesPerson = exports.BUSINESS = void 0;\nexports.canonicalNewsUrl = canonicalNewsUrl;\nexports.uniqueNews = uniqueNews;\nexports.rememberPublicCompany = rememberPublicCompany;\nexports.recentPublicCompanies = recentPublicCompanies;\nexports.privateAddress = privateAddress;\nexports.getText = getText;\nexports.getJson = getJson;\nexports.cleanDomain = cleanDomain;\nexports.cleanName = cleanName;\nexports.cleanPageQuote = cleanPageQuote;\nexports.namesPersonUrl = namesPersonUrl;\nexports.fullDate = fullDate;\nexports.pageDates = pageDates;\nexports.newsItems = newsItems;\nexports.listedItems = listedItems;\nexports.customerNamesFromHtml = customerNamesFromHtml;\nexports.readPage = readPage;\nexports.robotsSitemaps = robotsSitemaps;\nexports.robotsAllows = robotsAllows;\nexports.techHints = techHints;\nexports.website = website;\nexports.hostOf = hostOf;\nexports.officialSiteIds = officialSiteIds;\nexports.homepageName = homepageName;\nexports.sameBrandDomain = sameBrandDomain;\nexports.identityConflict = identityConflict;\nexports.reconcileIdentity = reconcileIdentity;\nexports.optionalLookupAllowed = optionalLookupAllowed;\nexports.wikidata = wikidata;\nexports.wikipediaListing = wikipediaListing;\nexports.listingFact = listingFact;\nexports.reconcileSources = reconcileSources;\nexports.gleifParents = gleifParents;\nexports.nameOnSite = nameOnSite;\nexports.gleif = gleif;\nexports.statedEventDate = statedEventDate;\nexports.newsDate = newsDate;\nexports.olderNews = olderNews;\nexports.gdelt = gdelt;\nexports.filingTrigger = filingTrigger;\nexports.edgar = edgar;\nexports.companyLookup = companyLookup;\nexports.contextFits = contextFits;\nexports.companyLookupOrGuess = companyLookupOrGuess;\nexports.safeUrl = safeUrl;\nexports.sourcesBlock = sourcesBlock;\nexports.factsTable = factsTable;\nexports.found = found;\n// Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md): call time lookups of public company facts from free sources with no key.\n// Every fact carries its source link and fetch time. Nothing found prints as MISSING. Company facts only: no person pages,\n// no contact data, nothing behind a login. No disk or user data storage: a short in memory cache per instance only.\nconst escape_inputs_ts_1 = require("./escape-inputs.js");\nconst promises_1 = require("node:dns/promises");\nconst signals_ts_1 = require("./signals.js");\nconst lookup_budget_ts_1 = require("./lookup-budget.js");\nconst country_evidence_ts_1 = require("./country-evidence.js");\nconst evidence_gate_ts_1 = require("./evidence-gate.js");\nconst ownership_ts_1 = require("./ownership.js");\nconst company_types_ts_1 = require("./company-types.js");\nconst identity_regions_ts_1 = require("./identity-regions.js");\nvar company_types_ts_2 = require("./company-types.js");\nObject.defineProperty(exports, "BUSINESS", { enumerable: true, get: function () { return company_types_ts_2.BUSINESS; } });\nfunction canonicalNewsUrl(raw) {\n    try {\n        const u = new URL(raw);\n        for (const key of [...u.searchParams.keys()])\n            if (/^(utm_|gclid$|fbclid$|mc_cid$|mc_eid$)/i.test(key))\n                u.searchParams.delete(key);\n        u.searchParams.sort();\n        return u.hostname.toLowerCase().replace(/^www\\./, '') + u.pathname.replace(/\\/+$/, '') + u.search;\n    }\n    catch {\n        return '';\n    }\n}\nfunction uniqueNews(news) {\n    const urls = new Set(), titles = new Set();\n    return [...news].sort((a, b) => Number(a.source === 'Company sitemap') - Number(b.source === 'Company sitemap')).filter(n => {\n        const url = n.listing ? '' : canonicalNewsUrl(n.url);\n        const title = (n.value.match(/^"([^"]+)"/)?.[1] || '').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\n        const duplicate = !!((url && urls.has(url)) || (title && titles.has(title)));\n        if (url)\n            urls.add(url);\n        if (title)\n            titles.add(title);\n        return !duplicate;\n    });\n}\nconst UA = 'HelixGTMResearch/1.0 (+https://gtmhelix.com/bot)';\nconst SEC_UA = UA;\nconst now = () => new Date().toISOString();\nconst publicCompanies = new Map();\nfunction rememberPublicCompany(c) {\n    if (!c.domain || c.refused || c.ambiguous?.length || !c.pages.length && !c.facts.length)\n        return;\n    publicCompanies.set(c.domain, { at: Date.now(), company: structuredClone(c) });\n    if (publicCompanies.size > 100)\n        publicCompanies.delete(publicCompanies.keys().next().value);\n}\nfunction recentPublicCompanies() {\n    return [...publicCompanies.values()].filter(v => Date.now() - v.at < 1_800_000).map(v => structuredClone(v.company));\n}\nconst EMAIL = /[\\w.+-]+@[\\w-]+\\.[\\w.-]+/;\nconst PHONE = /(\\+\\d[\\d\\s().-]{7,}\\d|\\(\\d{2,4}\\)\\s?\\d{3,4}[\\s-]\\d{3,4}|\\b\\d{3}[\\s.-]\\d{3}[\\s.-]\\d{4}\\b|\\b\\d{5}\\s\\d{5}\\b)/;\n// Address guard: a host a user typed is resolved first and refused when any address is private, loopback, link local,\n// shared (CGNAT), multicast or reserved; every redirect hop is checked the same way. The fixed registry hosts below are ours.\nconst FIXED_HOSTS = /(^|\\.)(wikidata\\.org|gleif\\.org|sec\\.gov)$/;\nfunction privateAddress(ip) {\n    const v = ip.toLowerCase().replace(/^\\[|\\]$/g, '');\n    const m4 = v.match(/^(?:::ffff:)?(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$/);\n    if (m4) {\n        const [a, b] = [Number(m4[1]), Number(m4[2])];\n        return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31)\n            || (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224;\n    }\n    if (v.includes(':'))\n        return v === '::' || v === '::1' || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || /^ff/.test(v) || v.startsWith('::ffff:') || v.startsWith('64:ff9b:');\n    return true;\n}\nconst hostChecks = new Map();\nasync function hostAllowed(url) {\n    let u;\n    try {\n        u = new URL(url);\n    }\n    catch {\n        return false;\n    }\n    if (!/^https?:$/.test(u.protocol) || (u.port && u.port !== '443' && u.port !== '80'))\n        return false;\n    const h = u.hostname.toLowerCase();\n    if (FIXED_HOSTS.test(h))\n        return true;\n    if (/^[\\d.]+$/.test(h) || h.includes(':') || h.startsWith('['))\n        return false;\n    const hit = hostChecks.get(h);\n    if (hit && Date.now() - hit.at < 600_000)\n        return hit.ok;\n    const resolve = globalThis.__HELIX_DNS__ || ((x) => (0, promises_1.lookup)(x, { all: true }));\n    let ok = false;\n    try {\n        const addrs = await resolve(h);\n        ok = addrs.length > 0 && addrs.every(a => !privateAddress(a.address));\n    }\n    catch {\n        ok = false;\n    }\n    hostChecks.set(h, { at: Date.now(), ok });\n    return ok;\n}\nasync function getText(url, opts = {}) {\n    const timeout = opts.timeoutMs ?? 5000;\n    const fallback = () => ({ ok: false, status: 0, url, text: '', error: 'could not check within the time budget' });\n    return (0, lookup_budget_ts_1.runWithinLookupBudget)(timeout, async () => {\n        const started = Date.now();\n        const first = await getTextOnce(url, opts);\n        // One retry for a fast transient failure, within this request's original deadline.\n        if (opts.retry !== false && !first.ok && (first.status >= 500 || first.status === 0 && !/address not allowed|budget|timed out/.test(first.error || ''))\n            && Date.now() - started < 1000 && (0, lookup_budget_ts_1.remainingLookupMs)(timeout) >= 50)\n            return getTextOnce(url, opts);\n        return first;\n    }, fallback);\n}\nasync function getTextOnce(url, opts) {\n    const timeoutMs = (0, lookup_budget_ts_1.remainingLookupMs)(opts.timeoutMs ?? 5000);\n    if (timeoutMs <= 0)\n        return { ok: false, status: 0, url, text: '', error: 'could not check within the time budget' };\n    const signal = (0, lookup_budget_ts_1.lookupSignal)();\n    try {\n        let res, at = url;\n        for (let hop = 0; hop < 5; hop++) {\n            if (!(await hostAllowed(at)))\n                return { ok: false, status: 0, url: at, text: '', error: 'address not allowed' };\n            if (signal.aborted || (0, lookup_budget_ts_1.remainingLookupMs)(1) <= 0)\n                return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };\n            const headers = new Headers({ Accept: 'text/html,application/json;q=0.9,*/*;q=0.5', ...(opts.headers || {}) });\n            headers.set('User-Agent', UA);\n            res = await fetch(at, { headers, redirect: 'manual', signal });\n            const loc = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;\n            if (!loc)\n                break;\n            try {\n                await res.body?.cancel();\n            }\n            catch { /* ignore */ }\n            at = new URL(loc, at).href;\n            res = undefined;\n        }\n        if (!res)\n            return { ok: false, status: 0, url: at, text: '', error: 'too many redirects' };\n        const max = opts.maxBytes ?? 1_000_000;\n        let text = '';\n        if (res.body) {\n            const reader = res.body.getReader();\n            const dec = new TextDecoder('utf-8');\n            let n = 0;\n            for (;;) {\n                const { done, value } = await reader.read();\n                if (signal.aborted)\n                    return { ok: false, status: 0, url: at, text: '', error: 'could not check within the time budget' };\n                if (done)\n                    break;\n                n += value.byteLength;\n                text += dec.decode(value, { stream: true });\n                if (n >= max) {\n                    try {\n                        await reader.cancel();\n                    }\n                    catch { /* ignore */ }\n                    bre`... 114124 more characters,
+    expected: /1 company answers/,
+    operator: 'match',
+    diff: 'simple'
+  }

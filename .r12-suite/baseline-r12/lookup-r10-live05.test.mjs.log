@@ -1,0 +1,12 @@
+✔ R10 live 05: browser, consent and navigation text are removed before titles and summaries are quoted (28.5788ms)
+✔ R10 live 05: real browser-security and consent-product content is retained (1.1563ms)
+✔ R10 live 05: structured and HTML newsroom titles pass through the same quote cleaner (16.6274ms)
+✔ R10 live 05: encoded feed markup and plain summaries cannot leak page clutter into trigger output (57.3236ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 316.662

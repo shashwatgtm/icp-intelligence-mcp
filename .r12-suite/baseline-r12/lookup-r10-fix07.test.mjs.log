@@ -1,0 +1,11 @@
+✔ R10 fix 07: topic words and plan names alone are company posts with zero points (16.7766ms)
+✔ R10 fix 07: earlier event year overrides a recent publication date (35.6242ms)
+✔ R10 fix 07: an event with a full date uses that date; undated items never score (0.6326ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 277.6658

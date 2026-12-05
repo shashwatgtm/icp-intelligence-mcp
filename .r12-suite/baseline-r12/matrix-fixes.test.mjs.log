@@ -1,0 +1,18 @@
+(node:6044) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tam_sam_som_calculator: percentages over 100 are refused in plain words (72.9747ms)
+✔ tam_sam_som_calculator: very large figures print with separators and never an exponent (101.6751ms)
+✔ account_prioritization: a score over 100 is refused in plain words (7.1962ms)
+✔ icp_gap_analysis: a rate over 100 is refused; a metric with no gap says so instead of listing causes (480.193ms)
+✔ icp_scoring_model: a criterion with no values says so (9.5872ms)
+✔ lookalike_signal_generator: an empty list is treated like a list left out (8.629ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1506.491

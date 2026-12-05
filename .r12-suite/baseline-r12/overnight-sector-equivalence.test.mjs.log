@@ -1,0 +1,22 @@
+(node:9876) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Generic software sector recognizes equivalent affirmative billing and rejects denied signals (2555.2178ms)
+✔ Billing equivalence preserves the sector for icp_deep_dive (8632.2381ms)
+✔ Billing equivalence preserves the sector for icp_scoring_model (121.0853ms)
+✔ Billing equivalence preserves the sector for buyer_group_analyzer (67.8862ms)
+✔ Billing equivalence preserves the sector for tam_sam_som_calculator (57.3479ms)
+✔ Billing equivalence preserves the sector for lookalike_signal_generator (74.1643ms)
+✔ Billing equivalence preserves the sector for account_prioritization (69.6952ms)
+✔ Billing equivalence preserves the sector for icp_gap_analysis (105.3539ms)
+✔ Billing equivalence preserves the sector for icp_evolution_tracker (86.6078ms)
+✔ Billing equivalence preserves the sector for icp_interview_synthesizer (45.4779ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23553.0784

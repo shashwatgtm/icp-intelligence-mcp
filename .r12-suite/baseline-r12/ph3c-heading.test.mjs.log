@@ -1,0 +1,1365 @@
+TAP version 13
+# (node:2544) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-base/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-base\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PH3 3C C-unchanged account_prioritization
+ok 1 - PH3 3C C-unchanged account_prioritization
+  ---
+  duration_ms: 13134.8496
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-BG buyer_group_analyzer
+not ok 2 - PH3 3C C-BG buyer_group_analyzer
+  ---
+  duration_ms: 133.3816
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none buyer_group_analyzer
+ok 3 - PH3 3C C-none buyer_group_analyzer
+  ---
+  duration_ms: 13.9158
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-DD icp_deep_dive
+ok 4 - PH3 3C C-DD icp_deep_dive
+  ---
+  duration_ms: 115.1805
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-EVO icp_evolution_tracker
+not ok 5 - PH3 3C C-EVO icp_evolution_tracker
+  ---
+  duration_ms: 583.5527
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none icp_evolution_tracker
+ok 6 - PH3 3C C-none icp_evolution_tracker
+  ---
+  duration_ms: 127.5654
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-company icp_evolution_tracker
+not ok 7 - PH3 3C C-company icp_evolution_tracker
+  ---
+  duration_ms: 109.0777
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:47:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-GAP icp_gap_analysis
+not ok 8 - PH3 3C C-GAP icp_gap_analysis
+  ---
+  duration_ms: 128.0559
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none icp_gap_analysis
+ok 9 - PH3 3C C-none icp_gap_analysis
+  ---
+  duration_ms: 81.13
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-company icp_gap_analysis
+not ok 10 - PH3 3C C-company icp_gap_analysis
+  ---
+  duration_ms: 108.3811
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:47:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-unchanged icp_interview_synthesizer
+ok 11 - PH3 3C C-unchanged icp_interview_synthesizer
+  ---
+  duration_ms: 108.4627
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-ex icp_scoring_model
+not ok 12 - PH3 3C C-ex icp_scoring_model
+  ---
+  duration_ms: 1053.7906
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none icp_scoring_model
+not ok 13 - PH3 3C C-none icp_scoring_model
+  ---
+  duration_ms: 127.9056
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        content: [
+          {
+            text: '# ICP Scoring Model\n' +
+              '\n' +
+    ...
+              '\n' +
+    +         '| Criterion | Weight | Scoring Values | Rule |\n' +
+    +         '|-----------|--------|----------------|------|\n' +
+    +         '| **Number of employees** | 25 pts | 300 to 3000 (25 pts) / 100 to 299 (25 pts) / under 100 (25 pts) / Anything not listed above (0 pts) | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    +         '| **ERP in use** | 15 pts | Yes (15 pts) / No (15 pts) / Anything not listed above (0 pts) | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |\n' +
+    -         '| Criterion | Weight | Scoring Values |\n' +
+    -         '|-----------|--------|----------------|\n' +
+    -         '| **Number of employees** | 25 pts | 300 to 3000 (25 pts) / 100 to 299 (13 pts) / under 100 (0 pts) |\n' +
+    -         '| **ERP in use** | 15 pts | Yes (15 pts) / No (0 pts) |\n' +
+              '\n' +
+    +         'For Number of employees and ERP in use, you listed the customers or roles you want, so every value you listed scores the full weight and a prospect that matches none of them scores 0. Every value in such a list scores the same, so the model does not rank your targets against each other yet: it tells a prospect inside your list from one outside it. If your closed deals show that one scores better, lower the others. All of these points are examples to adjust.\n' +
+    -         "For Number of employees and ERP in use, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight, the last scores 0, and the values between score even steps; list each of these criteria's values from best fit to worst fit. All of these points are examples to adjust.\n" +
+              '\n' +
+              '**Maximum Score**: 40 points (Example figure: replace with your own)\n' +
+              '\n' +
+              '---\n' +
+              '\n' +
+    ...
+              '☐ 300 to 3000 (25 pts)\n' +
+    +         '☐ 100 to 299 (25 pts)\n' +
+    +         '☐ under 100 (25 pts)\n' +
+    +         '☐ Anything not listed above (0 pts)\n' +
+    -         '☐ 100 to 299 (13 pts)\n' +
+    -         '☐ under 100 (0 pts)\n' +
+              'Score not calculated for Number of employees: confirm the account evidence before assigning up to 25 points.\n' +
+              '\n' +
+              '\n' +
+              '**ERP in use** (Max: 15 pts)\n' +
+              '☐ Yes (15 pts)\n' +
+    +         '☐ No (15 pts)\n' +
+    +         '☐ Anything not listed above (0 pts)\n' +
+    -         '☐ No (0 pts)\n' +
+              'Score not calculated for ERP in use: confirm the account evidence before assigning up to 15 points.\n' +
+              '\n' +
+              '\n' +
+              '---\n' +
+              '\n' +
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    content:
+      0:
+        type: 'text'
+        text: |-
+          # ICP Scoring Model
+          
+          ## Scoring Framework for your product (product category not given)
+          
+          - **Company**: not given (add the company input to name your company or product in this answer)
+          
+          *Sector: not clear from what you sell.*
+          
+          **Success Correlation Noted**: "Customers with an ERP and a finance controller renew most"
+          This pattern is already a criterion: **ERP in use**. If it holds in your closed deals, make it critical.
+          
+          
+          ---
+          
+          ## Scoring Criteria & Weights
+          
+          The weights below are preset by importance level (critical, important, nice to have); they are not calculated from your data.
+          
+          Example figures: replace with your own. Every point value and band below is an example.
+          
+          ### Weight Distribution
+          | Priority | Weight Range | Purpose |
+          |----------|--------------|---------|
+          | **Critical** | 20-25 pts | Must-have for qualification |
+          | **Important** | 10-15 pts | Strong success indicators |
+          | **Nice-to-Have** | 5-10 pts | Bonus factors |
+          
+          ### Scoring Matrix
+          
+          | Criterion | Weight | Scoring Values |
+          |-----------|--------|----------------|
+          | **Number of employees** | 25 pts | 300 to 3000 (25 pts) / 100 to 299 (13 pts) / under 100 (0 pts) |
+          | **ERP in use** | 15 pts | Yes (15 pts) / No (0 pts) |
+          
+          For Number of employees and ERP in use, the values run in an order (a range, yes or no, a timeline), so the first value you listed scores the full weight, the last scores 0, and the values between score even steps; list each of these criteria's values from best fit to worst fit. All of these points are examples to adjust.
+          
+          **Maximum Score**: 40 points (Example figure: replace with your own)
+          
+          ---
+          
+          ## Qualification Tiers
+          
+          | Tier | Score Range | Action | SLA |
+          |------|-------------|--------|-----|
+          | **A: Hot** | 32-40 | Immediate outreach, fast-track | Demo within 24 hours |
+          | **B: Warm** | 24-31 | Priority follow-up | Demo within 48 hours |
+          | **C: Developing** | 16-23 | Nurture sequence | Weekly touch |
+          | **D: Unqualified** | 0-15 | Marketing nurture only | Auto-nurture |
+          
+          The bands are 80%, 60% and 40% of your maximum score of 40 points.
+          
+          ---
+          
+          ## Qualification Scorecard Template
+          
+          No account has been supplied for scoring. The revenue operations owner should record the account and review date before applying these rules.
+          
+          
+          **Number of employees** (Max: 25 pts)
+          ☐ 300 to 3000 (25 pts)
+          ☐ 100 to 299 (13 pts)
+          ☐ under 100 (0 pts)
+          Score not calculated for Number of employees: confirm the account evidence before assigning up to 25 points.
+          
+          
+          **ERP in use** (Max: 15 pts)
+          ☐ Yes (15 pts)
+          ☐ No (0 pts)
+          Score not calculated for ERP in use: confirm the account evidence before assigning up to 15 points.
+          
+          
+          ---
+          
+          **Maximum possible score**: 40 points. No account total has been calculated.
+          
+          **Tier**: Not assigned. The account owner must supply evidence for each scored criterion before using a tier.
+          
+          ---
+          ## Evidence in Your Success Pattern
+          
+          Each statement you gave, and what it can do for the model:
+          - "Customers with an ERP and a finance controller renew most": a result as you gave it
+          
+          None of your criterion values is named in these statements, so the evidence does not yet tell you which value to score highest.
+          
+          **No statement names these yet** (that does not mean they are absent; check them against your closed deals): "300 to 3000" (Number of employees); "100 to 299" (Number of employees); "under 100" (Number of employees).
+          
+          Use page claims and recognition as messaging, not as scoring evidence: score only what you can see in your closed-won and closed-lost deals.
+          
+          ---
+          
+          ## Implementation Guide
+          
+          ### In your CRM
+          1. Create one field for each of your 2 criteria: Number of employees and ERP in use
+          2. Create a formula field that adds the points (maximum 40)
+          3. Create automation rules that set the tier from the bands above
+          4. Create a dashboard of how many accounts sit in each tier
+          
+          ### Score Validation Process
+          - **Weekly**: Review closed-won deals for scoring accuracy
+          - **Monthly**: Adjust weights based on win/loss patterns
+          - **Quarterly**: Full model review with sales leadership
+          
+          ### Red Flags (review before you qualify)
+          Even a high score should be reviewed if there is no clear problem or need, a competitor is locked in with a multi-year contract, the decision maker is not accessible, or the budget cycle is more than 6 months away (Example figure: replace with your own).
+          
+          ---
+          
+          ## Success Indicators to Track
+          
+          Add these fields to your CRM to improve scoring over time:
+          
+          | Field | Type | Why Track |
+          |-------|------|-----------|
+          | Days to Close | Number | Correlate with score |
+          | Win/Loss | Picklist | Validate scoring accuracy |
+          | Champion Title | Text | Find winning patterns |
+          | Trigger Event | Text | Identify timing signals |
+          | Competitor | Picklist | Track displacement success |
+          
+          ## Reading the answer
+          
+          The model turns 2 supplied criteria into a proposed qualification rule for the supplied product. Ordered values and weights are not evidence of predictive accuracy. Evidence that could change this conclusion: outcomes on wins and losses held out of model design, using a stop rule agreed before seeing those outcomes.
+          
+          ## Decisions by role
+          
+          Proposed owners. Confirm the named person before acting.
+          
+          Founder: challenge the causal reason for using Number of employees, ERP in use before adopting the score; keep a criterion only with a stated hypothesis that a deal review can disprove.
+          
+          CEO: name the decision owner and agree the acceptable cost of a false qualification for the supplied product before permitting automated use.
+          
+          CMO: verify that Number of employees, ERP in use can be observed consistently in an account record before using the score to define an audience.
+          
+          CRO: have sales operations score won and lost the supplied product deals without seeing their outcome before accepting the rule; report the mistakes against the agreed stop rule.
+          
+          Demand generation head: reserve a fresh test set for the supplied product before tuning weights; keep it out of the records used to design the model.
+          
+          To sharpen this, give:
+          - product category, what you sell (it would change the sector notes, the fit signals and the wording of the tier actions)
+          - company (it would put your company name on the model)
+          
+          **Next Step**: Use `Buyer Group Analyzer` to map decision-making dynamics
+          
+          Suggested timings, lengths and counts: adjust them to your own.
+          
+          
+          Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  actual:
+    content:
+      0:
+        type: 'text'
+        text: |-
+          # ICP Scoring Model
+          
+          ## Scoring Framework for your product (product category not given)
+          
+          - **Company**: not given (add the company input to name your company or product in this answer)
+          
+          *Sector: not clear from what you sell.*
+          
+          **Success Correlation Noted**: "Customers with an ERP and a finance controller renew most"
+          This pattern is already a criterion: **ERP in use**. If it holds in your closed deals, make it critical.
+          
+          
+          ---
+          
+          ## Scoring Criteria & Weights
+          
+          The weights below are preset by importance level (critical, important, nice to have); they are not calculated from your data.
+          
+          Example figures: replace with your own. Every point value and band below is an example.
+          
+          ### Weight Distribution
+          | Priority | Weight Range | Purpose |
+          |----------|--------------|---------|
+          | **Critical** | 20-25 pts | Must-have for qualification |
+          | **Important** | 10-15 pts | Strong success indicators |
+          | **Nice-to-Have** | 5-10 pts | Bonus factors |
+          
+          ### Scoring Matrix
+          
+          | Criterion | Weight | Scoring Values | Rule |
+          |-----------|--------|----------------|------|
+          | **Number of employees** | 25 pts | 300 to 3000 (25 pts) / 100 to 299 (25 pts) / under 100 (25 pts) / Anything not listed above (0 pts) | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |
+          | **ERP in use** | 15 pts | Yes (15 pts) / No (15 pts) / Anything not listed above (0 pts) | seller-listed matches score full weight, including stated absence or need; unlisted values score 0 |
+          
+          For Number of employees and ERP in use, you listed the customers or roles you want, so every value you listed scores the full weight and a prospect that matches none of them scores 0. Every value in such a list scores the same, so the model does not rank your targets against each other yet: it tells a prospect inside your list from one outside it. If your closed deals show that one scores better, lower the others. All of these points are examples to adjust.
+          
+          **Maximum Score**: 40 points (Example figure: replace with your own)
+          
+          ---
+          
+          ## Qualification Tiers
+          
+          | Tier | Score Range | Action | SLA |
+          |------|-------------|--------|-----|
+          | **A: Hot** | 32-40 | Immediate outreach, fast-track | Demo within 24 hours |
+          | **B: Warm** | 24-31 | Priority follow-up | Demo within 48 hours |
+          | **C: Developing** | 16-23 | Nurture sequence | Weekly touch |
+          | **D: Unqualified** | 0-15 | Marketing nurture only | Auto-nurture |
+          
+          The bands are 80%, 60% and 40% of your maximum score of 40 points.
+          
+          ---
+          
+          ## Qualification Scorecard Template
+          
+          No account has been supplied for scoring. The revenue operations owner should record the account and review date before applying these rules.
+          
+          
+          **Number of employees** (Max: 25 pts)
+          ☐ 300 to 3000 (25 pts)
+          ☐ 100 to 299 (25 pts)
+          ☐ under 100 (25 pts)
+          ☐ Anything not listed above (0 pts)
+          Score not calculated for Number of employees: confirm the account evidence before assigning up to 25 points.
+          
+          
+          **ERP in use** (Max: 15 pts)
+          ☐ Yes (15 pts)
+          ☐ No (15 pts)
+          ☐ Anything not listed above (0 pts)
+          Score not calculated for ERP in use: confirm the account evidence before assigning up to 15 points.
+          
+          
+          ---
+          
+          **Maximum possible score**: 40 points. No account total has been calculated.
+          
+          **Tier**: Not assigned. The account owner must supply evidence for each scored criterion before using a tier.
+          
+          ---
+          ## Evidence in Your Success Pattern
+          
+          Each statement you gave, and what it can do for the model:
+          - "Customers with an ERP and a finance controller renew most": a result as you gave it
+          
+          None of your criterion values is named in these statements, so the evidence does not yet tell you which value to score highest.
+          
+          **No statement names these yet** (that does not mean they are absent; check them against your closed deals): "300 to 3000" (Number of employees); "100 to 299" (Number of employees); "under 100" (Number of employees).
+          
+          Use page claims and recognition as messaging, not as scoring evidence: score only what you can see in your closed-won and closed-lost deals.
+          
+          ---
+          
+          ## Implementation Guide
+          
+          ### In your CRM
+          1. Create one field for each of your 2 criteria: Number of employees and ERP in use
+          2. Create a formula field that adds the points (maximum 40)
+          3. Create automation rules that set the tier from the bands above
+          4. Create a dashboard of how many accounts sit in each tier
+          
+          ### Score Validation Process
+          - **Weekly**: Review closed-won deals for scoring accuracy
+          - **Monthly**: Adjust weights based on win/loss patterns
+          - **Quarterly**: Full model review with sales leadership
+          
+          ### Red Flags (review before you qualify)
+          Even a high score should be reviewed if there is no clear problem or need, a competitor is locked in with a multi-year contract, the decision maker is not accessible, or the budget cycle is more than 6 months away (Example figure: replace with your own).
+          
+          ---
+          
+          ## Success Indicators to Track
+          
+          Add these fields to your CRM to improve scoring over time:
+          
+          | Field | Type | Why Track |
+          |-------|------|-----------|
+          | Days to Close | Number | Correlate with score |
+          | Win/Loss | Picklist | Validate scoring accuracy |
+          | Champion Title | Text | Find winning patterns |
+          | Trigger Event | Text | Identify timing signals |
+          | Competitor | Picklist | Track displacement success |
+          
+          ## Reading the answer
+          
+          The model turns 2 supplied criteria into a proposed qualification rule for the supplied product. Ordered values and weights are not evidence of predictive accuracy. Evidence that could change this conclusion: outcomes on wins and losses held out of model design, using a stop rule agreed before seeing those outcomes.
+          
+          ## Decisions by role
+          
+          Proposed owners. Confirm the named person before acting.
+          
+          Founder: challenge the causal reason for using Number of employees, ERP in use before adopting the score; keep a criterion only with a stated hypothesis that a deal review can disprove.
+          
+          CEO: name the decision owner and agree the acceptable cost of a false qualification for the supplied product before permitting automated use.
+          
+          CMO: verify that Number of employees, ERP in use can be observed consistently in an account record before using the score to define an audience.
+          
+          CRO: have sales operations score won and lost the supplied product deals without seeing their outcome before accepting the rule; report the mistakes against the agreed stop rule.
+          
+          Demand generation head: reserve a fresh test set for the supplied product before tuning weights; keep it out of the records used to design the model.
+          
+          To sharpen this, give:
+          - product category, what you sell (it would change the sector notes, the fit signals and the wording of the tier actions)
+          - company (it would put your company name on the model)
+          
+          **Next Step**: Use `Buyer Group Analyzer` to map decision-making dynamics
+          
+          Suggested timings, lengths and counts: adjust them to your own.
+          
+          
+          Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:43:11
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-company icp_scoring_model
+not ok 14 - PH3 3C C-company icp_scoring_model
+  ---
+  duration_ms: 188.0209
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:47:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-LAL lookalike_signal_generator
+not ok 15 - PH3 3C C-LAL lookalike_signal_generator
+  ---
+  duration_ms: 304.9711
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none lookalike_signal_generator
+ok 16 - PH3 3C C-none lookalike_signal_generator
+  ---
+  duration_ms: 240.0866
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-company lookalike_signal_generator
+not ok 17 - PH3 3C C-company lookalike_signal_generator
+  ---
+  duration_ms: 257.8011
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:47:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-TAM tam_sam_som_calculator
+not ok 18 - PH3 3C C-TAM tam_sam_som_calculator
+  ---
+  duration_ms: 81.946
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:30:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-none tam_sam_som_calculator
+ok 19 - PH3 3C C-none tam_sam_som_calculator
+  ---
+  duration_ms: 49.1958
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-company tam_sam_som_calculator
+not ok 20 - PH3 3C C-company tam_sam_som_calculator
+  ---
+  duration_ms: 62.1496
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    baseline has one seller heading
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    headingOnly (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:12:9)
+    async file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:47:4
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-cust fallback buyer_group_analyzer
+not ok 21 - PH3 3C C-cust fallback buyer_group_analyzer
+  ---
+  duration_ms: 110.2205
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        content: [
+          {
+            text: '# Buyer Group Analysis\n' +
+              '\n' +
+    ...
+              '- **Known Stakeholders**: Cybersecurity Director\n' +
+    +         '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+    -         '- **Champion candidate you supplied**: Head of Cybersecurity\n' +
+              '\n' +
+              '*Sector: read from your inputs as cybersecurity (from the buyer job titles: your own description names no sector). Business model: software subscription (from your answer).*\n' +
+              '\n' +
+    +         'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+    -         'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders and the sector, not from the deal size.\n' +
+              '\n' +
+              '---\n' +
+              '\n' +
+              '## Buying Group Map\n' +
+              '\n' +
+              '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+    +         '**Role**: no evidence: missing seller buyer function\n' +
+    +         '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    -         '**Role**: Head of Cybersecurity\n' +
+    -         '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+              '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+    +         '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    +         '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+    -         '**Check to own**: The account owner should ask Head of Cybersecurity to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    -         "**Message angle**: Lead with mean time to detect: show the effect on their own numbers, with the kind of proof this sector trusts (real findings from the proof of value on the buyer's own environment, and the time it took to act on them).\n" +
+              '\n' +
+              '**Strategy**:\n' +
+              '- Lead with their specific pain points\n' +
+              '- Provide ammo to sell internally\n' +
+              '- Make them look good to leadership\n' +
+    ...
+              '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+    +         '**Role**: no evidence: missing seller buyer function\n' +
+    -         '**Role**: CISO (usual in cybersecurity; none of your stakeholders fits this role)\n' +
+              '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+              '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+    +         '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    +         '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+    -         '**Check to own**: The account owner should ask CISO (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    -         '**Message angle**: Tie the spend to mean time to detect and to the risk of staying as they are, and bring proof from a buyer like them. If it comes up: Offer a fixed length proof of value with success criteria agreed in writing first.\n' +
+              '\n' +
+              '**Strategy**:\n' +
+              '- Lead with business outcomes, not features\n' +
+              '- Provide clear ROI documentation\n' +
+              '- Connect to strategic priorities\n' +
+    ...
+              '### Technical Evaluator (Implementation Voice)\n' +
+    +         '**Role**: no evidence: missing seller buyer function\n' +
+    +         '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+    -         '**Role**: Cybersecurity Director\n' +
+    -         '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+              '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+    +         '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    +         '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+    -         '**Check to own**: The account owner should ask Cybersecurity Director to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    -         '**How to answer**: Name the integrations available today and test them in the proof of value.\n' +
+              '\n' +
+              '**Strategy**:\n' +
+              '- Provide sandbox/POC access\n' +
+              '- Share integration documentation\n' +
+              '- Offer technical deep-dive call\n' +
+    ...
+              '### End User (Day-to-Day User)\n' +
+    +         '**Role**: no evidence: missing seller buyer function\n' +
+    -         '**Role**: The security team that uses it every day (usual in cybersecurity; none of your stakeholders fits this role)\n' +
+              '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+              '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+    +         '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    +         '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+    -         '**Check to own**: The account owner should ask The security team that uses it every day (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    -         '**How to answer**: Show how findings are ranked by real exposure so the team works on fewer, more important items.\n' +
+              '\n' +
+              '**Strategy**:\n' +
+              '- Demo through their lens\n' +
+              '- Show quick wins possible\n' +
+              '- Minimize learning curve fear\n' +
+    ...
+              '### Potential Blocker (Reviewer)\n' +
+    +         '**Role**: Cybersecurity Director\n' +
+    +         '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+    -         '**Role**: Head of Risk and Compliance (usual in cybersecurity; none of your stakeholders fits this role)\n' +
+    -         '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+              '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+    +         '**Check to own**: The account owner should ask Cybersecurity Director to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    +         '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+    -         '**Check to own**: The account owner should ask Head of Risk and Compliance (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+    -         '**How to answer**: Name the integrations available today and test them in the proof of value.\n' +
+              '\n' +
+              '**Strategy**:\n' +
+              '- Engage early, not late\n' +
+              '- Proactively share compliance info\n' +
+              '- Provide comparison to status quo risk\n' +
+    ...
+              '                          │        ECONOMIC BUYER        │                          \n' +
+    +         '                          │ no evidence: missing seller  │                          \n' +
+    -         '                          │ CISO                         │                          \n' +
+              '                          └───────────────┬──────────────┘                          \n' +
+              '                                          │ approves                                \n' +
+              '                          ┌───────────────▼──────────────┐                          \n' +
+              '               influences │           CHAMPION           │ influences               \n' +
+    +         '                ┌─────────│ no evidence: missing seller  │──────────┐               \n' +
+    -         '                ┌─────────│ Head of Cybersecurity        │──────────┐               \n' +
+              '                │         └───────────────┬──────────────┘          │               \n' +
+              '                ▼                         │                         ▼               \n' +
+              '┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐\n' +
+              '│          TECHNICAL           │◄───────────────────│             USER             │\n' +
+    +         '│ no evidence: missing seller  │    validates       │ no evidence: missing seller  │\n' +
+    -         '│ Cybersecurity Director       │    validates       │ The security team that uses  │\n' +
+              '└──────────────────────────────┘                    └──────────────────────────────┘\n' +
+              '                │                                                   │               \n' +
+              '                │         ┌──────────────────────────────┐          │               \n' +
+              '                └────────►│           BLOCKER            │◄─────────┘               \n' +
+    +         '                 reviews  │ Cybersecurity Director       │  reviews                 \n' +
+    -         '                 reviews  │ Head of Risk and Compliance  │  reviews                 \n' +
+              '                          └──────────────────────────────┘                          \n' +
+              '```\n' +
+              '\n' +
+    -         '**Usual in cybersecurity, not in your list**: Security Architect (technical evaluation); Security Lead (champion). Ask your champion whether they are involved.\n' +
+              '\n' +
+    -         '### Sector notes: cybersecurity\n' +
+    -         '- **Who usually decides:** The CISO signs; the security lead who owns the affected area champions; security engineers or analysts use it; IT operations deploy it; risk, compliance and audit review the evidence it produces; the CIO or CTO checks integration.\n' +
+    -         '- **Objections this sector often raises:** we already have a tool for this; we have too many alerts already; integration with our existing security and IT tools; we need proof before budget.\n' +
+    -         "- **Words this sector's buyers use:** attack surface, exposure, alert fatigue, mean time to detect, mean time to respond, least privilege, compliance audit, risk register, threat intelligence.\n" +
+    -         "- **A proof point that lands:** Real findings from the proof of value on the buyer's own environment, and the time it took to act on them.\n" +
+    -         '- **What this sector measures:** mean time to detect, mean time to respond, critical exposures open, alerts per analyst, audit findings, time to prepare an audit, coverage of assets or users.\n' +
+    -         '\n' +
+              '---\n' +
+              '\n' +
+              '## Multi-Threading Checklist\n' +
+              '\n' +
+              'Track your coverage of the buying group:\n' +
+    ...
+              '\n' +
+    +         '### For Champions\n' +
+    -         '### For Champions (Head of Cybersecurity)\n' +
+              '1. "What would success look like for you personally?"\n' +
+              '2. "Who else needs to be convinced for this to move forward?"\n' +
+              `3. "What's blocked similar initiatives in the past?"\n` +
+    -         '4. "What is in scope, and which part are you least sure about?"\n' +
+              '\n' +
+    +         '### For Economic Buyers (no evidence: missing seller)\n' +
+    -         '### For Economic Buyers (CISO)\n' +
+              '1. "How does this connect to your top 3 priorities this year?"\n' +
+              '2. "What ROI would make this a clear yes?"\n' +
+              '3. "What other investments are you weighing this against?"\n' +
+    -         '4. "Leaders in cybersecurity track measures such as mean time to detect, mean time to respond and critical exposures open. Which of them does this need to move, and what would you need to see before you approve it?"\n' +
+              '\n' +
+    +         '### For Technical Evaluators (no evidence: missing seller)\n' +
+    -         '### For Technical Evaluators (Cybersecurity Director)\n' +
+              '1. "What would make implementation painful for your team?"\n' +
+    +         '2. "What does your current stack look like in this area?"\n' +
+    -         '2. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"\n' +
+              `3. "What's your timeline for the technical evaluation?"\n` +
+              '\n' +
+    +         '### For End Users (no evidence: missing seller)\n' +
+    -         '### For End Users (The security team that uses)\n' +
+              '1. "Walk me through your current workflow for this"\n' +
+              `2. "What's the most frustrating part of your day?"\n` +
+              '3. "What would make you actually use a new tool?"\n' +
+    -         '4. "What did the last audit or incident show?"\n' +
+              '\n' +
+    +         '### For the Reviewer (Cybersecurity Director)\n' +
+    +         '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+    +         '2. "What has stopped similar purchases at the review stage before?"\n' +
+    +         '\n' +
+    +         '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+    +         '\n' +
+    +         'Suggested timings, lengths and counts: adjust them to your own.\n' +
+    +         '\n' +
+    +         '\n' +
+    +         '## Reading the answer\n' +
+    +         '\n' +
+    +         'For cybersecurity (from the buyer job titles: your own description names no sector) case: This is a contact and approval hypothesis for an unspecified offering. A title in Cybersecurity Director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.\n' +
+    +         '\n' +
+    +         '## Decisions by role\n' +
+    +         '\n' +
+    +         'Proposed owners. Confirm the named person before acting.\n' +
+    +         '\n' +
+    +         'Founder: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+    +         '\n' +
+    +         'CEO: For cybersecurity (from the buyer job titles: your own description names no sector) case, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+    +         '\n' +
+    +         'CMO: For cybersecurity (from the buyer job titles: your own description names no sector) case, collect one stated acceptance concern from Cybersecurity Director before preparing committee material; mark any missing concern as unconfirmed.\n' +
+    +         '\n' +
+    +         'CRO: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+    +         '\n' +
+    +         'Demand generation head: For cybersecurity (from the buyer job titles: your own description n'... 333 more characters,
+    -         '### For the Reviewe'... 2533 more characters,
+            type: 'text'
+          }
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    content:
+      0:
+        type: 'text'
+        text: |-
+          # Buyer Group Analysis
+          
+          ## First unconfirmed decision role
+          Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+          
+          Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+          
+          
+          
+          ## Deal Context
+          - **Company**: not given (add the company input to name your company or product in this answer)
+          - **Product**: an unspecified offering
+          - **Deal Size**: $24,000 ACV
+          - **Target Company**: 300-3000 employees
+          - **Known Stakeholders**: Cybersecurity Director
+          - **Champion candidate you supplied**: Head of Cybersecurity
+          
+          *Sector: read from your inputs as cybersecurity (from the buyer job titles: your own description names no sector). Business model: software subscription (from your answer).*
+          
+          The deal size and company size are shown for context: the roles below come from your champion, your stakeholders and the sector, not from the deal size.
+          
+          ---
+          
+          ## Buying Group Map
+          
+          ### Champion (hypothesis; internal advocacy unconfirmed)
+          **Role**: Head of Cybersecurity
+          **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+          **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+          **Check to own**: The account owner should ask Head of Cybersecurity to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **Message angle**: Lead with mean time to detect: show the effect on their own numbers, with the kind of proof this sector trusts (real findings from the proof of value on the buyer's own environment, and the time it took to act on them).
+          
+          **Strategy**:
+          - Lead with their specific pain points
+          - Provide ammo to sell internally
+          - Make them look good to leadership
+          - Give them early wins to share
+          
+          ### Economic Buyer hypothesis (budget authority unconfirmed)
+          **Role**: CISO (usual in cybersecurity; none of your stakeholders fits this role)
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+          **Check to own**: The account owner should ask CISO (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **Message angle**: Tie the spend to mean time to detect and to the risk of staying as they are, and bring proof from a buyer like them. If it comes up: Offer a fixed length proof of value with success criteria agreed in writing first.
+          
+          **Strategy**:
+          - Lead with business outcomes, not features
+          - Provide clear ROI documentation
+          - Connect to strategic priorities
+          - Reference similar company results
+          
+          ### Technical Evaluator (Implementation Voice)
+          **Role**: Cybersecurity Director
+          **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+          **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+          **Check to own**: The account owner should ask Cybersecurity Director to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Name the integrations available today and test them in the proof of value.
+          
+          **Strategy**:
+          - Provide sandbox/POC access
+          - Share integration documentation
+          - Offer technical deep-dive call
+          - Address security questionnaire proactively
+          
+          ### End User (Day-to-Day User)
+          **Role**: The security team that uses it every day (usual in cybersecurity; none of your stakeholders fits this role)
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+          **Check to own**: The account owner should ask The security team that uses it every day (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Show how findings are ranked by real exposure so the team works on fewer, more important items.
+          
+          **Strategy**:
+          - Demo through their lens
+          - Show quick wins possible
+          - Minimize learning curve fear
+          - Get pilot users as advocates
+          
+          ### Potential Blocker (Reviewer)
+          **Role**: Head of Risk and Compliance (usual in cybersecurity; none of your stakeholders fits this role)
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+          **Check to own**: The account owner should ask Head of Risk and Compliance (usual in cybersecurity; none of your stakeholders fits this role) to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Name the integrations available today and test them in the proof of value.
+          
+          **Strategy**:
+          - Engage early, not late
+          - Proactively share compliance info
+          - Provide comparison to status quo risk
+          - Have champion introduce you
+          
+          ---
+          
+          ## Influence Map
+          
+          ```
+                                    ┌──────────────────────────────┐                          
+                                    │        ECONOMIC BUYER        │                          
+                                    │ CISO                         │                          
+                                    └───────────────┬──────────────┘                          
+                                                    │ approves                                
+                                    ┌───────────────▼──────────────┐                          
+                         influences │           CHAMPION           │ influences               
+                          ┌─────────│ Head of Cybersecurity        │──────────┐               
+                          │         └───────────────┬──────────────┘          │               
+                          ▼                         │                         ▼               
+          ┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐
+          │          TECHNICAL           │◄───────────────────│             USER             │
+          │ Cybersecurity Director       │    validates       │ The security team that uses  │
+          └──────────────────────────────┘                    └──────────────────────────────┘
+                          │                                                   │               
+                          │         ┌──────────────────────────────┐          │               
+                          └────────►│           BLOCKER            │◄─────────┘               
+                           reviews  │ Head of Risk and Compliance  │  reviews                 
+                                    └──────────────────────────────┘                          
+          ```
+          
+          **Usual in cybersecurity, not in your list**: Security Architect (technical evaluation); Security Lead (champion). Ask your champion whether they are involved.
+          
+          ### Sector notes: cybersecurity
+          - **Who usually decides:** The CISO signs; the security lead who owns the affected area champions; security engineers or analysts use it; IT operations deploy it; risk, compliance and audit review the evidence it produces; the CIO or CTO checks integration.
+          - **Objections this sector often raises:** we already have a tool for this; we have too many alerts already; integration with our existing security and IT tools; we need proof before budget.
+          - **Words this sector's buyers use:** attack surface, exposure, alert fatigue, mean time to detect, mean time to respond, least privilege, compliance audit, risk register, threat intelligence.
+          - **A proof point that lands:** Real findings from the proof of value on the buyer's own environment, and the time it took to act on them.
+          - **What this sector measures:** mean time to detect, mean time to respond, critical exposures open, alerts per analyst, audit findings, time to prepare an audit, coverage of assets or users.
+          
+          ---
+          
+          ## Multi-Threading Checklist
+          
+          Track your coverage of the buying group:
+          
+          | Role | Identified | Contacted | Meeting Held | Aligned |
+          |------|-----------|-----------|--------------|---------|
+          | Champion | ☐ | ☐ | ☐ | ☐ |
+          | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+          | Technical | ☐ | ☐ | ☐ | ☐ |
+          | End User | ☐ | ☐ | ☐ | ☐ |
+          | Blocker | ☐ | ☐ | ☐ | ☐ |
+          
+          **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+          
+          ---
+          
+          ## Role-Specific Discovery Questions
+          
+          ### For Champions (Head of Cybersecurity)
+          1. "What would success look like for you personally?"
+          2. "Who else needs to be convinced for this to move forward?"
+          3. "What's blocked similar initiatives in the past?"
+          4. "What is in scope, and which part are you least sure about?"
+          
+          ### For Economic Buyers (CISO)
+          1. "How does this connect to your top 3 priorities this year?"
+          2. "What ROI would make this a clear yes?"
+          3. "What other investments are you weighing this against?"
+          4. "Leaders in cybersecurity track measures such as mean time to detect, mean time to respond and critical exposures open. Which of them does this need to move, and what would you need to see before you approve it?"
+          
+          ### For Technical Evaluators (Cybersecurity Director)
+          1. "What would make implementation painful for your team?"
+          2. "Which tools must this work with (SIEM, ticketing, directory, IT service desk)?"
+          3. "What's your timeline for the technical evaluation?"
+          
+          ### For End Users (The security team that uses)
+          1. "Walk me through your current workflow for this"
+          2. "What's the most frustrating part of your day?"
+          3. "What would make you actually use a new tool?"
+          4. "What did the last audit or incident show?"
+          
+          ### For the Reviewer (Head of Risk and Compliance)
+          1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+          2. "Has 'integration with our existing security and IT tools' come up on similar purchases, and how was it settled?"
+          
+          ### More cybersecurity questions
+          1. "How many alerts or findings does the team handle in a week, and how are they ranked today?"
+          2. "How would you judge a proof of value a success, and who signs it off?"
+          
+          **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+          
+          Suggested timings, lengths and counts: adjust them to your own.
+          
+          
+          ## Reading the answer
+          
+          For cybersecurity (from the buyer job titles: your own description names no sector) case: This is a contact and approval hypothesis for an unspecified offering. A title in Cybersecurity Director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.
+          
+          ## Decisions by role
+          
+          Proposed owners. Confirm the named person before acting.
+          
+          Founder: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+          
+          CEO: For cybersecurity (from the buyer job titles: your own description names no sector) case, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.
+          
+          CMO: For cybersecurity (from the buyer job titles: your own description names no sector) case, collect one stated acceptance concern from Cybersecurity Director before preparing committee material; mark any missing concern as unconfirmed.
+          
+          CRO: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+          
+          Demand generation head: For cybersecurity (from the buyer job titles: your own description names no sector) case, distinguish Cybersecurity Director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+          
+          
+          Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  actual:
+    content:
+      0:
+        type: 'text'
+        text: |-
+          # Buyer Group Analysis
+          
+          ## First unconfirmed decision role
+          Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+          
+          Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+          
+          
+          
+          ## Deal Context
+          - **Company**: not given (add the company input to name your company or product in this answer)
+          - **Product**: an unspecified offering
+          - **Deal Size**: $24,000 ACV
+          - **Target Company**: 300-3000 employees
+          - **Known Stakeholders**: Cybersecurity Director
+          - **Champion candidate you supplied**: not given (add typical champion)
+          
+          *Sector: read from your inputs as cybersecurity (from the buyer job titles: your own description names no sector). Business model: software subscription (from your answer).*
+          
+          The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+          
+          ---
+          
+          ## Buying Group Map
+          
+          ### Champion (hypothesis; internal advocacy unconfirmed)
+          **Role**: no evidence: missing seller buyer function
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+          **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+          
+          **Strategy**:
+          - Lead with their specific pain points
+          - Provide ammo to sell internally
+          - Make them look good to leadership
+          - Give them early wins to share
+          
+          ### Economic Buyer hypothesis (budget authority unconfirmed)
+          **Role**: no evidence: missing seller buyer function
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+          **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+          
+          **Strategy**:
+          - Lead with business outcomes, not features
+          - Provide clear ROI documentation
+          - Connect to strategic priorities
+          - Reference similar company results
+          
+          ### Technical Evaluator (Implementation Voice)
+          **Role**: no evidence: missing seller buyer function
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+          **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Name the systems involved and who on each side owns the integration.
+          
+          **Strategy**:
+          - Provide sandbox/POC access
+          - Share integration documentation
+          - Offer technical deep-dive call
+          - Address security questionnaire proactively
+          
+          ### End User (Day-to-Day User)
+          **Role**: no evidence: missing seller buyer function
+          **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+          **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+          **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+          
+          **Strategy**:
+          - Demo through their lens
+          - Show quick wins possible
+          - Minimize learning curve fear
+          - Get pilot users as advocates
+          
+          ### Potential Blocker (Reviewer)
+          **Role**: Cybersecurity Director
+          **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+          **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+          **Check to own**: The account owner should ask Cybersecurity Director to name the acceptance condition for an unspecified offering before the next buyer meeting, then record the supporting evidence and who can approve it.
+          **How to answer**: Prepare your standard terms and compliance answers and share them early.
+          
+          **Strategy**:
+          - Engage early, not late
+          - Proactively share compliance info
+          - Provide comparison to status quo risk
+          - Have champion introduce you
+          
+          ---
+          
+          ## Influence Map
+          
+          ```
+                                    ┌──────────────────────────────┐                          
+                                    │        ECONOMIC BUYER        │                          
+                                    │ no evidence: missing seller  │                          
+                                    └───────────────┬──────────────┘                          
+                                                    │ approves                                
+                                    ┌───────────────▼──────────────┐                          
+                         influences │           CHAMPION           │ influences               
+                          ┌─────────│ no evidence: missing seller  │──────────┐               
+                          │         └───────────────┬──────────────┘          │               
+                          ▼                         │                         ▼               
+          ┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐
+          │          TECHNICAL           │◄───────────────────│             USER             │
+          │ no evidence: missing seller  │    validates       │ no evidence: missing seller  │
+          └──────────────────────────────┘                    └──────────────────────────────┘
+                          │                                                   │               
+                          │         ┌──────────────────────────────┐          │               
+                          └────────►│           BLOCKER            │◄─────────┘               
+                           reviews  │ Cybersecurity Director       │  reviews                 
+                                    └──────────────────────────────┘                          
+          ```
+          
+          
+          ---
+          
+          ## Multi-Threading Checklist
+          
+          Track your coverage of the buying group:
+          
+          | Role | Identified | Contacted | Meeting Held | Aligned |
+          |------|-----------|-----------|--------------|---------|
+          | Champion | ☐ | ☐ | ☐ | ☐ |
+          | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+          | Technical | ☐ | ☐ | ☐ | ☐ |
+          | End User | ☐ | ☐ | ☐ | ☐ |
+          | Blocker | ☐ | ☐ | ☐ | ☐ |
+          
+          **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+          
+          ---
+          
+          ## Role-Specific Discovery Questions
+          
+          ### For Champions
+          1. "What would success look like for you personally?"
+          2. "Who else needs to be convinced for this to move forward?"
+          3. "What's blocked similar initiatives in the past?"
+          
+          ### For Economic Buyers (no evidence: missing seller)
+          1. "How does this connect to your top 3 priorities this year?"
+          2. "What ROI would make this a clear yes?"
+          3. "What other investments are you weighing this against?"
+          
+          ### For Technical Evaluators (no evidence: missing seller)
+          1. "What would make implementation painful for your team?"
+          2. "What does your current stack look like in this area?"
+          3. "What's your timeline for the technical evaluation?"
+          
+          ### For End Users (no evidence: missing seller)
+          1. "Walk me through your current workflow for this"
+          2. "What's the most frustrating part of your day?"
+          3. "What would make you actually use a new tool?"
+          
+          ### For the Reviewer (Cybersecurity Director)
+          1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+          2. "What has stopped similar purchases at the review stage before?"
+          
+          **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+          
+          Suggested timings, lengths and counts: adjust them to your own.
+          
+          
+          ## Reading the answer
+          
+          For cybersecurity (from the buyer job titles: your own description names no sector) case: This is a contact and approval hypothesis for an unspecified offering. A title in Cybersecurity Director does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.
+          
+          ## Decisions by role
+          
+          Proposed owners. Confirm the named person before acting.
+          
+          Founder: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+          
+          CEO: For cybersecurity (from the buyer job titles: your own description names no sector) case, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.
+          
+          CMO: For cybersecurity (from the buyer job titles: your own description names no sector) case, collect one stated acceptance concern from Cybersecurity Director before preparing committee material; mark any missing concern as unconfirmed.
+          
+          CRO: For cybersecurity (from the buyer job titles: your own description names no sector) case, ask Head of Cybersecurity to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+          
+          Demand generation head: For cybersecurity (from the buyer job titles: your own description names no sector) case, distinguish Cybersecurity Director from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+          
+          
+          Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:64:9
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: PH3 3C C-cust fallback tam_sam_som_calculator
+ok 22 - PH3 3C C-cust fallback tam_sam_som_calculator
+  ---
+  duration_ms: 84.6359
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-cust fallback lookalike_signal_generator
+ok 23 - PH3 3C C-cust fallback lookalike_signal_generator
+  ---
+  duration_ms: 267.2243
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-cust fallback icp_evolution_tracker
+ok 24 - PH3 3C C-cust fallback icp_evolution_tracker
+  ---
+  duration_ms: 309.4725
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-DD structured customers
+ok 25 - PH3 3C C-DD structured customers
+  ---
+  duration_ms: 241.5421
+  type: 'test'
+  ...
+# Subtest: PH3 3C C-tools/list
+not ok 26 - PH3 3C C-tools/list
+  ---
+  duration_ms: 7.0329
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\ph3-local.mjs:35:30'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + `{"result":{"tools":[{"name":"icp_deep_dive","description":"Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile. Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.","inputSchema":{"type":"object","properties":{"customers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","description":"Format is text. For example, \\"an approved anonymous manufacturer\\"."},"industry":{"type":"string","description":"Format is text. For example, \\"manufacturing\\"."},"size":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"acv":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 24000."},"sales_cycle_days":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 12."},"tech_stack":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"existing accounting system\\"."},"description":"Format is a JSON array. For example, [\\"existing accounting system\\"]."},"buying_trigger":{"type":"string","description":"Format is text. For example, \\"an audit review due next quarter\\"."},"champion_title":{"type":"string","description":"Format is text. For example, \\"finance director\\"."}},"description":"Format is a JSON object. For example, {\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}."},"description":"List of customer objects with available attributes. Format is a JSON array. For example, [{\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}]."},"customer_descriptions":{"type":"string","description":"Alternative: Describe your best customers in text format. Format is text. For example, \\"manufacturers with 200 to 500 employees\\"."},"product_category":{"type":"string","description":"What type of product you sell. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_software","investment"],"description":"Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, \\"saas\\"."},"seller_domain":{"type":"string","maxLength":300,"description":"The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example \\"browserstack.com\\". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text."}}},"title":"ICP Deep Dive","annotations":{"title":"ICP Deep Dive","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"icp_scoring_model","description":"Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested. For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site says it raised; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no fact shows MISSING and is left out of the score, never scored as 0. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.","inputSchema":{"type":"object","properties":{"scoring_criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string","description":"Format is text. For example, \\"company size\\"."},"importance":{"type":"string","enum":["critical","important","nice_to_have"],"description":"Format is text using one of the listed labels. For example, \\"critical\\"."},"values":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"description":"Format is a JSON array. For example, [\\"200 to 500 employees\\"]."}},"description":"Format is a JSON object. For example, {\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}."},"description":"Criteria for scoring with importance levels. Format is a JSON array. For example, [{\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}]."},"correlation_direction":{"type":"string","enum":["positive","negative","unknown"],"description":"Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, \\"positive\\"."},"success_correlation":{"type":"string","description":"What correlates with success? (e.g., \\"deals with VP Sales champion close 2x faster\\"). Format is text."},"product_category":{"type":"string","description":"Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"held_back_test":{"type":"object","description":"Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {\\"wins_tested\\":20,\\"wins_passing\\":17,\\"non_wins_tested\\":20,\\"non_wins_passing\\":3,\\"minimum_win_pass_percent\\":80,\\"maximum_non_win_pass_percent\\":20}.","properties":{"wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"wins_passing":{"type":"integer","minimum":0,"description":"Format is`... 30665 more characters
+    - `{"result":{"tools":[{"name":"icp_deep_dive","description":"Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile.","inputSchema":{"type":"object","properties":{"customers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","description":"Format is text. For example, \\"an approved anonymous manufacturer\\"."},"industry":{"type":"string","description":"Format is text. For example, \\"manufacturing\\"."},"size":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"acv":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 24000."},"sales_cycle_days":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 12."},"tech_stack":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"existing accounting system\\"."},"description":"Format is a JSON array. For example, [\\"existing accounting system\\"]."},"buying_trigger":{"type":"string","description":"Format is text. For example, \\"an audit review due next quarter\\"."},"champion_title":{"type":"string","description":"Format is text. For example, \\"finance director\\"."}},"description":"Format is a JSON object. For example, {\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}."},"description":"List of customer objects with available attributes. Format is a JSON array. For example, [{\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}]."},"customer_descriptions":{"type":"string","description":"Alternative: Describe your best customers in text format. Format is text. For example, \\"manufacturers with 200 to 500 employees\\"."},"product_category":{"type":"string","description":"What type of product you sell. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_software","investment"],"description":"Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, \\"saas\\"."}}},"title":"ICP Deep Dive","annotations":{"title":"ICP Deep Dive","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"icp_scoring_model","description":"Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested.","inputSchema":{"type":"object","properties":{"scoring_criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string","description":"Format is text. For example, \\"company size\\"."},"importance":{"type":"string","enum":["critical","important","nice_to_have"],"description":"Format is text using one of the listed labels. For example, \\"critical\\"."},"values":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"description":"Format is a JSON array. For example, [\\"200 to 500 employees\\"]."}},"description":"Format is a JSON object. For example, {\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}."},"description":"Criteria for scoring with importance levels. Format is a JSON array. For example, [{\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}]."},"correlation_direction":{"type":"string","enum":["positive","negative","unknown"],"description":"Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, \\"positive\\"."},"success_correlation":{"type":"string","description":"What correlates with success? (e.g., \\"deals with VP Sales champion close 2x faster\\"). Format is text."},"product_category":{"type":"string","description":"Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"held_back_test":{"type":"object","description":"Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {\\"wins_tested\\":20,\\"wins_passing\\":17,\\"non_wins_tested\\":20,\\"non_wins_passing\\":3,\\"minimum_win_pass_percent\\":80,\\"maximum_non_win_pass_percent\\":20}.","properties":{"wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"wins_passing":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 17."},"non_wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"non_wins_passing":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 3."},"minimum_win_pass_percent":{"type":"number","minimum":0,"maximum":100,"description":"Format is a JSON number. For example, 80."},"maximum_non_win_pass_percent":{"type":"number","minimum":0,"maximum":100,"description":"Format is a JSON number. For example, 20."}},"required":["wins_tested","wins_passing","non_wins_tested","non_wins_passing","minimum_win_pass_percent","maximum_non_win_pass_percent"]}}},"title":"ICP Scoring Model","annotations":{"title":"ICP Scoring Model","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"buyer_group_analyzer","description":"Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_identify_champions when you need a deal buying-group map covering budget, technical and review roles.","inputSchema":{"type":"object","properties":{"deal_size":{"type":"string","description":"ACV range (e.g., \\"$50K-100K\\"). Format is text."},"target_company_size":{"type":"string","description":"Company size (e.g., \\"500-1000 employees\\"). Format is text."},"product_category":{"type":"string","description":"What you sell. Format is text. For example, \\"invoice review service\\"."},"known_stakeholders":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"finance director and procurement lead\\"."},"description":"Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget. Format is a JSON array. For example, [\\"finance director and procurement lead\\"]."},"confirmed_budget_owner":{"type":"string","description":"Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering. Format is text. For example, \\"finance director\\"."},"typical_champion":{"type":"string","description":"Your typical champion role. Format is text. For example, \\"finance director\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_so`... 18711 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: `{"result":{"tools":[{"name":"icp_deep_dive","description":"Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. It works only from what you give and looks nothing up. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile.","inputSchema":{"type":"object","properties":{"customers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","description":"Format is text. For example, \\"an approved anonymous manufacturer\\"."},"industry":{"type":"string","description":"Format is text. For example, \\"manufacturing\\"."},"size":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"acv":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 24000."},"sales_cycle_days":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 12."},"tech_stack":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"existing accounting system\\"."},"description":"Format is a JSON array. For example, [\\"existing accounting system\\"]."},"buying_trigger":{"type":"string","description":"Format is text. For example, \\"an audit review due next quarter\\"."},"champion_title":{"type":"string","description":"Format is text. For example, \\"finance director\\"."}},"description":"Format is a JSON object. For example, {\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}."},"description":"List of customer objects with available attributes. Format is a JSON array. For example, [{\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}]."},"customer_descriptions":{"type":"string","description":"Alternative: Describe your best customers in text format. Format is text. For example, \\"manufacturers with 200 to 500 employees\\"."},"product_category":{"type":"string","description":"What type of product you sell. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_software","investment"],"description":"Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, \\"saas\\"."}}},"title":"ICP Deep Dive","annotations":{"title":"ICP Deep Dive","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"icp_scoring_model","description":"Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested.","inputSchema":{"type":"object","properties":{"scoring_criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string","description":"Format is text. For example, \\"company size\\"."},"importance":{"type":"string","enum":["critical","important","nice_to_have"],"description":"Format is text using one of the listed labels. For example, \\"critical\\"."},"values":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"description":"Format is a JSON array. For example, [\\"200 to 500 employees\\"]."}},"description":"Format is a JSON object. For example, {\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}."},"description":"Criteria for scoring with importance levels. Format is a JSON array. For example, [{\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}]."},"correlation_direction":{"type":"string","enum":["positive","negative","unknown"],"description":"Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, \\"positive\\"."},"success_correlation":{"type":"string","description":"What correlates with success? (e.g., \\"deals with VP Sales champion close 2x faster\\"). Format is text."},"product_category":{"type":"string","description":"Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"held_back_test":{"type":"object","description":"Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {\\"wins_tested\\":20,\\"wins_passing\\":17,\\"non_wins_tested\\":20,\\"non_wins_passing\\":3,\\"minimum_win_pass_percent\\":80,\\"maximum_non_win_pass_percent\\":20}.","properties":{"wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"wins_passing":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 17."},"non_wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"non_wins_passing":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 3."},"minimum_win_pass_percent":{"type":"number","minimum":0,"maximum":100,"description":"Format is a JSON number. For example, 80."},"maximum_non_win_pass_percent":{"type":"number","minimum":0,"maximum":100,"description":"Format is a JSON number. For example, 20."}},"required":["wins_tested","wins_passing","non_wins_tested","non_wins_passing","minimum_win_pass_percent","maximum_non_win_pass_percent"]}}},"title":"ICP Scoring Model","annotations":{"title":"ICP Scoring Model","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"buyer_group_analyzer","description":"Helps you decide who else must agree before a deal can close. You give what you sell, the deal size, the company size, your champion and any stakeholders you know. You get a buying group map with your stakeholders placed by their titles (economic buyer, technical evaluator, reviewers, users), each role's concern and message prompts, an influence map and discovery questions, with sector roles and questions when your inputs name a supported sector. Roles from titles are hypotheses to confirm. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of impact_identify_champions when you need a deal buying-group map covering budget, technical and review roles.","inputSchema":{"type":"object","properties":{"deal_size":{"type":"string","description":"ACV range (e.g., \\"$50K-100K\\"). Format is text."},"target_company_size":{"type":"string","description":"Company size (e.g., \\"500-1000 employees\\"). Format is text."},"product_category":{"type":"string","description":"What you sell. Format is text. For example, \\"invoice review service\\"."},"known_stakeholders":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"finance director and procurement lead\\"."},"description":"Roles you know are involved. A title suggests a role, not confirmed authority. Confirm who owns this purchase budget. Format is a JSON array. For example, [\\"finance director and procurement lead\\"]."},"confirmed_budget_owner":{"type":"string","description":"Optional confirmed fact: the person or role who owns the budget for this purchase. Ask the user; do not infer from title. Overrides candidate ordering. Format is text. For example, \\"finance director\\"."},"typical_champion":{"type":"string","description":"Your typical champion role. Format is text. For example, \\"finance director\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_so`... 18711 more characters
+  actual: `{"result":{"tools":[{"name":"icp_deep_dive","description":"Helps you decide which customers to go after next. You give your best customers, as a list (industry, size, contract value, sales cycle, tech stack, buying trigger, champion title) or in your own words. You get the patterns they share, with ties named as ties, the budget shown as the contract value range seen in your customers, recommendations, and sector notes when your inputs name a supported sector. Its patterns use only the customers you give; given seller_domain or company, it also looks up your own public customer pages, as below. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without customers or customer_descriptions, it returns a request for customer data with example input formats. Invalid typed values return a correction error. Use this instead of icp_gap_analysis when you need patterns in supplied customers before comparing them with an ideal profile. Looks up your own public customer evidence at call time (the customers, case study, industries and solutions pages of your website, plus Wikidata) and compares the industries it names with the customers you typed. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.","inputSchema":{"type":"object","properties":{"customers":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","description":"Format is text. For example, \\"an approved anonymous manufacturer\\"."},"industry":{"type":"string","description":"Format is text. For example, \\"manufacturing\\"."},"size":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"acv":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 24000."},"sales_cycle_days":{"type":"number","minimum":0,"description":"Format is a JSON number. For example, 12."},"tech_stack":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"existing accounting system\\"."},"description":"Format is a JSON array. For example, [\\"existing accounting system\\"]."},"buying_trigger":{"type":"string","description":"Format is text. For example, \\"an audit review due next quarter\\"."},"champion_title":{"type":"string","description":"Format is text. For example, \\"finance director\\"."}},"description":"Format is a JSON object. For example, {\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}."},"description":"List of customer objects with available attributes. Format is a JSON array. For example, [{\\"name\\":\\"an approved anonymous manufacturer\\",\\"industry\\":\\"manufacturing\\",\\"size\\":\\"200 to 500 employees\\"}]."},"customer_descriptions":{"type":"string","description":"Alternative: Describe your best customers in text format. Format is text. For example, \\"manufacturers with 200 to 500 employees\\"."},"product_category":{"type":"string","description":"What type of product you sell. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"business_model":{"type":"string","enum":["saas","services","connectivity","transactions","marketplace","hardware_software","investment"],"description":"Optional: how you charge (software subscription, services, connectivity, per transaction, marketplace, hardware plus software, or investment management). Read from your other inputs when left out. Format is text using one of the listed labels. For example, \\"saas\\"."},"seller_domain":{"type":"string","maxLength":300,"description":"The seller (your company)'s own website domain (this or the company name is needed; the domain is the surer tie), for example \\"browserstack.com\\". Used to look up public company facts at call time. Private, local and numeric addresses are refused. Format is text."}}},"title":"ICP Deep Dive","annotations":{"title":"ICP Deep Dive","readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}},{"name":"icp_scoring_model","description":"Helps you decide which leads are worth a seller's time. You give the criteria that matter, how important each one is and, if you know it, what goes with success. You get a lead scoring template: example point weights set by importance level, example points for each value you list, a scorecard and tier bands to adjust, with sector notes when your inputs name a supported sector. Your success pattern is matched to your criteria; it does not set the weights. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Without scoring_criteria, it returns a labelled example model. Invalid values return a correction error. Incomplete or failed held_back_test evidence holds the scoring decision. Use this instead of account_prioritization when you need a reusable scoring template before ranking named accounts. Ask for held-back test counts and the pre-agreed stop rule when a model has been tested. For up to 5 real companies in test_accounts, fills each criterion of your model from a dated public fact looked up at call time (country from Wikidata, a national register, the SEC address, the country domain or where its open roles are; industry from Wikidata, EDGAR or its own homepage words; dated employee count; founding year; SEC listing, with OTC shown as not listed; open roles by team from its job board; a funding stage only when its own feed or site says it raised; technology seen on its homepage), computes a score and tier for each company from those facts and ranks the companies; a criterion with no fact shows MISSING and is left out of the score, never scored as 0. Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.","inputSchema":{"type":"object","properties":{"scoring_criteria":{"type":"array","items":{"type":"object","properties":{"criterion":{"type":"string","description":"Format is text. For example, \\"company size\\"."},"importance":{"type":"string","enum":["critical","important","nice_to_have"],"description":"Format is text using one of the listed labels. For example, \\"critical\\"."},"values":{"type":"array","items":{"type":"string","description":"Format is text. For example, \\"200 to 500 employees\\"."},"description":"Format is a JSON array. For example, [\\"200 to 500 employees\\"]."}},"description":"Format is a JSON object. For example, {\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}."},"description":"Criteria for scoring with importance levels. Format is a JSON array. For example, [{\\"criterion\\":\\"company size\\",\\"importance\\":\\"critical\\",\\"values\\":[\\"200 to 500 employees\\"]}]."},"correlation_direction":{"type":"string","enum":["positive","negative","unknown"],"description":"Optional confirmed direction of the success pattern. Ask the user whether the named values correlate with better or worse outcomes before filling this. Overrides word reading; unknown withholds a top-points recommendation. Format is text using one of the listed labels. For example, \\"positive\\"."},"success_correlation":{"type":"string","description":"What correlates with success? (e.g., \\"deals with VP Sales champion close 2x faster\\"). Format is text."},"product_category":{"type":"string","description":"Optional: what you sell, as a product category, so the scoring notes use your sector. Format is text. For example, \\"invoice review service\\"."},"company":{"type":"string","description":"Optional: your company or product name, so the answer can name it. Format is text. For example, \\"invoice review service\\"."},"held_back_test":{"type":"object","description":"Optional results on deals held back before tuning. Ask for the counts and the stop rule set before the test. A missed rule holds the scoring model; do not tune on this set. Format is a JSON object. For example, {\\"wins_tested\\":20,\\"wins_passing\\":17,\\"non_wins_tested\\":20,\\"non_wins_passing\\":3,\\"minimum_win_pass_percent\\":80,\\"maximum_non_win_pass_percent\\":20}.","properties":{"wins_tested":{"type":"integer","minimum":0,"description":"Format is a whole number. For example, 20."},"wins_passing":{"type":"integer","minimum":0,"description":"Format is`... 30665 more characters
+  operator: 'strictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3c-heading.test.mjs:72:9
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/ph3-local.mjs:35:117)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 12
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34833.0547

@@ -1,0 +1,15 @@
+✔ R11 live 02: country codes, capitals, main cities and national regions resolve without substring guesses (3.9145ms)
+✔ R11 live 02: Lever extracts posting country/location and ties via any account record (67.9871ms)
+✔ R11 live 02: Greenhouse extracts posting country/location and ties via any account record (8.1542ms)
+✔ R11 live 02: Ashby extracts posting country/location and ties via any account record (7.1778ms)
+✔ R11 live 02: Workable extracts posting country/location and ties via any account record (5.9822ms)
+✔ R11 live 02: P159 place country is exposed even without P17 on the company (10.9472ms)
+✔ R11 live 02: a city-only board is retried after GLEIF country arrives in the same call (73.3768ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 429.6068

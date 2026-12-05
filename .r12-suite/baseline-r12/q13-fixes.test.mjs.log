@@ -1,0 +1,26 @@
+TAP version 13
+# (node:520) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/account-prioritization.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RC-11: computeAccountPrioritization handles relationship=0 without assuming a warm contact
+ok 1 - RC-11: computeAccountPrioritization handles relationship=0 without assuming a warm contact
+  ---
+  duration_ms: 73.3946
+  type: 'test'
+  ...
+# Subtest: RC-11: a relationship score above 0 keeps the champion introduction step
+ok 2 - RC-11: a relationship score above 0 keeps the champion introduction step
+  ---
+  duration_ms: 2.4107
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 459.402

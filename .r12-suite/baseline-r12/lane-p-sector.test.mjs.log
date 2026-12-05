@@ -1,0 +1,12 @@
+✔ M077 whole sector: We do not sell lending software in India. We sell warehouse management software to warehouse operators in Singapore. (136.3446ms)
+✔ M077 whole sector: We sell warehouse management software to warehouse operators in Singapore. We do not sell lending software in India. (1.9285ms)
+✔ M077 whole sector: We do not sell wealth management software in UAE. We sell payment gateway software in India. (16.3567ms)
+✔ M077 whole sector: We do not sell managed SOC services in India. We sell lending software in Singapore. (2.1652ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.5822
