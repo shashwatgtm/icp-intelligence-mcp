@@ -1,0 +1,10 @@
+import { spawn } from 'node:child_process';
+import { mkdirSync, openSync, writeFileSync } from 'node:fs';
+mkdirSync('.r10-tmp', { recursive: true });
+const log = openSync('.r10-tmp/build.log', 'w');
+const run = command => new Promise(resolve => { const p = spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/c', command], { stdio: ['ignore', log, log], windowsHide: true }); p.on('exit', code => resolve(code ?? 1)); });
+const typecheck = await run('npx tsc --noEmit -p .');
+const build = typecheck ? null : await run('npm run build');
+writeFileSync('.r10-tmp/build.json', JSON.stringify({ typecheck, build, finished: new Date().toISOString() }));
+if (typecheck || build) process.exitCode = 1;
+else if (process.argv.includes('--suite')) await import('./r10-suite.mjs');

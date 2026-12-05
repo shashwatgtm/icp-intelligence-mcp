@@ -8,6 +8,9 @@ exports.boardHints = boardHints;
 exports.postingText = postingText;
 exports.jobBoards = jobBoards;
 exports.parseFeed = parseFeed;
+exports.latestFunding = latestFunding;
+exports.fundingIsOld = fundingIsOld;
+exports.observeFunding = observeFunding;
 exports.sitemapEntries = sitemapEntries;
 exports.siteActivity = siteActivity;
 exports.githubOrg = githubOrg;
@@ -24,6 +27,7 @@ exports.liveSite = liveSite;
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
 const lookup_ts_1 = require("./lookup.js");
+const lookup_budget_ts_1 = require("./lookup-budget.js");
 const escape_inputs_ts_1 = require("./escape-inputs.js");
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
@@ -146,7 +150,7 @@ async function fetchBoard(board, slug) {
         if (!Array.isArray(r.data?.jobs))
             return undefined;
         const jobs = r.data.jobs.map((j) => ({ title: String(j.title || ''), team: (0, exports.teamOf)(String(j.department || ''), String(j.title || '')), place: [j.city, j.country].filter(Boolean).join(', '), date: isoDay(j.published_on || j.created_at) }));
-        return { jobs, name: r.data.name, url: `https://apply.workable.com/${s}` };
+        return { jobs, name: r.data.name, text: r.data.jobs.slice(0, 20).map((j) => postingText(j.description_plain, j.description)).join(' '), url: `https://apply.workable.com/${s}` };
     }
     return undefined;
 }
@@ -187,21 +191,17 @@ async function jobBoards(c, domain, name) {
         }
         catch { /* none */ }
     }
-    const brands = [...new Set([label, name ? squash(name) : ''].filter(x => x.length >= 3))];
-    const tries = hints.length ? hints.map(h => ({ ...h, linked: true })) : ['Greenhouse', 'Ashby', 'Lever'].flatMap(board => [...new Set([label, label.replace(/-/g, '')])].map(slug => ({ board, slug, linked: false })));
-    const got = await Promise.all(tries.map(async (t) => ({ t, b: await fetchBoard(t.board, t.slug) })));
-    // A board found by guessing its address must name the company: by the domain in its postings, or (for a name of 6 or more
-    // letters, which collides less often) by the board's own company name or the name in its postings.
-    // Round 7 (red team round 4, I04 critical: an Italian retail chain's board named "Lovable" was printed for lovable.dev): a board
-    // name, or the company name in the postings, is not a tie on its own. A guessed board counts only when its postings name the
-    // company's domain, or when it carries the company's name AND at least 30% of its roles are in the company's own country.
-    const long = brands.some(b => b.length >= 6);
-    const named = (n) => long && !!n && brands.includes(squash(n));
-    const domainInText = (txt) => !!txt && txt.toLowerCase().includes(domain);
-    const nameInText = (txt) => !!txt && !!name && long && new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(txt);
-    const country = c.wikidata?.countries?.[0] || c.regCountry || c.secCountry || '';
-    const agree = (b) => !!country && placesAgree(b.jobs.map(j => j.place), country);
-    const tie = (x) => !!x.b && (x.t.linked || domainInText(x.b.text) || ((named(x.b.name) || nameInText(x.b.text)) && agree(x.b)));
+    const companyName = (name || c.name || '').replace(/\b(?:inc|ltd|limited|llc|corp|corporation)\.?$/i, '').trim();
+    const brands = [...new Set([label, companyName].filter(x => x.length >= 3))];
+    const slugs = [...new Set([companyName.toLowerCase().replace(/[^a-z0-9]+/g, ''), companyName.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label, label.replace(/-/g, '')].filter(x => x.length >= 2))].slice(0, 4);
+    const guesses = ['Greenhouse', 'Lever', 'Ashby', 'Workable'].flatMap(board => slugs.map(slug => ({ board, slug, linked: false })));
+    const tries = [...hints.map(h => ({ ...h, linked: true })), ...guesses].filter((t, i, all) => all.findIndex(x => x.board === t.board && x.slug === t.slug) === i);
+    const got = await Promise.all(tries.map(async (t) => ({ t, b: await (0, lookup_budget_ts_1.runWithinLookupBudget)(1800, () => fetchBoard(t.board, t.slug), () => undefined) })));
+    const named = (n) => !!n && brands.some(b => squash(n) === squash(b));
+    const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const domainInText = (txt) => !!txt && new RegExp(`(^|[^a-z0-9.-])${escape(domain)}(?=$|[^a-z0-9.-])`, 'i').test(txt);
+    const nameInText = (txt) => !!txt && brands.some(b => new RegExp(`(^|[^a-z0-9])${escape(b)}(?=$|[^a-z0-9])`, 'i').test(txt));
+    const tie = (x) => !!x.b && (x.t.linked || domainInText(x.b.text) || nameInText(x.b.text));
     // Round 8 (red team round 5, I03: Chainguard's own Greenhouse board was called "not tied", though every posting names
     // chainguard.dev): before a board with roles is rejected, its posting text is read (Greenhouse jobs with content; Ashby and
     // Lever already carry it), so the domain test sees what the postings say.
@@ -213,14 +213,14 @@ async function jobBoards(c, domain, name) {
         const empty = got.find(x => x.b && !x.b.jobs.length && (x.t.linked || domainInText(x.b.text)));
         const untied = got.find(x => x.b && x.b.jobs.length && (named(x.b.name) || nameInText(x.b.text)));
         c.sources.push({ source: 'Job boards', status: 'not found', detail: empty ? `${empty.t.board} board found with no open roles`
-                : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site, its postings do not name ${domain}, and its locations are not mostly in ${country || 'a country known for this company'}): no count printed`
+                : untied ? `a ${untied.t.board} board under this name exists, but it is not tied to ${domain} (no link from its site and its postings do not name the company or ${domain}): no count printed`
                     : hints.length ? `job board linked from its site did not answer` : 'no Greenhouse, Lever, Ashby or Workable board tied to this company', at });
         if (empty?.b)
             c.hiring = { board: empty.t.board, url: empty.b.url, total: 0, capped: false, teams: [], places: [], recent30: 0, recentTeams: [], how: empty.t.linked ? 'linked from its own website' : `its postings name ${domain}`, at };
         return;
     }
     const { t, b } = pick;
-    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board carries the name ${b.name || name} and most of its roles are in ${country}`;
+    const how = t.linked ? 'linked from its own website' : domainInText(b.text) ? `its postings name ${domain}` : `the board or its postings name ${b.name || companyName || label}`;
     const from30 = ago(30);
     const recent = b.jobs.filter(j => j.date && j.date >= from30);
     const dates = b.jobs.map(j => j.date).filter(Boolean).sort().reverse();
@@ -244,8 +244,9 @@ function parseFeed(xml) {
         const title = clean((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
         const link = clean((x.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '') || ((x.match(/<link\b[^>]*href=["']([^"']+)["']/i) || [])[1] || '');
         const date = isoDay(clean((x.match(/<(pubDate|published|dc:date|updated)[^>]*>([\s\S]*?)<\/\1>/i) || [])[2] || ''));
+        const summary = clean(x.match(/<(?:description|summary|content(?::encoded)?)[^>]*>([^]*?)<\/(?:description|summary|content(?::encoded)?)>/i)?.[1] || '').slice(0, 600);
         if (title && date)
-            items.push({ title, link, date });
+            items.push({ title, link, date, ...(summary && !(0, lookup_ts_1.namesPerson)(summary) ? { summary } : {}) });
         if (items.length >= 60)
             break;
     }
@@ -255,6 +256,49 @@ function parseFeed(xml) {
 const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
 const fundingStage = (t) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
 exports.fundingStage = fundingStage;
+function latestFunding(c) {
+    const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : [])]
+        .filter(r => (/^20\d{2}$/.test(r.date) || (0, lookup_ts_1.fullDate)(r.date) === r.date) && r.date <= today());
+    const latest = rounds.sort((a, b) => b.date.localeCompare(a.date))[0];
+    const rank = (stage) => /series ([a-h])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
+    if (latest && (c.undatedFunding || []).some(r => rank(r.stage) > rank(latest.stage)))
+        return undefined;
+    return latest;
+}
+function fundingIsOld(date) {
+    const cutoff = new Date();
+    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+    return (date.length === 4 ? `${date}-12-31` : date) < cutoff.toISOString().slice(0, 10);
+}
+function observeFunding(c, text, url, source, at) {
+    if ((0, lookup_ts_1.namesPerson)(text) || (0, lookup_ts_1.namesPersonUrl)(url))
+        return;
+    const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-h])\b/gi) || []).map(x => x.toLowerCase()))];
+    const documentDate = stages.length === 1 ? (0, lookup_ts_1.statedEventDate)(text) : undefined;
+    const statements = text.split(/(?<=[.;])\s+|\n/).flatMap(statement => {
+        const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-h])\b/gi)];
+        if (mentions.length <= 1 || !(0, exports.fundingStage)(statement))
+            return [statement];
+        return mentions.map((m, i) => `${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
+    });
+    for (const statement of statements) {
+        const stage = (0, exports.fundingStage)(statement);
+        if (!stage)
+            continue;
+        const date = (0, lookup_ts_1.statedEventDate)(statement) || documentDate;
+        if (!date) {
+            if (!(c.undatedFunding || []).some(r => r.stage === stage && r.url === url))
+                (c.undatedFunding ||= []).push({ stage, text: statement, url });
+            continue;
+        }
+        const round = { stage, text: statement, date, url, source, at };
+        if (!(c.fundingRounds || []).some(r => r.stage === stage && r.date === date)) {
+            (c.fundingRounds ||= []).push(round);
+            c.facts.push({ field: 'funding round', value: `${stage}, round date ${date}${fundingIsOld(date) ? '; may be out of date' : ''}`, source, url, fetched_at: at, event_date: date });
+        }
+    }
+    c.funding = latestFunding(c);
+}
 const sameSite = (host, domain) => { const h = host.replace(/^www\./, ''); return h === domain || h.endsWith('.' + domain); };
 // Round 8 on the uniq8 draft (N3 took 11.5 s): one pattern for a whole sitemap looked ahead for an optional lastmod past the end of
 // an entry, so a large sitemap with no lastmod on its entries took seconds of CPU (2.2 s on PostHog's), held the event loop past
@@ -300,14 +344,14 @@ async function siteActivity(c, domain) {
     if (fg) {
         const items = parseFeed(fg.text);
         const recent = items.filter(i => i.date >= from90);
-        for (const i of recent.filter(i => safeText(i.title) && !(0, lookup_ts_1.namesPersonUrl)(i.link || fg.url)).slice(0, 5)) {
+        for (const i of items.filter(i => safeText(i.title)))
+            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+        for (const i of items.filter(i => safeText(i.title) && !(0, lookup_ts_1.namesPersonUrl)(i.link || fg.url)).slice(0, 5)) {
             seenLinks.add((0, lookup_ts_1.canonicalNewsUrl)(i.link));
             if (c.news.some(n => n.value.includes(`"${i.title}"`)))
                 continue; // already read from its newsroom page
-            c.news.push({ field: (0, lookup_ts_1.triggerOf)(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
-            const st = (0, exports.fundingStage)(i.title);
-            if (st && !c.funding)
-                c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
+            c.news.push({ field: (0, lookup_ts_1.triggerOf)(`${i.title}. ${i.summary || ''}`), event_date: (0, lookup_ts_1.statedEventDate)(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
+            observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
         }
         // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
         const capped = items.length >= 10 && recent.length === items.length;
@@ -383,13 +427,9 @@ async function siteActivity(c, domain) {
             if (!title || !safeText(title))
                 return;
             const pub = g?.ok ? (0, lookup_ts_1.pageDates)(g.text).filter(d => d <= today()).sort().pop() : undefined;
-            if (pub && pub < from90)
-                return;
+            observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at);
             if (pub) {
-                c.news.push({ field: kind, value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
-                const st = (0, exports.fundingStage)([read.title, body].join('. '));
-                if (st && !c.funding)
-                    c.funding = { stage: st, text: title, date: pub, url: g.url, source: 'Company page (publication date on the page)', at };
+                c.news.push({ field: kind, event_date: (0, lookup_ts_1.statedEventDate)(`${title}. ${body}`), value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
             }
             else
                 c.news.push({ field: kind, value: `"${title}" last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: g.url, fetched_at: at });

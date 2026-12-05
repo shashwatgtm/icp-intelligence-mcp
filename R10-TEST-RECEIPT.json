@@ -1,0 +1,3998 @@
+{
+  "base_commit": "2949fc5",
+  "implementation_head": "cc4251c",
+  "offline": true,
+  "ph3_base": "F:/Helix-Work/jobs/live-sync-20261204/icp-intelligence-mcp-base",
+  "full_suite_once": {
+    "files": 120,
+    "started": "2026-12-05T02:46:41.717Z",
+    "finished": "2026-12-05T02:52:12.779Z",
+    "counts": {
+      "tests": 6760,
+      "passed": 6633,
+      "failed": 121,
+      "skipped": 6,
+      "cancelled": 0
+    },
+    "results": [
+      {
+        "file": "account-prioritization-shared.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "api-body-bytes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "echo-buyer-group-region-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "echo-fixes-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "fix-26oct-buyer-group-lookalike.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "form-js-off.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "gtmhelix-mirror.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 26,
+          "failed": 0,
+          "passed": 26,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "helix-results.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 4,
+          "failed": 1,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "host-review-20261030.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 5,
+          "failed": 2,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-account-tiers.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-display-rounding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-gap-joiners-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-tier-bands.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-b-12-evolution-periods.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-b-5-tam-share.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-binding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 90,
+          "failed": 0,
+          "passed": 90,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 90,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-evidence.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-runtime-parity.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-sector.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "longrun-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix01.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix02.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix03.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix04.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix05.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix06.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix07.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix08.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix09.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix10.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix11.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix12.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix13.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r7-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 13,
+          "failed": 0,
+          "passed": 13,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 13,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r8-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r9.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 24,
+          "failed": 0,
+          "passed": 24,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 24,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-uniq-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 43,
+          "failed": 0,
+          "passed": 43,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 43,
+          "suites": 0
+        }
+      },
+      {
+        "file": "matrix-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-limits.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-protocol-version.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 8,
+          "failed": 0,
+          "passed": 8,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 8,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-utf8-body.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide13-buyer-matching.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-loss-hold.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-membership-edges.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-membership.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-sector-equivalence.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 10,
+          "failed": 6,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "p1-regions-integration.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 139,
+          "failed": 69,
+          "passed": 70,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 139,
+          "suites": 0
+        }
+      },
+      {
+        "file": "p1-regions-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 468,
+          "failed": 0,
+          "passed": 468,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 468,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3-faults.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 14,
+          "failed": 2,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3b-sector.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 13,
+          "failed": 2,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 13,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3c-heading.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 26,
+          "failed": 13,
+          "passed": 13,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "q13-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-input-evidence.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 142,
+          "failed": 3,
+          "passed": 139,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 142,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-rtm.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 5,
+          "failed": 1,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "region-fields-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-answer-structure.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-contract.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 2,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-field-scenarios.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 82,
+          "failed": 0,
+          "passed": 82,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 82,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-software-matrix.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 484,
+          "failed": 0,
+          "passed": 484,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 484,
+          "suites": 0
+        }
+      },
+      {
+        "file": "required-text.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 18,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-icp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-lead.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 19,
+          "failed": 0,
+          "passed": 19,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 19,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-pmf.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-protocol-report.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-structured-escape.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-binding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 81,
+          "failed": 0,
+          "passed": 81,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 81,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-headcount.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 64,
+          "failed": 0,
+          "passed": 64,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 64,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-routing.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3888,
+          "failed": 0,
+          "passed": 3888,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3888,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-billing.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-owner-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 1,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-software-policy.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round5-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run16-zero-and-money.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 10,
+          "failed": 1,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run17-share-and-reason.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run19-d80.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 18,
+          "failed": 2,
+          "passed": 16,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-percent-round.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 17,
+          "failed": 1,
+          "passed": 16,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 17,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r1b-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 25,
+          "failed": 2,
+          "passed": 23,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 25,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r2-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 30,
+          "failed": 2,
+          "passed": 28,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 30,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-sector-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 160,
+          "failed": 0,
+          "passed": 160,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 160,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-stock-icp_evolution_tracker.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-subtype-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 141,
+          "failed": 0,
+          "passed": 141,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 141,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-tables-icp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 8,
+          "failed": 0,
+          "passed": 8,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 8,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-draft-icp_evolution_tracker.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-gap-parse.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 20,
+          "failed": 0,
+          "passed": 20,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 20,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-icp_gap_analysis-rewrite.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 26,
+          "failed": 0,
+          "passed": 25,
+          "cancelled": 0,
+          "skipped": 1,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-icp_scoring_model-rewrite.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 19,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 1,
+          "todo": 0,
+          "topLevel": 19,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-awareness.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-bank-data.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-localization.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-newkinds.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 198,
+          "failed": 0,
+          "passed": 198,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 198,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run26b-sector-kinds.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s-escape.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s2-tool-side.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s3.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 4,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "stream-limit.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "swpolicy-own-offering-analytics-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "swpolicy-search-style-20261114.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "timing-this-quarter-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "usage-retention-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "version-surfaces.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-market-widget.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 18,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-render.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 22,
+          "failed": 0,
+          "passed": 22,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 22,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-widgets.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave3-market-rounding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave3-resource-composition.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-api-icp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-correlation.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-f6-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-f7-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-fix3-tiers.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-gap-reader.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-h1-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-icp-remaining.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-reader-refusals.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 1,
+          "failed": 1,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-sector-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      }
+    ]
+  },
+  "targeted_reruns": [
+    {
+      "id": "compatibility",
+      "typecheck": 0,
+      "emit": 0,
+      "counts": {
+        "tests": 43,
+        "passed": 43,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "results": [
+        {
+          "file": "form-js-off.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          }
+        },
+        {
+          "file": "host-review-20261030.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          }
+        },
+        {
+          "file": "overnight-sector-equivalence.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 10,
+            "failed": 0,
+            "passed": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 10,
+            "suites": 0
+          }
+        },
+        {
+          "file": "run19-d80.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 18,
+            "failed": 0,
+            "passed": 18,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 18,
+            "suites": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "stdio",
+      "typecheck": 0,
+      "emit": 0,
+      "counts": {
+        "tests": 357,
+        "passed": 342,
+        "failed": 15,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "results": [
+        {
+          "file": "release-contract.test.mjs",
+          "exit_code": 1,
+          "counts": {
+            "tests": 2,
+            "failed": 2,
+            "passed": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 2,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-api-icp.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-correlation.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-f6-icp-intelligence-mcp.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 30,
+            "failed": 0,
+            "passed": 30,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 30,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-f7-icp-intelligence-mcp.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 117,
+            "failed": 0,
+            "passed": 117,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 117,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-fix3-tiers.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 108,
+            "failed": 0,
+            "passed": 108,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 108,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 1,
+            "failed": 0,
+            "passed": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 1,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-gap-reader.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 9,
+            "failed": 0,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 9,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-h1-icp-intelligence-mcp.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 36,
+            "failed": 0,
+            "passed": 36,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 36,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-icp-remaining.test.mjs",
+          "exit_code": 1,
+          "counts": {
+            "tests": 18,
+            "failed": 9,
+            "passed": 9,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 18,
+            "suites": 0
+          }
+        },
+        {
+          "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+          "exit_code": 1,
+          "counts": {
+            "tests": 18,
+            "failed": 4,
+            "passed": 14,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 18,
+            "suites": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "guard-compatibility",
+      "typecheck": 0,
+      "emit": 0,
+      "counts": {
+        "tests": 151,
+        "passed": 151,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "results": [
+        {
+          "file": "qfix-input-evidence.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 142,
+            "failed": 0,
+            "passed": 142,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 142,
+            "suites": 0
+          }
+        },
+        {
+          "file": "qfix-rtm.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 5,
+            "failed": 0,
+            "passed": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 5,
+            "suites": 0
+          }
+        },
+        {
+          "file": "lookup-r10-fix09.test.mjs",
+          "exit_code": 0,
+          "counts": {
+            "tests": 4,
+            "failed": 0,
+            "passed": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "topLevel": 4,
+            "suites": 0
+          }
+        }
+      ]
+    }
+  ],
+  "latest_result_per_file": {
+    "files": 120,
+    "counts": {
+      "tests": 7114,
+      "passed": 6999,
+      "failed": 109,
+      "skipped": 6,
+      "cancelled": 0
+    },
+    "results": [
+      {
+        "file": "account-prioritization-shared.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "api-body-bytes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "echo-buyer-group-region-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "echo-fixes-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "fix-26oct-buyer-group-lookalike.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "form-js-off.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "gtmhelix-mirror.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 26,
+          "failed": 0,
+          "passed": 26,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "helix-results.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 4,
+          "failed": 1,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "host-review-20261030.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-account-tiers.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-display-rounding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-gap-joiners-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "icp-tier-bands.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-b-12-evolution-periods.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-b-5-tam-share.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-binding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 90,
+          "failed": 0,
+          "passed": 90,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 90,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-evidence.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-runtime-parity.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lane-p-sector.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "longrun-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix01.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix02.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix03.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix04.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix05.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix06.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix07.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix08.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix09.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix10.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix11.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix12.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r10-fix13.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r7-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 13,
+          "failed": 0,
+          "passed": 13,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 13,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r8-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-r9.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 24,
+          "failed": 0,
+          "passed": 24,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 24,
+          "suites": 0
+        }
+      },
+      {
+        "file": "lookup-uniq-20261204.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 43,
+          "failed": 0,
+          "passed": 43,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 43,
+          "suites": 0
+        }
+      },
+      {
+        "file": "matrix-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-limits.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-protocol-version.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 8,
+          "failed": 0,
+          "passed": 8,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 8,
+          "suites": 0
+        }
+      },
+      {
+        "file": "mcp-utf8-body.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide13-buyer-matching.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-loss-hold.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-membership-edges.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-guide26-membership.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "overnight-sector-equivalence.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "p1-regions-integration.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 139,
+          "failed": 69,
+          "passed": 70,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 139,
+          "suites": 0
+        }
+      },
+      {
+        "file": "p1-regions-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 468,
+          "failed": 0,
+          "passed": 468,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 468,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3-faults.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 14,
+          "failed": 2,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3b-sector.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 13,
+          "failed": 2,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 13,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3c-heading.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 26,
+          "failed": 13,
+          "passed": 13,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "q13-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-input-evidence.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 142,
+          "failed": 0,
+          "passed": 142,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 142,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-rtm.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "region-fields-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-answer-structure.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-contract.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 2,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-field-scenarios.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 82,
+          "failed": 0,
+          "passed": 82,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 82,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-software-matrix.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 484,
+          "failed": 0,
+          "passed": 484,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 484,
+          "suites": 0
+        }
+      },
+      {
+        "file": "required-text.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 18,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-icp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-lead.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 19,
+          "failed": 0,
+          "passed": 19,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 19,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-pmf.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-protocol-report.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "reserve-structured-escape.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-binding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 81,
+          "failed": 0,
+          "passed": 81,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 81,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-headcount.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 64,
+          "failed": 0,
+          "passed": 64,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 64,
+          "suites": 0
+        }
+      },
+      {
+        "file": "rfix-routing.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 3888,
+          "failed": 0,
+          "passed": 3888,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3888,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-billing.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-owner-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 1,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-software-policy.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round5-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run16-zero-and-money.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 10,
+          "failed": 1,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run17-share-and-reason.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run19-d80.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 18,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-percent-round.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 17,
+          "failed": 1,
+          "passed": 16,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 17,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r1b-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 25,
+          "failed": 2,
+          "passed": 23,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 25,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r2-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 30,
+          "failed": 2,
+          "passed": 28,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 30,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-sector-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 160,
+          "failed": 0,
+          "passed": 160,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 160,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-stock-icp_evolution_tracker.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-subtype-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 141,
+          "failed": 0,
+          "passed": 141,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 141,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21-tables-icp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 8,
+          "failed": 0,
+          "passed": 8,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 8,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-draft-icp_evolution_tracker.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-fixes.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-gap-parse.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run21c-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 20,
+          "failed": 0,
+          "passed": 20,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 20,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-icp_gap_analysis-rewrite.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 26,
+          "failed": 0,
+          "passed": 25,
+          "cancelled": 0,
+          "skipped": 1,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-icp_scoring_model-rewrite.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 19,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 1,
+          "todo": 0,
+          "topLevel": 19,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-awareness.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-bank-data.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-localization.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-newkinds.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run22-sector-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 198,
+          "failed": 0,
+          "passed": 198,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 198,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run26b-sector-kinds.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s-escape.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s2-tool-side.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run40s3.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 11,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 4,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0
+        }
+      },
+      {
+        "file": "stream-limit.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "swpolicy-own-offering-analytics-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "swpolicy-search-style-20261114.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0
+        }
+      },
+      {
+        "file": "timing-this-quarter-20261106.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0
+        }
+      },
+      {
+        "file": "usage-retention-20261113.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "version-surfaces.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-market-widget.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 18,
+          "failed": 0,
+          "passed": 18,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-render.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 22,
+          "failed": 0,
+          "passed": 22,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 22,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave2-widgets.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave3-market-rounding.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave3-resource-composition.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-api-icp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-correlation.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-f6-icp-intelligence-mcp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 30,
+          "failed": 0,
+          "passed": 30,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 30,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-f7-icp-intelligence-mcp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 117,
+          "failed": 0,
+          "passed": 117,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 117,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-fix3-tiers.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 108,
+          "failed": 0,
+          "passed": 108,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 108,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-gap-reader.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-h1-icp-intelligence-mcp.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 36,
+          "failed": 0,
+          "passed": 36,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 36,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-icp-remaining.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 18,
+          "failed": 9,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-reader-refusals.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 18,
+          "failed": 4,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-sector-table.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0
+        }
+      }
+    ]
+  },
+  "r9_focused_comparison": {
+    "commit": "2949fc5",
+    "typecheck": 0,
+    "files": 15,
+    "counts": {
+      "tests": 465,
+      "passed": 354,
+      "failed": 111,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "results": [
+      {
+        "file": "helix-results.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 4,
+          "failed": 1,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0
+        }
+      },
+      {
+        "file": "p1-regions-integration.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 139,
+          "failed": 69,
+          "passed": 70,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 139,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3-faults.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 14,
+          "failed": 2,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3b-sector.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 13,
+          "failed": 2,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 13,
+          "suites": 0
+        }
+      },
+      {
+        "file": "ph3c-heading.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 26,
+          "failed": 13,
+          "passed": 13,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 26,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-input-evidence.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 142,
+          "failed": 1,
+          "passed": 141,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 142,
+          "suites": 0
+        }
+      },
+      {
+        "file": "qfix-rtm.test.mjs",
+        "exit_code": 0,
+        "counts": {
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0
+        }
+      },
+      {
+        "file": "release-contract.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 2,
+          "passed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "round4-owner-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "failed": 1,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run16-zero-and-money.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 10,
+          "failed": 1,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-percent-round.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 17,
+          "failed": 1,
+          "passed": 16,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 17,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r1b-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 25,
+          "failed": 2,
+          "passed": 23,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 25,
+          "suites": 0
+        }
+      },
+      {
+        "file": "run20-r2-quality.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 30,
+          "failed": 3,
+          "passed": 27,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 30,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-icp-remaining.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 18,
+          "failed": 9,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      },
+      {
+        "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+        "exit_code": 1,
+        "counts": {
+          "tests": 18,
+          "failed": 4,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 18,
+          "suites": 0
+        }
+      }
+    ]
+  },
+  "remaining": [
+    {
+      "file": "helix-results.test.mjs",
+      "failed": 1,
+      "r9_failed": 1,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "p1-regions-integration.test.mjs",
+      "failed": 69,
+      "r9_failed": 69,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "failed": 2,
+      "r9_failed": 2,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "failed": 2,
+      "r9_failed": 2,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "ph3c-heading.test.mjs",
+      "failed": 13,
+      "r9_failed": 13,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "release-contract.test.mjs",
+      "failed": 2,
+      "r9_failed": 2,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "round4-owner-quality.test.mjs",
+      "failed": 1,
+      "r9_failed": 1,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "run16-zero-and-money.test.mjs",
+      "failed": 1,
+      "r9_failed": 1,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "run20-percent-round.test.mjs",
+      "failed": 1,
+      "r9_failed": 1,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "run20-r1b-quality.test.mjs",
+      "failed": 2,
+      "r9_failed": 2,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "run20-r2-quality.test.mjs",
+      "failed": 2,
+      "r9_failed": 3,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "wave4-icp-remaining.test.mjs",
+      "failed": 9,
+      "r9_failed": 9,
+      "all_failing_assertions_also_fail_on_r9": true
+    },
+    {
+      "file": "wave4-sector-icp-intelligence-mcp.test.mjs",
+      "failed": 4,
+      "r9_failed": 4,
+      "all_failing_assertions_also_fail_on_r9": true
+    }
+  ],
+  "final_build": {
+    "typecheck": 0,
+    "build": 0,
+    "finished": "2026-12-05T03:00:00.452Z"
+  },
+  "memory_heavy_test_unchanged_from_r9": true
+}

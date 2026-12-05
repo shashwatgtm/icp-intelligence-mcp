@@ -27,9 +27,13 @@ export type FeedItem = {
     title: string;
     link: string;
     date: string;
+    summary?: string;
 };
 export declare function parseFeed(xml: string): FeedItem[];
 export declare const fundingStage: (t: string) => string | undefined;
+export declare function latestFunding(c: Company): Company['funding'];
+export declare function fundingIsOld(date: string): boolean;
+export declare function observeFunding(c: Company, text: string, url: string, source: string, at: string): void;
 export declare function sitemapEntries(text: string, tag: 'url' | 'sitemap'): {
     loc: string;
     mod?: string;

@@ -13,3 +13,6 @@ wave3-*/
 
 # Local pilot verification receipts
 .pilot/
+
+# Local R10 test logs and temporary files
+/.r10-tmp/

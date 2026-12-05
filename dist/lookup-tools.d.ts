@@ -53,6 +53,7 @@ export declare function heartRead(c: Company, product: string): string;
 type Cell = {
     criterion: string;
     weight: number;
+    rule?: string;
     fact?: Fact;
     shown?: string;
     evidence?: {
@@ -63,6 +64,7 @@ type Cell = {
     matched?: string;
     missing?: string;
 };
+export declare function datedEvidence(c: Company): Fact[];
 export declare function scoreCriterion(c: Company, k: {
     criterion?: string;
     importance?: string;

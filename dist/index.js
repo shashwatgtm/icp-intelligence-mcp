@@ -3,6 +3,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SERVER_VERSION = exports.SERVER_NAME = void 0;
 exports.createServer = createServer;
+const buyer_roles_ts_1 = require("./buyer-roles.js");
 const input_evidence_ts_1 = require("./input-evidence.js");
 const region_reader_ts_1 = require("./region-reader.js");
 const lookup_tools_ts_1 = require("./lookup-tools.js");
@@ -1191,11 +1192,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
                     values: c.values || ['High fit', 'Medium fit', 'Low fit']
                 }))
                 : defaultCriteria;
-            // Run 22 rewrite (clear error fixed, listed in the report): the example points no longer follow the order the user typed a list of NAMED
-            // targets in (that gave the last segment or role listed 0 points). Weights and tier bands are unchanged. A list that is ordered by nature
-            // (ranges, yes or no, timelines) keeps the preset steps: the first value scores the full weight, the last 0, even steps between. A list of
-            // named targets scores the full weight for each name, and a closing "none" or "other" scores 0. A single value scores the full weight, or 0
-            // when it does not apply. The default criteria already carry their own points.
+            // R10: every stated value receives full criterion points; order never grades fit.
             const userGiven = !!(args.scoring_criteria && args.scoring_criteria.length > 0);
             const kindOf = (c) => (0, rw_icp_ts_1.pointsFor)(c.criterion, c.values, c.weight, userGiven);
             // a long value is not repeated in a table cell: the cell names it, and its full wording is printed once below
@@ -1214,7 +1211,7 @@ Confirm which values predict worse outcomes, the comparison group and the observ
                 const labels = c.values.map(v2 => valueLabel(c, v2));
                 const inFull = (l) => l.endsWith('(full wording below)');
                 if (pf.kind === 'single' && pf.points[0] === 0)
-                    return [`${labels[0]} (0 pts: reads as a disqualifier, such as a competing or in-house product; screen these out)`];
+                    return [`${labels[0]} (0 pts: explicit seller exclusion)`];
                 if (pf.kind === 'single')
                     return [inFull(labels[0]) ? `${labels[0]}: ${c.weight} pts if it applies, 0 if not` : `${labels[0]} (${c.weight} pts; 0 if not)`];
                 const out = labels.map((l, i) => (inFull(l) ? `${l}: ${pf.points[i]} pts` : `${l} (${pf.points[i]} pts)`));
@@ -1334,9 +1331,9 @@ ${EXAMPLES} Every point value and band below is an example.
 
 ### Scoring Matrix
 
-| Criterion | Weight | Scoring Values |
-|-----------|--------|----------------|
-${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${c.values.length ? (0, escape_inputs_ts_1.escapePiece)(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} |`).join('\n')}
+| Criterion | Weight | Scoring Values | Rule |
+|-----------|--------|----------------|------|
+${criteria.map(c => `| **${c.criterion}** | ${c.weight} pts | ${c.values.length ? (0, escape_inputs_ts_1.escapePiece)(withPoints(c).join(' / ')) : 'no values supplied: add the values you score'} | ${userGiven ? (0, escape_inputs_ts_1.escapePiece)(kindOf(c).rule) : 'example model'} |`).join('\n')}
 ${pointsExplained ? `\n${pointsExplained} All of these points are examples to adjust.\n` : ''}${longValues.length ? `\n**Full wording of the long values**:\n${longValues.map(x => `- ${x.criterion}: ${x.value}`).join('\n')}\n` : ''}
 **Maximum Score**: ${maxScore} points ${EXAMPLE}
 
@@ -1465,7 +1462,8 @@ ${SUGGESTED}
             const companySize = args.target_company_size ? args.target_company_size.trim() : 'not given (add target company size)';
             const stakeholders = (args.known_stakeholders || []).map(x => String(x).trim()).filter(Boolean);
             const ctx = readContext(args.business_model, { seller: [productWords(args.product_category, args.company)], context: [args.company], role: agreedRoles([args.typical_champion, ...stakeholders]) });
-            const v = ctx.v;
+            const directPurchase = args.target_domain || args.target_company ? (0, buyer_roles_ts_1.buyerRolesFor)(args.product_category) : undefined;
+            const v = directPurchase ? null : ctx.v;
             const typedChampion = args.typical_champion && args.typical_champion.trim() ? args.typical_champion.trim() : '';
             const lower1 = (t) => lowerFirstIfCommon(t);
             const stripEnd = (t) => t.replace(/[.\s]+$/, '');
@@ -1521,6 +1519,9 @@ ${SUGGESTED}
                 user: { role: 'not named in your stakeholders (ask who uses it every day)', concern: 'Ease of use in the daily workflow', message: 'Show the daily workflow through their eyes and agree a small pilot with them.', label: 'How to answer' },
                 blocker: { role: 'not named in your stakeholders (ask who reviews it: procurement, legal, security or audit)', concern: 'Risk and compliance', message: 'Prepare your standard terms and compliance answers and share them early.', label: 'How to answer' },
             };
+            if (directPurchase)
+                for (const key of ['champion', 'economic', 'technical', 'user', 'blocker'])
+                    buyingGroup[key].role = directPurchase[key];
             let championDefault = !typedChampion && !!seat && !horizontal;
             // The champion is the role the user typed, and each known stakeholder is placed in the map by its title: budget owners as
             // economic buyer, technology and security roles as technical evaluator, procurement, legal, audit, compliance and risk as
@@ -3261,8 +3262,17 @@ function createServer() {
         // given and never reported as "not supplied". The shared input guard (byte identical in six repositories) is unchanged:
         // it reads the arguments without those timings, and they are put back afterwards.
         const keptTimings = request.params.name === 'account_prioritization' ? keepListedTimings(typed) : [];
-        const inputEvidence = (0, input_evidence_ts_1.guardInputs)(keptTimings.length ? withoutTimings(typed, keptTimings) : typed, tools[request.params.name]?.inputSchema);
+        // Scoring options are seller-defined categories, not claims of known customer facts.
+        const scoringValues = request.params.name === 'icp_scoring_model' && Array.isArray(typed?.scoring_criteria)
+            ? typed.scoring_criteria.map((c) => c?.values) : [];
+        let evidenceInput = keptTimings.length ? withoutTimings(typed, keptTimings) : typed;
+        if (scoringValues.length && evidenceInput)
+            evidenceInput = { ...evidenceInput, scoring_criteria: evidenceInput.scoring_criteria.map(c => c && typeof c === 'object' ? { ...c, values: undefined } : c) };
+        const inputEvidence = (0, input_evidence_ts_1.guardInputs)(evidenceInput, tools[request.params.name]?.inputSchema);
         typed = (keptTimings.length ? restoreTimings(inputEvidence.args, keptTimings, typed) : inputEvidence.args);
+        if (scoringValues.length && Array.isArray(typed?.scoring_criteria))
+            typed.scoring_criteria.forEach((c, i) => { if (c && typeof c === 'object' && scoringValues[i] !== undefined)
+                c.values = scoringValues[i]; });
         const problem = checkRequiredInputs(request.params.name, typed);
         const safeArgs = (0, escape_inputs_ts_1.escapeDeep)(typed);
         if (problem || inputEvidence.stop) {

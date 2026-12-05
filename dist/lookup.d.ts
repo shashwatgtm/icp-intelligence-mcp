@@ -5,6 +5,7 @@ export type Fact = {
     url: string;
     fetched_at: string;
     listing?: boolean;
+    event_date?: string;
 };
 export declare function canonicalNewsUrl(raw: string): string;
 export declare function uniqueNews(news: Fact[]): Fact[];
@@ -32,6 +33,14 @@ export type Candidate = {
     source: string;
     url: string;
     website?: string;
+};
+export type FundingRound = {
+    stage: string;
+    text: string;
+    date: string;
+    url: string;
+    source: string;
+    at: string;
 };
 export type Company = {
     query: string;
@@ -62,14 +71,13 @@ export type Company = {
         careers?: string;
     };
     hiring?: import('./signals.ts').Hiring;
-    funding?: {
+    funding?: FundingRound;
+    fundingRounds?: FundingRound[];
+    undatedFunding?: {
         stage: string;
         text: string;
-        date: string;
         url: string;
-        source: string;
-        at: string;
-    };
+    }[];
     github?: {
         login: string;
         repos: number;
@@ -97,6 +105,7 @@ export type Company = {
     refused?: string;
     wikidata?: {
         id: string;
+        legalName?: string;
         industries: string[];
         industryIds: string[];
         countries: string[];
@@ -159,14 +168,21 @@ export declare function robotsSitemaps(domain: string): Promise<string[]>;
 export declare function robotsAllows(domain: string): Promise<(path: string) => boolean>;
 export declare const TECH_NAMES: string[];
 export declare function techHints(html: string): string[];
-export declare function website(domain: string, want: string[], c: Company, maxPages?: number): Promise<string>;
+export declare function website(domain: string, want: string[], c: Company, maxPages?: number, homeReady?: () => void): Promise<string>;
 export declare function hostOf(u: string): string;
 export declare function officialSiteIds(domain: string): Promise<string[]>;
-export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined): Promise<void>;
+export declare function homepageName(c: Company): string | undefined;
+export declare function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void>;
+export declare function wikipediaListing(c: Company, title: string): Promise<void>;
+export declare function listingFact(c: Company): Fact | undefined;
+export declare function reconcileSources(c: Company): void;
 export declare const flat: (s: string) => string;
 export declare function nameOnSite(c: Company, legal: string): boolean;
-export declare function gleif(c: Company, name: string | undefined): Promise<void>;
+export declare function gleif(c: Company, name: string | undefined, identity?: Promise<void>): Promise<void>;
 export declare const triggerOf: (t: string) => string;
+export declare function statedEventDate(text: string): string | undefined;
+export declare function newsDate(f: Fact): string;
+export declare function olderNews(c: Company): Fact[];
 export declare function gdelt(c: Company, name: string | undefined): Promise<void>;
 export declare const exchangeLabel: (x: string) => string;
 export declare const DAY = 86400000;

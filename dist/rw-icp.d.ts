@@ -74,10 +74,12 @@ export interface GapDeps {
 }
 export declare function gapAnalysis(curText: string, idlText: string, d: GapDeps): string;
 export type PointKind = 'single' | 'graded' | 'named';
+export declare const EXPLICIT_DISQUALIFIER: RegExp;
 export declare function pointsFor(criterion: string, values: string[], weight: number, userGiven: boolean): {
     kind: PointKind;
     points: number[];
     closing: boolean;
+    rule: string;
 };
 export declare function splitStatements(text: string): string[];
 export declare function clearVertical(v: Vertical | null, sellerText: string): Vertical | null;

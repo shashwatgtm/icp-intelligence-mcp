@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GENERIC_CRITERION_WORDS = void 0;
+exports.GENERIC_CRITERION_WORDS = exports.EXPLICIT_DISQUALIFIER = void 0;
 exports.listText = listText;
 exports.splitTop = splitTop;
 exports.coverageInfo = coverageInfo;
@@ -1006,45 +1006,16 @@ function plan(d, cur, idl, curSeg, curNamed, curMissing, idlNotInBase, idealName
     const w4 = [`**Week 4, check and decide.** Re-score the open pipeline against the criteria above${gaps.length ? ` and look again at ${listText(gaps)}` : ''}.${curMissing.length ? ` Decide for ${listText(curMissing.map(cleanSeg))}: keep serving, stop prospecting, or add to the ideal profile.` : ''} Done when you have a one page ICP with the segments you will pursue, the buyer, the problem and the disqualifiers.`];
     return [...w1, '', ...w2, '', ...w3, '', ...w4].join('\n');
 }
-// ---------------------------------------------------------------------------
-// the scoring model: points per value
-// ---------------------------------------------------------------------------
-const GRADED_NAME = /\b(?:size|employees?|headcount|revenue|budget|timeline|timing|urgency|stage|tier|volume|spend|score|maturity|authority|readiness|priority|level|number|count|sites?|branches|locations?|stores?|outlets?|age|years?|months?|days?|quarter|deal value|acv|arr|growth)\b/i;
-// A value is ordered by nature when it holds a standalone number or range, or is one of the plain grading words as a whole value
-// ("D2C", "B2B" and "3PL" are names, not numbers; "Large omnichannel brands" is a customer type, not a grade).
-const GRADED_NUMBER = /(?<![A-Za-z0-9])\d[\d,.]*\+?(?![A-Za-z])/;
-const GRADED_WORD = /^(?:yes|no|partly|partial|none|high|medium|low|large|small|mid|midsize|mid-size|active|active project|planned|planning|exploring|confirmed|unknown|this (?:quarter|year|month)|next (?:quarter|year)|immediate|urgent|soon|later|always|sometimes|never|strong|weak|good|poor|full|some|high fit|medium fit|low fit|budget planned|no budget|confirmed budget)$/i;
-const NONE_VALUE = /^(?:none|no|other|others|none of (?:these|the above)|not applicable|n\/a|unknown|not (?:sure|known|listed))\b/i;
-// Host review 30 Oct 2026: a value that says the thing is missing ("Not documented", "Absent", "Without a sponsor") never scores points.
-const DISQUALIFIER = /\b(?:competitor|competing|rival|in-house|homegrown|own (?:product|tool|platform|solution)|built (?:its|their) own)\b/i;
-const NEGATIVE_VALUE = /^(?:not|no|non|without|absent|missing|lacking|never|none|undocumented|unconfirmed|unqualified|unknown)\b/i;
-// The example points for the values of one criterion. A list that is ordered by nature keeps the preset steps (first value full weight, last 0,
-// even steps between). A yes-or-no pair ("Present" and "Absent", "Documented" and "Not documented") is graded too: the value that says the
-// thing is missing scores 0 in either order. A list of named targets scores the full weight for each name, and a closing "none" or "other",
-// or any value that says the thing is missing, scores 0.
+exports.EXPLICIT_DISQUALIFIER = /\b(?:exclude|excludes|excluded|disqualify|disqualifies|disqualified|not a fit)\b/i;
 function pointsFor(criterion, values, weight, userGiven) {
     if (!userGiven)
-        return { kind: 'graded', points: [], closing: false };
-    // Uniqueness round 3: a value or criterion that reads as a competing or in-house product is a disqualifier and scores 0.
-    // Round 4 (ICP red team round 2: "own product exists" and "no own product" both scored 0): a value that negates the disqualifier
-    // ("no own product", "no competitor in place") is the good value and scores; for a disqualifier criterion ("Uses a competing
-    // product"), a plain "no" is the good value and a plain "yes" scores 0.
-    const disqCrit = DISQUALIFIER.test(criterion);
-    const bad = (v) => { const t = v.trim(); const neg = NEGATIVE_VALUE.test(t); if (DISQUALIFIER.test(t))
-        return !neg; return disqCrit ? !neg : neg; };
-    if (values.length === 1)
-        return { kind: 'single', points: [bad(values[0]) ? 0 : weight], closing: false };
-    const negative = values.map(bad);
-    if (values.length === 2 && negative.filter(Boolean).length === 1)
-        return { kind: 'graded', points: negative.map((n) => (n ? 0 : weight)), closing: false };
-    const graded = GRADED_NAME.test(criterion) || values.filter((v) => GRADED_NUMBER.test(v) || GRADED_WORD.test(v.trim())).length * 2 >= values.length;
-    // Uniqueness round 3 (ICP red team: Series C scored 0 when the seller said Series A to C all fit): every listed value scores, best
-    // first in even steps, so the last listed value keeps one step above 0; a negative or closing none value scores 0.
-    if (graded)
-        return { kind: 'graded', points: values.map((v, i) => (negative[i] || NONE_VALUE.test(v.trim()) ? 0 : Math.round(weight * (values.length - i) / values.length))), closing: false };
-    const last = values.length - 1;
-    const closing = NONE_VALUE.test(values[last].trim());
-    return { kind: 'named', points: values.map((_v, i) => ((closing && i === last) || negative[i] ? 0 : weight)), closing };
+        return { kind: 'graded', points: [], closing: false, rule: 'example model' };
+    const excluded = exports.EXPLICIT_DISQUALIFIER.test(criterion);
+    const bad = (value) => exports.EXPLICIT_DISQUALIFIER.test(value) || excluded && !/^(?:no|none|without|not yet|not using)\b/i.test(value.trim());
+    return { kind: values.length === 1 ? 'single' : 'named', points: values.map(v => bad(v) ? 0 : weight), closing: false,
+        rule: excluded || values.some(v => exports.EXPLICIT_DISQUALIFIER.test(v))
+            ? 'explicit seller exclusion: matching excluded values score 0; other listed matches score full weight'
+            : 'seller-listed matches score full weight, including stated absence or need; unlisted values score 0' };
 }
 // ---------------------------------------------------------------------------
 // statements: a list typed in one field ("A; B; C" or one per line). A semicolon, a full stop or a new line inside quotes or brackets

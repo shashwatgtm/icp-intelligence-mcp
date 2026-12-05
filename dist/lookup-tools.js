@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.locationCountries = exports.lookQuery = exports.hostOnly = exports.LOOKUP_DESCRIPTIONS = exports.LOOKUP_INSTRUCTIONS = exports.DESCRIPTION_FIXES = exports.FIT_SCORE = exports.ACCOUNT_DOMAIN = exports.LOOKUP_INPUTS = exports.LOOKUP_TOOLS = exports.lookupsEnabled = exports.compareLookalikeEvidence = void 0;
 exports.assumedLine = assumedLine;
 exports.heartRead = heartRead;
+exports.datedEvidence = datedEvidence;
 exports.scoreCriterion = scoreCriterion;
 exports.industrySupports = industrySupports;
 exports.triggersOf = triggersOf;
@@ -11,6 +12,7 @@ exports.lookupSection = lookupSection;
 exports.overLongField = overLongField;
 exports.tidyProse = tidyProse;
 exports.trimToCore = trimToCore;
+const buyer_roles_ts_1 = require("./buyer-roles.js");
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
 // call time, and the short section it prints. Every line in a lookup section is built from a cited, dated fact or is not
 // printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
@@ -47,7 +49,7 @@ exports.DESCRIPTION_FIXES = {
     lookalike_signal_generator: [['It writes criteria, not data: it finds no companies or contacts.', 'It finds no contacts. Given a best customer, it looks up that company and lists real lookalike companies, as below.']],
     account_prioritization: [['Missing account scores default to 50.', 'A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone.']],
 };
-const SOURCES_NOTE = ' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status comes from SEC EDGAR, not Wikidata. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';
+const SOURCES_NOTE = ' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';
 // Server instructions for the directory build (initialize): what each tool fetches and what it needs.
 exports.LOOKUP_INSTRUCTIONS = 'Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.';
 exports.LOOKUP_DESCRIPTIONS = {
@@ -85,16 +87,7 @@ function assumedLine(c) {
 `;
 }
 // Round 6: the teams that usually own a purchase in this product category (job board team names), to compare with where it hires.
-const BUYER_TEAMS = [
-    [/secur|compliance|identity|threat|vulnerab|risk/i, ['Security', 'Engineering']],
-    [/sales|crm|revenue|prospect|outbound|lead gen|sales engagement/i, ['Sales']],
-    [/marketing|seo|content|advertis|campaign|brand/i, ['Marketing']],
-    [/\bhr\b|people|payroll|recruit|talent|applicant|hiring/i, ['People and operations']],
-    [/financ|accounting|spend|billing|procure|invoice|\btax|expense|treasury/i, ['Finance and legal']],
-    [/support|customer success|\bcx\b|helpdesk|help desk|contact cent/i, ['Customer success and support']],
-    [/data|analytics|warehouse|observab|devops|developer|\bapi\b|database|cloud|infrastructure|monitoring|testing/i, ['Engineering', 'Product and design']],
-];
-const buyerTeams = (product) => (BUYER_TEAMS.find(([re]) => re.test(product)) || [, []])[1];
+const buyerTeams = (product) => (0, buyer_roles_ts_1.buyerRolesFor)(product).teams;
 // Round 7 on the uniq7 draft ("www\\.mercuryrecords.com" showed an escape): a candidate's website is shown as its bare host
 // (no scheme, no "www.", no path), made of letters, digits, dots and hyphens only, so it needs no escape.
 const hostOnly = (w) => { const h = w.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase(); return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) ? h : ''; };
@@ -139,11 +132,15 @@ async function buyerGroup(a) {
         return stop;
     const w = c.wikidata;
     const out = [], first = [];
+    const purchase = (0, buyer_roles_ts_1.buyerRolesFor)(str(a.product_category) || '');
+    const champion = str(a.typical_champion);
+    out.push(`**Role hypotheses for this purchase at the target account:** Champion: ${(0, lookup_ts_1.e)(champion && (!(0, lookup_ts_1.namesPerson)(champion) || /^(?:Head|Director|VP) of (?:People Operations|Sales|Marketing|Engineering|Finance|Security|IT|Data)$/i.test(champion)) ? champion : purchase.champion)}; economic buyer: ${(0, lookup_ts_1.e)(purchase.economic)}; technical evaluator: ${(0, lookup_ts_1.e)(purchase.technical)}; end users: ${(0, lookup_ts_1.e)(purchase.user)}. Derived from what you sell; validate authority with the account.`);
     const wd = c.sources.find(s => s.source === 'Wikidata' && s.status === 'found');
     const wdRef = wd ? { source: 'Wikidata', url: wd.url, fetched_at: wd.at } : undefined;
     const deal = str(a.deal_size);
-    if (w?.listed.length)
-        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(w.listed.join(', '))}**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority${deal ? ` for a ${(0, lookup_ts_1.e)(deal)} contract` : ''}. HEART E, economic buyer.`, fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange') || wdRef));
+    const listedFact = (0, lookup_ts_1.listingFact)(c);
+    if (listedFact)
+        out.push(line(`**Listed on ${(0, lookup_ts_1.e)(listedFact.value)}**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority${deal ? ` for a ${(0, lookup_ts_1.e)(deal)} contract` : ''}. HEART E, economic buyer.`, fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange') || wdRef));
     const ls = fact(c, 'listing status');
     if (ls)
         out.push(line(`**Listing:** ${(0, lookup_ts_1.e)(ls.value)}. Treat it as privately held when you map approvals.`, ls));
@@ -246,7 +243,7 @@ function heartRead(c, product) {
     const sig = { H: [], E: [], T: [], A: [] };
     const ref = (f) => ({ source: f.source, url: f.url, fetched_at: f.fetched_at });
     for (const n of (0, lookup_ts_1.uniqueNews)(c.news)) {
-        if ((0, lookup_ts_1.namesPerson)(n.value) || (0, lookup_ts_1.namesPersonUrl)(n.url))
+        if ((0, lookup_ts_1.namesPerson)(n.value) || (0, lookup_ts_1.namesPersonUrl)(n.url) || !inWindow((0, lookup_ts_1.newsDate)(n)))
             continue;
         if (['acquisition', 'results'].includes(n.field))
             sig.H.push({ text: n.value, ref: ref(n) });
@@ -276,7 +273,7 @@ function heartRead(c, product) {
     if (c.github?.pushed30 && gf)
         sig.T.push({ text: `${c.github.pushed30} GitHub repositories pushed in 30 days`, ref: ref(gf) });
     for (const f of c.facts) {
-        if (f.field.startsWith('stock exchange'))
+        if (f === (0, lookup_ts_1.listingFact)(c))
             sig.E.push({ text: `listed (${f.value})`, ref: ref(f) });
         if (f.field === 'latest annual report' || f.field === 'fiscal year end')
             sig.E.push({ text: `${f.field}: ${f.value}`, ref: ref(f) });
@@ -404,7 +401,7 @@ async function sellerEvidence(tool, a, title, compare, compareLabel) {
 // disqualifier (no, none, a competing or in-house product) scores 0. A criterion with no public fact is MISSING: it is left out
 // of the score, never counted as 0. A tier is given only when facts cover at least 60% of the weight.
 const WEIGHT = { critical: 25, important: 15, nice_to_have: 10 };
-const DISQUALIFY = /^(?:not|no|non|none|without|never)\b|\b(?:competitor|competing|rival|in-house|homegrown|own (?:product|tool|platform|solution))\b/i;
+const DISQUALIFY = rw_icp_ts_1.EXPLICIT_DISQUALIFIER;
 const REGION = [
     [/\b(north america|usa?|united states|americas)\b/i, /^United States|^Canada|^Mexico/], [/\b(uk|united kingdom|britain|england)\b/i, /^United Kingdom/],
     [/\b(europe|eu|emea)\b/i, /^(United Kingdom|Germany|France|Spain|Italy|Netherlands|Kingdom of the Netherlands|Sweden|Norway|Denmark|Finland|Ireland|Belgium|Austria|Switzerland|Poland|Portugal|Estonia|Czech Republic|Greece|Luxembourg)$/],
@@ -468,20 +465,37 @@ function signalTopic(k) {
     const text = [k.criterion, ...(k.values || [])].join(' ');
     return /invest|spend|budget|commit|adopt|initiativ|deploy|partner|capacity|readiness/i.test(text) ? SIGNAL_TOPIC.find(([, re]) => re.test(text)) : undefined;
 }
-function datedSignal(c, cell, vals, topic, pts) {
-    const pool = [...(c.news || []), ...c.facts].filter(f => {
-        const date = f.value.match(/\b(?:filed|posted|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1];
-        return f.source !== 'Company sitemap' && date && inWindow(date);
-    });
-    for (const p of c.pages.filter(p => ['partners', 'investors'].includes(p.kind) && p.dates.length === 1 && inWindow(p.dates[0]))) {
-        pool.push({ field: 'dated initiative', value: `${[p.title, p.description, ...p.blocks].filter(Boolean).join('. ')} (published ${p.dates[0]})`, ...pageRef(p) });
+function datedEvidence(c) {
+    const pool = [...c.news, ...c.facts];
+    for (const p of c.pages.filter(p => ['news', 'partners', 'investors', 'careers'].includes(p.kind) && p.dates.length === 1)) {
+        pool.push({ field: 'dated company statement', value: `${[p.title, p.description, ...p.blocks].filter(Boolean).join('. ')} (published ${p.dates[0]})`, ...pageRef(p) });
     }
+    return pool.filter(f => f.source !== 'Company sitemap' && inWindow((0, lookup_ts_1.newsDate)(f)) && !(0, lookup_ts_1.namesPerson)(f.value) && !(0, lookup_ts_1.namesPersonUrl)(f.url));
+}
+function hiringEvidence(c, cell, vals, pts) {
+    const pool = datedEvidence(c).filter(f => /\b(?:hiring|roles|positions|jobs)\b/i.test(f.value) && /\b(?:burst|new|opened|published|hiring|recruiting)\b/i.test(f.value) && !/\b(?:no|not|cancelled|canceled)\b/i.test(f.value));
+    for (let i = 0; i < vals.length; i++) {
+        const v = vals[i];
+        const f = pool.find(f => {
+            const count = Number(f.value.match(/\b(\d+) (?:[a-z]+ )?(?:roles|positions|jobs)\b/i)?.[1]);
+            return nums(v).length ? Number.isFinite(count) && (sizeFits(count, v) || nums(v).length === 1 && count >= nums(v)[0]) : /\b(?:yes|hiring|active|burst|growing)\b/i.test(v);
+        });
+        if (f) {
+            cell.fact = f;
+            cell.shown = f.value;
+            cell.points = pts(i);
+            cell.matched = v;
+            return cell;
+        }
+    }
+    return undefined;
+}
+function datedSignal(c, cell, vals, topic, pts) {
+    const pool = datedEvidence(c);
     const supports = pool.filter(f => topic[1].test(f.value) && /invest|commit|funding|budget|spend|deploy|build|launch|partner|roles first published/i.test(f.value) && !/\b(no|not|never|without|cancelled|canceled)\b/i.test(f.value) && !(0, lookup_ts_1.namesPerson)(f.value) && !(0, lookup_ts_1.namesPersonUrl)(f.url));
     for (let i = 0; i < vals.length; i++) {
         const v = vals[i];
-        if (DISQUALIFY.test(v))
-            continue;
-        const f = supports.find(f => /^(yes|active|present|confirmed|investing)$/i.test(v.trim()) || topic[1].test(v) && industrySupports(f.value, v) > 0);
+        const f = supports.find(f => /^(yes|active|present|confirmed|investing)$/i.test(v.trim()) || topic[1].test(v) && (/invest|partner|adopt|deploy|initiative|capacity|readiness/i.test(v) || industrySupports(f.value, v) > 0));
         if (f) {
             cell.fact = f;
             cell.shown = f.value;
@@ -507,7 +521,7 @@ function scopedEvidence(c, cell, vals, kind, pts) {
     for (const p of c.pages) {
         const scoped = kind === 'pricing' ? p.kind === 'pricing' : ['customers', 'industries', 'solutions'].includes(p.kind);
         for (const text of [p.title, p.description, ...(scoped ? p.blocks : [])].filter(Boolean)) {
-            if (!scoped && !(p.kind === 'home' && (kind === 'pricing' ? /pricing|billing|pay[- ]as|credits? per/i.test(text) : /customers?|serv(?:e|es|ing)|sell(?:s)? to|built for|solutions? for/i.test(text))))
+            if (!scoped && !(p.kind === 'home' && (kind === 'pricing' ? /pricing|billing|pay[- ]as|credits? per|subscription|per seat|seat[- ]based|usage[- ]based|consumption[- ]based|freemium/i.test(text) : /customers?|serv(?:e|es|ing)|sell(?:s)? to|built for|solutions? for/i.test(text))))
                 continue;
             pool.push({ field: kind, value: text, ...pageRef(p) });
         }
@@ -532,14 +546,47 @@ function scopedEvidence(c, cell, vals, kind, pts) {
     cell.missing = `no evidence supporting or contradicting the ${kind} values you listed`;
     return cell;
 }
+// Absence must be stated in evidence; a missing page tag is never proof of absence.
+function polarityCell(c, cell, vals, pts) {
+    const polarity = (t) => /\b(?:no|without|not yet using|not using)\b/i.test(t) ? 'absent' : /\bneeds?\b/i.test(t) ? 'need' : 'present';
+    const target = polarity(cell.criterion);
+    if (target === 'present' && !vals.some(v => polarity(v) !== 'present' && v.trim().split(/\s+/).length > 1))
+        return undefined;
+    const pool = [...c.facts, ...c.tech, ...c.pages.flatMap(p => [p.title, p.description, ...p.blocks].filter(Boolean).map(value => ({ field: 'stated company condition', value, ...pageRef(p) })))];
+    const subject = (t) => t.toLowerCase().replace(/\b(?:no|without|not|yet|using|uses?|needs?|has|have|with|a|an|the|companies|company|currently|existing|in|place)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(w => w.length > 1);
+    for (let i = 0; i < vals.length; i++) {
+        const value = /^(yes|present|true|confirmed|matches)$/i.test(vals[i]) ? cell.criterion : vals[i];
+        const words = subject(value);
+        if (!words.length)
+            continue;
+        const f = pool.find(f => polarity(f.value) === polarity(value) && words.every(w => new RegExp(`\\b${w}\\b`, 'i').test(f.value)));
+        if (f) {
+            cell.fact = f;
+            cell.shown = f.value;
+            cell.points = pts(i);
+            cell.matched = vals[i];
+            return cell;
+        }
+    }
+    if (target !== 'present' || vals.some(v => polarity(v) !== 'present' && v.trim().split(/\s+/).length > 1)) {
+        cell.missing = 'no explicit public evidence of the seller-stated absence or need';
+        return cell;
+    }
+    return undefined;
+}
 function scoreCriterion(c, k) {
     const criterion = String(k.criterion || 'criterion'), n = criterion.toLowerCase();
     const weight = WEIGHT[String(k.importance || 'important')] ?? 15;
-    const vals = (k.values || []).map(String).filter(Boolean);
+    const offered = (k.values || []).map(String).filter(Boolean);
+    const vals = offered.map(v => v.replace(/^(?:exclude|disqualify|not a fit)\s*[: -]?\s*/i, ''));
     const cell = { criterion, weight };
-    // The same points per value as the scoring matrix in the typed answer (named lists score each value in full, ordered lists in steps).
-    const pf = (0, rw_icp_ts_1.pointsFor)(criterion, vals, weight, true);
+    // The public facts and the typed matrix use the same flat points per listed value.
+    const pf = (0, rw_icp_ts_1.pointsFor)(criterion, offered, weight, true);
+    cell.rule = pf.rule;
     const pts = (i) => pf.points[i] ?? 0;
+    const polarity = polarityCell(c, cell, vals, pts);
+    if (polarity)
+        return polarity;
     const kind = criterionKind(k);
     if (kind !== 'other')
         return scopedEvidence(c, cell, vals, kind, pts);
@@ -555,12 +602,24 @@ function scoreCriterion(c, k) {
     else
         cell.missing = 'no evidence supporting or contradicting the values you listed'; };
     const techNamed = lookup_ts_1.TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
+    if (/listed|public|ipo|exchange/.test(n) || vals.some(v => /\b(?:listed|public) company\b/i.test(v))) {
+        const f = (0, lookup_ts_1.listingFact)(c) || fact(c, 'listing status');
+        if (!f) {
+            cell.missing = 'no listing record tied to this company';
+            return cell;
+        }
+        const listed = f.field !== 'listing status';
+        cell.fact = f;
+        cell.shown = listed ? `listed: ${f.value}` : f.value;
+        pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v), vals.every(v => /\b(listed|public|private|yes|no|ipo|unlisted)\b/i.test(v)));
+        return cell;
+    }
     if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
         // Round 4: a stage only from the company's own feed post title or page address that says it raised; never a database guess.
-        const fd = c.funding;
+        const fd = (0, signals_ts_1.latestFunding)(c);
         // Round 7 (red team round 4: scoring came back all MISSING): a company with a current stock listing is at the listed stage,
         // a fact the lookup already holds; it matches values that name a listed, public or IPO stage only.
-        const lf = fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange (as listed on Wikidata)') || fact(c, 'stock exchange');
+        const lf = (0, lookup_ts_1.listingFact)(c);
         if (!fd && lf && vals.some(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v))) {
             cell.fact = lf;
             cell.shown = `listed company: ${lf.value}`;
@@ -568,14 +627,15 @@ function scoreCriterion(c, k) {
             return cell;
         }
         if (!fd) {
-            cell.missing = `no funding announcement on its own feed or sitemap in the last 90 days (no free funding database)${lf ? `; it is listed (${lf.value}), but none of your values names a listed stage` : ''}`;
+            cell.missing = `no funding round with its own date was found (a page publication date alone does not date a round)${lf ? `; it is listed (${lf.value}), but none of your values names a listed stage` : ''}`;
             return cell;
         }
         cell.fact = { field: 'funding stage', value: fd.stage, source: fd.source, url: fd.url, fetched_at: fd.at };
-        cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})`;
+        cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})${(0, signals_ts_1.fundingIsOld)(fd.date) ? "; may be out of date; latest dated round found, with no later round found" : ""}`;
         const rank = (t) => { const m = t.toLowerCase().match(/pre-?seed|seed|series ([a-h])/); return !m ? -1 : /pre/.test(m[0]) ? 0 : m[0] === 'seed' ? 1 : 2 + m[1].charCodeAt(0) - 97; };
         const r = rank(fd.stage);
-        pick(v => { const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length)
+        pick(v => { const range = v.match(/series ([a-h])\s*(?:to|through|[-\u2013])\s*(?:series )?([a-h])/i); if (range)
+            return r >= rank(`Series ${range[1]}`) && r <= rank(`Series ${range[2]}`); const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length)
             return false; if (/\+|or later|and above|onwards/.test(v))
             return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v))
             return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
@@ -584,7 +644,10 @@ function scoreCriterion(c, k) {
     if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {
         const h = c.hiring, f = fact(c, 'open roles');
         if (!h) {
-            cell.missing = 'no Greenhouse, Lever, Ashby or Workable board tied to this company';
+            const dated = hiringEvidence(c, cell, vals, pts);
+            if (dated)
+                return dated;
+            cell.missing = 'no dated hiring evidence or Greenhouse, Lever, Ashby or Workable board tied to this company';
             return cell;
         }
         cell.fact = f || { field: 'open roles', value: String(h.total), source: `${h.board} job board`, url: h.url, fetched_at: h.at };
@@ -710,18 +773,6 @@ function scoreCriterion(c, k) {
         pick(v => { const b = sizeBounds(v); return !!b && actual[0] >= b[0] && actual[1] <= b[1]; }, bounds.every(b => !!b && (actual[1] < b[0] || actual[0] > b[1])));
         return cell;
     }
-    if (/listed|public|ipo|exchange/.test(n)) {
-        const f = fact(c, 'listing (SEC EDGAR)') || fact(c, 'listing status') || fact(c, 'stock exchange');
-        if (!f) {
-            cell.missing = 'no listing record tied to this company';
-            return cell;
-        }
-        const listed = f.field !== 'listing status';
-        cell.fact = f;
-        cell.shown = listed ? `listed: ${f.value}` : f.value;
-        pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v), vals.every(v => /\b(listed|public|private|yes|no|ipo|unlisted)\b/i.test(v)));
-        return cell;
-    }
     if (/founded|age|years? old|inception/.test(n)) {
         const f = fact(c, 'founded');
         if (!f) {
@@ -745,7 +796,7 @@ function scoreCriterion(c, k) {
     cell.missing = 'no public source this tool reads for this criterion';
     return cell;
 }
-const INDUSTRY_CRIT = /industr|vertical|sector|categor|segment|business model|company type|type of (?:company|business)|\bspace\b|niche|what (?:it|they) (?:do|sell|make)/;
+const INDUSTRY_CRIT = /industr|vertical|sector|categor|segment|business model|company type|product type|product model|type of (?:company|business)|\bspace\b|niche|what (?:it|they) (?:do|sell|make)/;
 // Round 8 (red team round 5, R21: Figma "software company" scored as "developer tools"): a value scores only when the fetched
 // text supports it: its own words appear there, or both share an industry family and the value names that family only broadly
 // (for example "IT services firm" against "British IT Company"). A narrow value (developer tools) needs its own words.
@@ -782,8 +833,9 @@ function industryCell(c, cell, vals, pick) {
     const homeWords = home ? [home.title, home.description].filter(Boolean).join('. ') : '';
     const core = [fact(c, 'industry'), fact(c, 'SEC industry code'), fact(c, 'description')].filter(Boolean);
     const homeFact = homeWords ? { field: 'homepage', value: homeWords, ...pageRef(home) } : undefined;
-    // The homepage's own words are read only when no registry fact names an industry family.
-    const pool = core.some(f => families(f.value).size) ? core : [...core, ...(homeFact && families(homeWords).size ? [homeFact] : [])].filter(f => families(f.value).size || f.field !== 'homepage');
+    // Use every already-read first-party description before declaring a criterion missing.
+    const pricing = c.pages.filter(p => p.kind === 'pricing').flatMap(p => [p.title, p.description, ...p.blocks].filter(Boolean).map(value => ({ field: 'pricing page', value, ...pageRef(p) })));
+    const pool = [...core, ...(homeFact ? [homeFact] : []), ...pricing];
     if (!pool.length || !pool.some(f => families(f.value).size || vals.some(v => industrySupports(f.value, v)))) {
         cell.missing = 'no industry on Wikidata or EDGAR, and neither its Wikidata description nor its homepage title and description names one';
         return cell;
@@ -792,7 +844,7 @@ function industryCell(c, cell, vals, pick) {
         cell.missing = 'the values you listed name no industry this tool can compare';
         return cell;
     }
-    const label = (f) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its homepage says "${f.value.slice(0, 160)}"`;
+    const label = (f) => f.field === 'industry' ? `${f.source} industry: ${f.value}` : f.field === 'SEC industry code' ? `SEC industry code: ${f.value}` : f.field === 'description' ? `${f.source} description: ${f.value}` : `its ${f.field === 'pricing page' ? 'pricing page' : 'homepage'} says "${f.value.slice(0, 160)}"`;
     let support;
     pick(v => { const f = pool.find(x => industrySupports(x.value, v) === 2) || pool.find(x => industrySupports(x.value, v) > 0); if (f)
         support = f; return !!f; });
@@ -845,13 +897,13 @@ async function scoring(a) {
         const got = filled.reduce((s, x) => s + (x.points || 0), 0), max = filled.reduce((s, x) => s + x.weight, 0);
         const cover = total ? max / total : 0, pct = max ? Math.round(100 * got / max) : 0;
         const tier = cover < 0.6 ? 'no tier' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : pct >= 40 ? 'C' : 'D';
-        const rows = cells.map(x => `| ${(0, lookup_ts_1.e)(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${(0, lookup_ts_1.e)(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${(0, lookup_ts_1.e)(x.matched)}")` : '0 (no value you listed matches this fact; check)'} |`);
+        const rows = cells.map(x => `| ${(0, lookup_ts_1.e)(x.criterion)} | ${x.weight} | ${x.missing ? `MISSING: ${(0, lookup_ts_1.e)(x.missing)}` : cellEvidence(x)} | ${x.missing ? 'left out' : x.matched ? `${x.points} (matches "${(0, lookup_ts_1.e)(x.matched)}")` : '0 (no value you listed matches this fact; check)'} | Rule: ${(0, lookup_ts_1.e)(x.rule || '')} |`);
         const verdict = !max ? `**No score:** none of the ${cells.length} criteria has a public fact, so ${label} cannot be scored from public data. Score it from discovery.`
             : cover < 0.6 ? `**Partial score: ${got} of ${max}** on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight). No tier: facts cover less than 60% of the weight, and MISSING is not 0.`
                 : `**Score: ${got} of ${max} (${pct}%), tier ${tier}**, on the ${filled.length} of ${cells.length} criteria with a public fact (${Math.round(cover * 100)}% of the weight)${filled.length < cells.length ? '; the rest are MISSING and left out, not scored 0' : ''}.`;
         if (max)
             ranked.push({ label, pct, got, max, tier, cover });
-        blocks.push(`**${label}**\n\n| Criterion | Weight | Public fact | Points |\n|---|---|---|---|\n${rows.join('\n')}\n\n${verdict}`);
+        blocks.push(`**${label}**\n\n| Criterion | Weight | Public fact | Points | Rule |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${verdict}`);
     }
     const order = ranked.length > 1 ? `\n**Ranking from public facts:** ${ranked.sort((x, y) => y.got / y.max - x.got / x.max || y.cover - x.cover).map((r, i) => `${i + 1}. ${r.label} (${r.got} of ${r.max}, ${r.pct}%, ${r.tier === 'no tier' ? 'no tier' : `tier ${r.tier}`}; facts cover ${Math.round(r.cover * 100)}% of the weight)`).join('; ')}. Ranked by fit on known criteria; coverage breaks equal scores. A partial fit still needs discovery on the unknown criteria before qualification.\n` : '';
     const expansions = [...new Set(crit.filter(k => /region|countr|geo|location|headquarter|footprint|\bhq\b/i.test(k.criterion || '')).flatMap(k => k.values || []).filter(v => locationQs(v).length))];
@@ -886,6 +938,7 @@ async function accounts(a) {
         const unread = news && (news.items || 0) >= 6 && news.dates.length < (news.items || 0) / 2 && !news.dates.some(inWindow);
         const older = [...(news && unread ? [`${nl}: lists ${news.items} items, but a full date could be read for only ${news.dates.length}; could not read whether any is inside the window [page](${(0, lookup_ts_1.safeUrl)(news.url)})`]
                 : news && news.dates.length && !news.dates.some(inWindow) ? [`${nl}: latest full date ${(0, lookup_ts_1.e)(news.dates[0])}, before the window [page](${(0, lookup_ts_1.safeUrl)(news.url)})`] : []),
+            ...(0, lookup_ts_1.olderNews)(c).map(f => `older dated fact (${(0, lookup_ts_1.newsDate)(f)}): ${(0, lookup_ts_1.e)(f.value)} [source](${(0, lookup_ts_1.safeUrl)(f.url)})`),
             ...c.facts.filter(f => ['latest annual report', 'listing (SEC EDGAR)', 'listing status', 'open roles', 'GitHub organisation'].includes(f.field)).map(f => `${(0, lookup_ts_1.e)(f.field)}: ${(0, lookup_ts_1.e)(f.value)} [source](${(0, lookup_ts_1.safeUrl)(f.url)})`)];
         return { label, pts, fit, prio: fit !== undefined ? fit + pts : pts, latest: scored.map(t => t.date).sort().reverse()[0] || '', top: scored.sort((x, y) => y.points - x.points || y.date.localeCompare(x.date))[0],
             cells: scored.length ? scored.slice(0, 5).map(t => `+${t.points} ${(0, lookup_ts_1.e)(t.kind)}: ${(0, lookup_ts_1.e)(t.text)} [${(0, lookup_ts_1.e)(t.source)}](${(0, lookup_ts_1.safeUrl)(t.url)})`).join('<br>') : 'none in the window',
@@ -910,16 +963,17 @@ function triggersOf(c) {
     for (const n of (0, lookup_ts_1.uniqueNews)(c.news)) {
         if ((0, lookup_ts_1.namesPerson)(n.value) || (0, lookup_ts_1.namesPersonUrl)(n.url))
             continue;
-        const date = n.value.match(/(?:filed|posted|modified|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
+        const date = (0, lookup_ts_1.newsDate)(n);
         if (date && (date < from || date > to))
             continue;
-        let points = KIND_POINTS[n.field] ?? 0;
+        const kind = n.source === 'SEC EDGAR' || n.field === 'hiring' ? n.field : (0, lookup_ts_1.triggerOf)(n.value);
+        let points = KIND_POINTS[kind] ?? 0;
         if (n.field === 'hiring')
             points = c.hiring && c.hiring.recent30 >= 10 ? 15 : 8;
         // Round 5: a sitemap lastmod alone is not a publication date, so it scores 0 (a page with its own date is "Company page").
-        if (n.source === 'Company sitemap')
+        if (n.source === 'Company sitemap' || !/^\d{4}-\d{2}-\d{2}$/.test(date))
             points = 0;
-        out.push({ kind: n.field === 'filing' || n.field === 'results' || n.field === 'foreign issuer report' || n.field === 'news' ? 'routine' : n.field, text: n.value, date, points, source: n.source, url: n.url });
+        out.push({ kind: kind === 'news' ? 'company post' : ['filing', 'results', 'foreign issuer report'].includes(kind) ? 'routine' : kind, text: n.value, date, points, source: n.source, url: n.url });
     }
     return out;
 }
