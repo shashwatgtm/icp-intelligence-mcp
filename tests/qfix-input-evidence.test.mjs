@@ -86,10 +86,24 @@ for(const tool of tools){
  const base=bases.find(c=>c.tool===tool.name)?.args||{};
  for(const path of leaves(tool.inputSchema)){
   fields++;
+  // R10: seller-defined scoring options describe target values, not asserted evidence.
+  const sellerOption = tool.name === 'icp_scoring_model' && path[0] === 'scoring_criteria' && path[2] === 'values';
   test(`RTM12 ${tool.name}.${path.join('.')} placeholders`,async()=>{
    for(const value of placeholders){
     const args=structuredClone(base);set(args,path,value);
     const answer=text(await rpc('tools/call',{name:tool.name,arguments:args}));
+    if (tool.name === 'account_prioritization' && path[0] === 'accounts' && path[2] === 'timing') {
+     const row = answer.split('\n').find(line => line.startsWith(`| ${args.accounts[0].name} |`));
+     assert.ok(row, 'the account with an unknown timing remains visible');
+     assert.match(row,/left open|Not given|Unknown|unknown/);
+     assert.doesNotMatch(row,/\((?:100|70|40) pts\)/);
+     continue;
+    }
+    if (sellerOption) {
+     assert.match(answer,/seller-listed matches score full weight/);
+     assert.doesNotMatch(answer,/authority confirmed in your answer/);
+     continue;
+    }
     assert.match(answer,/Missing (?:required )?input|not supplied|Full mode needs[^\n]+Missing:/i,JSON.stringify({value,answer}));
     const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
     assert.ok(norm(answer).includes(norm(path.join(''))),`missing field not identified: ${path.join('.')} ${answer}`);
@@ -101,6 +115,11 @@ for(const tool of tools){
    for(const value of denials){
     const args=structuredClone(base);set(args,path,value);
     const answer=text(await rpc('tools/call',{name:tool.name,arguments:args}));
+    if (sellerOption) {
+     assert.match(answer,/seller-listed matches score full weight/);
+     assert.doesNotMatch(answer,/authority confirmed in your answer/);
+     continue;
+    }
     assert.match(answer,/Unconfirmed input:/,answer);
     const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
     assert.ok(norm(answer).includes(norm(path.join(''))),answer);

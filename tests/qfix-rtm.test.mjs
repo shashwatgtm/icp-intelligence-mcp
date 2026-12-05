@@ -8,7 +8,7 @@ const alpha=existsSync(new URL('../netlify/functions/mcp-sse.js',import.meta.url
 const {default:handler}=await import(alpha?'../netlify/functions/mcp-sse.js':'../netlify/functions/mcp.mjs');
 async function call(name,args){const r=await (await handler(new Request('https://local.invalid/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}))).json();assert.ok(!r.error,JSON.stringify(r));return r.result.content.filter(c=>c.type==='text').map(c=>c.text).join('\n');}
 const checks={
- R1:t=>assert.match(t,/Missing input:.*scoring criteria/i),
+ R1:t=>{assert.match(t,/Scoring model held: negative outcome pattern/);assert.match(t,/No points, qualification tier or outreach priority are assigned/);assert.doesNotMatch(t,/Missing input:.*scoring criteria/i);},
  R2:t=>{assert.match(t,/60(?:\.0)?%/);assert.match(t,/assumed|not establish.*attainable/i);},
  R3:t=>{assert.match(t,/Missing input:.*confirmed budget owner/);assert.match(t,/These entries deny confirmation/);assert.doesNotMatch(t,/Economic Buyer \(authority confirmed/);},
  R4:t=>assert.match(t,/Invalid input.*customers\[0\].*must be an object/i),
