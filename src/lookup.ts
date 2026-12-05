@@ -318,6 +318,7 @@ const PAGE_KINDS: [string, RegExp][] = [
   ['industries', /\/(industr(y|ies)|sectors?|verticals?)(\/|$)/i],
   ['solutions', /\/(solutions?|use-cases?|products?|platform)(\/|$)/i],
   ['pricing', /\/(pricing|plans)(\/|$)/i],
+  ['partners', /\/(partners?|alliances?|cloud-partners?)(\/|$)/i],
   ['careers', /\/(careers?|jobs|join-us|work-with-us)(\/|$)/i],
   ['security', /\/(security|trust|trust-center|compliance)(\/|$)/i],
   ['suppliers', /\/(suppliers?|vendors?|procurement|supplier-portal)(\/|$)/i],
@@ -627,7 +628,7 @@ export const windowStart = () => new Date(Date.now() - 90 * DAY).toISOString().s
 async function submissions(cik: string): Promise<any | undefined> {
   return cached('sec:sub:' + cik, async () => (await getJson(`https://data.sec.gov/submissions/CIK${cik.padStart(10, '0')}.json`, { timeoutMs: 4000, maxBytes: 3_000_000, headers: { 'User-Agent': SEC_UA } })).data);
 }
-const reports = (s: any) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form: string, i: number) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i], desc: String(f.primaryDocDescription?.[i] || '') })); };
+const reports = (s: any) => { const f = s?.filings?.recent || {}; return (f.form || []).map((form: string, i: number) => ({ form, date: f.filingDate[i], items: String(f.items?.[i] || ''), acc: f.accessionNumber?.[i], doc: String(f.primaryDocument?.[i] || ''), desc: String(f.primaryDocDescription?.[i] || '') })); };
 const PERIODIC = /^(10-K|10-Q|20-F|40-F|6-K)(\/A)?$/;
 const DEREG = /^(15-12G|15-12B|15-15D|25-NSE|25)$/;
 // A dated SEC filing as a trigger. The line says only what the filing states: its form, its date, the 8-K item numbers with the
@@ -660,7 +661,7 @@ export function filingTrigger(x: { form: string; date: string; items: string; de
 // registrant on the SEC ticker list whose name is the company's name (or starts with it) and whose business address is in the
 // company's country, for a company whose Wikidata entity was found through the website domain given. EDGAR runs for every
 // company, US or not (foreign issuers file 20-F and 6-K). A miss is never written as "not an SEC registrant".
-export async function edgar(c: Company, name: string | undefined): Promise<void> {
+export async function edgar(c: Company, name: string | undefined, datedEvidence = false): Promise<void> {
   const at = now();
   const w = c.wikidata;
   let cik = w?.cik ? String(Number(w.cik)) : '', how = cik ? 'tied by the CIK on its Wikidata entity' : '';
@@ -744,9 +745,20 @@ export async function edgar(c: Company, name: string | undefined): Promise<void>
   if (sub.sicDescription) add('SEC industry code', `${sub.sic} ${sub.sicDescription}`);
   if (annual) add('latest annual report', `${annual.form} filed ${annual.date}`);
   const from = windowStart();
+  let documentsRead = 0;
   for (const x of rs.filter((x: any) => x.date >= from)) {
     const tr = filingTrigger(x); if (!tr) continue;
-    c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url, fetched_at: at });
+    const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
+      ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
+    if (datedEvidence && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)$/.test(x.form)) {
+      documentsRead++;
+      const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
+      if (document.ok) {
+        const body = readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2);
+        if (body.length) tr.value += `: ${body.join('; ')}`;
+      }
+    }
+    c.news.push({ field: tr.field, value: tr.value, source: 'SEC EDGAR', url: documentUrl, fetched_at: at, ...(documentUrl === url ? { listing: true } : {}) });
     if (c.news.filter(n => n.source === 'SEC EDGAR').length >= 6) break;
   }
   // Several 6-K reports with no description from the filer are one line with their dates.
@@ -756,7 +768,7 @@ export async function edgar(c: Company, name: string | undefined): Promise<void>
 }
 
 // ---------------------------------------------------------------------------------------------------------- orchestrate
-export type LookupPlan = { pages?: string[]; maxPages?: number; wikidata?: boolean; gleif?: boolean; edgar?: boolean; site?: boolean; signals?: boolean; budgetMs?: number };
+export type LookupPlan = { pages?: string[]; maxPages?: number; wikidata?: boolean; gleif?: boolean; edgar?: boolean; site?: boolean; signals?: boolean; budgetMs?: number; datedEvidence?: boolean };
 export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: LookupPlan = {}): Promise<Company> {
   const nm0 = cleanName(nameIn);
   const name = nm0.name;
@@ -783,7 +795,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
       (async () => {
         // Up to 2.5 seconds for the homepage text, which can confirm a registry legal name through the domain.
         if (domain) await Promise.race([siteP, waitHome(2500)]);
-        if (plan.edgar !== false) await edgar(c, nm);
+        if (plan.edgar !== false) await edgar(c, nm, plan.datedEvidence);
         const legal = c.facts.find(f => f.field === 'SEC registrant')?.value.replace(/\s*\(CIK[\s\S]*$/, '');
         if (plan.gleif !== false) await gleif(c, legal || nm);
       })(),

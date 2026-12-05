@@ -20,6 +20,8 @@ Fix 5: type sitemap articles from their fetched title/body; read neutral URL pat
 
 Fix 6: timeouts, transient errors, blocked requests and checks that exceed the remaining budget are unconfirmed. Output separates `could not check` from confirmed `website not live`. Proof: `R9 fix 6: timeout means could not check, never website not live`, including rendered lookalike output. Updated the superseded R6 HTTP 403 wording assertion. TypeScript clean; 76/76 relevant tests passed.
 
+Fix 7: score dated AI/cloud/security initiatives from newsroom/feed events, filing document text, topic-specific hiring bursts and dated partner pages. Fetch up to two tied filing documents only when a scoring criterion needs them; source URLs identify the actual documents. Proof: four `R9 fix 7` tests cover source-to-score mapping, a stubbed Ashby board, requested lookup pages/budgets and a tied filing document. Undated, stale and negated claims do not receive positive points. TypeScript clean; 80/80 relevant tests passed.
+
 Per the coordinator's updated gate, type-check and relevant tests run before each fix commit; the full suite is reserved for the end. Tests use fixtures with fetch and DNS disabled unless explicitly stubbed. New R9 fixtures are fictional; expected values are handwritten.
 
 The sandbox refuses Node test-worker spawning (`spawn EPERM`). Each test file runs in its own serial invocation with `--test-concurrency=1 --test-isolation=none`; no browser or network is used.
@@ -28,4 +30,4 @@ No frozen ten-task set was present in `docs`. The existing lookup regression sui
 
 ## Outstanding
 
-Fixes 7–11 pending. Final build and full-suite receipt pending.
+Fixes 8–11 pending. Final build and full-suite receipt pending.

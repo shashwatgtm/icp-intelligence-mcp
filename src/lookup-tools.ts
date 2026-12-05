@@ -361,6 +361,29 @@ const HIRE_CRIT = /\b(hir(e|es|ing)|recruit|talent|workforce|where (it|they) (hi
 const HIRE_WHERE = /\b(where (it|they) (hires?|works?)|hir(?:e|es|ing) (?:mostly |mainly |primarily |largely |chiefly )?(?:in|from|across)|team locations?|staff locations?|roles? (?:are |based )?(?:mostly |mainly )?in)\b/;
 const MOSTLY = /\b(mostly|mainly|primarily|largely|chiefly|majority|predominantly)\b/i;
 type Criterion = { criterion?: string; importance?: string; values?: string[] };
+const SIGNAL_TOPIC: [string, RegExp][] = [['AI', /\b(ai|artificial intelligence|machine learning|generative ai|llms?)\b/i], ['cloud', /\b(cloud|aws|azure|google cloud)\b/i], ['security', /\b(cybersecurity|security)\b/i]];
+function signalTopic(k: Criterion): [string, RegExp] | undefined {
+  const text = [k.criterion, ...(k.values || [])].join(' ');
+  return /invest|spend|budget|commit|adopt|initiativ|deploy|partner|capacity|readiness/i.test(text) ? SIGNAL_TOPIC.find(([, re]) => re.test(text)) : undefined;
+}
+function datedSignal(c: Company, cell: Cell, vals: string[], topic: [string, RegExp], pts: (i: number) => number): Cell {
+  const pool = [...(c.news || []), ...c.facts].filter(f => {
+    const date = f.value.match(/\b(?:filed|posted|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1];
+    return f.source !== 'Company sitemap' && date && inWindow(date);
+  });
+  for (const p of c.pages.filter(p => ['partners', 'investors'].includes(p.kind) && p.dates.length === 1 && inWindow(p.dates[0]))) {
+    pool.push({ field: 'dated initiative', value: `${[p.title, p.description, ...p.blocks].filter(Boolean).join('. ')} (published ${p.dates[0]})`, ...pageRef(p) });
+  }
+  const supports = pool.filter(f => topic[1].test(f.value) && /invest|commit|funding|budget|spend|deploy|build|launch|partner|roles first published/i.test(f.value) && !/\b(no|not|never|without|cancelled|canceled)\b/i.test(f.value) && !namesPerson(f.value) && !namesPersonUrl(f.url));
+  for (let i = 0; i < vals.length; i++) {
+    const v = vals[i];
+    if (DISQUALIFY.test(v)) continue;
+    const f = supports.find(f => /^(yes|active|present|confirmed|investing)$/i.test(v.trim()) || topic[1].test(v) && industrySupports(f.value, v) > 0);
+    if (f) { cell.fact = f; cell.shown = f.value; cell.points = pts(i); cell.matched = v; return cell; }
+  }
+  cell.missing = `no evidence of the requested ${topic[0]} initiative in dated public facts within 90 days`;
+  return cell;
+}
 // Name gives the subject; values resolve ambiguous labels such as "business model".
 function criterionKind(k: Criterion): 'pricing' | 'customer industry' | 'other' {
   const n = String(k.criterion || ''), all = [n, ...(k.values || [])].join(' ');
@@ -401,6 +424,8 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   const pts = (i: number) => pf.points[i] ?? 0;
   const kind = criterionKind(k);
   if (kind !== 'other') return scopedEvidence(c, cell, vals, kind, pts);
+  const topic = signalTopic(k);
+  if (topic) return datedSignal(c, cell, vals, topic, pts);
   const pick = (test: (v: string) => boolean) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else cell.points = 0; };
   const techNamed = TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
   if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
@@ -576,8 +601,9 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
   // and a name that cannot be tied to one company is reported as such, never left blank.
   const ctx = [a.product_category, a.product_description].map(x => typeof x === 'string' ? x : '').join(' ').slice(0, 200);
   const sb = doms.length >= 3 ? 4500 : 6000; // Round 8: the same shorter budget when 3 or more companies are scored.
-  const pages = [...new Set(crit.flatMap(k => criterionKind(k) === 'pricing' ? ['pricing'] : criterionKind(k) === 'customer industry' ? ['customers', 'industries', 'solutions'] : []))];
-  const options = { pages, maxPages: Math.min(3, pages.length), budgetMs: sb };
+  const datedEvidence = crit.some(k => !!signalTopic(k));
+  const pages = [...new Set(crit.flatMap(k => criterionKind(k) === 'pricing' ? ['pricing'] : criterionKind(k) === 'customer industry' ? ['customers', 'industries', 'solutions'] : signalTopic(k) ? ['news', 'partners', 'investors'] : []))];
+  const options = { pages, maxPages: Math.min(3, pages.length), budgetMs: sb, datedEvidence };
   const cs = await Promise.all(doms.map(d => /\./.test(d) ? companyLookup(undefined, d, options) : companyLookupOrGuess(d, undefined, options, ctx)));
   const blocks: string[] = [];
   const ranked: { label: string; pct: number; got: number; max: number; tier: string; cover: number }[] = [];

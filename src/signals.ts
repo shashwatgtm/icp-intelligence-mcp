@@ -191,6 +191,8 @@ export async function jobBoards(c: Company, domain: string, name: string | undef
   c.facts.push({ field: 'open roles', value: `${h.capped ? 'at least ' : ''}${h.total} open roles on its ${t.board} job board (${how}); by team: ${top(h.teams, 5)}; by location: ${top(h.places, 4) || 'not given'}; ${h.recent30} first published in the 30 days from ${from30}${h.newest ? `, newest ${h.newest}` : ''}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
   c.tech.push({ field: 'job board in use', value: t.board, source: `${t.board} job board`, url: b.url, fetched_at: at });
   if (h.recent30 >= 3) c.news.push({ field: 'hiring', value: `${h.recent30} roles first published on its ${t.board} job board from ${from30} to ${today()}, newest ${h.newest}; most in ${top(h.recentTeams, 2)}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
+  const ai = recent.filter(j => /\b(ai|artificial intelligence|machine learning|llms?)\b/i.test(j.title));
+  if (ai.length >= 3) c.facts.push({ field: 'AI hiring burst', value: `${ai.length} AI roles first published in 30 days, newest ${ai.map(j => j.date!).sort().pop()}`, source: `${t.board} job board`, url: b.url, fetched_at: at });
   c.sources.push({ source: 'Job boards', status: 'found', detail: `${t.board} (${how}): ${h.total} open roles`, url: b.url, at });
 }
 

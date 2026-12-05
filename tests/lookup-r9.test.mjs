@@ -143,3 +143,68 @@ test('R9 fix 6: timeout means could not check, never website not live', async ()
     assert.doesNotMatch(answer.text, /website not live|have no live website/);
   } finally { L.getText = get; L.companyLookupOrGuess = lookup; L.website = web; }
 });
+
+test('R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment', () => {
+  const k = { criterion: 'AI investment', importance: 'critical', values: ['yes'] };
+  const evidence = [
+    { ...fact('expansion', `"Amber invests in AI infrastructure" (published ${day})`, 'https://amber.test/news/compute'), source: 'Company newsroom' },
+    { ...fact('material agreement', `SEC 8-K filed ${day}: Amber commits funding to artificial intelligence infrastructure.`, 'https://filings.test/1'), source: 'SEC EDGAR' },
+    { ...fact('hiring', `3 AI roles first published on its job board, newest ${day}`, 'https://jobs.test/amber'), source: 'Greenhouse job board' },
+  ];
+  for (const f of evidence) {
+    const cell = T.scoreCriterion(co({ news: [f] }), k);
+    assert.equal(cell.points, 25, f.source);
+    assert.equal(cell.fact.url, f.url);
+  }
+  const cloud = T.scoreCriterion(co({ pages: [page('partners', 'Amber partners with a cloud provider to deploy AI infrastructure.', { dates: [day] })] }), k);
+  assert.equal(cloud.points, 25);
+  assert.equal(cloud.fact.url, 'https://amber.test/partners');
+  for (const f of [fact('news', 'Amber invests in AI'), fact('news', 'Amber invests in AI (published 2020-01-01)'), fact('news', `Amber has no AI investment (published ${day})`)]) {
+    const cell = T.scoreCriterion(co({ news: [f] }), k);
+    assert.ok(cell.points === undefined || cell.points === 0);
+  }
+  assert.match(T.scoreCriterion(co({ facts: [fact('industry', 'artificial intelligence')] }), k).missing, /no evidence/i);
+});
+
+test('R9 fix 7: a tied job board preserves a dated AI hiring burst', async () => {
+  const original = globalThis.fetch, dns = globalThis.__HELIX_DNS__;
+  globalThis.__HELIX_DNS__ = async () => [{ address: '93.184.216.34', family: 4 }];
+  globalThis.fetch = async url => String(url).includes('api.ashbyhq.com')
+    ? new Response(JSON.stringify({ jobs: [1, 2, 3].map(i => ({ title: `AI Engineer ${i}`, department: 'Engineering', location: 'Remote', publishedAt: at })) }), { headers: { 'content-type': 'application/json' } })
+    : new Response('missing', { status: 404 });
+  try {
+    const c = co({ hints: { boards: [{ board: 'Ashby', slug: 'amber-r9' }], feeds: [] } });
+    await S.jobBoards(c, 'amber.test', 'Amber Systems');
+    const cell = T.scoreCriterion(c, { criterion: 'AI investment', importance: 'critical', values: ['yes'] });
+    assert.equal(cell.points, 25);
+    assert.match(cell.shown, /3 AI roles/);
+  } finally { globalThis.fetch = original; globalThis.__HELIX_DNS__ = dns; }
+});
+
+test('R9 fix 7: scoring requests dated source pages and filing content', async () => {
+  const original = L.companyLookup;
+  let options;
+  L.companyLookup = async (_n, _d, o) => { options = o; return co(); };
+  try {
+    await T.lookupSection('icp_scoring_model', { test_accounts: ['amber.test'], scoring_criteria: [{ criterion: 'AI investment', values: ['yes'] }] });
+    assert.ok(options.pages.includes('news'));
+    assert.ok(options.pages.includes('partners'));
+    assert.equal(options.datedEvidence, true);
+    assert.ok(options.budgetMs < 8000);
+  } finally { L.companyLookup = original; }
+});
+
+test('R9 fix 7: tied filing document supplies its own dated AI evidence and URL', async () => {
+  const original = globalThis.fetch;
+  const doc = 'https://www.sec.gov/Archives/edgar/data/900111/000090011126000001/initiative.htm';
+  globalThis.fetch = async url => String(url).includes('/submissions/')
+    ? new Response(JSON.stringify({ name: 'Amber Systems', sic: '7372', sicDescription: 'Prepackaged software', filings: { recent: { form: ['8-K'], filingDate: [day], items: ['1.01'], accessionNumber: ['0000900111-26-000001'], primaryDocument: ['initiative.htm'] } } }), { headers: { 'content-type': 'application/json' } })
+    : String(url) === doc ? new Response('<p>Amber Systems commits funding to artificial intelligence infrastructure.</p>') : new Response('missing', { status: 404 });
+  try {
+    const c = co({ wikidata: { cik: '900111', industries: [], countries: [], listed: [] } });
+    await L.edgar(c, 'Amber Systems', true);
+    const cell = T.scoreCriterion(c, { criterion: 'AI investment', importance: 'critical', values: ['yes'] });
+    assert.equal(cell.points, 25);
+    assert.equal(cell.fact.url, doc);
+  } finally { globalThis.fetch = original; }
+});
