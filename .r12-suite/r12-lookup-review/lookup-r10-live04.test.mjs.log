@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points
+not ok 1 - R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points
+  ---
+  duration_ms: 9.767
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live04.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'leadership change'
+    - 'governance'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'governance'
+  actual: 'leadership change'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live04.test.mjs:8:37)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: R10 live 04: chief executive, president and chief officer roles in filing text permit leadership points
+ok 2 - R10 live 04: chief executive, president and chief officer roles in filing text permit leadership points
+  ---
+  duration_ms: 32.2144
+  type: 'test'
+  ...
+# Subtest: R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role
+not ok 3 - R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role
+  ---
+  duration_ms: 1.9096
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live04.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'leadership change'
+    - 'results'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'results'
+  actual: 'leadership change'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live04.test.mjs:21:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance
+not ok 4 - R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance
+  ---
+  duration_ms: 256.0697
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live04.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live04.test.mjs:33:11
+    async network (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/r10-fixtures.mjs:16:16)
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live04.test.mjs:27:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 682.8737

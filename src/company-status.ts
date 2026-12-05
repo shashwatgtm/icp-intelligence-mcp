@@ -3,7 +3,7 @@ export type CompanyStatus={status:string;fact:Fact};
 const escape=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function companyStatus(c:Company):CompanyStatus|undefined {
   const now=new Date().toISOString().slice(0,10);
-  for(const f of c.facts){
+  for(const f of c.facts || []){
     if(f.event_date&&f.event_date>now)continue;
     if(f.field==='company status'){
       const status=f.value.match(/INACTIVE|LAPSED|RETIRED|MERGED|ANNULLED|dissolved|replaced|winding down|ceased operations|shutting down|administration|liquidation|acquired/i)?.[0];
@@ -18,8 +18,8 @@ export function companyStatus(c:Company):CompanyStatus|undefined {
   const action='(winding down|wind down|ceased operations|shutting down|in administration|in liquidation|acquired by\\s+[A-Z][\\w& -]{1,70})';
   const self=new RegExp(`(?:^|\\b)${who}(?:\\s+(?:is|are|has|have|was|were|now|being))*(?:\\s*[-–—:]\\s*|\\s+)${action}`,'i');
   const bare=new RegExp(`^(?:we are |we have |we have now |now |company )?${action}`,'i');
-  const texts=c.pages.filter(p=>p.kind==='home').flatMap(p=>[p.title,p.description,...p.blocks].map(text=>({text,url:p.url,at:p.fetched_at,source:'Company website'})))
-    .concat(c.news.filter(n=>/^Company (?:newsroom|blog|page|feed)/.test(n.source)).map(n=>({text:n.value.replace(/^"/,'').split('"')[0],url:n.url,at:n.fetched_at,source:n.source})));
+  const texts=(c.pages||[]).filter(p=>p.kind==='home').flatMap(p=>[p.title,p.description,...p.blocks].map(text=>({text,url:p.url,at:p.fetched_at,source:'Company website'})))
+    .concat((c.news||[]).filter(n=>/^Company (?:newsroom|blog|page|feed)/.test(n.source)).map(n=>({text:n.value.replace(/^"/,'').split('"')[0],url:n.url,at:n.fetched_at,source:n.source})));
   for(const row of texts){
     if(/\b(?:not|never|avoid|prevent|help|customer|partner|client)\b[^.;]{0,60}(?:wind|ceased|shutting|administration|liquidation|acquired)/i.test(row.text))continue;
     const match=self.exec(row.text)||bare.exec(row.text);if(!match)continue;

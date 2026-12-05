@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: R10 live 03: Greenhouse organization metadata and country tie an otherwise anonymous job list
+ok 1 - R10 live 03: Greenhouse organization metadata and country tie an otherwise anonymous job list
+  ---
+  duration_ms: 405.3264
+  type: 'test'
+  ...
+# Subtest: R10 live 03: Lever organization metadata and country tie an otherwise anonymous job list
+ok 2 - R10 live 03: Lever organization metadata and country tie an otherwise anonymous job list
+  ---
+  duration_ms: 12.8329
+  type: 'test'
+  ...
+# Subtest: R10 live 03: Ashby organization metadata and country tie an otherwise anonymous job list
+ok 3 - R10 live 03: Ashby organization metadata and country tie an otherwise anonymous job list
+  ---
+  duration_ms: 8.5423
+  type: 'test'
+  ...
+# Subtest: R10 live 03: Greenhouse content=true supplies identity when board metadata is absent
+ok 4 - R10 live 03: Greenhouse content=true supplies identity when board metadata is absent
+  ---
+  duration_ms: 11.7702
+  type: 'test'
+  ...
+# Subtest: R10 live 03: Lever board-page metadata is usable when the postings API omits organization
+ok 5 - R10 live 03: Lever board-page metadata is usable when the postings API omits organization
+  ---
+  duration_ms: 50.9683
+  type: 'test'
+  ...
+# Subtest: R10 live 03: a guessed slug and unrelated metadata or content are still insufficient
+ok 6 - R10 live 03: a guessed slug and unrelated metadata or content are still insufficient
+  ---
+  duration_ms: 6.5536
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 873.3307

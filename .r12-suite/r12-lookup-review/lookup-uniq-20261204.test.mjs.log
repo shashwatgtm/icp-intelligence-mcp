@@ -1,0 +1,400 @@
+TAP version 13
+# Subtest: cleanDomain keeps company domains and refuses person profile hosts, local, numeric and malformed hosts
+ok 1 - cleanDomain keeps company domains and refuses person profile hosts, local, numeric and malformed hosts
+  ---
+  duration_ms: 13.7671
+  type: 'test'
+  ...
+# Subtest: privateAddress refuses private, loopback, link local, shared and reserved addresses
+ok 2 - privateAddress refuses private, loopback, link local, shared and reserved addresses
+  ---
+  duration_ms: 2.6793
+  type: 'test'
+  ...
+# Subtest: a host that resolves to a private address is never fetched
+ok 3 - a host that resolves to a private address is never fetched
+  ---
+  duration_ms: 4.2041
+  type: 'test'
+  ...
+# Subtest: cleanName refuses instructions and links, and the refused text is not echoed
+ok 4 - cleanName refuses instructions and links, and the refused text is not echoed
+  ---
+  duration_ms: 52.37
+  type: 'test'
+  ...
+# Subtest: readPage drops contact data, cookie text, person names and script blocks, and keeps short verbatim text
+ok 5 - readPage drops contact data, cookie text, person names and script blocks, and keeps short verbatim text
+  ---
+  duration_ms: 16.3111
+  type: 'test'
+  ...
+# Subtest: techHints names only known vendors seen in script and link tags
+ok 6 - techHints names only known vendors seen in script and link tags
+  ---
+  duration_ms: 1.8881
+  type: 'test'
+  ...
+# Subtest: safeUrl passes only http(s) and encodes characters that could break a link
+ok 7 - safeUrl passes only http(s) and encodes characters that could break a link
+  ---
+  duration_ms: 0.5725
+  type: 'test'
+  ...
+# Subtest: triggerOf tags news titles by type
+not ok 8 - triggerOf tags news titles by type
+  ---
+  duration_ms: 2.0022
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'news' !== 'funding'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'funding'
+  actual: 'news'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:70:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source
+ok 9 - buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source
+  ---
+  duration_ms: 102.1952
+  type: 'test'
+  ...
+# Subtest: Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record
+ok 10 - Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record
+  ---
+  duration_ms: 36.5091
+  type: 'test'
+  ...
+# Subtest: a bare name shared by several companies lists the candidates and prints no facts
+ok 11 - a bare name shared by several companies lists the candidates and prints no facts
+  ---
+  duration_ms: 3.4925
+  type: 'test'
+  ...
+# Subtest: with no company to look up, the section says so and looks nothing up
+ok 12 - with no company to look up, the section says so and looks nothing up
+  ---
+  duration_ms: 0.793
+  type: 'test'
+  ...
+# Subtest: round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read
+not ok 13 - round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read
+  ---
+  duration_ms: 1.8743
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'leadership change'
+    - 'governance'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'governance'
+  actual: 'leadership change'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:165:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full
+ok 14 - round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full
+  ---
+  duration_ms: 16.7566
+  type: 'test'
+  ...
+# Subtest: round 3: the lookalike query has no company type filter and can run worldwide
+ok 15 - round 3: the lookalike query has no company type filter and can run worldwide
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: trimToCore keeps the core typed sections and drops sector notes and the reading guide
+ok 16 - trimToCore keeps the core typed sections and drops sector notes and the reading guide
+  ---
+  duration_ms: 1.2064
+  type: 'test'
+  ...
+# Subtest: round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression)
+ok 17 - round 4: page dates are kept only as full dates; a month alone is dropped (Figma "September" regression)
+  ---
+  duration_ms: 1.8326
+  type: 'test'
+  ...
+# Subtest: round 4: own feed posts are dated and a funding stage is read only from a post that says it raised
+not ok 18 - round 4: own feed posts are dated and a funding stage is read only from a post that says it raised
+  ---
+  duration_ms: 20.6992
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:223:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'news'
+    - 'product launch'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'product launch'
+  actual: 'news'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:229:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 4: job board links are read from the page and titles are counted by team
+ok 19 - round 4: job board links are read from the page and titles are counted by team
+  ---
+  duration_ms: 2.7332
+  type: 'test'
+  ...
+# Subtest: round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger
+ok 20 - round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger
+  ---
+  duration_ms: 9.6655
+  type: 'test'
+  ...
+# Subtest: round 4: a guessed job board for a short common name is not used (wrong company risk)
+ok 21 - round 4: a guessed job board for a short common name is not used (wrong company risk)
+  ---
+  duration_ms: 2.1431
+  type: 'test'
+  ...
+# Subtest: round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)
+not ok 22 - round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)
+  ---
+  duration_ms: 0.7391
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:269:1'
+  failureType: 'testCodeFailure'
+  error: 'c.facts is not iterable'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    companyStatus (F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\dist\company-status.js:7:23)
+    Object.triggersOf (F:\Helix-Work\jobs\live-sync-20261204\icp-r12-codex\dist\lookup-tools.js:1006:47)
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:274:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 4: R10 explicit seller choices score full unless excluded
+ok 23 - round 4: R10 explicit seller choices score full unless excluded
+  ---
+  duration_ms: 0.2994
+  type: 'test'
+  ...
+# Subtest: round 4: OTC is never shown as a listing
+ok 24 - round 4: OTC is never shown as a listing
+  ---
+  duration_ms: 0.2419
+  type: 'test'
+  ...
+# Subtest: round 4: a parked domain is not a live lookalike
+ok 25 - round 4: a parked domain is not a live lookalike
+  ---
+  duration_ms: 2.5736
+  type: 'test'
+  ...
+# Subtest: round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites
+ok 26 - round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites
+  ---
+  duration_ms: 14.4872
+  type: 'test'
+  ...
+# Subtest: round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike
+ok 27 - round 5: a site that only answers 403 is not confirmed live and is never listed as a lookalike
+  ---
+  duration_ms: 0.6991
+  type: 'test'
+  ...
+# Subtest: round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed
+ok 28 - round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed
+  ---
+  duration_ms: 2.2386
+  type: 'test'
+  ...
+# Subtest: round 5: escapes that only matter at a line start are removed inside a line, kept at a line start
+ok 29 - round 5: escapes that only matter at a line start are removed inside a line, kept at a line start
+  ---
+  duration_ms: 0.3638
+  type: 'test'
+  ...
+# Subtest: round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles
+ok 30 - round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles
+  ---
+  duration_ms: 3.3012
+  type: 'test'
+  ...
+# Subtest: round 5: a sitemap news page scores only with a publication date on the page itself
+not ok 31 - round 5: a sitemap news page scores only with a publication date on the page itself
+  ---
+  duration_ms: 14.2621
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:341:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'points')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:360:22)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 6: partnership wording wins over expand
+not ok 32 - round 6: partnership wording wins over expand
+  ---
+  duration_ms: 0.4195
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:366:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'news'
+    - 'partnership'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'partnership'
+  actual: 'news'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:367:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address
+ok 33 - round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address
+  ---
+  duration_ms: 2.4758
+  type: 'test'
+  ...
+# Subtest: round 6 (I03): a newsroom that lists many items with few readable dates says it could not read them
+ok 34 - round 6 (I03): a newsroom that lists many items with few readable dates says it could not read them
+  ---
+  duration_ms: 1.4301
+  type: 'test'
+  ...
+# Subtest: round 6 (I08): a report or study page is not a product launch
+not ok 35 - round 6 (I08): a report or study page is not a product launch
+  ---
+  duration_ms: 0.7662
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-uniq-20261204.test.mjs:389:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'news'
+    - 'product launch'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'product launch'
+  actual: 'news'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-uniq-20261204.test.mjs:391:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 6 (I08): "IT services firm" is compared with an IT services company
+ok 36 - round 6 (I08): "IT services firm" is compared with an IT services company
+  ---
+  duration_ms: 8.7408
+  type: 'test'
+  ...
+# Subtest: round 6 (I01): a feed that lists only its latest 10 posts says "at least 10"
+ok 37 - round 6 (I01): a feed that lists only its latest 10 posts says "at least 10"
+  ---
+  duration_ms: 6.2288
+  type: 'test'
+  ...
+# Subtest: round 6 (S12): a name guess whose homepage does not fit the product context is not used
+ok 38 - round 6 (S12): a name guess whose homepage does not fit the product context is not used
+  ---
+  duration_ms: 0.9953
+  type: 'test'
+  ...
+# Subtest: round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why
+ok 39 - round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why
+  ---
+  duration_ms: 9.2643
+  type: 'test'
+  ...
+# Subtest: round 6 (I10): hiring advice says when the hiring team is not the team that buys the product
+ok 40 - round 6 (I10): hiring advice says when the hiring team is not the team that buys the product
+  ---
+  duration_ms: 1.4934
+  type: 'test'
+  ...
+# Subtest: round 6: a name typed in test_accounts is reported, never a blank line
+ok 41 - round 6: a name typed in test_accounts is reported, never a blank line
+  ---
+  duration_ms: 22.7367
+  type: 'test'
+  ...
+# Subtest: round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context
+ok 42 - round 6 on the draft (S12): common words such as mobile or network do not make a hospitality homepage fit a telco context
+  ---
+  duration_ms: 0.4434
+  type: 'test'
+  ...
+# Subtest: round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped
+ok 43 - round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped
+  ---
+  duration_ms: 7.388
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 36
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 930.9861

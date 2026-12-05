@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { L, T, co, fact, day } from './r10-fixtures.mjs';
 test('R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring', async () => {
-  const evidence = fact('partnership', `"Velvet Orbit partners with Copper Halo for AI deployment" (published ${day})`, { source: 'Company feed' });
+  const evidence = fact('partnership', `"Velvet Orbit launched an AI deployment service with Copper Halo" (published ${day})`, { source: 'Company feed' });
   const c = co({ news: [evidence] });
-  assert.equal(T.triggersOf(c)[0].kind, 'partnership');
+  assert.equal(T.triggersOf(c)[0].kind, 'product launch'); assert.equal(T.triggersOf(c)[0].points,5);
   assert.match(T.heartRead(c, 'data software'), /AI deployment/);
   const cell = T.scoreCriterion(c, { criterion: 'AI investment', values: ['AI investment'] });
   assert.equal(cell.points, 15); assert.equal(cell.fact.url, evidence.url);

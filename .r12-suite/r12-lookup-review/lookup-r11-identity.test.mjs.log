@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: R11 identity: Wikidata resolves country domain through label, prints record domain
+ok 1 - R11 identity: Wikidata resolves country domain through label, prints record domain
+  ---
+  duration_ms: 484.5413
+  type: 'test'
+  ...
+# Subtest: R11 identity: Wikidata resolves country domain through alias, prints record domain
+ok 2 - R11 identity: Wikidata resolves country domain through alias, prints record domain
+  ---
+  duration_ms: 11.4254
+  type: 'test'
+  ...
+# Subtest: R11 identity: Wikipedia searches titles then accepts same brand ending and country
+ok 3 - R11 identity: Wikipedia searches titles then accepts same brand ending and country
+  ---
+  duration_ms: 28.0313
+  type: 'test'
+  ...
+# Subtest: R11 identity: GLEIF fulltext searches and accepts former legal name in the right country
+ok 4 - R11 identity: GLEIF fulltext searches and accepts former legal name in the right country
+  ---
+  duration_ms: 5.2238
+  type: 'test'
+  ...
+# Subtest: R11 identity: same names in another country rejected by all three registers
+ok 5 - R11 identity: same names in another country rejected by all three registers
+  ---
+  duration_ms: 8.747
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 871.2654

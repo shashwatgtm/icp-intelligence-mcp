@@ -8,7 +8,7 @@ const round = /\bSeries\s+[A-Z]\b|\b(?:pre[- ]seed|seed|angel|growth|venture|[A-
 function productFree(c:Company,raw:string):string {
   // Remove our storage wrapper before removing names quoted by the publisher.
   let text=raw.replace(/^"(.+)"(?=\s*(?:[?—]|\((?:posted|published)))/s,'$1');
-  const pageText=c.pages.flatMap(p=>[p.title,p.description,...p.blocks]).join('. ').slice(0,40000);
+  const pageText=(c.pages||[]).flatMap(p=>[p.title,p.description,...p.blocks]).join('. ').slice(0,40000);
   const products=[...pageText.matchAll(/\b(?:product (?:called|named)|our product is|introducing|meet)\s+["“]?([A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3})/g)].map(m=>m[1]);
   for(const name of products)text=text.replace(new RegExp(escape(name),'g'),' ');
   return text.replace(/["“][^"”\n]+["”]|[‘'][^’'\n]+[’']/g,' ')
@@ -50,6 +50,6 @@ export function readEvent(c:Company,f:Fact,date:string):ReadEvent {
     if(/Item 1\.01\b/.test(f.value))return {kind:'material agreement',points:10};
     return {kind:f.field,points:0};
   }
-  const filingSupport=[...c.news,...c.facts].some(n=>n.source==='SEC EDGAR'&&/\b(?:Form D|8-K)\b/.test(n.value)&&/funding|financing|offering|raised/i.test(n.value)&&Math.abs(Date.parse(n.event_date||n.value.match(/filed (\d{4}-\d{2}-\d{2})/)?.[1]||'')-Date.parse(date))<=7*86400000);
+  const filingSupport=[...(c.news||[]),...(c.facts||[])].some(n=>n.source==='SEC EDGAR'&&/\b(?:Form D|8-K)\b/.test(n.value)&&/funding|financing|offering|raised/i.test(n.value)&&Math.abs(Date.parse(n.event_date||n.value.match(/filed (\d{4}-\d{2}-\d{2})/)?.[1]||'')-Date.parse(date))<=7*86400000);
   return eventEvidence(c,f.value,filingSupport);
 }

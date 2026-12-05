@@ -55,9 +55,10 @@ test('round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds', (
   assert.equal(ind.missing, undefined, 'the Wikidata description "British IT Company" is an IT services fact');
   assert.equal(ind.matched, 'IT services firm');
   const size = T.scoreCriterion(c, { criterion: 'Company size', importance: 'important', values: ['5,000+ employees'] });
-  assert.equal(size.missing, undefined, 'an undated count is used when nothing newer exists');
-  assert.match(size.shown, /not a current count/);
-  assert.equal(size.matched, '5,000+ employees');
+  assert.match(size.missing, /dated Wikidata headcount/);
+  assert.equal(size.points,0);
+  c.facts[1].event_date='2025'; c.facts[1].value='11,000 (as of 2025)';
+  assert.equal(T.scoreCriterion(c,{criterion:'Company size',values:['5,000+ employees']}).points,15);
   const stage = T.scoreCriterion(c, { criterion: 'Funding stage', importance: 'important', values: ['Public company'] });
   assert.equal(stage.missing, undefined, 'a current listing is the listed stage');
   assert.equal(stage.matched, 'Public company');
@@ -96,8 +97,8 @@ test('round 7 (C0): a site that answers 200 with a block page is not confirmed l
 });
 
 test('round 7 (S17 I08 Chainguard): advice stays consistent with the facts', () => {
-  assert.equal(L.triggerOf('Chainguard self-serve plan is here'), 'product launch', 'a plan launch is a launch');
-  assert.equal(L.triggerOf('Introducing our new Team plan'), 'product launch');
+  assert.equal(L.triggerOf('Cedar Systems launched a self-serve plan',co({name:'Cedar Systems'})), 'product launch', 'a completed account launch is a launch');
+  assert.equal(L.triggerOf('Introducing our new Team plan'), 'news');
   assert.equal(L.triggerOf('Our 2026 state of containers report'), 'news', 'a report is still not a launch');
   const src = require('node:fs').readFileSync(new URL('../dist/lookup-tools.js', import.meta.url), 'utf8');
   assert.match(src, /the buyer of/, 'S17: the first step names the buying team after a mismatch note');

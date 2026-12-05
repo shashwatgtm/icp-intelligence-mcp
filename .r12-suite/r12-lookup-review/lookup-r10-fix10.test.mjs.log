@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+not ok 1 - R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+  ---
+  duration_ms: 20.1023
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-fix10.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'company post'
+    - 'partnership'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'partnership'
+  actual: 'company post'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-fix10.test.mjs:7:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+ok 2 - R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+  ---
+  duration_ms: 20.1343
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 307.9984

@@ -90,7 +90,7 @@ test("icp_deep_dive: the description is used (size words as typed, nothing inven
   clean(r, "deep dive");
   assert.match(r.text, /your description says midsize and large|midsize, large/);
   assert.match(r.text, /Champion CFO\*\*: matches a role that fintech, spend and expense deals usually involve \(Chief Financial Officer\)/);
-  assert.match(r.text, /Champion Head of Treasury\*\*: matches a role that fintech, spend and expense deals usually involve \(Head of Treasury\)/);
+  assert.match(r.text, /Champion Head of Treasury\*\*: not among the roles listed for fintech, spend and expense.*check who signs/);
   assert.match(r.text, /Roles your records do not name/);
   assert.doesNotMatch(r.text, /1000\+|100-1000/); // no invented size ranges
 });

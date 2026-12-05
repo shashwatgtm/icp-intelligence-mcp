@@ -1,0 +1,133 @@
+{
+  "label": "r12-contract-confirm",
+  "started": "2026-12-05T13:21:46.391Z",
+  "files": [
+    {
+      "file": "lookup-r10-fix07.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 336
+    },
+    {
+      "file": "lookup-r10-fix10.test.mjs",
+      "code": 1,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring"
+      ],
+      "ms": 327
+    },
+    {
+      "file": "lookup-r10-fix11.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 259
+    },
+    {
+      "file": "lookup-r10-fix13.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 355
+    },
+    {
+      "file": "lookup-r10-live04.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance"
+      ],
+      "ms": 343
+    },
+    {
+      "file": "lookup-r10-live05.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 336
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 297
+    },
+    {
+      "file": "lookup-r7-20261204.test.mjs",
+      "code": 0,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 358
+    },
+    {
+      "file": "lookup-r9.test.mjs",
+      "code": 0,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 9525
+    },
+    {
+      "file": "lookup-uniq-20261204.test.mjs",
+      "code": 0,
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 552
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:21:59.086Z",
+  "totals": {
+    "files": 10,
+    "tests": 108,
+    "pass": 106,
+    "fail": 2,
+    "failedFiles": 2
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "label": "r12-lookup-review",
+  "started": "2026-12-05T13:19:00.639Z",
+  "files": [
+    {
+      "file": "lookup-r10-fix01.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 827
+    },
+    {
+      "file": "lookup-r10-fix02.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 899
+    },
+    {
+      "file": "lookup-r10-fix03.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 814
+    },
+    {
+      "file": "lookup-r10-fix04.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 725
+    },
+    {
+      "file": "lookup-r10-fix05.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 425
+    },
+    {
+      "file": "lookup-r10-fix06.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 947
+    },
+    {
+      "file": "lookup-r10-fix07.test.mjs",
+      "code": 1,
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 fix 07: topic words and plan names alone are company posts with zero points"
+      ],
+      "ms": 463
+    },
+    {
+      "file": "lookup-r10-fix08.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 588
+    },
+    {
+      "file": "lookup-r10-fix09.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 3376
+    },
+    {
+      "file": "lookup-r10-fix10.test.mjs",
+      "code": 1,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring"
+      ],
+      "ms": 451
+    },
+    {
+      "file": "lookup-r10-fix11.test.mjs",
+      "code": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 fix 11: partner programme certification and listing score as partnership, before expansion"
+      ],
+      "ms": 596
+    },
+    {
+      "file": "lookup-r10-fix12.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2609
+    },
+    {
+      "file": "lookup-r10-fix13.test.mjs",
+      "code": 1,
+      "tests": 6,
+      "pass": 5,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 fix 13: two rounds in one sentence keep their separate event dates"
+      ],
+      "ms": 611
+    },
+    {
+      "file": "lookup-r10-live01.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2138
+    },
+    {
+      "file": "lookup-r10-live02.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 990
+    },
+    {
+      "file": "lookup-r10-live03.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1032
+    },
+    {
+      "file": "lookup-r10-live04.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 1,
+      "fail": 3,
+      "skipped": 0,
+      "failing": [
+        "R10 live 04: Item 5.02 alone and ordinary director or vice-president text remain dated governance at zero points",
+        "R10 live 04: Item 2.02 takes precedence over 5.02 even with an executive role",
+        "R10 live 04: EDGAR reads a 5.02 document before classifying; unreadable documents remain governance"
+      ],
+      "ms": 845
+    },
+    {
+      "file": "lookup-r10-live05.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R10 live 05: encoded feed markup and plain summaries cannot leak page clutter into trigger output"
+      ],
+      "ms": 1026
+    },
+    {
+      "file": "lookup-r11-boards.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 957
+    },
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1505
+    },
+    {
+      "file": "lookup-r11-identity.test.mjs",
+      "code": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1014
+    },
+    {
+      "file": "lookup-r11-live-identity-amendment.test.mjs",
+      "code": 0,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1378
+    },
+    {
+      "file": "lookup-r11-live01.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 402
+    },
+    {
+      "file": "lookup-r11-live02.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1066
+    },
+    {
+      "file": "lookup-r11-live03.test.mjs",
+      "code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 491
+    },
+    {
+      "file": "lookup-r11-live04.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1650
+    },
+    {
+      "file": "lookup-r11-live3-budget.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 5246
+    },
+    {
+      "file": "lookup-r11-live3-direct.test.mjs",
+      "code": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1007
+    },
+    {
+      "file": "lookup-r11-live3-tickers.test.mjs",
+      "code": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1528
+    },
+    {
+      "file": "lookup-r11-ownership.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1916
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 942
+    },
+    {
+      "file": "lookup-r12-fix0.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 8406
+    },
+    {
+      "file": "lookup-r12-reuse.test.mjs",
+      "code": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2624
+    },
+    {
+      "file": "lookup-r12-roles.test.mjs",
+      "code": 0,
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 7558
+    },
+    {
+      "file": "lookup-r12-sizing.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 9874
+    },
+    {
+      "file": "lookup-r12-status.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2820
+    },
+    {
+      "file": "lookup-r12-window.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 991
+    },
+    {
+      "file": "lookup-r7-20261204.test.mjs",
+      "code": 1,
+      "tests": 13,
+      "pass": 11,
+      "fail": 2,
+      "skipped": 0,
+      "failing": [
+        "round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds",
+        "round 7 (S17 I08 Chainguard): advice stays consistent with the facts"
+      ],
+      "ms": 1388
+    },
+    {
+      "file": "lookup-r8-20261204.test.mjs",
+      "code": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 942
+    },
+    {
+      "file": "lookup-r9.test.mjs",
+      "code": 1,
+      "tests": 24,
+      "pass": 22,
+      "fail": 2,
+      "skipped": 0,
+      "failing": [
+        "R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page",
+        "R9 fix 5: article title or body types a trigger, never its URL words"
+      ],
+      "ms": 10903
+    },
+    {
+      "file": "lookup-uniq-20261204.test.mjs",
+      "code": 1,
+      "tests": 43,
+      "pass": 36,
+      "fail": 7,
+      "skipped": 0,
+      "failing": [
+        "triggerOf tags news titles by type",
+        "round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K items); insider forms are not read",
+        "round 4: own feed posts are dated and a funding stage is read only from a post that says it raised",
+        "round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)",
+        "round 5: a sitemap news page scores only with a publication date on the page itself",
+        "round 6: partnership wording wins over expand",
+        "round 6 (I08): a report or study page is not a product launch"
+      ],
+      "ms": 1107
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:20:25.755Z",
+  "totals": {
+    "files": 41,
+    "tests": 284,
+    "pass": 265,
+    "fail": 19,
+    "failedFiles": 9
+  }
+}

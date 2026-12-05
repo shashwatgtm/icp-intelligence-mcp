@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+not ok 1 - R10 fix 10: the same dated AI partnership reaches triggers, HEART and scoring
+  ---
+  duration_ms: 16.4891
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-fix10.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /AI deployment/. Input:
+    
+    '**HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):\n' +
+      '\n' +
+      '\n' +
+      'MISSING public signal for: Champion (H), Economic buyer (E), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    **HEART x JTBD read by buying role** (public evidence counted per letter; no composite score):
+    
+    
+    MISSING public signal for: Champion (H), Economic buyer (E), Technical evaluator (T), End user (A); ask in discovery. Coach (R) is never read from public data.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-fix10.test.mjs:8:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+ok 2 - R10 fix 10: dated hiring facts score even without a board model; old event dates do not
+  ---
+  duration_ms: 10.3408
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 230.5948

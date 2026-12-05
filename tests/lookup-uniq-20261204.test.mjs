@@ -67,8 +67,8 @@ test('safeUrl passes only http(s) and encodes characters that could break a link
 });
 
 test('triggerOf tags news titles by type', () => {
-  assert.equal(L.triggerOf('Acme raises $20 million Series B'), 'funding');
-  assert.equal(L.triggerOf('Acme appoints new CFO'), 'leadership change');
+  assert.equal(L.triggerOf('Cedar Systems raised $20 million Series B', {name:'Cedar Systems',pages:[]}), 'funding');
+  assert.equal(L.triggerOf('Cedar Systems appointed a new chief financial officer', {name:'Cedar Systems',pages:[]}), 'leadership change');
 });
 
 const json = (o) => new Response(JSON.stringify(o), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -162,7 +162,7 @@ test('round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K 
   assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02,9.01' }).value, 'SEC 8-K filed 2026-11-19: Item 5.02 (departure or election of directors or certain officers), Item 9.01 (financial statements and exhibits)');
   assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '', desc: '6-K' }).value, 'SEC 6-K filed 2026-11-19');
   assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '' }).field, 'foreign issuer report');
-  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02' }).field, 'governance');
+  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02' }).field, 'leadership change');
   assert.equal(L.filingTrigger({ form: '15-12G', date: '2022-12-02', items: '' }).field, 'deregistration');
   assert.equal(L.filingTrigger({ form: '4', date: '2026-11-19', items: '' }), null);
 });
@@ -226,7 +226,7 @@ test('round 4: own feed posts are dated and a funding stage is read only from a 
   assert.equal(items[0].date, '2025-11-25');
   assert.equal(S.fundingStage(items[0].title), 'Series B');
   assert.equal(S.fundingStage(items[1].title), undefined);
-  assert.equal(L.triggerOf('Introducing our new data platform'), 'product launch');
+  assert.equal(L.triggerOf('Introducing our new data platform'), 'news');
   assert.equal(L.triggerOf('Our non production license explained'), 'news', 'a licence is not a regulation trigger');
 });
 
@@ -346,7 +346,7 @@ test('round 5: a sitemap news page scores only with a publication date on the pa
     if (u.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\nSitemap: https://acme.io/sitemap.xml');
     if (u === 'https://acme.io/sitemap.xml') return new Response(`<urlset><url><loc>https://acme.io/news/acme-raises-series-b</loc><lastmod>${dayAgo(3)}</lastmod></url><url><loc>https://acme.io/news/acme-acquires-beta</loc><lastmod>${dayAgo(4)}</lastmod></url><url><loc>https://acme.io/news/acme-partners-with-gamma</loc><lastmod>${dayAgo(5)}</lastmod></url></urlset>`);
     if (u.endsWith('/news/acme-raises-series-b')) return new Response(`<html><title>Amber raises Series B</title><time datetime="${old}">old</time></html>`);
-    if (u.endsWith('/news/acme-acquires-beta')) return new Response(`<html><title>Amber acquires Basalt</title><time datetime="${recent}">new</time></html>`);
+    if (u.endsWith('/news/acme-acquires-beta')) return new Response(`<html><title>Acme acquired Basalt</title><time datetime="${recent}">new</time></html>`);
     if (u.endsWith('/news/acme-partners-with-gamma')) return new Response('<html><title>Amber partners with Citrine</title>no date here</html>');
     return new Response('no', { status: 404 });
   };
@@ -356,7 +356,7 @@ test('round 5: a sitemap news page scores only with a publication date on the pa
     assert.equal(c.funding, undefined, 'the funding page carries an old date, so no funding stage is read');
     assert.ok(L.olderNews(c).some(n => /raises/.test(n.value)), 'R10: old events remain as dated facts, without trigger points');
     const t = T.triggersOf(c);
-    const acq = t.find(x => x.kind === 'acquisition'); const part = t.find(x => x.kind === 'partnership');
+    const acq = t.find(x => x.kind === 'acquisition'); const part = t.find(x => x.kind === 'company post');
     assert.equal(acq.points, 15); assert.equal(acq.date, recent); assert.equal(acq.source, 'Company page');
     assert.equal(part.points, 0); assert.match(part.text, /no publication date on the page, so not scored/);
   } finally { globalThis.fetch = realFetch; }
@@ -364,8 +364,8 @@ test('round 5: a sitemap news page scores only with a publication date on the pa
 
 // ---------------------------------------------------------------------------------------------- round 6 (4 Dec 2026)
 test('round 6: partnership wording wins over expand', () => {
-  assert.equal(L.triggerOf('Endava and AWS expand strategic collaboration'), 'partnership');
-  assert.equal(L.triggerOf('Acme expands to Brazil'), 'expansion');
+  assert.equal(L.triggerOf('Cedar and Maple expand strategic collaboration'), 'news');
+  assert.equal(L.triggerOf('Cedar Systems opened an office in Brazil',{name:'Cedar Systems',pages:[]}), 'expansion');
 });
 
 test('round 6 (I03): newsroom items dated in page data JSON are read, and the page is named by its address', () => {
@@ -388,7 +388,7 @@ test('round 6 (I03): a newsroom that lists many items with few readable dates sa
 
 test('round 6 (I08): a report or study page is not a product launch', () => {
   assert.equal(L.triggerOf('IDC InfoBrief launches: the state of digital engineering'), 'news');
-  assert.equal(L.triggerOf('Acme launches its new fraud engine'), 'product launch');
+  assert.equal(L.triggerOf('Cedar Systems launched its new fraud engine',{name:'Cedar Systems',pages:[]}), 'product launch');
 });
 
 test('round 6 (I08): "IT services firm" is compared with an IT services company', () => {

@@ -310,7 +310,7 @@ test("gap analysis: 'B2B SaaS and software' is related to 'SaaS'; a page claim i
     ideal_icp: "API teams and developers at 500,000 companies, including 98% of the Fortune 500 (page claim), with platform leader as the buyer, who face disconnected tools" });
   ok(b);
   assert.doesNotMatch(b.text, /companies outside Fortune 500|\*\*Size\*\*: companies outside/);
-  assert.match(b.text, /Platform leader is one of the roles usual in software, testing and QA tools \(Platform Engineering Lead\)/);
+  assert.match(b.text, /Platform leader is not one of the roles usually listed for software, testing and QA tools \(Engineering or Data Lead/);
 });
 test("roles: a person is in one place in the buyer group; F19 known fault: an unfamiliar chief title does not establish budget authority", async () => {
   const q = await call("buyer_group_analyzer", { product_category: "AI platform and investment strategies", company: "Quantara AI", typical_champion: "portfolio manager", known_stakeholders: ["CIO", "risk teams", "compliance committees"] });

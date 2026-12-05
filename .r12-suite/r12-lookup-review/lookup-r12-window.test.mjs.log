@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: R12 window: all requested word forms have hand-written boundaries
+ok 1 - R12 window: all requested word forms have hand-written boundaries
+  ---
+  duration_ms: 4.6258
+  type: 'test'
+  ...
+# Subtest: R12 window: explicit input overrides text, and default is used only without a parsed period
+ok 2 - R12 window: explicit input overrides text, and default is used only without a parsed period
+  ---
+  duration_ms: 0.5428
+  type: 'test'
+  ...
+# Subtest: R12 window: all four tool schemas explicitly ask the model to preserve seller periods
+ok 3 - R12 window: all four tool schemas explicitly ask the model to preserve seller periods
+  ---
+  duration_ms: 0.4787
+  type: 'test'
+  ...
+# Subtest: R12 window: trigger blocks print the chosen window and its origin
+ok 4 - R12 window: trigger blocks print the chosen window and its origin
+  ---
+  duration_ms: 44.372
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 787.7956

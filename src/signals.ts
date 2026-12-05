@@ -240,7 +240,9 @@ export function observeFunding(c: Company, text: string, url: string, source: st
   const statements = text.split(/(?<=[.;])\s+|\n/).flatMap(statement => {
     const mentions = [...statement.matchAll(/\b(?:pre-?seed|seed|series [a-z])\b/gi)];
     if (mentions.length <= 1 || !fundingStage(statement)) return [statement];
-    return mentions.map((m, i) => `${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
+    if (eventEvidence(c,statement).kind!=='funding' || [...statement.matchAll(/\b(?:raised|closed|secured)\b/gi)].length!==1 || mentions.slice(1).some((m,i)=>!/\b(?:and|then|followed by)\s*$/.test(statement.slice(mentions[i].index,m.index)))) return [statement];
+    const prefix=statement.slice(0,mentions[0].index);
+    return mentions.map((m, i) => `${prefix}${statement.slice(m.index, mentions[i + 1]?.index).replace(/\s+(?:and|then|followed by)\s*$/, '').replace(/[.;]\s*$/, '')} funding round`);
   });
   for (const statement of statements) {
     const event = eventEvidence(c, statement);

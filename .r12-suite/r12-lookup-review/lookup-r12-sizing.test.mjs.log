@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: R12 sizing: Nomis CSV supplies the exact code, band, year and hand-calculated arithmetic
+ok 1 - R12 sizing: Nomis CSV supplies the exact code, band, year and hand-calculated arithmetic
+  ---
+  duration_ms: 665.1284
+  type: 'test'
+  ...
+# Subtest: R12 sizing: Eurostat JSON-stat selects the latest nonmissing enterprise count
+ok 2 - R12 sizing: Eurostat JSON-stat selects the latest nonmissing enterprise count
+  ---
+  duration_ms: 10.8003
+  type: 'test'
+  ...
+# Subtest: R12 sizing: SUSB reads national FIRM rows by Range and stops after the requested NAICS block
+ok 3 - R12 sizing: SUSB reads national FIRM rows by Range and stops after the requested NAICS block
+  ---
+  duration_ms: 7.7491
+  type: 'test'
+  ...
+# Subtest: R12 sizing: unsupported region and unmapped industry invent no count; seller zero is preserved
+ok 4 - R12 sizing: unsupported region and unmapped industry invent no count; seller zero is preserved
+  ---
+  duration_ms: 7.5695
+  type: 'test'
+  ...
+# Subtest: R12 sizing: an unavailable exact band is not widened and a server ignoring Range is refused
+ok 5 - R12 sizing: an unavailable exact band is not widened and a server ignoring Range is refused
+  ---
+  duration_ms: 5.8905
+  type: 'test'
+  ...
+# Subtest: R12 sizing: named accounts are counted once and verified with existing lookup
+ok 6 - R12 sizing: named accounts are counted once and verified with existing lookup
+  ---
+  duration_ms: 5.132
+  type: 'test'
+  ...
+# (node:12280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R12 sizing: a twenty-second source returns unavailable within eight seconds
+ok 7 - R12 sizing: a twenty-second source returns unavailable within eight seconds
+  ---
+  duration_ms: 6515.762
+  type: 'test'
+  ...
+# Subtest: R12 sizing: live handler lists seven tools and accepts omitted company count
+ok 8 - R12 sizing: live handler lists seven tools and accepts omitted company count
+  ---
+  duration_ms: 1648.2802
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9751.7943

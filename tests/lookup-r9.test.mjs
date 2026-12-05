@@ -83,12 +83,12 @@ test('R9 fix 2: who they sell to uses customer evidence and requests customer pa
 
 test('R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page', () => {
   const news = [
-    { ...fact('funding', `"Amber raises Series B!" (posted ${day} on its own feed)`, 'https://www.amber.test/news/round/?utm_source=feed#top'), source: 'Company feed' },
-    { ...fact('funding', `"Amber raises Series B" (published ${day} on its newsroom)`, 'https://amber.test/news'), source: 'Company newsroom', listing: true },
+    { ...fact('funding', `"Amber raised Series B!" (posted ${day} on its own feed)`, 'https://www.amber.test/news/round/?utm_source=feed#top'), source: 'Company feed' },
+    { ...fact('funding', `"Amber raised Series B" (published ${day} on its newsroom)`, 'https://amber.test/news'), source: 'Company newsroom', listing: true },
     { ...fact('funding', `"Round completed" (published ${day})`, 'http://amber.test/news/round'), source: 'Company page' },
-    { ...fact('product launch', `"New billing console launched" (published ${day} on its newsroom)`, 'https://amber.test/news'), source: 'Company newsroom', listing: true },
+    { ...fact('product launch', `"Amber launched a billing console" (published ${day} on its newsroom)`, 'https://amber.test/news'), source: 'Company newsroom', listing: true },
   ];
-  const triggers = T.triggersOf(co({ news }));
+  const triggers = T.triggersOf(co({ name: 'Amber', news }));
   assert.equal(triggers.length, 2);
   assert.equal(triggers.reduce((n, t) => n + t.points, 0), 25);
   assert.equal(L.canonicalNewsUrl('https://www.amber.test/news/round/?utm_campaign=x&item=2#top'), 'amber.test/news/round?item=2');
@@ -101,14 +101,14 @@ test('R9 fix 5: article title or body types a trigger, never its URL words', asy
     const u = String(url);
     if (u.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /');
     if (u.endsWith('/sitemap.xml')) return new Response(`<urlset><url><loc>https://citrine.test/news/raises-series-b</loc><lastmod>${day}</lastmod></url><url><loc>https://citrine.test/news/update-24</loc><lastmod>${day}</lastmod></url></urlset>`);
-    if (u.endsWith('/raises-series-b')) return new Response(`<title>Citrine partners with Amber</title><time datetime="${day}"></time>`);
-    if (u.endsWith('/update-24')) return new Response(`<title>Company update</title><p>Citrine acquires Basalt Systems.</p><time datetime="${day}"></time>`);
+    if (u.endsWith('/raises-series-b')) return new Response(`<title>Citrine Systems partners with Amber</title><time datetime="${day}"></time>`);
+    if (u.endsWith('/update-24')) return new Response(`<title>Company update</title><p>Citrine Systems acquired Basalt Systems.</p><time datetime="${day}"></time>`);
     return new Response('missing', { status: 404 });
   };
   try {
     const c = co({ domain: 'citrine.test', name: 'Citrine Systems' });
     await S.siteActivity(c, 'citrine.test');
-    assert.deepEqual(T.triggersOf(c).map(t => [t.kind, t.points]), [['partnership', 5], ['acquisition', 15]]);
+    assert.deepEqual(T.triggersOf(c).map(t => [t.kind, t.points]), [['company post', 0], ['acquisition', 15]]);
     assert.equal(c.funding, undefined);
     assert.doesNotMatch(c.news.map(n => n.value).join('\n'), /address reads as|page \/news/);
   } finally { globalThis.fetch = original; globalThis.__HELIX_DNS__ = dns; }

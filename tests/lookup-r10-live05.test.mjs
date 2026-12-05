@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { L, S, T, co, day, json, network } from './r10-fixtures.mjs';
 const clutter = /outdated|upgrade your browser|we use cookies|accept all|reject all|manage preferences|skip to content|cookie settings/i;
-const headline = 'Maple Lantern launches a workflow planner';
+const headline = 'Maple Lantern launched a workflow planner';
 test('R10 live 05: browser, consent and navigation text are removed before titles and summaries are quoted', () => {
  const html = `<title>Your browser is outdated. Upgrade your browser to continue.</title>
  <meta name="description" content="We use cookies to improve this website. Accept all. Maple Lantern introduces planning software.">
@@ -34,6 +34,6 @@ test('R10 live 05: encoded feed markup and plain summaries cannot leak page clut
   const c = co({ name: 'Maple Lantern', domain: 'maple-lantern-fixture.com', hints: { feeds: ['https://maple-lantern-fixture.com/feed'], boards: [] } });
   await S.siteActivity(c, c.domain);
   const triggers = T.triggersOf(c); assert.equal(triggers[0].kind, 'product launch'); assert.equal(triggers[0].points, 5);
-  assert.match(triggers[0].text, /Maple Lantern launches a workflow planner/); assert.doesNotMatch(triggers[0].text, clutter);
+  assert.match(triggers[0].text, /Maple Lantern launched a workflow planner/); assert.doesNotMatch(triggers[0].text, clutter);
  });
 });

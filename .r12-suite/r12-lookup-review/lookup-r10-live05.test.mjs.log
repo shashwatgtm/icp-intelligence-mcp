@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: R10 live 05: browser, consent and navigation text are removed before titles and summaries are quoted
+ok 1 - R10 live 05: browser, consent and navigation text are removed before titles and summaries are quoted
+  ---
+  duration_ms: 46.4057
+  type: 'test'
+  ...
+# Subtest: R10 live 05: real browser-security and consent-product content is retained
+ok 2 - R10 live 05: real browser-security and consent-product content is retained
+  ---
+  duration_ms: 1.5723
+  type: 'test'
+  ...
+# Subtest: R10 live 05: structured and HTML newsroom titles pass through the same quote cleaner
+ok 3 - R10 live 05: structured and HTML newsroom titles pass through the same quote cleaner
+  ---
+  duration_ms: 30.7863
+  type: 'test'
+  ...
+# Subtest: R10 live 05: encoded feed markup and plain summaries cannot leak page clutter into trigger output
+not ok 4 - R10 live 05: encoded feed markup and plain summaries cannot leak page clutter into trigger output
+  ---
+  duration_ms: 93.0696
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r10-live05.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'company post'
+    - 'product launch'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'product launch'
+  actual: 'company post'
+  operator: 'strictEqual'
+  stack: |-
+    file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live05.test.mjs:36:44
+    async network (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/r10-fixtures.mjs:16:16)
+    async TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r10-live05.test.mjs:33:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 513.1525

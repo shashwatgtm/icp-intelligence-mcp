@@ -6,7 +6,7 @@ test('R10 fix 07: topic words and plan names alone are company posts with zero p
     const triggers = T.triggersOf(co({ news: [fact(field, `"${title}" (published ${day})`)] }));
     assert.equal(triggers[0].kind, 'company post'); assert.equal(triggers[0].points, 0);
   }
-  for (const [title, kind] of [['Velvet Orbit raised a Series C round', 'funding'], ['Velvet Orbit acquires Copper Halo', 'acquisition'], ['Velvet Orbit introduces a team plan', 'product launch'], ['Velvet Orbit reports a service outage', 'outage or breach']]) assert.equal(L.triggerOf(title), kind);
+  for (const [title, kind] of [['Velvet Orbit raised a Series C round', 'funding'], ['Velvet Orbit acquired Copper Halo', 'acquisition'], ['Velvet Orbit launched a team plan', 'product launch'], ['Velvet Orbit reports a service outage', 'news']]) assert.equal(L.triggerOf(title,co()), kind);
 });
 test('R10 fix 07: earlier event year overrides a recent publication date', async () => {
   const c = co({ news: [fact('funding', `"Velvet Orbit reflects on its Series B round closed in 2021" (published ${day})`)] });

@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+ok 1 - R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero
+  ---
+  duration_ms: 28.853
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: no evidence contributes neither points nor weight nor tier
+ok 2 - R9 fix 1: no evidence contributes neither points nor weight nor tier
+  ---
+  duration_ms: 57.5739
+  type: 'test'
+  ...
+# Subtest: R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+ok 3 - R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account
+  ---
+  duration_ms: 12.0268
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+ok 4 - R9 fix 2: name and values route credit and usage based pricing to pricing evidence
+  ---
+  duration_ms: 4.0342
+  type: 'test'
+  ...
+# Subtest: R9 fix 2: who they sell to uses customer evidence and requests customer pages
+ok 5 - R9 fix 2: who they sell to uses customer evidence and requests customer pages
+  ---
+  duration_ms: 4.195
+  type: 'test'
+  ...
+# Subtest: R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+not ok 6 - R9 fix 4: canonical URLs and normalized titles deduplicate across feed, listing and page
+  ---
+  duration_ms: 18.8183
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 25
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 25
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:93:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 5: article title or body types a trigger, never its URL words
+not ok 7 - R9 fix 5: article title or body types a trigger, never its URL words
+  ---
+  duration_ms: 142.8109
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\lookup-r9.test.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+    +     'company post',
+    +     0
+    -     'partnership',
+    -     5
+        ],
+        [
+    +     'company post',
+    +     0
+    -     'acquisition',
+    -     15
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'partnership'
+      1: 5
+    1:
+      0: 'acquisition'
+      1: 15
+  actual:
+    0:
+      0: 'company post'
+      1: 0
+    1:
+      0: 'company post'
+      1: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/lookup-r9.test.mjs:111:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R9 fix 5: fictional personal names in titles or URL slugs are excluded
+ok 8 - R9 fix 5: fictional personal names in titles or URL slugs are excluded
+  ---
+  duration_ms: 1.1882
+  type: 'test'
+  ...
+# Subtest: R9 fix 6: timeout means could not check, never website not live
+ok 9 - R9 fix 6: timeout means could not check, never website not live
+  ---
+  duration_ms: 17.9522
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+ok 10 - R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment
+  ---
+  duration_ms: 7.9412
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: a tied job board preserves a dated AI hiring burst
+ok 11 - R9 fix 7: a tied job board preserves a dated AI hiring burst
+  ---
+  duration_ms: 35.1864
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: scoring requests dated source pages and filing content
+ok 12 - R9 fix 7: scoring requests dated source pages and filing content
+  ---
+  duration_ms: 3.5535
+  type: 'test'
+  ...
+# Subtest: R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+ok 13 - R9 fix 7: tied filing document supplies its own dated AI evidence and URL
+  ---
+  duration_ms: 32.5143
+  type: 'test'
+  ...
+# Subtest: R9 fix 9: shared region expansion covers requested countries in scoring and search
+ok 14 - R9 fix 9: shared region expansion covers requested countries in scoring and search
+  ---
+  duration_ms: 256.9833
+  type: 'test'
+  ...
+# Subtest: R9 fix 10: every displayed industry fact cites its own source URL
+ok 15 - R9 fix 10: every displayed industry fact cites its own source URL
+  ---
+  duration_ms: 117.9607
+  type: 'test'
+  ...
+# Subtest: R9 fix 11: computed weights and points are labelled as calculations
+ok 16 - R9 fix 11: computed weights and points are labelled as calculations
+  ---
+  duration_ms: 38.1365
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+ok 17 - R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak
+  ---
+  duration_ms: 62.0824
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: company customer logos provide named customer evidence
+ok 18 - R9 fix 8: company customer logos provide named customer evidence
+  ---
+  duration_ms: 4.5599
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+ok 19 - R9 fix 8: same-sector discovery returns a corroborated peer without industry tags
+  ---
+  duration_ms: 17.2709
+  type: 'test'
+  ...
+# Subtest: R9 fix 8: two shared named customers discover a peer from recent public lookups
+ok 20 - R9 fix 8: two shared named customers discover a peer from recent public lookups
+  ---
+  duration_ms: 5.205
+  type: 'test'
+  ...
+# Subtest: R9 budget: Wikidata stops within three seconds when a source never answers
+ok 21 - R9 budget: Wikidata stops within three seconds when a source never answers
+  ---
+  duration_ms: 1661.5443
+  type: 'test'
+  ...
+# Subtest: R9 budget: whole tool returns could not check before eight seconds
+ok 22 - R9 budget: whole tool returns could not check before eight seconds
+  ---
+  duration_ms: 7517.4707
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+ok 23 - R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence
+  ---
+  duration_ms: 19.3011
+  type: 'test'
+  ...
+# Subtest: R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+ok 24 - R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict
+  ---
+  duration_ms: 7.3998
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 22
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10718.9765
