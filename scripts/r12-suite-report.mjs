@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const labels = process.argv.slice(2);
+const finalLabel=process.env.R12_FINAL_LABEL || 'final-r12';
 for (const label of labels.length ? labels : ['baseline-r12', 'final-r12']) {
   const path = `.r12-suite/${label}/receipt.json`;
   if (!existsSync(path)) continue;
@@ -10,9 +11,9 @@ for (const label of labels.length ? labels : ['baseline-r12', 'final-r12']) {
   writeFileSync(`.r12-suite/${label}/summary.md`, text);
   console.log(label, totals);
 }
-if (existsSync('.r12-suite/final-r12/receipt.json')) {
+if (existsSync(`.r12-suite/${finalLabel}/receipt.json`)) {
   const baseline = JSON.parse(readFileSync('.r12-suite/baseline-r12/receipt.json', 'utf8'));
-  const final = JSON.parse(readFileSync('.r12-suite/final-r12/receipt.json', 'utf8'));
+  const final = JSON.parse(readFileSync(`.r12-suite/${finalLabel}/receipt.json`, 'utf8'));
   const passed = new Set();
   for (const row of baseline.files) {
     const log = readFileSync(`.r12-suite/baseline-r12/${row.file}.log`, 'utf8');
@@ -23,6 +24,6 @@ if (existsSync('.r12-suite/final-r12/receipt.json')) {
   const triage = JSON.parse(readFileSync('.r12-suite/triage.json', 'utf8'));
   const original66Remaining = triage.filter(row => finalFailures.includes(row.file.replace(/^tests\//, '') + ' :: ' + row.test));
   const comparison = { newFailures, original66Remaining, harnessNamesNotRun: triage.filter(r => r.file.endsWith('/ph3-local.mjs')), baselineFiles: baseline.files.length, finalFiles: final.files.length };
-  writeFileSync('.r12-suite/comparison.json', JSON.stringify(comparison, null, 2));
+  writeFileSync(`.r12-suite/${finalLabel==='final-r12'?'comparison':'comparison-'+finalLabel}.json`, JSON.stringify(comparison, null, 2));
   console.log({ newFailures: newFailures.length, original66Remaining: original66Remaining.length });
 }

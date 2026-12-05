@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: PMF source arithmetic and wording parity 1
+ok 1 - PMF source arithmetic and wording parity 1
+  ---
+  duration_ms: 8.104
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 2
+ok 2 - PMF source arithmetic and wording parity 2
+  ---
+  duration_ms: 1.0089
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 3
+ok 3 - PMF source arithmetic and wording parity 3
+  ---
+  duration_ms: 0.7738
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 4
+ok 4 - PMF source arithmetic and wording parity 4
+  ---
+  duration_ms: 0.6769
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 5
+ok 5 - PMF source arithmetic and wording parity 5
+  ---
+  duration_ms: 0.6365
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 6
+ok 6 - PMF source arithmetic and wording parity 6
+  ---
+  duration_ms: 0.5697
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 7
+ok 7 - PMF source arithmetic and wording parity 7
+  ---
+  duration_ms: 2.0718
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 8
+ok 8 - PMF source arithmetic and wording parity 8
+  ---
+  duration_ms: 0.5551
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 9
+ok 9 - PMF source arithmetic and wording parity 9
+  ---
+  duration_ms: 0.6516
+  type: 'test'
+  ...
+# Subtest: PMF source arithmetic and wording parity 10
+ok 10 - PMF source arithmetic and wording parity 10
+  ---
+  duration_ms: 0.9997
+  type: 'test'
+  ...
+# Subtest: missing bases retain arithmetic with a visible qualification; explicit conflicts stay unscored
+ok 11 - missing bases retain arithmetic with a visible qualification; explicit conflicts stay unscored
+  ---
+  duration_ms: 1.6164
+  type: 'test'
+  ...
+# Subtest: NPS points never outrank percentage gaps and raw shortfall is not met
+ok 12 - NPS points never outrank percentage gaps and raw shortfall is not met
+  ---
+  duration_ms: 2.4293
+  type: 'test'
+  ...
+# Subtest: feedback quote and whole-line caller classification are preserved
+ok 13 - feedback quote and whole-line caller classification are preserved
+  ---
+  duration_ms: 133.885
+  type: 'test'
+  ...
+# Subtest: hostile input escapes text, and empty, nonfinite, unknown or out-of-range input refuses
+ok 14 - hostile input escapes text, and empty, nonfinite, unknown or out-of-range input refuses
+  ---
+  duration_ms: 10.4468
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1747.9682

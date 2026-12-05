@@ -1,0 +1,68 @@
+TAP version 13
+# (node:20708) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_evolution_tracker market_changes: "in India" gives an India section and no question
+ok 1 - icp_evolution_tracker market_changes: "in India" gives an India section and no question
+  ---
+  duration_ms: 1090.0604
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker market_changes: "United States" gives North America
+ok 2 - icp_evolution_tracker market_changes: "United States" gives North America
+  ---
+  duration_ms: 36.7669
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker market_changes: "Spain" gives Western Europe and Spain
+ok 3 - icp_evolution_tracker market_changes: "Spain" gives Western Europe and Spain
+  ---
+  duration_ms: 39.7859
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker market_changes: "Mexico" gives the outside-regions line and no question
+ok 4 - icp_evolution_tracker market_changes: "Mexico" gives the outside-regions line and no question
+  ---
+  duration_ms: 15.1927
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker market_changes: "not in India" gives no India section
+ok 5 - icp_evolution_tracker market_changes: "not in India" gives no India section
+  ---
+  duration_ms: 27.634
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker market_changes: no country anywhere still gives the question
+ok 6 - icp_evolution_tracker market_changes: no country anywhere still gives the question
+  ---
+  duration_ms: 19.781
+  type: 'test'
+  ...
+# Subtest: Safety net: a named country in any supplied free text field removes the question and gives that region
+ok 7 - Safety net: a named country in any supplied free text field removes the question and gives that region
+  ---
+  duration_ms: 50.157
+  type: 'test'
+  ...
+# Subtest: Safety net respects negation, tentative wording and ignored keys
+ok 8 - Safety net respects negation, tentative wording and ignored keys
+  ---
+  duration_ms: 50.3361
+  type: 'test'
+  ...
+# Subtest: Deal context never overrides a market the seller named
+ok 9 - Deal context never overrides a market the seller named
+  ---
+  duration_ms: 12.7689
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3813.0014

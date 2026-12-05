@@ -249,8 +249,8 @@ async function marketSizing(a) {
         lines.push('Please give country_or_region for an official count.');
     if (!band && supplied === undefined)
         lines.push('Employee band could not be parsed. Give an exact band, for example 50 to 249 employees.');
-    if (supplied !== undefined && region && !EU[clean(region)] && !Object.values(EU).some(x => x.toLowerCase() === clean(region)) && !/^(uk|united kingdom|us|usa|united states|united states of america)$/.test(clean(region)))
-        lines.push(`No free official count is read for ${(0, lookup_ts_1.e)(region)}. Using the seller's figure.`);
+    if (region && official?.source !== 'none' && !EU[clean(region)] && !Object.values(EU).some(x => x.toLowerCase() === clean(region)) && !/^(uk|united kingdom|us|usa|united states|united states of america)$/.test(clean(region)))
+        lines.push(`No free official count is read for ${(0, lookup_ts_1.e)(region)}.${supplied !== undefined ? " Using the seller's figure." : ''}`);
     if (official?.count !== undefined && official.source.includes('Nomis'))
         lines.push('Population: VAT/PAYE registered enterprises; unregistered businesses are not included.');
     if (names.length)

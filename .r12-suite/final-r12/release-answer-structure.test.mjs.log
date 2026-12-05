@@ -1,0 +1,74 @@
+TAP version 13
+# (node:7684) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: structural fixtures cover the complete frozen and actual tools inventory exactly once
+ok 1 - structural fixtures cover the complete frozen and actual tools inventory exactly once
+  ---
+  duration_ms: 100.3202
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: icp_deep_dive
+ok 2 - answer structure and promised role actions: icp_deep_dive
+  ---
+  duration_ms: 1725.0161
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: icp_scoring_model
+ok 3 - answer structure and promised role actions: icp_scoring_model
+  ---
+  duration_ms: 91.9292
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: buyer_group_analyzer
+ok 4 - answer structure and promised role actions: buyer_group_analyzer
+  ---
+  duration_ms: 34.0034
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: tam_sam_som_calculator
+ok 5 - answer structure and promised role actions: tam_sam_som_calculator
+  ---
+  duration_ms: 16.2121
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: lookalike_signal_generator
+ok 6 - answer structure and promised role actions: lookalike_signal_generator
+  ---
+  duration_ms: 25.0659
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: account_prioritization
+ok 7 - answer structure and promised role actions: account_prioritization
+  ---
+  duration_ms: 30.9601
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: icp_gap_analysis
+ok 8 - answer structure and promised role actions: icp_gap_analysis
+  ---
+  duration_ms: 40.9701
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: icp_evolution_tracker
+ok 9 - answer structure and promised role actions: icp_evolution_tracker
+  ---
+  duration_ms: 33.0231
+  type: 'test'
+  ...
+# Subtest: answer structure and promised role actions: icp_interview_synthesizer
+ok 10 - answer structure and promised role actions: icp_interview_synthesizer
+  ---
+  duration_ms: 19.0718
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4135.7474

@@ -1,0 +1,221 @@
+TAP version 13
+# (node:1012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_deep_dive: shares of 7 customers (1/7, 2/7, 4/7) print as whole percentages
+ok 1 - icp_deep_dive: shares of 7 customers (1/7, 2/7, 4/7) print as whole percentages
+  ---
+  duration_ms: 1049.0909
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: odd weights and a success pattern give no long percentage
+ok 2 - icp_scoring_model: odd weights and a success pattern give no long percentage
+  ---
+  duration_ms: 67.6474
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: odd deal and company sizes give no long percentage
+ok 3 - buyer_group_analyzer: odd deal and company sizes give no long percentage
+  ---
+  duration_ms: 34.5931
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: awkward rates print as clean figures with one decimal at most
+ok 4 - tam_sam_som_calculator: awkward rates print as clean figures with one decimal at most
+  ---
+  duration_ms: 66.9519
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: an ICP rate of 12.5 prints as 12.5% (it was rounded to 13% while the sum used 12.5)
+ok 5 - tam_sam_som_calculator: an ICP rate of 12.5 prints as 12.5% (it was rounded to 13% while the sum used 12.5)
+  ---
+  duration_ms: 15.0796
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: a share under 0.05% keeps the run 17 rule (two decimals at most, never 0.0%)
+ok 6 - tam_sam_som_calculator: a share under 0.05% keeps the run 17 rule (two decimals at most, never 0.0%)
+  ---
+  duration_ms: 20.8753
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: odd inputs give no long percentage
+ok 7 - lookalike_signal_generator: odd inputs give no long percentage
+  ---
+  duration_ms: 47.2952
+  type: 'test'
+  ...
+# Subtest: account_prioritization: weights of 33.333333 print as 33.3% and the sum of weights has no float noise
+ok 8 - account_prioritization: weights of 33.333333 print as 33.3% and the sum of weights has no float noise
+  ---
+  duration_ms: 53.5913
+  type: 'test'
+  ...
+# Subtest: account_prioritization: whole-number weights print exactly as before
+ok 9 - account_prioritization: whole-number weights print exactly as before
+  ---
+  duration_ms: 12.878
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: win and churn rates of 23.456789 print with one decimal at most
+ok 10 - icp_gap_analysis: win and churn rates of 23.456789 print with one decimal at most
+  ---
+  duration_ms: 72.1387
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: odd inputs give no long percentage
+ok 11 - icp_evolution_tracker: odd inputs give no long percentage
+  ---
+  duration_ms: 35.599
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer: 3 of 7 interviews (42.857...) prints 43%
+ok 12 - icp_interview_synthesizer: 3 of 7 interviews (42.857...) prints 43%
+  ---
+  duration_ms: 18.0176
+  type: 'test'
+  ...
+# Subtest: scan finding 28 Oct 2026: the interview synthesizer asks only for structured notes (no raw_transcripts, no analysis_focus)
+ok 13 - scan finding 28 Oct 2026: the interview synthesizer asks only for structured notes (no raw_transcripts, no analysis_focus)
+  ---
+  duration_ms: 21.9253
+  type: 'test'
+  ...
+# Subtest: A17-O24: the evolution tracker hint has no year
+ok 14 - A17-O24: the evolution tracker hint has no year
+  ---
+  duration_ms: 3.4679
+  type: 'test'
+  ...
+# Subtest: A17-O24: one spelling, analyze, in the tool texts
+ok 15 - A17-O24: one spelling, analyze, in the tool texts
+  ---
+  duration_ms: 24.4813
+  type: 'test'
+  ...
+# Subtest: A17-O24: the TAM icp_percentage hint and schema agree with what the code accepts (0 to 100)
+ok 16 - A17-O24: the TAM icp_percentage hint and schema agree with what the code accepts (0 to 100)
+  ---
+  duration_ms: 16.9286
+  type: 'test'
+  ...
+# Subtest: A17-O24: the account_prioritization hints give the relationship and timing ranges
+not ok 17 - A17-O24: the account_prioritization hints give the relationship and timing ranges
+  ---
+  duration_ms: 15.1176
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run20-percent-round.test.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /whenever \(Unknown\).*0 to 15 of 100/. Input:
+    
+    '# Account prioritization: some scores are missing, so no order yet\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      'No weights supplied. These are illustrative defaults.\n' +
+      '| Factor | Weight | Source |\n' +
+      '| --- | --- | --- |\n' +
+      '| fit | 40 | Default |\n' +
+      '| intent | 30 | Default |\n' +
+      '| relationship | 15 | Default |\n' +
+      '| timing | 15 | Default |\n' +
+      '\n' +
+      '## Possible scores\n' +
+      'A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.\n' +
+      '\n' +
+      '| Account | Fit | Intent | Relationship | Timing | Possible score | Rank |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- |\n' +
+      '| Lanehop | 0 | 0 | 0 | whenever (not read as now, soon or later; left open) | 0 to 15 of 100 | 1 |\n' +
+      '\n' +
+      '## Next evidence to collect\n' +
+      'Get timing for Lanehop first: it is worth up to 15 points, the most of any missing score, so it can change the order the most. Keep its source and date.\n' +
+      '\n' +
+      'Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: decide which missing score you can get fastest for Lanehop, and get it before anyone is asked to choose between these accounts.\n' +
+      '\n' +
+      'CEO: hold sales time on Lanehop until the missing scores are in; the possible totals alone do not show which account pays back first.\n' +
+      '\n' +
+      'CMO: check whether intent signals exist for Lanehop before campaign spend is split between them.\n' +
+      '\n' +
+      'CRO: check the timing you gave for Lanehop ("whenever") and the buyer action behind it, then run the ranking again.\n' +
+      '\n' +
+      'Demand generation head: fill the missing fit, intent, relationship or timing fields for Lanehop, and flag any score whose source cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Lanehop | 0 | 0 | 0 | whenever (not read as now, soon or later; left open) | 0 to 15 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get timing for Lanehop first: it is worth up to 15 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: decide which missing score you can get fastest for Lanehop, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: hold sales time on Lanehop until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: check whether intent signals exist for Lanehop before campaign spend is split between them.
+    
+    CRO: check the timing you gave for Lanehop ("whenever") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: fill the missing fit, intent, relationship or timing fields for Lanehop, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run20-percent-round.test.mjs:227:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3312.8288

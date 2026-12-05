@@ -1,0 +1,398 @@
+TAP version 13
+# (node:8148) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: M082 freight forwarders India
+ok 1 - M082 freight forwarders India
+  ---
+  duration_ms: 2882.8114
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Philippines
+ok 2 - M082 freight forwarders Philippines
+  ---
+  duration_ms: 264.11
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Bahrain
+ok 3 - M082 freight forwarders Bahrain
+  ---
+  duration_ms: 844.1919
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Austria
+ok 4 - M082 freight forwarders Austria
+  ---
+  duration_ms: 246.7924
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Luxembourg
+ok 5 - M082 freight forwarders Luxembourg
+  ---
+  duration_ms: 261.4719
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Italy
+ok 6 - M082 freight forwarders Italy
+  ---
+  duration_ms: 284.5759
+  type: 'test'
+  ...
+# Subtest: M082 freight forwarders Sweden
+ok 7 - M082 freight forwarders Sweden
+  ---
+  duration_ms: 249.3418
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Malaysia
+ok 8 - M082 commercial banks Malaysia
+  ---
+  duration_ms: 306.7828
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Qatar
+ok 9 - M082 commercial banks Qatar
+  ---
+  duration_ms: 247.9411
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks United Kingdom
+ok 10 - M082 commercial banks United Kingdom
+  ---
+  duration_ms: 1168.9038
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Germany
+ok 11 - M082 commercial banks Germany
+  ---
+  duration_ms: 738.0921
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Spain
+ok 12 - M082 commercial banks Spain
+  ---
+  duration_ms: 208.7932
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Finland
+ok 13 - M082 commercial banks Finland
+  ---
+  duration_ms: 143.925
+  type: 'test'
+  ...
+# Subtest: M082 commercial banks Canada
+ok 14 - M082 commercial banks Canada
+  ---
+  duration_ms: 141.9092
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups Indonesia
+ok 15 - M082 hotel groups Indonesia
+  ---
+  duration_ms: 116.8255
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups Saudi Arabia
+ok 16 - M082 hotel groups Saudi Arabia
+  ---
+  duration_ms: 124.5201
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups Kuwait
+ok 17 - M082 hotel groups Kuwait
+  ---
+  duration_ms: 117.5477
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups France
+ok 18 - M082 hotel groups France
+  ---
+  duration_ms: 123.6494
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups Switzerland
+ok 19 - M082 hotel groups Switzerland
+  ---
+  duration_ms: 126.8707
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups Greece
+ok 20 - M082 hotel groups Greece
+  ---
+  duration_ms: 133.8477
+  type: 'test'
+  ...
+# Subtest: M082 hotel groups United States
+ok 21 - M082 hotel groups United States
+  ---
+  duration_ms: 123.7553
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Singapore
+ok 22 - M082 contact centre operators Singapore
+  ---
+  duration_ms: 146.3509
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators United Arab Emirates
+ok 23 - M082 contact centre operators United Arab Emirates
+  ---
+  duration_ms: 179.5279
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Oman
+ok 24 - M082 contact centre operators Oman
+  ---
+  duration_ms: 169.2748
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Belgium
+ok 25 - M082 contact centre operators Belgium
+  ---
+  duration_ms: 192.243
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Netherlands
+ok 26 - M082 contact centre operators Netherlands
+  ---
+  duration_ms: 494.908
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Portugal
+ok 27 - M082 contact centre operators Portugal
+  ---
+  duration_ms: 103.3567
+  type: 'test'
+  ...
+# Subtest: M082 contact centre operators Norway
+ok 28 - M082 contact centre operators Norway
+  ---
+  duration_ms: 122.3876
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms India
+ok 29 - M082 IT services firms India
+  ---
+  duration_ms: 160.5849
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Philippines
+ok 30 - M082 IT services firms Philippines
+  ---
+  duration_ms: 475.3524
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Bahrain
+ok 31 - M082 IT services firms Bahrain
+  ---
+  duration_ms: 98.9564
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Austria
+ok 32 - M082 IT services firms Austria
+  ---
+  duration_ms: 103.7514
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Luxembourg
+ok 33 - M082 IT services firms Luxembourg
+  ---
+  duration_ms: 213.3354
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Italy
+ok 34 - M082 IT services firms Italy
+  ---
+  duration_ms: 171.2323
+  type: 'test'
+  ...
+# Subtest: M082 IT services firms Sweden
+ok 35 - M082 IT services firms Sweden
+  ---
+  duration_ms: 532.2497
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Malaysia
+ok 36 - M082 mobile network operators Malaysia
+  ---
+  duration_ms: 1001.9147
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Qatar
+ok 37 - M082 mobile network operators Qatar
+  ---
+  duration_ms: 621.2168
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators United Kingdom
+ok 38 - M082 mobile network operators United Kingdom
+  ---
+  duration_ms: 229.0928
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Germany
+ok 39 - M082 mobile network operators Germany
+  ---
+  duration_ms: 214.7234
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Spain
+ok 40 - M082 mobile network operators Spain
+  ---
+  duration_ms: 863.7104
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Finland
+ok 41 - M082 mobile network operators Finland
+  ---
+  duration_ms: 157.9105
+  type: 'test'
+  ...
+# Subtest: M082 mobile network operators Canada
+ok 42 - M082 mobile network operators Canada
+  ---
+  duration_ms: 132.2207
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers Indonesia
+ok 43 - M082 managed security providers Indonesia
+  ---
+  duration_ms: 186.2544
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers Saudi Arabia
+ok 44 - M082 managed security providers Saudi Arabia
+  ---
+  duration_ms: 146.9472
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers Kuwait
+ok 45 - M082 managed security providers Kuwait
+  ---
+  duration_ms: 155.44
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers France
+ok 46 - M082 managed security providers France
+  ---
+  duration_ms: 157.3263
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers Switzerland
+ok 47 - M082 managed security providers Switzerland
+  ---
+  duration_ms: 183.0144
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers Greece
+ok 48 - M082 managed security providers Greece
+  ---
+  duration_ms: 182.7504
+  type: 'test'
+  ...
+# Subtest: M082 managed security providers United States
+ok 49 - M082 managed security providers United States
+  ---
+  duration_ms: 271.028
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Singapore
+ok 50 - M082 platform engineering teams Singapore
+  ---
+  duration_ms: 973.6146
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams United Arab Emirates
+ok 51 - M082 platform engineering teams United Arab Emirates
+  ---
+  duration_ms: 136.4676
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Oman
+ok 52 - M082 platform engineering teams Oman
+  ---
+  duration_ms: 152.8799
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Belgium
+ok 53 - M082 platform engineering teams Belgium
+  ---
+  duration_ms: 160.0027
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Netherlands
+ok 54 - M082 platform engineering teams Netherlands
+  ---
+  duration_ms: 174.4005
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Portugal
+ok 55 - M082 platform engineering teams Portugal
+  ---
+  duration_ms: 191.5677
+  type: 'test'
+  ...
+# Subtest: M082 platform engineering teams Norway
+ok 56 - M082 platform engineering teams Norway
+  ---
+  duration_ms: 225.8944
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams India
+ok 57 - M082 customer support teams India
+  ---
+  duration_ms: 242.7521
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Philippines
+ok 58 - M082 customer support teams Philippines
+  ---
+  duration_ms: 332.4165
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Bahrain
+ok 59 - M082 customer support teams Bahrain
+  ---
+  duration_ms: 339.3413
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Austria
+ok 60 - M082 customer support teams Austria
+  ---
+  duration_ms: 172.3359
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Luxembourg
+ok 61 - M082 customer support teams Luxembourg
+  ---
+  duration_ms: 812.9568
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Italy
+ok 62 - M082 customer support teams Italy
+  ---
+  duration_ms: 195.5754
+  type: 'test'
+  ...
+# Subtest: M082 customer support teams Sweden
+ok 63 - M082 customer support teams Sweden
+  ---
+  duration_ms: 189.1526
+  type: 'test'
+  ...
+# Subtest: M082 matrix size
+ok 64 - M082 matrix size
+  ---
+  duration_ms: 0.3289
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23490.5579

@@ -1,0 +1,41 @@
+{
+  "label": "final-polish-role-debug",
+  "started": "2026-12-05T13:52:53.851Z",
+  "files": [
+    {
+      "file": "lookup-r12-roles.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R12 roles: missing seller function produces a prompt instead of empty role labels"
+      ],
+      "ms": 3107
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:52:56.963Z",
+  "totals": {
+    "files": 1,
+    "tests": 4,
+    "pass": 3,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}

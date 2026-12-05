@@ -1,0 +1,1202 @@
+TAP version 13
+# (node:2216) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/verticals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: hotel operating system with built in payments: sector vertical-saas
+ok 1 - hotel operating system with built in payments: sector vertical-saas
+  ---
+  duration_ms: 161.2955
+  type: 'test'
+  ...
+# Subtest: hotel operating system with built in payments: model saas
+ok 2 - hotel operating system with built in payments: model saas
+  ---
+  duration_ms: 104.2679
+  type: 'test'
+  ...
+# Subtest: hotel operating system, product named first and payments listed first: sector vertical-saas
+ok 3 - hotel operating system, product named first and payments listed first: sector vertical-saas
+  ---
+  duration_ms: 1.7991
+  type: 'test'
+  ...
+# Subtest: hotel operating system, product named first and payments listed first: model saas
+ok 4 - hotel operating system, product named first and payments listed first: model saas
+  ---
+  duration_ms: 11.3606
+  type: 'test'
+  ...
+# Subtest: hospitality management system with a long description cut at 'for': sector vertical-saas
+ok 5 - hospitality management system with a long description cut at 'for': sector vertical-saas
+  ---
+  duration_ms: 1.8047
+  type: 'test'
+  ...
+# Subtest: hospitality management system with a long description cut at 'for': model saas
+ok 6 - hospitality management system with a long description cut at 'for': model saas
+  ---
+  duration_ms: 1.7237
+  type: 'test'
+  ...
+# Subtest: retail and distribution management package: sector vertical-saas
+ok 7 - retail and distribution management package: sector vertical-saas
+  ---
+  duration_ms: 3.0614
+  type: 'test'
+  ...
+# Subtest: retail and distribution management package: model saas
+ok 8 - retail and distribution management package: model saas
+  ---
+  duration_ms: 3.3332
+  type: 'test'
+  ...
+# Subtest: ERP and POS for retail, restaurants and distribution (text cut at 'for'): sector vertical-saas
+ok 9 - ERP and POS for retail, restaurants and distribution (text cut at 'for'): sector vertical-saas
+  ---
+  duration_ms: 4.2719
+  type: 'test'
+  ...
+# Subtest: ERP and POS for retail, restaurants and distribution (text cut at 'for'): model saas
+ok 10 - ERP and POS for retail, restaurants and distribution (text cut at 'for'): model saas
+  ---
+  duration_ms: 3.4669
+  type: 'test'
+  ...
+# Subtest: ERP named by trade, with an invoicing feature word: sector vertical-saas
+ok 11 - ERP named by trade, with an invoicing feature word: sector vertical-saas
+  ---
+  duration_ms: 1.2262
+  type: 'test'
+  ...
+# Subtest: ERP named by trade, with an invoicing feature word: model saas
+ok 12 - ERP named by trade, with an invoicing feature word: model saas
+  ---
+  duration_ms: 1.412
+  type: 'test'
+  ...
+# Subtest: the same retail ERP, product description only in the second text and a stock word in the deal text: sector vertical-saas
+ok 13 - the same retail ERP, product description only in the second text and a stock word in the deal text: sector vertical-saas
+  ---
+  duration_ms: 1.3006
+  type: 'test'
+  ...
+# Subtest: the same retail ERP, product description only in the second text and a stock word in the deal text: model saas
+ok 14 - the same retail ERP, product description only in the second text and a stock word in the deal text: model saas
+  ---
+  duration_ms: 1.1792
+  type: 'test'
+  ...
+# Subtest: restaurant point of sale and kitchen software with payments: sector vertical-saas
+ok 15 - restaurant point of sale and kitchen software with payments: sector vertical-saas
+  ---
+  duration_ms: 1.0523
+  type: 'test'
+  ...
+# Subtest: restaurant point of sale and kitchen software with payments: model saas
+ok 16 - restaurant point of sale and kitchen software with payments: model saas
+  ---
+  duration_ms: 2.1218
+  type: 'test'
+  ...
+# Subtest: school management software with fee collection: sector vertical-saas
+ok 17 - school management software with fee collection: sector vertical-saas
+  ---
+  duration_ms: 1.1847
+  type: 'test'
+  ...
+# Subtest: school management software with fee collection: model saas
+ok 18 - school management software with fee collection: model saas
+  ---
+  duration_ms: 4.1762
+  type: 'test'
+  ...
+# Subtest: studio management software for gyms: sector vertical-saas
+ok 19 - studio management software for gyms: sector vertical-saas
+  ---
+  duration_ms: 1.4026
+  type: 'test'
+  ...
+# Subtest: studio management software for gyms: model saas
+ok 20 - studio management software for gyms: model saas
+  ---
+  duration_ms: 2.2767
+  type: 'test'
+  ...
+# Subtest: hotel system described in pieces (a plan line, a pain, a capability), payments embedded: sector vertical-saas
+ok 21 - hotel system described in pieces (a plan line, a pain, a capability), payments embedded: sector vertical-saas
+  ---
+  duration_ms: 3.4393
+  type: 'test'
+  ...
+# Subtest: hotel system described in pieces (a plan line, a pain, a capability), payments embedded: model saas
+ok 22 - hotel system described in pieces (a plan line, a pain, a capability), payments embedded: model saas
+  ---
+  duration_ms: 3.7332
+  type: 'test'
+  ...
+# Subtest: retail chain system described in pieces: sector vertical-saas
+ok 23 - retail chain system described in pieces: sector vertical-saas
+  ---
+  duration_ms: 1.8094
+  type: 'test'
+  ...
+# Subtest: retail chain system described in pieces: model saas
+ok 24 - retail chain system described in pieces: model saas
+  ---
+  duration_ms: 2.3214
+  type: 'test'
+  ...
+# Subtest: membership software for yoga studios and gyms: sector vertical-saas
+ok 25 - membership software for yoga studios and gyms: sector vertical-saas
+  ---
+  duration_ms: 0.9473
+  type: 'test'
+  ...
+# Subtest: membership software for yoga studios and gyms: model saas
+ok 26 - membership software for yoga studios and gyms: model saas
+  ---
+  duration_ms: 1.6859
+  type: 'test'
+  ...
+# Subtest: childcare centre software with fee billing: sector vertical-saas
+ok 27 - childcare centre software with fee billing: sector vertical-saas
+  ---
+  duration_ms: 1.1173
+  type: 'test'
+  ...
+# Subtest: childcare centre software with fee billing: model saas
+ok 28 - childcare centre software with fee billing: model saas
+  ---
+  duration_ms: 1.9339
+  type: 'test'
+  ...
+# Subtest: donor management for nonprofits: sector vertical-saas
+ok 29 - donor management for nonprofits: sector vertical-saas
+  ---
+  duration_ms: 0.8317
+  type: 'test'
+  ...
+# Subtest: donor management for nonprofits: model saas
+ok 30 - donor management for nonprofits: model saas
+  ---
+  duration_ms: 0.9644
+  type: 'test'
+  ...
+# Subtest: CRM built for real estate agents: sector vertical-saas
+ok 31 - CRM built for real estate agents: sector vertical-saas
+  ---
+  duration_ms: 0.7932
+  type: 'test'
+  ...
+# Subtest: CRM built for real estate agents: model saas
+ok 32 - CRM built for real estate agents: model saas
+  ---
+  duration_ms: 0.926
+  type: 'test'
+  ...
+# Subtest: car rental system with payments: sector vertical-saas
+ok 33 - car rental system with payments: sector vertical-saas
+  ---
+  duration_ms: 1.1578
+  type: 'test'
+  ...
+# Subtest: car rental system with payments: model saas
+ok 34 - car rental system with payments: model saas
+  ---
+  duration_ms: 1.9212
+  type: 'test'
+  ...
+# Subtest: digital transformation consultancy building apps for retail banks: sector ites
+ok 35 - digital transformation consultancy building apps for retail banks: sector ites
+  ---
+  duration_ms: 1.3109
+  type: 'test'
+  ...
+# Subtest: digital transformation consultancy building apps for retail banks: model services
+ok 36 - digital transformation consultancy building apps for retail banks: model services
+  ---
+  duration_ms: 2.2965
+  type: 'test'
+  ...
+# Subtest: knowledge process outsourcing for investment banks: sector ites
+ok 37 - knowledge process outsourcing for investment banks: sector ites
+  ---
+  duration_ms: 3.1093
+  type: 'test'
+  ...
+# Subtest: knowledge process outsourcing for investment banks: model services
+ok 38 - knowledge process outsourcing for investment banks: model services
+  ---
+  duration_ms: 2.1579
+  type: 'test'
+  ...
+# Subtest: nearshore development company with dedicated teams for fintech startups: sector ites
+ok 39 - nearshore development company with dedicated teams for fintech startups: sector ites
+  ---
+  duration_ms: 0.7932
+  type: 'test'
+  ...
+# Subtest: nearshore development company with dedicated teams for fintech startups: model services
+ok 40 - nearshore development company with dedicated teams for fintech startups: model services
+  ---
+  duration_ms: 0.9496
+  type: 'test'
+  ...
+# Subtest: deepfake detection for contact centres is security: sector cybersecurity
+ok 41 - deepfake detection for contact centres is security: sector cybersecurity
+  ---
+  duration_ms: 1.3531
+  type: 'test'
+  ...
+# Subtest: satellite internet provider: sector telecom
+ok 42 - satellite internet provider: sector telecom
+  ---
+  duration_ms: 0.8989
+  type: 'test'
+  ...
+# Subtest: satellite internet provider: model connectivity
+ok 43 - satellite internet provider: model connectivity
+  ---
+  duration_ms: 1.4312
+  type: 'test'
+  ...
+# Subtest: crypto exchange and custody: sector fintech
+ok 44 - crypto exchange and custody: sector fintech
+  ---
+  duration_ms: 1.7212
+  type: 'test'
+  ...
+# Subtest: returns management platform for online retailers is logistics: sector logistics-tech
+ok 45 - returns management platform for online retailers is logistics: sector logistics-tech
+  ---
+  duration_ms: 0.6653
+  type: 'test'
+  ...
+# Subtest: returns management platform for online retailers is logistics: model saas
+ok 46 - returns management platform for online retailers is logistics: model saas
+  ---
+  duration_ms: 1.5822
+  type: 'test'
+  ...
+# Subtest: applicant tracking is SaaS: sector saas
+ok 47 - applicant tracking is SaaS: sector saas
+  ---
+  duration_ms: 0.8608
+  type: 'test'
+  ...
+# Subtest: applicant tracking is SaaS: model saas
+ok 48 - applicant tracking is SaaS: model saas
+  ---
+  duration_ms: 1.2965
+  type: 'test'
+  ...
+# Subtest: survey platform is SaaS: sector saas
+ok 49 - survey platform is SaaS: sector saas
+  ---
+  duration_ms: 0.6371
+  type: 'test'
+  ...
+# Subtest: survey platform is SaaS: model saas
+ok 50 - survey platform is SaaS: model saas
+  ---
+  duration_ms: 1.2769
+  type: 'test'
+  ...
+# Subtest: shaped: technology services firm, segments are payments and banking: sector ites
+ok 51 - shaped: technology services firm, segments are payments and banking: sector ites
+  ---
+  duration_ms: 0.9043
+  type: 'test'
+  ...
+# Subtest: shaped: technology services firm, segments are payments and banking: model services
+ok 52 - shaped: technology services firm, segments are payments and banking: model services
+  ---
+  duration_ms: 0.8742
+  type: 'test'
+  ...
+# Subtest: shaped: engineering services company, pain text full of KYC and fraud: sector ites
+ok 53 - shaped: engineering services company, pain text full of KYC and fraud: sector ites
+  ---
+  duration_ms: 1.0876
+  type: 'test'
+  ...
+# Subtest: shaped: engineering services company, pain text full of KYC and fraud: model services
+ok 54 - shaped: engineering services company, pain text full of KYC and fraud: model services
+  ---
+  duration_ms: 1.0516
+  type: 'test'
+  ...
+# Subtest: shaped: AI-native business process services for lenders: sector ites
+ok 55 - shaped: AI-native business process services for lenders: sector ites
+  ---
+  duration_ms: 1.709
+  type: 'test'
+  ...
+# Subtest: shaped: AI-native business process services for lenders: model services
+ok 56 - shaped: AI-native business process services for lenders: model services
+  ---
+  duration_ms: 0.9286
+  type: 'test'
+  ...
+# Subtest: shaped: contact centre company serving telecom operators and banks: sector ites
+ok 57 - shaped: contact centre company serving telecom operators and banks: sector ites
+  ---
+  duration_ms: 0.5128
+  type: 'test'
+  ...
+# Subtest: shaped: contact centre company serving telecom operators and banks: model services
+ok 58 - shaped: contact centre company serving telecom operators and banks: model services
+  ---
+  duration_ms: 0.6375
+  type: 'test'
+  ...
+# Subtest: shaped: analytics and data engineering services firm, pain text full of fraud and lending: sector ites
+ok 59 - shaped: analytics and data engineering services firm, pain text full of fraud and lending: sector ites
+  ---
+  duration_ms: 0.4701
+  type: 'test'
+  ...
+# Subtest: shaped: analytics and data engineering services firm, pain text full of fraud and lending: model services
+ok 60 - shaped: analytics and data engineering services firm, pain text full of fraud and lending: model services
+  ---
+  duration_ms: 0.6177
+  type: 'test'
+  ...
+# Subtest: shaped: finance and accounting outsourcing, work items are accounts payable and receivable: sector ites
+ok 61 - shaped: finance and accounting outsourcing, work items are accounts payable and receivable: sector ites
+  ---
+  duration_ms: 0.8968
+  type: 'test'
+  ...
+# Subtest: shaped: finance and accounting outsourcing, work items are accounts payable and receivable: model services
+ok 62 - shaped: finance and accounting outsourcing, work items are accounts payable and receivable: model services
+  ---
+  duration_ms: 1.0127
+  type: 'test'
+  ...
+# Subtest: shaped: global capability centre as a service for fintech startups: sector ites
+ok 63 - shaped: global capability centre as a service for fintech startups: sector ites
+  ---
+  duration_ms: 1.8201
+  type: 'test'
+  ...
+# Subtest: shaped: global capability centre as a service for fintech startups: model services
+ok 64 - shaped: global capability centre as a service for fintech startups: model services
+  ---
+  duration_ms: 1.4225
+  type: 'test'
+  ...
+# Subtest: shaped: a lending platform for banks stays fintech: sector fintech
+ok 65 - shaped: a lending platform for banks stays fintech: sector fintech
+  ---
+  duration_ms: 0.729
+  type: 'test'
+  ...
+# Subtest: shaped: human risk platform whose segments are banks: sector cybersecurity
+ok 66 - shaped: human risk platform whose segments are banks: sector cybersecurity
+  ---
+  duration_ms: 0.7041
+  type: 'test'
+  ...
+# Subtest: shaped: human risk platform whose segments are banks: model saas
+ok 67 - shaped: human risk platform whose segments are banks: model saas
+  ---
+  duration_ms: 0.9181
+  type: 'test'
+  ...
+# Subtest: shaped: build and test service whose segments include fintech and banks: sector software
+ok 68 - shaped: build and test service whose segments include fintech and banks: sector software
+  ---
+  duration_ms: 0.6226
+  type: 'test'
+  ...
+# Subtest: shaped: build and test service whose segments include fintech and banks: model saas
+ok 69 - shaped: build and test service whose segments include fintech and banks: model saas
+  ---
+  duration_ms: 0.6108
+  type: 'test'
+  ...
+# Subtest: shaped: digital freight forwarder with a tracking portal: sector logistics-tech
+ok 70 - shaped: digital freight forwarder with a tracking portal: sector logistics-tech
+  ---
+  duration_ms: 0.7264
+  type: 'test'
+  ...
+# Subtest: shaped: digital freight forwarder with a tracking portal: model services
+ok 71 - shaped: digital freight forwarder with a tracking portal: model services
+  ---
+  duration_ms: 0.982
+  type: 'test'
+  ...
+# Subtest: shaped: control tower whose segments include freight forwarders stays a subscription: sector logistics-tech
+ok 72 - shaped: control tower whose segments include freight forwarders stays a subscription: sector logistics-tech
+  ---
+  duration_ms: 0.9797
+  type: 'test'
+  ...
+# Subtest: shaped: control tower whose segments include freight forwarders stays a subscription: model saas
+ok 73 - shaped: control tower whose segments include freight forwarders stays a subscription: model saas
+  ---
+  duration_ms: 1.0267
+  type: 'test'
+  ...
+# Subtest: shaped: hotel operating system, pain about payment reconciliation: sector vertical-saas
+ok 74 - shaped: hotel operating system, pain about payment reconciliation: sector vertical-saas
+  ---
+  duration_ms: 0.5564
+  type: 'test'
+  ...
+# Subtest: shaped: hotel operating system, pain about payment reconciliation: model saas
+ok 75 - shaped: hotel operating system, pain about payment reconciliation: model saas
+  ---
+  duration_ms: 1.1118
+  type: 'test'
+  ...
+# Subtest: shaped: ERP and billing for supermarkets, restaurants and distributors: sector vertical-saas
+ok 76 - shaped: ERP and billing for supermarkets, restaurants and distributors: sector vertical-saas
+  ---
+  duration_ms: 0.7485
+  type: 'test'
+  ...
+# Subtest: shaped: ERP and billing for supermarkets, restaurants and distributors: model saas
+ok 77 - shaped: ERP and billing for supermarkets, restaurants and distributors: model saas
+  ---
+  duration_ms: 2.2715
+  type: 'test'
+  ...
+# Subtest: express parcel and freight company: sector logistics-tech
+ok 78 - express parcel and freight company: sector logistics-tech
+  ---
+  duration_ms: 0.696
+  type: 'test'
+  ...
+# Subtest: express parcel and freight company: model services
+ok 79 - express parcel and freight company: model services
+  ---
+  duration_ms: 1.9676
+  type: 'test'
+  ...
+# Subtest: professional services firm that designs, builds and runs operations: sector ites
+ok 80 - professional services firm that designs, builds and runs operations: sector ites
+  ---
+  duration_ms: 1.2369
+  type: 'test'
+  ...
+# Subtest: professional services firm that designs, builds and runs operations: model services
+ok 81 - professional services firm that designs, builds and runs operations: model services
+  ---
+  duration_ms: 1.2465
+  type: 'test'
+  ...
+# Subtest: cloud communications platform with voice, SMS and video APIs: sector telecom
+ok 82 - cloud communications platform with voice, SMS and video APIs: sector telecom
+  ---
+  duration_ms: 0.6184
+  type: 'test'
+  ...
+# Subtest: cloud communications platform with voice, SMS and video APIs: model transactions
+ok 83 - cloud communications platform with voice, SMS and video APIs: model transactions
+  ---
+  duration_ms: 3.566
+  type: 'test'
+  ...
+# Subtest: frontend cloud for deploying web apps: sector software
+ok 84 - frontend cloud for deploying web apps: sector software
+  ---
+  duration_ms: 0.567
+  type: 'test'
+  ...
+# Subtest: frontend cloud for deploying web apps: model saas
+ok 85 - frontend cloud for deploying web apps: model saas
+  ---
+  duration_ms: 1.0794
+  type: 'test'
+  ...
+# Subtest: connected workspace for notes, docs and wikis: sector saas
+ok 86 - connected workspace for notes, docs and wikis: sector saas
+  ---
+  duration_ms: 0.3806
+  type: 'test'
+  ...
+# Subtest: connected workspace for notes, docs and wikis: model saas
+ok 87 - connected workspace for notes, docs and wikis: model saas
+  ---
+  duration_ms: 0.4627
+  type: 'test'
+  ...
+# Subtest: auto repair shops: sector vertical-saas
+ok 88 - auto repair shops: sector vertical-saas
+  ---
+  duration_ms: 0.769
+  type: 'test'
+  ...
+# Subtest: auto repair shops: model saas
+ok 89 - auto repair shops: model saas
+  ---
+  duration_ms: 1.54
+  type: 'test'
+  ...
+# Subtest: tax professionals: sector vertical-saas
+ok 90 - tax professionals: sector vertical-saas
+  ---
+  duration_ms: 0.7914
+  type: 'test'
+  ...
+# Subtest: tax professionals: model saas
+ok 91 - tax professionals: model saas
+  ---
+  duration_ms: 1.5109
+  type: 'test'
+  ...
+# Subtest: municipalities: sector vertical-saas
+ok 92 - municipalities: sector vertical-saas
+  ---
+  duration_ms: 0.6457
+  type: 'test'
+  ...
+# Subtest: municipalities: model saas
+ok 93 - municipalities: model saas
+  ---
+  duration_ms: 1.379
+  type: 'test'
+  ...
+# Subtest: solar installers: sector vertical-saas
+ok 94 - solar installers: sector vertical-saas
+  ---
+  duration_ms: 0.6698
+  type: 'test'
+  ...
+# Subtest: solar installers: model saas
+ok 95 - solar installers: model saas
+  ---
+  duration_ms: 1.3831
+  type: 'test'
+  ...
+# Subtest: mills and exporters ERP: sector vertical-saas
+ok 96 - mills and exporters ERP: sector vertical-saas
+  ---
+  duration_ms: 0.5607
+  type: 'test'
+  ...
+# Subtest: mills and exporters ERP: model saas
+ok 97 - mills and exporters ERP: model saas
+  ---
+  duration_ms: 0.7195
+  type: 'test'
+  ...
+# Subtest: church management system: sector vertical-saas
+ok 98 - church management system: sector vertical-saas
+  ---
+  duration_ms: 0.6421
+  type: 'test'
+  ...
+# Subtest: church management system: model saas
+ok 99 - church management system: model saas
+  ---
+  duration_ms: 0.6835
+  type: 'test'
+  ...
+# Subtest: airline software: sector vertical-saas
+ok 100 - airline software: sector vertical-saas
+  ---
+  duration_ms: 0.6791
+  type: 'test'
+  ...
+# Subtest: airline software: model saas
+ok 101 - airline software: model saas
+  ---
+  duration_ms: 1.2947
+  type: 'test'
+  ...
+# Subtest: bookshop point of sale: sector vertical-saas
+ok 102 - bookshop point of sale: sector vertical-saas
+  ---
+  duration_ms: 0.6284
+  type: 'test'
+  ...
+# Subtest: bookshop point of sale: model saas
+ok 103 - bookshop point of sale: model saas
+  ---
+  duration_ms: 1.1822
+  type: 'test'
+  ...
+# Subtest: analytics for game studios stays software or SaaS, not a trade: model saas
+ok 104 - analytics for game studios stays software or SaaS, not a trade: model saas
+  ---
+  duration_ms: 0.9511
+  type: 'test'
+  ...
+# Subtest: CRM for agencies stays SaaS: sector saas
+ok 105 - CRM for agencies stays SaaS: sector saas
+  ---
+  duration_ms: 0.4462
+  type: 'test'
+  ...
+# Subtest: CRM for agencies stays SaaS: model saas
+ok 106 - CRM for agencies stays SaaS: model saas
+  ---
+  duration_ms: 0.6002
+  type: 'test'
+  ...
+# Subtest: warehouse software for wholesalers and distributors stays logistics: sector logistics-tech
+ok 107 - warehouse software for wholesalers and distributors stays logistics: sector logistics-tech
+  ---
+  duration_ms: 0.6735
+  type: 'test'
+  ...
+# Subtest: cloud security for manufacturers stays cybersecurity: sector cybersecurity
+ok 108 - cloud security for manufacturers stays cybersecurity: sector cybersecurity
+  ---
+  duration_ms: 0.4619
+  type: 'test'
+  ...
+# Subtest: expense management for hotels and restaurants stays fintech: sector fintech
+ok 109 - expense management for hotels and restaurants stays fintech: sector fintech
+  ---
+  duration_ms: 0.5399
+  type: 'test'
+  ...
+# Subtest: offshore development centre for fintech and insurance companies: sector ites
+ok 110 - offshore development centre for fintech and insurance companies: sector ites
+  ---
+  duration_ms: 0.5459
+  type: 'test'
+  ...
+# Subtest: offshore development centre for fintech and insurance companies: model services
+ok 111 - offshore development centre for fintech and insurance companies: model services
+  ---
+  duration_ms: 0.7077
+  type: 'test'
+  ...
+# Subtest: human annotators for model builders: sector ites
+ok 112 - human annotators for model builders: sector ites
+  ---
+  duration_ms: 0.574
+  type: 'test'
+  ...
+# Subtest: human annotators for model builders: model services
+ok 113 - human annotators for model builders: model services
+  ---
+  duration_ms: 0.659
+  type: 'test'
+  ...
+# Subtest: AI-powered managed detection and response with bank customers: sector cybersecurity
+ok 114 - AI-powered managed detection and response with bank customers: sector cybersecurity
+  ---
+  duration_ms: 0.4021
+  type: 'test'
+  ...
+# Subtest: AI-powered managed detection and response with bank customers: model services
+ok 115 - AI-powered managed detection and response with bank customers: model services
+  ---
+  duration_ms: 0.5498
+  type: 'test'
+  ...
+# Subtest: payments platform for restaurants stays fintech: sector fintech
+ok 116 - payments platform for restaurants stays fintech: sector fintech
+  ---
+  duration_ms: 1.2965
+  type: 'test'
+  ...
+# Subtest: warehouse management software for retailers stays logistics: sector logistics-tech
+ok 117 - warehouse management software for retailers stays logistics: sector logistics-tech
+  ---
+  duration_ms: 0.6693
+  type: 'test'
+  ...
+# Subtest: billing software for subscription businesses stays SaaS: sector saas
+ok 118 - billing software for subscription businesses stays SaaS: sector saas
+  ---
+  duration_ms: 0.9784
+  type: 'test'
+  ...
+# Subtest: a security awareness tool for hotels stays cybersecurity: sector cybersecurity
+ok 119 - a security awareness tool for hotels stays cybersecurity: sector cybersecurity
+  ---
+  duration_ms: 0.4642
+  type: 'test'
+  ...
+# Subtest: AI agents for hotels stay AI native: sector ai-native
+ok 120 - AI agents for hotels stay AI native: sector ai-native
+  ---
+  duration_ms: 1.6029
+  type: 'test'
+  ...
+# Subtest: software engineering services firm with bank clients: sector ites
+ok 121 - software engineering services firm with bank clients: sector ites
+  ---
+  duration_ms: 0.6141
+  type: 'test'
+  ...
+# Subtest: software engineering services firm with bank clients: model services
+ok 122 - software engineering services firm with bank clients: model services
+  ---
+  duration_ms: 0.7709
+  type: 'test'
+  ...
+# Subtest: technology services company that calls its method AI native: sector ites
+ok 123 - technology services company that calls its method AI native: sector ites
+  ---
+  duration_ms: 0.7159
+  type: 'test'
+  ...
+# Subtest: technology services company that calls its method AI native: model services
+ok 124 - technology services company that calls its method AI native: model services
+  ---
+  duration_ms: 0.8025
+  type: 'test'
+  ...
+# Subtest: managed data services company, clients in banking: sector ites
+ok 125 - managed data services company, clients in banking: sector ites
+  ---
+  duration_ms: 0.4756
+  type: 'test'
+  ...
+# Subtest: managed data services company, clients in banking: model services
+ok 126 - managed data services company, clients in banking: model services
+  ---
+  duration_ms: 0.6478
+  type: 'test'
+  ...
+# Subtest: financial operations outsourcing with crime compliance listed: sector ites
+ok 127 - financial operations outsourcing with crime compliance listed: sector ites
+  ---
+  duration_ms: 0.5327
+  type: 'test'
+  ...
+# Subtest: financial operations outsourcing with crime compliance listed: model services
+ok 128 - financial operations outsourcing with crime compliance listed: model services
+  ---
+  duration_ms: 0.8466
+  type: 'test'
+  ...
+# Subtest: services firm text read together with lending words: sector ites
+ok 129 - services firm text read together with lending words: sector ites
+  ---
+  duration_ms: 0.8713
+  type: 'test'
+  ...
+# Subtest: services firm text read together with lending words: model services
+ok 130 - services firm text read together with lending words: model services
+  ---
+  duration_ms: 1.0271
+  type: 'test'
+  ...
+# Subtest: product firm that only sells to banks stays fintech: sector fintech
+ok 131 - product firm that only sells to banks stays fintech: sector fintech
+  ---
+  duration_ms: 0.6146
+  type: 'test'
+  ...
+# Subtest: payments gateway with managed services option stays fintech: sector fintech
+ok 132 - payments gateway with managed services option stays fintech: sector fintech
+  ---
+  duration_ms: 0.6511
+  type: 'test'
+  ...
+# Subtest: buyer's industry still names the sector when the seller names none (owner decision pending, unchanged): sector fintech
+ok 133 - buyer's industry still names the sector when the seller names none (owner decision pending, unchanged): sector fintech
+  ---
+  duration_ms: 0.6679
+  type: 'test'
+  ...
+# Subtest: tech enabled freight forwarder: sector logistics-tech
+ok 134 - tech enabled freight forwarder: sector logistics-tech
+  ---
+  duration_ms: 0.5918
+  type: 'test'
+  ...
+# Subtest: tech enabled freight forwarder: model services
+ok 135 - tech enabled freight forwarder: model services
+  ---
+  duration_ms: 0.6927
+  type: 'test'
+  ...
+# Subtest: digital freight forwarding platform with customs and consolidation: sector logistics-tech
+ok 136 - digital freight forwarding platform with customs and consolidation: sector logistics-tech
+  ---
+  duration_ms: 0.5023
+  type: 'test'
+  ...
+# Subtest: digital freight forwarding platform with customs and consolidation: model services
+ok 137 - digital freight forwarding platform with customs and consolidation: model services
+  ---
+  duration_ms: 0.6428
+  type: 'test'
+  ...
+# Subtest: third party logistics provider with a customer portal: sector logistics-tech
+ok 138 - third party logistics provider with a customer portal: sector logistics-tech
+  ---
+  duration_ms: 0.4649
+  type: 'test'
+  ...
+# Subtest: third party logistics provider with a customer portal: model services
+ok 139 - third party logistics provider with a customer portal: model services
+  ---
+  duration_ms: 0.5309
+  type: 'test'
+  ...
+# Subtest: freight forwarding SOFTWARE stays a subscription: sector logistics-tech
+ok 140 - freight forwarding SOFTWARE stays a subscription: sector logistics-tech
+  ---
+  duration_ms: 0.722
+  type: 'test'
+  ...
+# Subtest: freight forwarding SOFTWARE stays a subscription: model saas
+ok 141 - freight forwarding SOFTWARE stays a subscription: model saas
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: shipment visibility platform stays a subscription: sector logistics-tech
+ok 142 - shipment visibility platform stays a subscription: sector logistics-tech
+  ---
+  duration_ms: 0.4687
+  type: 'test'
+  ...
+# Subtest: shipment visibility platform stays a subscription: model saas
+ok 143 - shipment visibility platform stays a subscription: model saas
+  ---
+  duration_ms: 0.888
+  type: 'test'
+  ...
+# Subtest: shipping software that lists courier services and a 3PL network stays a subscription: sector logistics-tech
+ok 144 - shipping software that lists courier services and a 3PL network stays a subscription: sector logistics-tech
+  ---
+  duration_ms: 0.5876
+  type: 'test'
+  ...
+# Subtest: shipping software that lists courier services and a 3PL network stays a subscription: model saas
+ok 145 - shipping software that lists courier services and a 3PL network stays a subscription: model saas
+  ---
+  duration_ms: 1.1995
+  type: 'test'
+  ...
+# Subtest: CI/CD service with docker and single sign-on in the feature list: sector software
+ok 146 - CI/CD service with docker and single sign-on in the feature list: sector software
+  ---
+  duration_ms: 0.7195
+  type: 'test'
+  ...
+# Subtest: CI/CD service with docker and single sign-on in the feature list: model saas
+ok 147 - CI/CD service with docker and single sign-on in the feature list: model saas
+  ---
+  duration_ms: 0.8663
+  type: 'test'
+  ...
+# Subtest: feature list only (no category noun), read with the product name: sector software
+ok 148 - feature list only (no category noun), read with the product name: sector software
+  ---
+  duration_ms: 0.7455
+  type: 'test'
+  ...
+# Subtest: feature list only (no category noun), read with the product name: model saas
+ok 149 - feature list only (no category noun), read with the product name: model saas
+  ---
+  duration_ms: 1.3511
+  type: 'test'
+  ...
+# Subtest: workforce single sign-on product stays cybersecurity: sector cybersecurity
+ok 150 - workforce single sign-on product stays cybersecurity: sector cybersecurity
+  ---
+  duration_ms: 0.4198
+  type: 'test'
+  ...
+# Subtest: managed database service is software, not IT services: sector software
+ok 151 - managed database service is software, not IT services: sector software
+  ---
+  duration_ms: 0.4956
+  type: 'test'
+  ...
+# Subtest: managed database service is software, not IT services: model saas
+ok 152 - managed database service is software, not IT services: model saas
+  ---
+  duration_ms: 1.7074
+  type: 'test'
+  ...
+# Subtest: managed database service for developers: sector software
+ok 153 - managed database service for developers: sector software
+  ---
+  duration_ms: 1.2706
+  type: 'test'
+  ...
+# Subtest: managed database service for developers: model saas
+ok 154 - managed database service for developers: model saas
+  ---
+  duration_ms: 0.6401
+  type: 'test'
+  ...
+# Subtest: managed IT services stay IT services: sector ites
+ok 155 - managed IT services stay IT services: sector ites
+  ---
+  duration_ms: 1.3957
+  type: 'test'
+  ...
+# Subtest: managed IT services stay IT services: model services
+ok 156 - managed IT services stay IT services: model services
+  ---
+  duration_ms: 0.2081
+  type: 'test'
+  ...
+# Subtest: IoT SIM seller with software SIM and platform tools: sector telecom
+ok 157 - IoT SIM seller with software SIM and platform tools: sector telecom
+  ---
+  duration_ms: 0.6664
+  type: 'test'
+  ...
+# Subtest: IoT SIM seller with software SIM and platform tools: model connectivity
+ok 158 - IoT SIM seller with software SIM and platform tools: model connectivity
+  ---
+  duration_ms: 0.985
+  type: 'test'
+  ...
+# Subtest: IoT connectivity billed by data used: sector telecom
+ok 159 - IoT connectivity billed by data used: sector telecom
+  ---
+  duration_ms: 0.4413
+  type: 'test'
+  ...
+# Subtest: IoT connectivity billed by data used: model connectivity
+ok 160 - IoT connectivity billed by data used: model connectivity
+  ---
+  duration_ms: 0.5463
+  type: 'test'
+  ...
+# Subtest: device maker with a dashboard stays hardware plus software: model hardware_software
+ok 161 - device maker with a dashboard stays hardware plus software: model hardware_software
+  ---
+  duration_ms: 0.1532
+  type: 'test'
+  ...
+# Subtest: IoT device management software stays a subscription: model saas
+ok 162 - IoT device management software stays a subscription: model saas
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+# Subtest: human risk platform with bank segments: sector cybersecurity
+ok 163 - human risk platform with bank segments: sector cybersecurity
+  ---
+  duration_ms: 0.4097
+  type: 'test'
+  ...
+# Subtest: human risk platform with bank segments: model saas
+ok 164 - human risk platform with bank segments: model saas
+  ---
+  duration_ms: 0.8509
+  type: 'test'
+  ...
+# Subtest: phishing training priced per employee, used by banks: sector cybersecurity
+ok 165 - phishing training priced per employee, used by banks: sector cybersecurity
+  ---
+  duration_ms: 0.3739
+  type: 'test'
+  ...
+# Subtest: law firm practice software with a billing module: sector vertical-saas
+ok 166 - law firm practice software with a billing module: sector vertical-saas
+  ---
+  duration_ms: 0.7693
+  type: 'test'
+  ...
+# Subtest: law firm practice software with a billing module: model saas
+ok 167 - law firm practice software with a billing module: model saas
+  ---
+  duration_ms: 1.3762
+  type: 'test'
+  ...
+# Subtest: dealership system with a financing module: sector vertical-saas
+ok 168 - dealership system with a financing module: sector vertical-saas
+  ---
+  duration_ms: 0.7432
+  type: 'test'
+  ...
+# Subtest: dealership system with a financing module: model saas
+ok 169 - dealership system with a financing module: model saas
+  ---
+  duration_ms: 1.4108
+  type: 'test'
+  ...
+# Subtest: farm app with a worker payments module: sector vertical-saas
+ok 170 - farm app with a worker payments module: sector vertical-saas
+  ---
+  duration_ms: 0.734
+  type: 'test'
+  ...
+# Subtest: farm app with a worker payments module: model saas
+ok 171 - farm app with a worker payments module: model saas
+  ---
+  duration_ms: 1.3637
+  type: 'test'
+  ...
+# Subtest: salon booking and point of sale app with card payments: sector vertical-saas
+ok 172 - salon booking and point of sale app with card payments: sector vertical-saas
+  ---
+  duration_ms: 0.6525
+  type: 'test'
+  ...
+# Subtest: salon booking and point of sale app with card payments: model saas
+ok 173 - salon booking and point of sale app with card payments: model saas
+  ---
+  duration_ms: 1.2703
+  type: 'test'
+  ...
+# Subtest: ERP for manufacturers: sector vertical-saas
+ok 174 - ERP for manufacturers: sector vertical-saas
+  ---
+  duration_ms: 0.6681
+  type: 'test'
+  ...
+# Subtest: ERP for manufacturers: model saas
+ok 175 - ERP for manufacturers: model saas
+  ---
+  duration_ms: 0.7651
+  type: 'test'
+  ...
+# Subtest: learning management system for schools with fee collection: sector vertical-saas
+ok 176 - learning management system for schools with fee collection: sector vertical-saas
+  ---
+  duration_ms: 0.6567
+  type: 'test'
+  ...
+# Subtest: learning management system for schools with fee collection: model saas
+ok 177 - learning management system for schools with fee collection: model saas
+  ---
+  duration_ms: 0.9796
+  type: 'test'
+  ...
+# Subtest: invoice financing platform for distributors stays fintech: sector fintech
+ok 178 - invoice financing platform for distributors stays fintech: sector fintech
+  ---
+  duration_ms: 0.8223
+  type: 'test'
+  ...
+# Subtest: investing platform for retail investors stays fintech: sector fintech
+ok 179 - investing platform for retail investors stays fintech: sector fintech
+  ---
+  duration_ms: 0.7351
+  type: 'test'
+  ...
+# Subtest: payments app for hotels and restaurants stays fintech: sector fintech
+ok 180 - payments app for hotels and restaurants stays fintech: sector fintech
+  ---
+  duration_ms: 0.721
+  type: 'test'
+  ...
+# Subtest: delivery app for restaurants stays logistics: sector logistics-tech
+ok 181 - delivery app for restaurants stays logistics: sector logistics-tech
+  ---
+  duration_ms: 0.5531
+  type: 'test'
+  ...
+# Subtest: delivery date promises API is logistics and not a payments seller: sector logistics-tech
+ok 182 - delivery date promises API is logistics and not a payments seller: sector logistics-tech
+  ---
+  duration_ms: 0.6219
+  type: 'test'
+  ...
+# Subtest: delivery date promises API is logistics and not a payments seller: model saas
+ok 183 - delivery date promises API is logistics and not a payments seller: model saas
+  ---
+  duration_ms: 1.2224
+  type: 'test'
+  ...
+# Subtest: courier company with a tracking app sells services: sector logistics-tech
+ok 184 - courier company with a tracking app sells services: sector logistics-tech
+  ---
+  duration_ms: 0.4301
+  type: 'test'
+  ...
+# Subtest: courier company with a tracking app sells services: model services
+ok 185 - courier company with a tracking app sells services: model services
+  ---
+  duration_ms: 0.5055
+  type: 'test'
+  ...
+# Subtest: cloud contact centre software is telecom, not outsourcing: sector telecom
+ok 186 - cloud contact centre software is telecom, not outsourcing: sector telecom
+  ---
+  duration_ms: 0.9181
+  type: 'test'
+  ...
+# Subtest: contact centre outsourcing stays ITeS: sector ites
+ok 187 - contact centre outsourcing stays ITeS: sector ites
+  ---
+  duration_ms: 0.4775
+  type: 'test'
+  ...
+# Subtest: contact centre outsourcing stays ITeS: model services
+ok 188 - contact centre outsourcing stays ITeS: model services
+  ---
+  duration_ms: 0.612
+  type: 'test'
+  ...
+# Subtest: password manager is security: sector cybersecurity
+ok 189 - password manager is security: sector cybersecurity
+  ---
+  duration_ms: 0.6174
+  type: 'test'
+  ...
+# Subtest: operations run by the firm's own analysts for banks: sector ites
+ok 190 - operations run by the firm's own analysts for banks: sector ites
+  ---
+  duration_ms: 0.6789
+  type: 'test'
+  ...
+# Subtest: operations run by the firm's own analysts for banks: model services
+ok 191 - operations run by the firm's own analysts for banks: model services
+  ---
+  duration_ms: 1.6734
+  type: 'test'
+  ...
+# Subtest: a content distribution platform with payouts is not read as software for a trade
+ok 192 - a content distribution platform with payouts is not read as software for a trade
+  ---
+  duration_ms: 1.0473
+  type: 'test'
+  ...
+# Subtest: the buyer's industry alone is still read as the buyer's (rule unchanged)
+ok 193 - the buyer's industry alone is still read as the buyer's (rule unchanged)
+  ---
+  duration_ms: 0.7029
+  type: 'test'
+  ...
+# Subtest: a vertical SaaS reading names no clinic, pharmacy or healthcare word
+ok 194 - a vertical SaaS reading names no clinic, pharmacy or healthcare word
+  ---
+  duration_ms: 0.9886
+  type: 'test'
+  ...
+# Subtest: a hotel system and a retail ERP are vertical SaaS of different kinds with different notes
+ok 195 - a hotel system and a retail ERP are vertical SaaS of different kinds with different notes
+  ---
+  duration_ms: 1.7334
+  type: 'test'
+  ...
+# Subtest: a property management system next to hotel words is the hotel kind, and next to leases and tenants stays property management
+ok 196 - a property management system next to hotel words is the hotel kind, and next to leases and tenants stays property management
+  ---
+  duration_ms: 1.7257
+  type: 'test'
+  ...
+# Subtest: every committee sentence of a vertical SaaS kind names who signs in the shape the tools parse (one clause ending in 'signs')
+ok 197 - every committee sentence of a vertical SaaS kind names who signs in the shape the tools parse (one clause ending in 'signs')
+  ---
+  duration_ms: 0.8817
+  type: 'test'
+  ...
+# Subtest: no sector name or note text holds a clinic, pharmacy, patient, hospital or medical word (not even inside another word)
+ok 198 - no sector name or note text holds a clinic, pharmacy, patient, hospital or medical word (not even inside another word)
+  ---
+  duration_ms: 1.5746
+  type: 'test'
+  ...
+1..198
+# tests 198
+# suites 0
+# pass 198
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 859.1816

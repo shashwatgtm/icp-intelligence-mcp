@@ -1,0 +1,39 @@
+{
+  "label": "final-timing-retry",
+  "started": "2026-12-05T13:50:30.536Z",
+  "files": [
+    {
+      "file": "lookup-r10-live01.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2792
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:50:33.331Z",
+  "totals": {
+    "files": 1,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "failedFiles": 0
+  }
+}

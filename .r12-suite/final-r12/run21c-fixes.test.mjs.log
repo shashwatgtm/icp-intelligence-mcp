@@ -1,0 +1,26 @@
+TAP version 13
+# (node:21608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the first industry after 'in' in the ideal profile is a segment (banks are not 'outside the ideal profile' when the ideal names them first)
+ok 1 - the first industry after 'in' in the ideal profile is a segment (banks are not 'outside the ideal profile' when the ideal names them first)
+  ---
+  duration_ms: 971.567
+  type: 'test'
+  ...
+# Subtest: an ideal profile 'organizations that need to secure X, ... who face Y' takes Y as the problem, not everything after the first 'that need'
+ok 2 - an ideal profile 'organizations that need to secure X, ... who face Y' takes Y as the problem, not everything after the first 'that need'
+  ---
+  duration_ms: 29.6545
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3169.6248

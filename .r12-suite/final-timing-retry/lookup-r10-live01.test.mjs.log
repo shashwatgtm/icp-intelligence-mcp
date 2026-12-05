@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: R10 live 01: refused homepage resolves by P856 and shares its name within the same budget
+ok 1 - R10 live 01: refused homepage resolves by P856 and shares its name within the same budget
+  ---
+  duration_ms: 956.9737
+  type: 'test'
+  ...
+# Subtest: R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget
+ok 2 - R10 live 01: nameless homepage resolves by P856 and shares its name within the same budget
+  ---
+  duration_ms: 867.6617
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2610.4105

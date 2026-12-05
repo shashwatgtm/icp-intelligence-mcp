@@ -1,0 +1,71 @@
+{
+  "label": "final-polish-targeted",
+  "started": "2026-12-05T13:51:52.806Z",
+  "files": [
+    {
+      "file": "lookup-r10-live01.test.mjs",
+      "code": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 6748
+    },
+    {
+      "file": "lookup-r12-roles.test.mjs",
+      "code": 1,
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R12 roles: missing seller function produces a prompt instead of empty role labels"
+      ],
+      "ms": 5031
+    },
+    {
+      "file": "lookup-r12-sizing.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 10318
+    },
+    {
+      "file": "run22-icp_gap_analysis-rewrite.test.mjs",
+      "code": 0,
+      "tests": 26,
+      "pass": 25,
+      "fail": 0,
+      "skipped": 1,
+      "failing": [],
+      "ms": 10070
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:52:24.980Z",
+  "totals": {
+    "files": 4,
+    "tests": 40,
+    "pass": 38,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}

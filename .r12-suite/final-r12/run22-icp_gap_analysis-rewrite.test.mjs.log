@@ -1,0 +1,375 @@
+TAP version 13
+# (node:13660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Lanehop: segments the ideal profile names are not called missing, India is a place, Founder matches the sector role
+ok 1 - Lanehop: segments the ideal profile names are not called missing, India is a place, Founder matches the sector role
+  ---
+  duration_ms: 2669.4061
+  type: 'test'
+  ...
+# Subtest: Lanehop: every input is used where it matters, none is pasted as a block
+ok 2 - Lanehop: every input is used where it matters, none is pasted as a block
+  ---
+  duration_ms: 141.6373
+  type: 'test'
+  ...
+# Subtest: Lanehop: metric arithmetic is unchanged (ACV +50%, churn needs a 33% reduction) and a per-transaction seller gets no seats or trial wording
+ok 3 - Lanehop: metric arithmetic is unchanged (ACV +50%, churn needs a 33% reduction) and a per-transaction seller gets no seats or trial wording
+  ---
+  duration_ms: 69.4682
+  type: 'test'
+  ...
+# Subtest: Branchwire: a profile that covers all sizes has no size disqualifier, carries the current industries forward, keeps the page claim apart
+ok 4 - Branchwire: a profile that covers all sizes has no size disqualifier, carries the current industries forward, keeps the page claim apart
+  ---
+  duration_ms: 47.2955
+  type: 'test'
+  ...
+# Subtest: Corvane: a services firm gets services wording and a concrete size range to qualify on
+ok 5 - Corvane: a services firm gets services wording and a concrete size range to qualify on
+  ---
+  duration_ms: 41.4113
+  type: 'test'
+  ...
+# Subtest: Northline: a connectivity seller talks about sites and contracts
+ok 6 - Northline: a connectivity seller talks about sites and contracts
+  ---
+  duration_ms: 36.6174
+  type: 'test'
+  ...
+# Subtest: two sellers of one vertical with the same profile shape get different sector answers
+ok 7 - two sellers of one vertical with the same profile shape get different sector answers
+  ---
+  duration_ms: 67.1223
+  type: 'test'
+  ...
+# Subtest: missing inputs are named once, at the end, with what each would change
+ok 8 - missing inputs are named once, at the end, with what each would change
+  ---
+  duration_ms: 27.3748
+  type: 'test'
+  ...
+# Subtest: hostile text in a profile stays quoted and is not followed
+ok 9 - hostile text in a profile stays quoted and is not followed
+  ---
+  duration_ms: 42.1538
+  type: 'test'
+  ...
+# Subtest: a role the sector list holds is never called missing from it
+ok 10 - a role the sector list holds is never called missing from it
+  ---
+  duration_ms: 15.196
+  type: 'test'
+  ...
+# Subtest: teams written as a list are people, not segments; a qualifier that starts with whether is kept in the user's words; a role with a remark keeps the remark
+ok 11 - teams written as a list are people, not segments; a qualifier that starts with whether is kept in the user's words; a role with a remark keeps the remark
+  ---
+  duration_ms: 36.5944
+  type: 'test'
+  ...
+# Subtest: an open ended ideal profile does not put the current segments outside it; a segment is not called missing when the other text names its kind
+ok 12 - an open ended ideal profile does not put the current segments outside it; a segment is not called missing when the other text names its kind
+  ---
+  duration_ms: 8.2693
+  type: 'test'
+  ...
+# Subtest: round 2: a list of teams before 'at <companies>' is people, never a segment; 'enterprise software' is not a company size
+ok 13 - round 2: a list of teams before 'at <companies>' is people, never a segment; 'enterprise software' is not a company size
+  ---
+  duration_ms: 13.0502
+  type: 'test'
+  ...
+# Subtest: round 2: an ideal profile that names no industry never says an industry is named in both
+ok 14 - round 2: an ideal profile that names no industry never says an industry is named in both
+  ---
+  duration_ms: 13.2569
+  type: 'test'
+  ...
+# Subtest: round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled
+not ok 15 - round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled
+  ---
+  duration_ms: 16.1424
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run22-icp_gap_analysis-rewrite.test.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /President is not one of the roles/. Input:
+    
+    '# ICP Gap Analysis for Buildloop\n' +
+      '\n' +
+      '- **Company**: Buildloop\n' +
+      '\n' +
+      '*Sector: read from your inputs as vertical SaaS, construction management (you sell “construction management software for general contractors”).*\n' +
+      '\n' +
+      '## The short version\n' +
+      '\n' +
+      'Your current base lists 4 kinds of customer, and your ideal profile uses other words for the customers it wants, so the two lists may describe different things. Your ideal buyers are the President and the CFO; your current base does not say who bought, so that is the first thing to check in your CRM.\n' +
+      '\n' +
+      '## Who you sell to today and who you want\n' +
+      '\n' +
+      '- **No shared wording**: your current base lists Civil and infrastructure; Commercial; Data centers; and Residential, and your ideal profile names owners, general contractors and specialty contractors, in the construction industry. The two lists may describe different things (for example kinds of project against kinds of company), so look up in your CRM which of your current customers are the kinds your ideal profile names before you compare them.\n' +
+      '- **The people you sell to**: “other project stakeholders”, as your ideal profile puts it.\n' +
+      '\n' +
+      '### Company size\n' +
+      '\n' +
+      'Neither profile states a company size.\n' +
+      '\n' +
+      '### Buyer\n' +
+      '\n' +
+      'Your ideal profile names President and CFO as the buyer, and your current base does not say who bought. President is not one of the roles usually listed for vertical SaaS, construction management (Head of Operations, Managing Director or business owner, Head of IT, The team that uses it every day), so confirm in your won deals that this title signs. CFO is not one of the roles usually listed for vertical SaaS, construction management (Head of Operations, Managing Director or business owner, Head of IT, The team that uses it every day), so confirm in your won deals that this title signs. Roles usual in vertical SaaS, construction management that neither profile names: Head of Operations, Managing Director or business owner, Head of IT and The team that uses it every day. Ask which of them evaluate or sign in your won deals.\n' +
+      '\n' +
+      '### Problem\n' +
+      '\n' +
+      'Neither profile names the problem that makes a customer buy.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Metric gaps\n' +
+      '\n' +
+      'You gave no metrics, so there is no metric gap to show.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Recommended ICP Refinements\n' +
+      '\n' +
+      'Every line below comes from your two texts or your figures.\n' +
+      '\n' +
+      '### Must-Have Criteria (Add These)\n' +
+      '1. **Segments**: owners, general contractors and specialty contractors, in the construction industry (from your ideal profile)\n' +
+      '2. **Company size**: not stated in your ideal profile\n' +
+      '3. **Buyer or champion**: President and CFO (from your ideal profile)\n' +
+      '4. **Problem**: not named in your ideal profile\n' +
+      '\n' +
+      '### Disqualification Criteria (Add These)\n' +
+      '1. **No path to a decision maker**: after the first two meetings you have not reached the person who decides, whether or not that person holds the title President and CFO; a company without that title is not out, because it may be the one with the problem\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## 30-Day Action Plan\n' +
+      '\n' +
+      '**Week 1, find out what is true.** Pull win rate, ACV and churn for Civil and infrastructure; Commercial; Data centers; and Residential. From your last won deals, write down the title that signed and compare it with President and CFO, and tag each deal with the problem it solved. Done when each segment has its three numbers and each won deal has a signer and a problem.\n' +
+      '\n' +
+      '**Week 2, build the list.** Make a target list for owners, general contractors and specialty contractors, in the construction industry, with a named contact (President and CFO) for each account. Write one opening message per segment that starts from the problem you sell against. Done when every account on the list has a contact and a first message.\n' +
+      '\n' +
+      '**Week 3, get ready to be asked.** Collect proof for each target segment from your won deals; in your sector a strong proof point is: One live project run in the product against a comparable earlier one, on change order cycle time, billing cycle time or cost variance, confirmed by the project manager and the controller. Write short answers to the objections your buyers raise: our site teams will not use it on site; we already have an accounting and job cost system; subcontractors and owners will not log in. Done when each segment has one proof point and each objection has an answer.\n' +
+      '\n' +
+      '**Week 4, check and decide.** Re-score the open pipeline against the criteria above. Done when you have a one page ICP with the segments you will pursue, the buyer, the problem and the disqualifiers.\n' +
+      '\n' +
+      '### Notes for selling a vertical SaaS, construction management product\n' +
+      '- **Who usually decides:** Head of Operations; Managing Director or business owner; Head of IT; The team that uses it every day; Finance (checks the cost and the contract terms). Role hypotheses; confirm purchase authority.\n' +
+      '- **What this sector measures:** cost variance against budget, change order cycle time, RFI response time, pay application cycle time, rework and punch list items, schedule slippage, estimating hours per bid, adoption on site.\n' +
+      "- **Words this sector's buyers use:** job cost, change order, RFI, submittal, bid and estimate, takeoff, pay application, retainage, subcontractor, daily log, punch list.\n" +
+      '- **A proof point that lands:** One live project run in the product against a comparable earlier one, on change order cycle time, billing cycle time or cost variance, confirmed by the project manager and the controller.\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Buildloop: The gap compares the supplied current and proposed customer segments. Target economics are goals, not evidence that the new segment can achieve them. Evidence that could change this conclusion: comparable customer outcomes, acquisition effort and delivery economics in the proposed segment.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Buildloop, interview a buyer in each supplied segment before changing the profile; record whether the defining profile difference changes the stated buying problem.\n' +
+      '\n' +
+      'CEO: For Buildloop, ask finance to test the proposed annual value of the target against the current unstated value and delivery cost before approving a segment move.\n' +
+      '\n' +
+      'CMO: For Buildloop, validate the problem and claim with prospects at the proposed annual value of the stated target before replacing the audience brief; record contrary interviews.\n' +
+      '\n' +
+      'CRO: For Buildloop, inspect why the current sales cycle is unstated days before adopting the proposed day target; require a comparable deal sample.\n' +
+      '\n' +
+      'Demand generation head: For Buildloop, review a separate sample against the defining attributes in the proposed profile before expanding outreach; keep current and proposed segments separately labelled.\n' +
+      '\n' +
+      'To sharpen this, give:\n' +
+      '- current metrics and target metrics with average annual contract value, average sales cycle, win rate, churn rate and nps (it would change the whole metric section, which is empty now)\n' +
+      '- the title that signed in your last won deals, in current customers (it would change the buyer check from a question to a comparison)\n' +
+      '- the problem your best customers had before they bought, in ideal icp (it would change the problem criterion)\n' +
+      '\n' +
+      '**Next Step**: Use `ICP Evolution Tracker` to monitor ICP changes over time\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # ICP Gap Analysis for Buildloop
+    
+    - **Company**: Buildloop
+    
+    *Sector: read from your inputs as vertical SaaS, construction management (you sell “construction management software for general contractors”).*
+    
+    ## The short version
+    
+    Your current base lists 4 kinds of customer, and your ideal profile uses other words for the customers it wants, so the two lists may describe different things. Your ideal buyers are the President and the CFO; your current base does not say who bought, so that is the first thing to check in your CRM.
+    
+    ## Who you sell to today and who you want
+    
+    - **No shared wording**: your current base lists Civil and infrastructure; Commercial; Data centers; and Residential, and your ideal profile names owners, general contractors and specialty contractors, in the construction industry. The two lists may describe different things (for example kinds of project against kinds of company), so look up in your CRM which of your current customers are the kinds your ideal profile names before you compare them.
+    - **The people you sell to**: “other project stakeholders”, as your ideal profile puts it.
+    
+    ### Company size
+    
+    Neither profile states a company size.
+    
+    ### Buyer
+    
+    Your ideal profile names President and CFO as the buyer, and your current base does not say who bought. President is not one of the roles usually listed for vertical SaaS, construction management (Head of Operations, Managing Director or business owner, Head of IT, The team that uses it every day), so confirm in your won deals that this title signs. CFO is not one of the roles usually listed for vertical SaaS, construction management (Head of Operations, Managing Director or business owner, Head of IT, The team that uses it every day), so confirm in your won deals that this title signs. Roles usual in vertical SaaS, construction management that neither profile names: Head of Operations, Managing Director or business owner, Head of IT and The team that uses it every day. Ask which of them evaluate or sign in your won deals.
+    
+    ### Problem
+    
+    Neither profile names the problem that makes a customer buy.
+    
+    ---
+    
+    ## Metric gaps
+    
+    You gave no metrics, so there is no metric gap to show.
+    
+    ---
+    
+    ## Recommended ICP Refinements
+    
+    Every line below comes from your two texts or your figures.
+    
+    ### Must-Have Criteria (Add These)
+    1. **Segments**: owners, general contractors and specialty contractors, in the construction industry (from your ideal profile)
+    2. **Company size**: not stated in your ideal profile
+    3. **Buyer or champion**: President and CFO (from your ideal profile)
+    4. **Problem**: not named in your ideal profile
+    
+    ### Disqualification Criteria (Add These)
+    1. **No path to a decision maker**: after the first two meetings you have not reached the person who decides, whether or not that person holds the title President and CFO; a company without that title is not out, because it may be the one with the problem
+    
+    ---
+    
+    ## 30-Day Action Plan
+    
+    **Week 1, find out what is true.** Pull win rate, ACV and churn for Civil and infrastructure; Commercial; Data centers; and Residential. From your last won deals, write down the title that signed and compare it with President and CFO, and tag each deal with the problem it solved. Done when each segment has its three numbers and each won deal has a signer and a problem.
+    
+    **Week 2, build the list.** Make a target list for owners, general contractors and specialty contractors, in the construction industry, with a named contact (President and CFO) for each account. Write one opening message per segment that starts from the problem you sell against. Done when every account on the list has a contact and a first message.
+    
+    **Week 3, get ready to be asked.** Collect proof for each target segment from your won deals; in your sector a strong proof point is: One live project run in the product against a comparable earlier one, on change order cycle time, billing cycle time or cost variance, confirmed by the project manager and the controller. Write short answers to the objections your buyers raise: our site teams will not use it on site; we already have an accounting and job cost system; subcontractors and owners will not log in. Done when each segment has one proof point and each objection has an answer.
+    
+    **Week 4, check and decide.** Re-score the open pipeline against the criteria above. Done when you have a one page ICP with the segments you will pursue, the buyer, the problem and the disqualifiers.
+    
+    ### Notes for selling a vertical SaaS, construction management product
+    - **Who usually decides:** Head of Operations; Managing Director or business owner; Head of IT; The team that uses it every day; Finance (checks the cost and the contract terms). Role hypotheses; confirm purchase authority.
+    - **What this sector measures:** cost variance against budget, change order cycle time, RFI response time, pay application cycle time, rework and punch list items, schedule slippage, estimating hours per bid, adoption on site.
+    - **Words this sector's buyers use:** job cost, change order, RFI, submittal, bid and estimate, takeoff, pay application, retainage, subcontractor, daily log, punch list.
+    - **A proof point that lands:** One live project run in the product against a comparable earlier one, on change order cycle time, billing cycle time or cost variance, confirmed by the project manager and the controller.
+    
+    ## Reading the answer
+    
+    For Buildloop: The gap compares the supplied current and proposed customer segments. Target economics are goals, not evidence that the new segment can achieve them. Evidence that could change this conclusion: comparable customer outcomes, acquisition effort and delivery economics in the proposed segment.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Buildloop, interview a buyer in each supplied segment before changing the profile; record whether the defining profile difference changes the stated buying problem.
+    
+    CEO: For Buildloop, ask finance to test the proposed annual value of the target against the current unstated value and delivery cost before approving a segment move.
+    
+    CMO: For Buildloop, validate the problem and claim with prospects at the proposed annual value of the stated target before replacing the audience brief; record contrary interviews.
+    
+    CRO: For Buildloop, inspect why the current sales cycle is unstated days before adopting the proposed day target; require a comparable deal sample.
+    
+    Demand generation head: For Buildloop, review a separate sample against the defining attributes in the proposed profile before expanding outreach; keep current and proposed segments separately labelled.
+    
+    To sharpen this, give:
+    - current metrics and target metrics with average annual contract value, average sales cycle, win rate, churn rate and nps (it would change the whole metric section, which is empty now)
+    - the title that signed in your last won deals, in current customers (it would change the buyer check from a question to a comparison)
+    - the problem your best customers had before they bought, in ideal icp (it would change the problem criterion)
+    
+    **Next Step**: Use `ICP Evolution Tracker` to monitor ICP changes over time
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run22-icp_gap_analysis-rewrite.test.mjs:216:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: round 2: two page statements with different figures for the same thing are flagged
+ok 16 - round 2: two page statements with different figures for the same thing are flagged
+  ---
+  duration_ms: 9.2408
+  type: 'test'
+  ...
+# Subtest: round 2: awareness training is not given the email gateway notes; a phishing product keeps them
+ok 17 - round 2: awareness training is not given the email gateway notes; a phishing product keeps them
+  ---
+  duration_ms: 20.4464
+  type: 'test'
+  ...
+# Subtest: round 3: a size word inside one segment is not a company size for every segment
+ok 18 - round 3: a size word inside one segment is not a company size for every segment
+  ---
+  duration_ms: 19.929
+  type: 'test'
+  ...
+# Subtest: round 3: the buyer disqualifier does not remove the companies the problem describes
+ok 19 - round 3: the buyer disqualifier does not remove the companies the problem describes
+  ---
+  duration_ms: 6.6763
+  type: 'test'
+  ...
+# Subtest: round 3: an industry is where the other segments work, not a segment beside them
+ok 20 - round 3: an industry is where the other segments work, not a segment beside them
+  ---
+  duration_ms: 10.3059
+  type: 'test'
+  ...
+# Subtest: round 4: a kind matched only through an alias group is shown as covered by the user's words, on its own line, with those words
+ok 21 - round 4: a kind matched only through an alias group is shown as covered by the user's words, on its own line, with those words
+  ---
+  duration_ms: 11.4823
+  type: 'test'
+  ...
+# Subtest: round 4: plain word variants are still named outright; a kind named only in the problem text is neither named nor covered
+ok 22 - round 4: plain word variants are still named outright; a kind named only in the problem text is neither named nor covered
+  ---
+  duration_ms: 13.82
+  type: 'test'
+  ...
+# Subtest: round 4: two different words that start alike are not the same kind (enterprises and entertainment, public and publishing)
+ok 23 - round 4: two different words that start alike are not the same kind (enterprises and entertainment, public and publishing)
+  ---
+  duration_ms: 12.3724
+  type: 'test'
+  ...
+# Subtest: round 5: words from two separate phrases do not make a named kind; a function word is matched as a whole word
+ok 24 - round 5: words from two separate phrases do not make a named kind; a function word is matched as a whole word
+  ---
+  duration_ms: 28.6611
+  type: 'test'
+  ...
+# Subtest: round 5: with no targets the figures are read on their own, the product text is used once, and the ACV against an enterprise ideal is stated without a benchmark
+ok 25 - round 5: with no targets the figures are read on their own, the product text is used once, and the ACV against an enterprise ideal is stated without a benchmark
+  ---
+  duration_ms: 73.3838
+  type: 'test'
+  ...
+# Subtest: pool scenarios through the real builders: every input used, no wrong claim of a missing segment
+ok 26 - pool scenarios through the real builders: every input used, no wrong claim of a missing segment # SKIP
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 24
+# fail 1
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 5821.7875

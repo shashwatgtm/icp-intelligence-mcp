@@ -26,3 +26,10 @@ test('R12 roles: full buying-group template keeps the typed champion and shared 
  const response=await handler(new Request('https://fixture.test/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'buyer_group_analyzer',arguments:{product_category:'CRM software',typical_champion:'Head of RevOps'}}})}));
  const body=await response.json(),text=body.result.content.map(c=>c.text||'').join('\n');assert.ok(!body.result.isError);assert.match(text,/Champion candidate you supplied\*\*: Head of RevOps/);assert.match(text,/First contact: Head of RevOps/);assert.match(text,/Revenue budget owner/);
 });
+
+test('R12 roles: missing seller function produces a prompt instead of empty role labels',async()=>{
+ for(const [name,args] of [['tam_sam_som_calculator',{total_potential_companies:100,average_contract_value:1000,data_sources:'payment reconciliation software records'}],['lookalike_signal_generator',{champion_titles:['CFO'],buying_triggers:['payment reconciliation software replacement']}]]){
+  const response=await handler(new Request('https://fixture.test/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}));
+  const body=await response.json(),text=body.result.content.map(c=>c.text||'').join('\n');assert.ok(!body.result.isError,text);if(name==='tam_sam_som_calculator')assert.match(text,/supply the seller buyer function/i);assert.doesNotMatch(text,/Roles[^\n]*:\*?\*?\s*(?:\.|\n)/);
+ }
+});

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: source Python parity input 1
+ok 1 - source Python parity input 1
+  ---
+  duration_ms: 11.3688
+  type: 'test'
+  ...
+# Subtest: source Python parity input 2
+ok 2 - source Python parity input 2
+  ---
+  duration_ms: 1.1616
+  type: 'test'
+  ...
+# Subtest: source Python parity input 3
+ok 3 - source Python parity input 3
+  ---
+  duration_ms: 0.7598
+  type: 'test'
+  ...
+# Subtest: source Python parity input 4
+ok 4 - source Python parity input 4
+  ---
+  duration_ms: 0.6898
+  type: 'test'
+  ...
+# Subtest: source Python parity input 5
+ok 5 - source Python parity input 5
+  ---
+  duration_ms: 0.6375
+  type: 'test'
+  ...
+# Subtest: source Python parity input 6
+ok 6 - source Python parity input 6
+  ---
+  duration_ms: 0.6111
+  type: 'test'
+  ...
+# Subtest: source Python parity input 7
+ok 7 - source Python parity input 7
+  ---
+  duration_ms: 0.5087
+  type: 'test'
+  ...
+# Subtest: source Python parity input 8
+ok 8 - source Python parity input 8
+  ---
+  duration_ms: 0.5097
+  type: 'test'
+  ...
+# Subtest: source Python parity input 9
+ok 9 - source Python parity input 9
+  ---
+  duration_ms: 1.1892
+  type: 'test'
+  ...
+# Subtest: source Python parity input 10
+ok 10 - source Python parity input 10
+  ---
+  duration_ms: 1.6377
+  type: 'test'
+  ...
+# Subtest: source Python parity input 11
+ok 11 - source Python parity input 11
+  ---
+  duration_ms: 0.6835
+  type: 'test'
+  ...
+# Subtest: source Python parity input 12
+ok 12 - source Python parity input 12
+  ---
+  duration_ms: 0.4005
+  type: 'test'
+  ...
+# Subtest: whole-point source model keeps half-up values and explicit labels
+ok 13 - whole-point source model keeps half-up values and explicit labels
+  ---
+  duration_ms: 1.1481
+  type: 'test'
+  ...
+# Subtest: missing, placeholders, near matches and conflicting fields never get tiers
+ok 14 - missing, placeholders, near matches and conflicting fields never get tiers
+  ---
+  duration_ms: 1.1569
+  type: 'test'
+  ...
+# Subtest: listed unknown is real data; whitespace and case matching are exact only
+ok 15 - listed unknown is real data; whitespace and case matching are exact only
+  ---
+  duration_ms: 0.5471
+  type: 'test'
+  ...
+# Subtest: empty, zero weight, fractional weights, duplicate values and oversized points refuse
+ok 16 - empty, zero weight, fractional weights, duplicate values and oversized points refuse
+  ---
+  duration_ms: 4.6983
+  type: 'test'
+  ...
+# Subtest: hostile text stays escaped and cannot affect scores
+ok 17 - hostile text stays escaped and cannot affect scores
+  ---
+  duration_ms: 138.9422
+  type: 'test'
+  ...
+# Subtest: large tier-reading search is explicitly uncomputed
+ok 18 - large tier-reading search is explicitly uncomputed
+  ---
+  duration_ms: 1.3404
+  type: 'test'
+  ...
+# Subtest: new MCP tool keeps report data alongside widget presentation
+ok 19 - new MCP tool keeps report data alongside widget presentation
+  ---
+  duration_ms: 129.5304
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3434.7844

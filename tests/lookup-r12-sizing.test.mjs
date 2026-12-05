@@ -42,5 +42,6 @@ test('R12 sizing: live handler lists seven tools and accepts omitted company cou
   const sizing=listed.result.tools.find(t=>t.name==='tam_sam_som_calculator');assert.deepEqual(sizing.inputSchema.required,['average_contract_value']);
   for(const name of ['industry','country_or_region','company_size','named_accounts'])assert.ok(sizing.inputSchema.properties[name]);
   const r=await rpc('tools/call',{name:'tam_sam_som_calculator',arguments:{...input,country_or_region:'India'}});assert.ok(!r.result.isError);assert.match(r.result.content[0].text,/No free official count is read for India/);
+  const unknown=await rpc('tools/call',{name:'tam_sam_som_calculator',arguments:{average_contract_value:1000,country_or_region:'India',industry:'unmapped fixture industry'}});assert.match(unknown.result.content[0].text,/No free official count is read for India/);assert.match(unknown.result.content[0].text,/No company count has been invented/);
  });}finally{globalThis.__HELIX_LOOKUP_OFF__=off;}
 });

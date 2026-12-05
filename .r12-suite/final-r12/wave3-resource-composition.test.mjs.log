@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: resources registered before and after the widget adapter survive and real provider errors propagate
+ok 1 - resources registered before and after the widget adapter survive and real provider errors propagate
+  ---
+  duration_ms: 74.0105
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2772.4361

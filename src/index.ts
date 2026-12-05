@@ -474,7 +474,7 @@ function sectorNotes(v: Vertical | null, what: Array<'committee' | 'roles' | 'me
   for (const w of what) {
     if (generic && (w === 'metrics' || w === 'roles' || w === 'vocabulary' || w === 'proof')) continue;
     if (w === 'committee') out.push(`- **Who usually decides:** ${buyerRoleList().length ? buyerRoleList().join("; ")+". Role hypotheses; confirm purchase authority." : "Supply the seller buyer function to map decision roles."}`);
-    if (w === 'roles') out.push(`- **Roles that usually buy and use it:** ${buyerRoleList().join(', ')}.`);
+    if (w === 'roles') out.push(`- **Roles that usually buy and use it:** ${buyerRoleList().join(', ') || 'not established; supply the seller buyer function'}.`);
     if (w === 'metrics') out.push(`- **What this sector measures:** ${v.metrics.join(', ')}.`);
     if (w === 'objections') out.push(`- **Objections this sector often raises:** ${v.objections.map((o) => lowerCommonWords(o.objection)).join('; ')}.`);
     if (w === 'vocabulary') out.push(`- **Words this sector's buyers use:** ${v.vocabulary.join(', ')}.`);
@@ -866,7 +866,7 @@ const tools = {
         const quoted = (t: string) => q(t.length > 140 ? clauseHead(t, 140) : t);
         // The sector check of the champion titles (src/verticals.ts roles; no figures).
         const { bv: sector, name: sideName } = buyerSide(ctx.v, custs.map(c => c.champion_title), args.customer_descriptions, args.product_category);
-        const sectorChecks = sector ? (() => {
+        const sectorChecks = sector && buyerRoleList().length ? (() => {
           const champs = topChampions.map(r => r[0]);
           const out: string[] = [];
           for (const c of champs.slice(0, 3)) {
@@ -2103,7 +2103,7 @@ ${sectorLine(v, ctx.via)}
 - **Technologies**: ${tech ? tech.join(', ') : `Not supplied. Confirm the systems buyers run and the connections the product supports${sysList ? `; possible systems to confirm in ${v!.name}: ${sysList}` : ''}.`}
 - **Champion Titles**: ${titles.join(', ')}${groups.length ? ` (groups, not titles: ${groups.join(', ')})` : ''}
 - **Buying Triggers**: ${triggers ? triggers.join('; ') : 'not supplied (add buying triggers: the events that make a buyer start looking)'}
-${v && !isHorizontal(v) ? `- **Other roles in ${/^[aeiou]/i.test(v.name) ? 'an' : 'a'} ${v.name} buying group** (not in your input): ${buyerRoleList().filter(r => !titles.some(t => sameRole(aliasRole(t, v), r))).join(', ')}\n` : ''}
+${v && !isHorizontal(v) && buyerRoleList().some(r=>!titles.some(t=>sameRole(aliasRole(t,v),r))) ? `- **Other roles in ${/^[aeiou]/i.test(v.name) ? 'an' : 'a'} ${v.name} buying group** (not in your input): ${buyerRoleList().filter(r => !titles.some(t => sameRole(aliasRole(t, v), r))).join(', ')}\n` : ''}
 ${wanted.length ? `Sections shown: the platforms you asked for (${args.platforms!.join(', ')}).\n` : ''}
 ---
 
@@ -2292,7 +2292,7 @@ ${scoredAccounts.filter(a => a.tier === 'D').map(a => `- **${a.name}** (${a.tota
 
 ## Next Actions by Account
 
-${sv ? `How deals run in ${sv.name}: ${sv.salesMotion}\n${isHorizontal(sv) ? '' : `Roles to reach in these accounts: ${andList(buyerRoleList())}.\nWords their buyers use: ${sv.vocabulary.join(', ')}.\nA proof point that lands: ${sv.proofShape}\n`}` : ''}${scoredAccounts.slice(0, 5).map((a, i) => `
+${sv ? `How deals run in ${sv.name}: ${sv.salesMotion}\n${isHorizontal(sv) ? '' : `Roles to reach in these accounts: ${buyerRoleList().length ? andList(buyerRoleList()) : 'not established; supply the seller buyer function'}.\nWords their buyers use: ${sv.vocabulary.join(', ')}.\nA proof point that lands: ${sv.proofShape}\n`}` : ''}${scoredAccounts.slice(0, 5).map((a, i) => `
 ### ${i + 1}. ${a.name} (Tier ${a.tier})
 - **Why prioritized**: ${a.reason}
 - **Gap to address**: ${a.weakest[0] === 'fit' ? 'Validate fit' : a.weakest[0] === 'intent' ? 'Generate engagement' : a.weakest[0] === 'relationship' ? 'Build relationships' : 'Verify timing'}

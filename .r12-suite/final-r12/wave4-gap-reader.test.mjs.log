@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: R4 Logistics tech exclusions do not become targets
+ok 1 - R4 Logistics tech exclusions do not become targets
+  ---
+  duration_ms: 851.7578
+  type: 'test'
+  ...
+# Subtest: R4 Fintech exclusions do not become targets
+ok 2 - R4 Fintech exclusions do not become targets
+  ---
+  duration_ms: 58.4474
+  type: 'test'
+  ...
+# Subtest: R4 SaaS exclusions do not become targets
+ok 3 - R4 SaaS exclusions do not become targets
+  ---
+  duration_ms: 43.8025
+  type: 'test'
+  ...
+# Subtest: R4 Vertical SaaS exclusions do not become targets
+ok 4 - R4 Vertical SaaS exclusions do not become targets
+  ---
+  duration_ms: 46.2001
+  type: 'test'
+  ...
+# Subtest: R4 AI native exclusions do not become targets
+ok 5 - R4 AI native exclusions do not become targets
+  ---
+  duration_ms: 45.5442
+  type: 'test'
+  ...
+# Subtest: R4 ITeS exclusions do not become targets
+ok 6 - R4 ITeS exclusions do not become targets
+  ---
+  duration_ms: 34.4326
+  type: 'test'
+  ...
+# Subtest: R4 Telecom exclusions do not become targets
+ok 7 - R4 Telecom exclusions do not become targets
+  ---
+  duration_ms: 37.5441
+  type: 'test'
+  ...
+# Subtest: R4 Software exclusions do not become targets
+ok 8 - R4 Software exclusions do not become targets
+  ---
+  duration_ms: 39.7153
+  type: 'test'
+  ...
+# Subtest: R4 Cybersecurity exclusions do not become targets
+ok 9 - R4 Cybersecurity exclusions do not become targets
+  ---
+  duration_ms: 33.2671
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2067.224

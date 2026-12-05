@@ -1,0 +1,49 @@
+{
+  "label": "final-polish-confirm",
+  "started": "2026-12-05T13:53:57.867Z",
+  "files": [
+    {
+      "file": "lookup-r12-roles.test.mjs",
+      "code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 1622
+    },
+    {
+      "file": "lookup-r12-sizing.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 7616
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T13:54:07.107Z",
+  "totals": {
+    "files": 2,
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "failedFiles": 0
+  }
+}

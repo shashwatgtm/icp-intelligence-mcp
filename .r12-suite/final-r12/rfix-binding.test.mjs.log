@@ -1,0 +1,500 @@
+TAP version 13
+# (node:19700) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: icp_deep_dive RFIX M108 headquarters only
+ok 1 - icp_deep_dive RFIX M108 headquarters only
+  ---
+  duration_ms: 3717.5222
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M108 vendor identity
+ok 2 - icp_deep_dive RFIX M108 vendor identity
+  ---
+  duration_ms: 144.2377
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M078 market first
+ok 3 - icp_deep_dive RFIX M078 market first
+  ---
+  duration_ms: 217.6372
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M098 Singapore dollars
+ok 4 - icp_deep_dive RFIX M098 Singapore dollars
+  ---
+  duration_ms: 119.6211
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M098 denied market, currency only
+ok 5 - icp_deep_dive RFIX M098 denied market, currency only
+  ---
+  duration_ms: 141.8479
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M097 unable
+ok 6 - icp_deep_dive RFIX M097 unable
+  ---
+  duration_ms: 137.4633
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M106 payment received in
+ok 7 - icp_deep_dive RFIX M106 payment received in
+  ---
+  duration_ms: 207.575
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M107 same country other product denied
+ok 8 - icp_deep_dive RFIX M107 same country other product denied
+  ---
+  duration_ms: 681.3665
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive RFIX M077 warehouse
+ok 9 - icp_deep_dive RFIX M077 warehouse
+  ---
+  duration_ms: 522.9062
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M108 headquarters only
+ok 10 - icp_scoring_model RFIX M108 headquarters only
+  ---
+  duration_ms: 295.4621
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M108 vendor identity
+ok 11 - icp_scoring_model RFIX M108 vendor identity
+  ---
+  duration_ms: 108.9597
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M078 market first
+ok 12 - icp_scoring_model RFIX M078 market first
+  ---
+  duration_ms: 168.5353
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M098 Singapore dollars
+ok 13 - icp_scoring_model RFIX M098 Singapore dollars
+  ---
+  duration_ms: 124.8813
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M098 denied market, currency only
+ok 14 - icp_scoring_model RFIX M098 denied market, currency only
+  ---
+  duration_ms: 174.4853
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M097 unable
+ok 15 - icp_scoring_model RFIX M097 unable
+  ---
+  duration_ms: 123.0132
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M106 payment received in
+ok 16 - icp_scoring_model RFIX M106 payment received in
+  ---
+  duration_ms: 142.5758
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M107 same country other product denied
+ok 17 - icp_scoring_model RFIX M107 same country other product denied
+  ---
+  duration_ms: 133.4093
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model RFIX M077 warehouse
+ok 18 - icp_scoring_model RFIX M077 warehouse
+  ---
+  duration_ms: 196.7998
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M108 headquarters only
+ok 19 - buyer_group_analyzer RFIX M108 headquarters only
+  ---
+  duration_ms: 311.8678
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M108 vendor identity
+ok 20 - buyer_group_analyzer RFIX M108 vendor identity
+  ---
+  duration_ms: 127.9667
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M078 market first
+ok 21 - buyer_group_analyzer RFIX M078 market first
+  ---
+  duration_ms: 261.3499
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M098 Singapore dollars
+ok 22 - buyer_group_analyzer RFIX M098 Singapore dollars
+  ---
+  duration_ms: 368.8541
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M098 denied market, currency only
+ok 23 - buyer_group_analyzer RFIX M098 denied market, currency only
+  ---
+  duration_ms: 88.0318
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M097 unable
+ok 24 - buyer_group_analyzer RFIX M097 unable
+  ---
+  duration_ms: 126.5987
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M106 payment received in
+ok 25 - buyer_group_analyzer RFIX M106 payment received in
+  ---
+  duration_ms: 123.51
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M107 same country other product denied
+ok 26 - buyer_group_analyzer RFIX M107 same country other product denied
+  ---
+  duration_ms: 111.7101
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer RFIX M077 warehouse
+ok 27 - buyer_group_analyzer RFIX M077 warehouse
+  ---
+  duration_ms: 143.449
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M108 headquarters only
+ok 28 - tam_sam_som_calculator RFIX M108 headquarters only
+  ---
+  duration_ms: 133.0203
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M108 vendor identity
+ok 29 - tam_sam_som_calculator RFIX M108 vendor identity
+  ---
+  duration_ms: 182.7216
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M078 market first
+ok 30 - tam_sam_som_calculator RFIX M078 market first
+  ---
+  duration_ms: 220.0624
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M098 Singapore dollars
+ok 31 - tam_sam_som_calculator RFIX M098 Singapore dollars
+  ---
+  duration_ms: 152.5884
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M098 denied market, currency only
+ok 32 - tam_sam_som_calculator RFIX M098 denied market, currency only
+  ---
+  duration_ms: 173.2451
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M097 unable
+ok 33 - tam_sam_som_calculator RFIX M097 unable
+  ---
+  duration_ms: 355.1275
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M106 payment received in
+ok 34 - tam_sam_som_calculator RFIX M106 payment received in
+  ---
+  duration_ms: 125.7289
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M107 same country other product denied
+ok 35 - tam_sam_som_calculator RFIX M107 same country other product denied
+  ---
+  duration_ms: 145.4579
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator RFIX M077 warehouse
+ok 36 - tam_sam_som_calculator RFIX M077 warehouse
+  ---
+  duration_ms: 104.6476
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M108 headquarters only
+ok 37 - lookalike_signal_generator RFIX M108 headquarters only
+  ---
+  duration_ms: 141.1617
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M108 vendor identity
+ok 38 - lookalike_signal_generator RFIX M108 vendor identity
+  ---
+  duration_ms: 138.1232
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M078 market first
+ok 39 - lookalike_signal_generator RFIX M078 market first
+  ---
+  duration_ms: 198.1879
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M098 Singapore dollars
+ok 40 - lookalike_signal_generator RFIX M098 Singapore dollars
+  ---
+  duration_ms: 120.247
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M098 denied market, currency only
+ok 41 - lookalike_signal_generator RFIX M098 denied market, currency only
+  ---
+  duration_ms: 125.2268
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M097 unable
+ok 42 - lookalike_signal_generator RFIX M097 unable
+  ---
+  duration_ms: 128.8517
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M106 payment received in
+ok 43 - lookalike_signal_generator RFIX M106 payment received in
+  ---
+  duration_ms: 179.4586
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M107 same country other product denied
+ok 44 - lookalike_signal_generator RFIX M107 same country other product denied
+  ---
+  duration_ms: 231.364
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator RFIX M077 warehouse
+ok 45 - lookalike_signal_generator RFIX M077 warehouse
+  ---
+  duration_ms: 115.4256
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M108 headquarters only
+ok 46 - account_prioritization RFIX M108 headquarters only
+  ---
+  duration_ms: 157.5042
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M108 vendor identity
+ok 47 - account_prioritization RFIX M108 vendor identity
+  ---
+  duration_ms: 143.7063
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M078 market first
+ok 48 - account_prioritization RFIX M078 market first
+  ---
+  duration_ms: 782.5926
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M098 Singapore dollars
+ok 49 - account_prioritization RFIX M098 Singapore dollars
+  ---
+  duration_ms: 115.5266
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M098 denied market, currency only
+ok 50 - account_prioritization RFIX M098 denied market, currency only
+  ---
+  duration_ms: 115.8746
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M097 unable
+ok 51 - account_prioritization RFIX M097 unable
+  ---
+  duration_ms: 146.3669
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M106 payment received in
+ok 52 - account_prioritization RFIX M106 payment received in
+  ---
+  duration_ms: 158.3536
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M107 same country other product denied
+ok 53 - account_prioritization RFIX M107 same country other product denied
+  ---
+  duration_ms: 221.0479
+  type: 'test'
+  ...
+# Subtest: account_prioritization RFIX M077 warehouse
+ok 54 - account_prioritization RFIX M077 warehouse
+  ---
+  duration_ms: 979.6793
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M108 headquarters only
+ok 55 - icp_gap_analysis RFIX M108 headquarters only
+  ---
+  duration_ms: 225.7222
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M108 vendor identity
+ok 56 - icp_gap_analysis RFIX M108 vendor identity
+  ---
+  duration_ms: 619.159
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M078 market first
+ok 57 - icp_gap_analysis RFIX M078 market first
+  ---
+  duration_ms: 190.1924
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M098 Singapore dollars
+ok 58 - icp_gap_analysis RFIX M098 Singapore dollars
+  ---
+  duration_ms: 102.7502
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M098 denied market, currency only
+ok 59 - icp_gap_analysis RFIX M098 denied market, currency only
+  ---
+  duration_ms: 93.5756
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M097 unable
+ok 60 - icp_gap_analysis RFIX M097 unable
+  ---
+  duration_ms: 121.9351
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M106 payment received in
+ok 61 - icp_gap_analysis RFIX M106 payment received in
+  ---
+  duration_ms: 137.1015
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M107 same country other product denied
+ok 62 - icp_gap_analysis RFIX M107 same country other product denied
+  ---
+  duration_ms: 906.5788
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis RFIX M077 warehouse
+ok 63 - icp_gap_analysis RFIX M077 warehouse
+  ---
+  duration_ms: 117.9921
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M108 headquarters only
+ok 64 - icp_evolution_tracker RFIX M108 headquarters only
+  ---
+  duration_ms: 187.3519
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M108 vendor identity
+ok 65 - icp_evolution_tracker RFIX M108 vendor identity
+  ---
+  duration_ms: 138.7414
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M078 market first
+ok 66 - icp_evolution_tracker RFIX M078 market first
+  ---
+  duration_ms: 193.9419
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M098 Singapore dollars
+ok 67 - icp_evolution_tracker RFIX M098 Singapore dollars
+  ---
+  duration_ms: 134.883
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M098 denied market, currency only
+ok 68 - icp_evolution_tracker RFIX M098 denied market, currency only
+  ---
+  duration_ms: 213.0632
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M097 unable
+ok 69 - icp_evolution_tracker RFIX M097 unable
+  ---
+  duration_ms: 387.3017
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M106 payment received in
+ok 70 - icp_evolution_tracker RFIX M106 payment received in
+  ---
+  duration_ms: 199.3937
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M107 same country other product denied
+ok 71 - icp_evolution_tracker RFIX M107 same country other product denied
+  ---
+  duration_ms: 134.6448
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker RFIX M077 warehouse
+ok 72 - icp_evolution_tracker RFIX M077 warehouse
+  ---
+  duration_ms: 150.5337
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M108 headquarters only
+ok 73 - icp_interview_synthesizer RFIX M108 headquarters only
+  ---
+  duration_ms: 112.9291
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M108 vendor identity
+ok 74 - icp_interview_synthesizer RFIX M108 vendor identity
+  ---
+  duration_ms: 125.8629
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M078 market first
+ok 75 - icp_interview_synthesizer RFIX M078 market first
+  ---
+  duration_ms: 794.8843
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M098 Singapore dollars
+ok 76 - icp_interview_synthesizer RFIX M098 Singapore dollars
+  ---
+  duration_ms: 93.5001
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M098 denied market, currency only
+ok 77 - icp_interview_synthesizer RFIX M098 denied market, currency only
+  ---
+  duration_ms: 62.4144
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M097 unable
+ok 78 - icp_interview_synthesizer RFIX M097 unable
+  ---
+  duration_ms: 140.7235
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M106 payment received in
+ok 79 - icp_interview_synthesizer RFIX M106 payment received in
+  ---
+  duration_ms: 651.9949
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M107 same country other product denied
+ok 80 - icp_interview_synthesizer RFIX M107 same country other product denied
+  ---
+  duration_ms: 325.8329
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer RFIX M077 warehouse
+ok 81 - icp_interview_synthesizer RFIX M077 warehouse
+  ---
+  duration_ms: 139.546
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25216.265

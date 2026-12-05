@@ -1,0 +1,56 @@
+TAP version 13
+# (node:10244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: package.json has a version
+ok 1 - package.json has a version
+  ---
+  duration_ms: 152.6077
+  type: 'test'
+  ...
+# Subtest: package-lock.json states the same version
+ok 2 - package-lock.json states the same version
+  ---
+  duration_ms: 99.5307
+  type: 'test'
+  ...
+# Subtest: manifest.json and server.json state the same version (when present)
+ok 3 - manifest.json and server.json state the same version (when present)
+  ---
+  duration_ms: 213.1918
+  type: 'test'
+  ...
+# Subtest: SERVER_VERSION in src states the same version
+ok 4 - SERVER_VERSION in src states the same version
+  ---
+  duration_ms: 873.999
+  type: 'test'
+  ...
+# Subtest: /mcp initialize returns serverInfo.version equal to package.json
+ok 5 - /mcp initialize returns serverInfo.version equal to package.json
+  ---
+  duration_ms: 9726.0233
+  type: 'test'
+  ...
+# Subtest: README.md line 1 and its newest-version sentence state the same version
+ok 6 - README.md line 1 and its newest-version sentence state the same version
+  ---
+  duration_ms: 4.687
+  type: 'test'
+  ...
+# Subtest: the /docs/ Server line and the home JSON-LD softwareVersion state the same version
+ok 7 - the /docs/ Server line and the home JSON-LD softwareVersion state the same version
+  ---
+  duration_ms: 4.1179
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14429.2498

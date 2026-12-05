@@ -1,0 +1,38 @@
+TAP version 13
+# (node:10092) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/software-policy.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: own offering described as software or analytics is a GTM question, in every vertical
+ok 1 - own offering described as software or analytics is a GTM question, in every vertical
+  ---
+  duration_ms: 57.3578
+  type: 'test'
+  ...
+# Subtest: choosing software for the user to buy is still referred or declined, in every vertical
+ok 2 - choosing software for the user to buy is still referred or declined, in every vertical
+  ---
+  duration_ms: 30.6629
+  type: 'test'
+  ...
+# Subtest: analytics routing: exact, same meaning and opposite, in every vertical
+ok 3 - analytics routing: exact, same meaning and opposite, in every vertical
+  ---
+  duration_ms: 10.0315
+  type: 'test'
+  ...
+# Subtest: through the MCP handler: own product answered, plain analytics booked, data warehouse declined
+ok 4 - through the MCP handler: own product answered, plain analytics booked, data warehouse declined
+  ---
+  duration_ms: 13188.2859
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15591.3314

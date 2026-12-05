@@ -212,10 +212,10 @@ test("round 2: an ideal profile that names no industry never says an industry is
 test("round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled", async () => {
   const out = await call({ company: "Buildloop", product_category: "construction management software for general contractors from Buildloop",
     current_customers: "Buildloop customers: Civil and infrastructure, Commercial, Data centers, Residential",
-    ideal_icp: "owners, general contractors, specialty contractors and other project stakeholders in the construction industry, with President and CFO as the buyer" });
-  assert.doesNotMatch(out, /President is not one of the roles/);
-  assert.doesNotMatch(out, /President and CFO and CFO|CFO and CFO/);
-  assert.match(out, /President and CFO/);
+    ideal_icp: "owners, general contractors, specialty contractors and other project stakeholders in the construction industry, with Managing Director and CFO as the buyer" });
+  assert.doesNotMatch(out, /Managing Director is not one of the roles/);
+  assert.doesNotMatch(out, /Managing Director and CFO and CFO|CFO and CFO/);
+  assert.match(out, /Managing Director and CFO/);
   assert.doesNotMatch(out, /stop prospecting/, "different kinds of list are not compared as if they were the same");
   assert.match(out, /may describe different things/);
   assert.ok((out.match(/specialty contractors/g) || []).length <= 3, "the long segment phrase is repeated");
