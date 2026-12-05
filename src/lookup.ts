@@ -496,7 +496,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   if (!s.data && !byUrl.length) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(s.got), at }); return; }
   const ids: string[] = [...new Set([...byUrl, ...((s.data?.search || []) as any[]).map((x: any) => x.id).filter(Boolean)])].slice(0, 12);
   if (!ids.length) { c.sources.push({ source: 'Wikidata', status: 'not found', detail: `no entity for "${term}"`, at }); return; }
-  const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|descriptions&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
+  const g = await getJson(`${WD}?action=wbgetentities&ids=${ids.join('|')}&props=claims|labels|descriptions|sitelinks&languages=en&format=json&origin=*`, { timeoutMs: 4000, maxBytes: 4_000_000 });
   if (!g.data) { c.sources.push({ source: 'Wikidata', status: 'unavailable', detail: why(g.got), at }); return; }
   const ents: any[] = ids.map(id => g.data.entities?.[id]).filter(Boolean);
   const isBiz = (e: any) => claimIds(e, 'P31').some(q => BUSINESS.has(q)) || claimIds(e, 'P452').length > 0 || (e.claims?.P1128 || []).length > 0 || claimIds(e, 'P159').length > 0;
@@ -565,6 +565,42 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   add('employees', w.employees); add('founded', w.inception); add('stock exchange (as listed on Wikidata)', w.listed.join(', '));
   add('parent organisation', w.parent.join(', ')); add('subsidiaries', w.subsidiaries.length ? `${w.subsidiaries.length} listed, for example ${w.subsidiaries.slice(0, 5).join(', ')}` : undefined);
   c.sources.push({ source: 'Wikidata', status: 'found', detail: pick.labels?.en?.value ? `${pick.labels.en.value} (${id})` : `${id} (no English label on Wikidata)`, url, at });
+  if (!listed.length && pick.sitelinks?.enwiki?.title) await wikipediaListing(c, String(pick.sitelinks.enwiki.title));
+}
+
+// Only a Wikipedia page attached to the website-tied entity is read. No name search or prose inference.
+export async function wikipediaListing(c: Company, title: string): Promise<void> {
+  if (!c.ties.wikidata) return;
+  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json`;
+  const r = await getJson(url, { timeoutMs: 1000, maxBytes: 500_000 });
+  const text = String(r.data?.parse?.wikitext?.['*'] || '');
+  const traded = text.match(/\|\s*traded_as\s*=([^]*?)(?=\n\s*\|\s*[a-z_]+\s*=|\n}})/i)?.[1]?.trim();
+  const at = now();
+  if (traded && !/formerly|delisted|defunct|OTC|private/i.test(traded)) {
+    const value = traded.replace(/<ref[^]*?<\/ref>|<ref[^>]*\/>/gi, '').replace(/[{}[\]]/g, '').replace(/\|/g, ': ').replace(/\s+/g, ' ').trim();
+    if (value && !namesPerson(value)) c.facts.push({ field: 'stock exchange (Wikipedia traded_as)', value, source: 'Wikipedia', url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`, fetched_at: at });
+  }
+  c.sources.push({ source: 'Wikipedia', status: c.facts.some(f => f.source === 'Wikipedia') ? 'found' : r.got.ok ? 'not found' : 'unavailable', detail: 'listing from the infobox of the tied company page', url, at });
+}
+export function listingFact(c: Company): Fact | undefined {
+  return c.facts.find(f => /^(listing(?: \(|$)|stock exchange|traded_as|regulated market)/i.test(f.field)
+    && !/no longer|not listed|unlisted|over the counter|\bOTC\b|formerly|delisted|debt only/i.test(f.value)
+    && f.field !== 'listing status');
+}
+// One source status per call. An observed fact outranks an earlier miss or timeout.
+export function reconcileSources(c: Company): void {
+  const weights = { skipped: 0, 'not found': 1, unavailable: 2, found: 3 };
+  const statuses = new Map<string, SourceStatus>();
+  for (const status of c.sources) {
+    const old = statuses.get(status.source);
+    if (!old || weights[status.status] >= weights[old.status]) statuses.set(status.source, status);
+  }
+  for (const f of [...c.facts, ...c.tech, ...c.news]) {
+    const source = /job board$/.test(f.source) ? 'Job boards' : f.source;
+    if (statuses.get(source)?.status !== 'found') statuses.set(source, { source, status: 'found', detail: 'evidence read in this call', url: f.url, at: f.fetched_at });
+  }
+  if (listingFact(c)) c.facts = c.facts.filter(f => f.field !== 'listing status');
+  c.sources = [...statuses.values()];
 }
 
 // --------------------------------------------------------------------------------------------------------------- GLEIF
@@ -912,6 +948,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     if (!c.ambiguous.length) delete c.ambiguous;
   }
   const snapshot = structuredClone(c);
+  reconcileSources(snapshot);
   rememberPublicCompany(snapshot);
   return snapshot;
 }
@@ -1001,6 +1038,7 @@ export const cite = (f: { source: string; url: string; fetched_at: string }) => 
 export function sourcesBlock(cs: Company[]): string {
   const lines: string[] = [];
   for (const c of cs) {
+    reconcileSources(c);
     lines.push(`- **${e(c.name || c.query || 'company')}**${c.domain ? ` (${e(c.domain)})` : ''}: ` + c.sources.map(s => `${e(s.source)} ${s.status}${s.detail ? ` (${e(s.detail)})` : ''}`).join('; '));
   }
   return lines.join('\n');

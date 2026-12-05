@@ -3,7 +3,7 @@
 // printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
 // Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;
 // Relationship is never read from public data, it is asked from the seller.
-import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews } from './lookup.ts';
+import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews, listingFact } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
 import { pointsFor } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
@@ -37,7 +37,7 @@ export const DESCRIPTION_FIXES: Record<string, [string, string][]> = {
   account_prioritization: [['Missing account scores default to 50.', 'A missing fit score is never filled in: with a domain, the account is ranked on its public triggers alone.']],
 };
 
-const SOURCES_NOTE = ' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status comes from SEC EDGAR, not Wikidata. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';
+const SOURCES_NOTE = ' Private companies are covered from keyless public sources: open roles on its public Greenhouse, Lever, Ashby or Workable job board (only a board its own site links to or that names it), posts on its own RSS or Atom feed, pages changed in its own sitemap, its GitHub organisation (only when tied to its domain) and free national registers (France, Norway). Registry records (GLEIF legal entity, SEC EDGAR) are printed only when tied to the company by an id on its Wikidata entity, its US ticker, or its registered name in the same country as the company found through its website; a name alone is never enough, and a miss shows MISSING. Listing status uses tied exchange evidence from SEC submissions, Wikidata or the Wikipedia infobox. Every fact carries its link and UTC fetch time; employee counts carry their as of year. Role titles only, never personal data: text naming a person is dropped.';
 // Server instructions for the directory build (initialize): what each tool fetches and what it needs.
 export const LOOKUP_INSTRUCTIONS = 'Helix ICP Intelligence looks up public company facts at call time from free keyless sources: the company website and its own feed and sitemap (robots.txt respected), public job boards (Greenhouse, Lever, Ashby, Workable), GitHub, Wikidata, GLEIF, SEC EDGAR and free national registers (France, Norway). Each of the six tools needs a real company: buyer_group_analyzer target_domain or target_company; icp_deep_dive and icp_gap_analysis seller_domain or company; icp_scoring_model test_accounts (domains) or seller_domain; account_prioritization accounts with a domain; lookalike_signal_generator best_customer_domain or best_customer_name. Without one the tool asks for it. Prefer the website domain: registry records are printed only when tied to the company (an id on its Wikidata entity, its ticker, or its registered name in the same country), and a name with no domain is read as name.com only when that homepage names the company (said at the top, with the other companies of that name); otherwise the candidates are listed to choose from. Every fact carries its source link and fetch time; missing data shows MISSING and is never estimated. No personal data is looked up or printed.';
 export const LOOKUP_DESCRIPTIONS: Record<string, string> = {
@@ -126,7 +126,8 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
   const wd = c.sources.find(s => s.source === 'Wikidata' && s.status === 'found');
   const wdRef = wd ? { source: 'Wikidata', url: wd.url!, fetched_at: wd.at } : undefined;
   const deal = str(a.deal_size);
-  if (w?.listed.length) out.push(line(`**Listed on ${e(w.listed.join(', '))}**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority${deal ? ` for a ${e(deal)} contract` : ''}. HEART E, economic buyer.`, fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange') || wdRef));
+  const listedFact = listingFact(c);
+  if (listedFact) out.push(line(`**Listed on ${e(listedFact.value)}**: a listed company signs material contracts under board approved limits; ask your champion for the delegation of authority${deal ? ` for a ${e(deal)} contract` : ''}. HEART E, economic buyer.`, fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange') || wdRef));
   const ls = fact(c, 'listing status'); if (ls) out.push(line(`**Listing:** ${e(ls.value)}. Treat it as privately held when you map approvals.`, ls));
   if (w?.parent.length) out.push(line(`**Part of ${e(w.parent.join(', '))}**: ask whether group IT, security or procurement must approve, and which entity signs. HEART E, economic buyer.`, fact(c, 'parent organisation') || wdRef));
   if (w?.subsidiaries.length) out.push(line(`**${w.subsidiaries.length} subsidiaries on Wikidata** (for example ${e(w.subsidiaries.slice(0, 3).join(', '))}): confirm which entity buys and whether one contract can cover the group.`, fact(c, 'subsidiaries') || wdRef));
@@ -223,7 +224,7 @@ export function heartRead(c: Company, product: string): string {
   const gf = c.facts.find(f => f.field === 'GitHub organisation');
   if (c.github?.pushed30 && gf) sig.T.push({ text: `${c.github.pushed30} GitHub repositories pushed in 30 days`, ref: ref(gf) });
   for (const f of c.facts) {
-    if (f.field.startsWith('stock exchange')) sig.E.push({ text: `listed (${f.value})`, ref: ref(f) });
+    if (f === listingFact(c)) sig.E.push({ text: `listed (${f.value})`, ref: ref(f) });
     if (f.field === 'latest annual report' || f.field === 'fiscal year end') sig.E.push({ text: `${f.field}: ${f.value}`, ref: ref(f) });
     if (f.field === 'parent organisation') sig.E.push({ text: `part of ${f.value}`, ref: ref(f) });
     if (f.field === 'legal entity') sig.E.push({ text: 'contracting entity on record', ref: ref(f) });
@@ -443,12 +444,20 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   if (topic) return datedSignal(c, cell, vals, topic, pts);
   const pick = (test: (v: string) => boolean, contradiction = true) => { const i = vals.findIndex(test); if (i >= 0) { cell.points = pts(i); cell.matched = vals[i]; } else if (contradiction) cell.points = 0; else cell.missing = 'no evidence supporting or contradicting the values you listed'; };
   const techNamed = TECH_NAMES.filter(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test([criterion, ...vals].join(' ')));
+  if (/listed|public|ipo|exchange/.test(n) || vals.some(v => /\b(?:listed|public) company\b/i.test(v))) {
+    const f = listingFact(c) || fact(c, 'listing status');
+    if (!f) { cell.missing = 'no listing record tied to this company'; return cell; }
+    const listed = f.field !== 'listing status';
+    cell.fact = f; cell.shown = listed ? `listed: ${f.value}` : f.value;
+    pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v), vals.every(v => /\b(listed|public|private|yes|no|ipo|unlisted)\b/i.test(v)));
+    return cell;
+  }
   if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
     // Round 4: a stage only from the company's own feed post title or page address that says it raised; never a database guess.
     const fd = c.funding;
     // Round 7 (red team round 4: scoring came back all MISSING): a company with a current stock listing is at the listed stage,
     // a fact the lookup already holds; it matches values that name a listed, public or IPO stage only.
-    const lf = fact(c, 'listing (SEC EDGAR)') || fact(c, 'stock exchange (as listed on Wikidata)') || fact(c, 'stock exchange');
+    const lf = listingFact(c);
     if (!fd && lf && vals.some(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v))) {
       cell.fact = lf; cell.shown = `listed company: ${lf.value}`;
       pick(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v) && !/\bnot\b|\bpre-?ipo\b|private|un ?listed/i.test(v));
@@ -548,14 +557,6 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
     const actual = f === rf ? sizeBounds(c.regEmployees!.text) || [count, Infinity] : [count, count];
     const bounds = vals.map(sizeBounds);
     pick(v => { const b = sizeBounds(v); return !!b && actual[0] >= b[0] && actual[1] <= b[1]; }, bounds.every(b => !!b && (actual[1] < b[0] || actual[0] > b[1])));
-    return cell;
-  }
-  if (/listed|public|ipo|exchange/.test(n)) {
-    const f = fact(c, 'listing (SEC EDGAR)') || fact(c, 'listing status') || fact(c, 'stock exchange');
-    if (!f) { cell.missing = 'no listing record tied to this company'; return cell; }
-    const listed = f.field !== 'listing status';
-    cell.fact = f; cell.shown = listed ? `listed: ${f.value}` : f.value;
-    pick(v => listed ? /\b(listed|public|yes|ipo)\b/i.test(v) && !/\bnot\b|private|un ?listed/i.test(v) : /\b(private|not listed|unlisted|no)\b/i.test(v), vals.every(v => /\b(listed|public|private|yes|no|ipo|unlisted)\b/i.test(v)));
     return cell;
   }
   if (/founded|age|years? old|inception/.test(n)) {
