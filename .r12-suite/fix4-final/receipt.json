@@ -1,0 +1,61 @@
+{
+  "label": "fix4-final",
+  "started": "2026-12-05T12:55:38.954Z",
+  "files": [
+    {
+      "file": "lookup-r11-gate.test.mjs",
+      "code": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2112
+    },
+    {
+      "file": "lookup-r12-events.test.mjs",
+      "code": 0,
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "failing": [],
+      "ms": 2572
+    },
+    {
+      "file": "lookup-r12-status.test.mjs",
+      "code": 1,
+      "tests": 8,
+      "pass": 7,
+      "fail": 1,
+      "skipped": 0,
+      "failing": [
+        "R12 status: full handler suppresses the legacy buying plan for a closed account"
+      ],
+      "ms": 15320
+    }
+  ],
+  "notRun": [
+    {
+      "file": "wave4-fix5-sector-icp-intelligence-mcp.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3-faults.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    },
+    {
+      "file": "ph3b-sector.test.mjs",
+      "reason": "NOT RUN (low laptop RAM)"
+    }
+  ],
+  "ignoredHarness": [],
+  "finished": "2026-12-05T12:55:58.975Z",
+  "totals": {
+    "files": 3,
+    "tests": 26,
+    "pass": 25,
+    "fail": 1,
+    "failedFiles": 1
+  }
+}

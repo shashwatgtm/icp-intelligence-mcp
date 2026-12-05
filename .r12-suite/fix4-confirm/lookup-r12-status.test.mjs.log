@@ -1,0 +1,63 @@
+TAP version 13
+# lookup tool=buyer_group_analyzer companies=1 facts=1
+# (node:13376) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R12 status: submissions item codes create independent dated events and zero-point risks
+ok 1 - R12 status: submissions item codes create independent dated events and zero-point risks
+  ---
+  duration_ms: 107.745
+  type: 'test'
+  ...
+# Subtest: R12 status: Form 15 and 25 are dated deregistration facts, never trigger points
+ok 2 - R12 status: Form 15 and 25 are dated deregistration facts, never trigger points
+  ---
+  duration_ms: 1.6885
+  type: 'test'
+  ...
+# Subtest: R12 status: GLEIF entity and registration status prevent scoring before any fit is applied
+ok 3 - R12 status: GLEIF entity and registration status prevent scoring before any fit is applied
+  ---
+  duration_ms: 14.7809
+  type: 'test'
+  ...
+# Subtest: R12 status: inactive GLEIF records remain readable through exact-name and country lookup
+ok 4 - R12 status: inactive GLEIF records remain readable through exact-name and country lookup
+  ---
+  duration_ms: 2.6868
+  type: 'test'
+  ...
+# Subtest: R12 status: a real homepage parser preserves winding-down evidence before scoring
+ok 5 - R12 status: a real homepage parser preserves winding-down evidence before scoring
+  ---
+  duration_ms: 13.4307
+  type: 'test'
+  ...
+# Subtest: R12 status: Wikidata dissolution and replacement are read as status facts
+ok 6 - R12 status: Wikidata dissolution and replacement are read as status facts
+  ---
+  duration_ms: 6.6328
+  type: 'test'
+  ...
+# Subtest: R12 status: active companies and customer closure stories retain ordinary behavior
+ok 7 - R12 status: active companies and customer closure stories retain ordinary behavior
+  ---
+  duration_ms: 8.5251
+  type: 'test'
+  ...
+# Subtest: R12 status: full handler suppresses the legacy buying plan for a closed account
+ok 8 - R12 status: full handler suppresses the legacy buying plan for a closed account
+  ---
+  duration_ms: 1018.131
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1384.9012

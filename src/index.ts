@@ -3309,12 +3309,14 @@ export function createServer(): Server {
       }
       const limit=decisionLimit(String(toolName),safeArgs as Record<string,unknown>);
       // Register C99 (owner decision 13 Nov 2026): the pricing and business model request lines print only where an answer carries a price.
-      const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));
+
       // Uniqueness rebuild (4 Dec 2026): the call time lookup section comes first; the typed input answer follows unchanged.
       const look = !limit.stop && lookupsEnabled() && (LOOKUP_TOOLS as readonly string[]).includes(String(toolName)) ? await lookupSection(String(toolName), typed as Record<string, unknown>) : null;
       if (look) console.error(`lookup tool=${String(toolName)} companies=${look.companies} facts=${look.found}`);
       // Uniqueness round 3: a kept tool called without a company or domain asks for one, instead of returning the old template.
       if (look && !look.companies) return { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } }, content: [{ type: 'text', text: (inputEvidence.notice ? inputEvidence.notice + '\n\n' : '') + look.text }] };
+      if (look?.omitTemplate) return { _meta: { 'gtmhelix/lookup': look.meta }, content: [{type:'text',text:look.text}] };
+      const result = pricingLines(String(toolName), limit.stop ? limit.text : limit.text + applyEcho(String(toolName), safeArgs as Record<string, unknown>, tool.execute(safeArgs as any)));
       const answer = {
         ...(look ? { _meta: { 'gtmhelix/lookup': look.meta || { tool: String(toolName), as_of: new Date().toISOString(), companies: [], facts_found: 0 } } } : {}),
         // When a lookup ran (facts found, a name refused or ambiguous, or nothing found), the typed answer is cut to its core; with no lookup input it is unchanged.

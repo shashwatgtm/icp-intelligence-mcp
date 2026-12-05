@@ -42,9 +42,11 @@ export function eventEvidence(c:Company,raw:string,filingSupport=false):ReadEven
 export function readEvent(c:Company,f:Fact,date:string):ReadEvent {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return post();
   if(f.source==='SEC EDGAR') {
+    if(/Item 3\.01\b/.test(f.value))return {kind:'listing risk flag',points:0};
+    if(/Item 4\.02\b/.test(f.value))return {kind:'accounting risk flag',points:0};
     if(/\b(?:Form )?D(?:\/A)?\b/.test(f.value)&&/offering|fund|raised/i.test(f.value))return {kind:'funding',points:20};
     if(/Item 2\.01\b/.test(f.value))return {kind:'acquisition',points:15};
-    if(/Item 5\.02\b/.test(f.value)&&/chief|president|\bC(?:EO|FO|TO|OO|ISO|MO|RO)\b/i.test(f.value))return {kind:'leadership change',points:10};
+    if(/Item 5\.02\b/.test(f.value))return {kind:'leadership change',points:10};
     if(/Item 1\.01\b/.test(f.value))return {kind:'material agreement',points:10};
     return {kind:f.field,points:0};
   }

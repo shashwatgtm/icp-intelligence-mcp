@@ -1,6 +1,7 @@
 import { buyerRolesFor } from './buyer-roles.ts';
 import { marketSizing } from './market-sizing.ts';
 import { readEvent } from './event-reader.ts';
+import { companyStatus } from './company-status.ts';
 import { ownershipNotice } from './ownership.ts';
 import { evidenceGate, claimFor, companyDescriptions, verifiedHeadline, withSellerScope, currentScope, insideWindow, windowLabel, peerGate, suppliedScore } from './evidence-gate.ts';
 // Uniqueness rebuild (4 Dec 2026, SPEC-ICP.md; round 2 after the Revenue red team round 1): what each kept ICP tool looks up at
@@ -66,7 +67,9 @@ export const LOOKUP_DESCRIPTIONS: Record<string, string> = {
 };
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
-const head = (title: string, cs: Company[]) => `${cs.map(ownershipNotice).filter(Boolean).join('\n')}## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
+const statusNotice = (c:Company) => {const status=companyStatus(c);return status?`**${e(c.name||c.domain||c.query)} — not scored: company status ${e(status.status)}** (${cite(status.fact)}; ${status.fact.event_date?'status dated '+status.fact.event_date:'observed '+status.fact.fetched_at.slice(0,10)}). Do not pursue this entity until its status is qualified; qualify the successor or acquirer if applicable.\n`:'';};
+const riskNotice = (c:Company) => triggersOf(c).filter(t=>/risk flag/.test(t.kind)).map(t=>`**Risk flag — ${e(c.name||c.domain)}:** ${e(t.text)} (0 points; [${e(t.source)}](${safeUrl(t.url)})).\n`).join('');
+const head = (title: string, cs: Company[]) => `${cs.map(statusNotice).join('')}${cs.map(riskNotice).join('')}${cs.map(ownershipNotice).filter(Boolean).join('\n')}## ${title}\n\n**Looked up at call time** (public company facts only):\n${sourcesBlock(cs)}\n`;
 const has = (c: Company, kind: string) => c.pages.find(p => p.kind === kind);
 const fact = (c: Company, field: string) => c.facts.find(f => f.field === field || f.field.startsWith(field + ' ('));
 const line = (text: string, f: Fact | { source: string; url: string; fetched_at: string } | undefined) => `- ${text}${f ? ` (${cite(f)})` : ''}`;
@@ -77,13 +80,13 @@ const today = () => new Date().toISOString().slice(0, 10);
 const inWindow = (d: string) => insideWindow(d.slice(0, 10));
 
 export type LookupMeta = { tool: string; as_of: string; companies: { query: string; domain?: string; status: 'resolved' | 'ambiguous' | 'refused' | 'not found'; ties: Company['ties']; candidates?: { label: string; source: string; url: string }[]; sources: { source: string; status: string; detail: string; fetched_at: string; url?: string }[]; facts: number }[]; facts_found: number };
-export type LookupResult = { text: string; found: number; companies: number; meta?: LookupMeta };
+export type LookupResult = { text: string; found: number; companies: number; meta?: LookupMeta; omitTemplate?: boolean };
 const metaOf = (tool: string, cs: Company[]): LookupMeta => ({
   tool, as_of: new Date().toISOString(), facts_found: found(cs),
   companies: cs.map(c => ({ query: c.query, domain: c.domain, status: c.refused && !c.facts.length ? 'refused' : c.ambiguous?.length ? 'ambiguous' : found([c]) ? 'resolved' : 'not found', ties: c.ties,
     candidates: c.ambiguous?.map(a => ({ label: a.label, source: a.source, url: a.url })), sources: c.sources.map(s => ({ source: s.source, status: s.status, detail: s.detail, fetched_at: s.at, url: s.url })), facts: found([c]) })),
 });
-const result = (tool: string, text: string, cs: Company[], extra = 0): LookupResult => ({ text, found: found(cs) + extra, companies: cs.length, meta: { ...metaOf(tool, cs), facts_found: found(cs) + extra } });
+const result = (tool: string, text: string, cs: Company[], extra = 0): LookupResult => ({ text, found: found(cs) + extra, companies: cs.length, omitTemplate: cs.some(c=>!!companyStatus(c)), meta: { ...metaOf(tool, cs), facts_found: found(cs) + extra } });
 
 // Round 4: a name read as a guessed domain says so first, with the other companies of that name.
 export function assumedLine(c: Company): string {
@@ -108,6 +111,7 @@ function stopped(tool: string, title: string, c: Company): LookupResult | null {
   }
   // Round 6: a name guess that does not fit the seller's context is not used; the seller is asked for the domain.
   if (c.guessRefused && !c.facts.length) return result(tool, `## ${title}\n\n**Which company do you mean?** No company record was tied to "${e(c.query)}", and ${e(c.guessRefused.domain)} was not assumed: ${e(c.guessRefused.why)}. No facts were printed.\n\nCall again with the company's website domain.\n`, [c]);
+  if (companyStatus(c)) return result(tool, head(title,[c]), [c]);
   return null;
 }
 
@@ -468,6 +472,8 @@ function polarityCell(c: Company, cell: Cell, vals: string[], pts: (i: number) =
   return undefined;
 }
 export function scoreCriterion(c: Company, k: Criterion): Cell {
+  const status = companyStatus(c);
+  if (status) return {criterion:k.criterion||'Criterion',weight:WEIGHT[k.importance||'important']||15,points:0,verified:false,missing:`not scored: company status ${status.status}`};
   const kind = claimFor(k.criterion || '', k.values);
   if (c.ownership && kind === 'stage') return { criterion: k.criterion || 'Stage', weight: WEIGHT[k.importance || 'important'] || 15, points: 0, verified: false, missing: 'no evidence: independent dated funding round is inapplicable to an acquired or parent-owned unit; qualify inside the parent' };
   const cell = scoreCriterionRaw(c, k);
@@ -686,6 +692,7 @@ async function scoring(a: Record<string, unknown>): Promise<LookupResult> {
     if (c.refused) { blocks.push(`**${label}:** not looked up: ${e(c.refused)}.`); continue; }
     if (c.ambiguous?.length) { blocks.push(`**${label}:** not scored: ${c.ambiguous.length > 1 ? `${c.ambiguous.length} companies answer` : 'another company also answers'} to this name (${c.ambiguous.slice(0, 3).map(x => `${e(x.label)}${x.website && hostOnly(x.website) ? ` (${hostOnly(x.website)})` : ''}`).join('; ')}). Give its website domain in test_accounts.`); continue; }
     if (!c.domain && !c.facts.length) { blocks.push(`**${label}:** not scored: no company record could be tied to this name${c.guessRefused ? ` (${e(c.guessRefused.domain)} was not assumed: ${e(c.guessRefused.why)})` : ''}. Give its website domain in test_accounts.`); continue; }
+    if (companyStatus(c)) { blocks.push(statusNotice(c)); continue; }
     if (!crit.length) { blocks.push(`**${label}:** no scoring_criteria given, so nothing can be scored. Facts found: ${c.facts.length ? c.facts.slice(0, 4).map(f => `${e(f.field)} ${e(f.value)}`).join('; ') : 'none'}.`); continue; }
     const cells = crit.map(k => scoreCriterion(c, k));
     const headline = verifiedHeadline(cells, crit);
@@ -718,6 +725,8 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
   const rowsData = cs.map((c, i) => {
     const label = e(withDomain[i].name || c.name || c.domain);
     const fit = suppliedScore(withDomain[i].fit_score, 'fit_score');
+    const status=companyStatus(c);
+    if(status)return {label,pts:0,fit:undefined,prio:-1,latest:'',top:undefined as Trig|undefined,cells:'not scored: company status '+e(status.status),routine:'',older:'MISSING'};
     if (c.refused && !c.facts.length) return { label, pts: 0, fit, prio: -1, latest: '', top: undefined as Trig | undefined, cells: `not looked up: ${e(c.refused)}`, routine: '', older: 'MISSING' };
     const tr = triggersOf(c);
     const scored = tr.filter(t => t.points > 0), routine = tr.filter(t => t.points === 0);
@@ -741,7 +750,7 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
   const rows = sorted.map(r => `| ${rankable.includes(r) ? rankable.indexOf(r) + 1 : 'not ranked'} | ${r.label} | ${r.fit !== undefined ? r.fit : 'not typed'} | ${r.cells} | ${r.prio >= 0 && rankable.includes(r) ? (r.fit !== undefined ? `${r.fit} + ${r.pts} = **${r.prio}**` : `**${r.pts}** (triggers only)`) : 'none'} | ${r.routine} | ${r.older} |`);
   const lead = rankable[0];
   const why = !rankable.length ? `\n**No ranking:** no account has a scored trigger from ${from} to ${to}, and no fit_score was typed, so the public facts cannot order these accounts.\n`
-    : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Verified triggers only: funding 20; acquisition 15; chief-level leadership change, material agreement or expansion 10; 10 or more dated roles in the seller's buyer function 15, 3 to 9 roles 8; partnership or launch 5. Regulatory and compliance notices score 0 unless the seller sells compliance or the relevant regulation; they never lead engagement. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
+    : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Verified triggers only: funding 20; acquisition 15; chief-level leadership change, material agreement or expansion 10; 10 or more dated roles in the seller's buyer function 15, 3 to 9 roles 8; a verified product launch 5. SEC Item 3.01 and 4.02 risk flags always score 0. Other regulatory and compliance notices score 0 unless the seller sells compliance or the relevant regulation; they never lead engagement. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
   const text = `${head('Accounts ranked from public signals', cs)}\nTrigger window: ${e(windowLabel())}.\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}${rowsData.some(r => /\+10 late filing notice/.test(r.cells)) ? `\n**What a late filing notice means:** ${LATE_NOTE}. It scores 10 because it marks a busy finance calendar, not because the account is in trouble.\n` : ''}`;
   return result(T, text, cs);
 }
@@ -750,6 +759,7 @@ type Trig = { kind: string; text: string; date: string; points: number; source: 
 // Round 7 (red team round 4, I08: a late filing notice was ranked first with no line on what it signals).
 const LATE_NOTE = 'a late filing notice (SEC Form 12b-25, filed as NT 10-K, NT 10-Q or NT 20-F) tells the SEC a periodic report will miss its deadline; companies file it for reasons from audit timing to an accounting review, so it signals finance and audit work in progress and a likely delay in approvals, not distress on its own';
 export function triggersOf(c: Company): Trig[] {
+  if (companyStatus(c)) return [];
   const from = currentScope().from, to = currentScope().to;
   const out: Trig[] = [];
   for (const n of uniqueNews(c.news)) {
@@ -763,9 +773,8 @@ export function triggersOf(c: Company): Trig[] {
     const compliance = /late filing|NT 10-[KQ]|penalt|delayed approval|regulat|compliance notice/i.test(`${kind} ${n.value}`);
     const relevantCompliance = /compliance|regulat|audit|filing|reporting obligations/i.test(currentScope().product.split(/\s+for\s+/i)[0]);
     let points = gate.verified ? event.points : 0;
-    if (kind === 'leadership change' && !/chief|\bCEO\b|\bCFO\b|\bCTO\b|\bCOO\b|president/i.test(n.value)) points = 0;
     if (c.ownership && kind === 'funding') points = 0;
-    if (compliance) points = n.source === 'SEC EDGAR' && gate.verified && relevantCompliance ? 10 : 0;
+    if (compliance) points = !/risk flag/.test(kind) && n.source === 'SEC EDGAR' && gate.verified && relevantCompliance ? 10 : 0;
     if (n.field === 'hiring') {
       const teams = buyerTeams(currentScope().product);
       const count = c.hiring?.recentTeams.filter(([team]) => teams.includes(team)).reduce((sum, [, n]) => sum + n, 0) || 0;
@@ -773,7 +782,7 @@ export function triggersOf(c: Company): Trig[] {
     }
     out.push({ kind: kind === 'news' ? 'company post' : ['filing', 'results', 'foreign issuer report'].includes(kind) ? 'routine' : kind, text: n.value, date, points, source: n.source, url: n.url });
   }
-  return out;
+  return out.sort((a,b)=>Number(/risk flag/.test(b.kind))-Number(/risk flag/.test(a.kind)));
 }
 // One next step from the top trigger, worded from its kind and its own text only.
 function nextStep(t: Trig): string {

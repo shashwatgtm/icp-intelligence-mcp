@@ -27,7 +27,7 @@ No sector/region reference file, Notion reader, Apify actor, database, India reg
 | 1. Official market sizing | Complete | lookup-r12-sizing: 8/8; commit R12 fix 1 |
 | 2. Events from completed actions | Complete | lookup-r12-events 8/8; R11 gate 10/10; commit R12 fix 2 |
 | 3. Seller time window | Complete | lookup-r12-window 4/4; R11 gate 10/10; commit R12 fix 3 |
-| 4. Filings and status before scoring | Not started | Pending |
+| 4. Filings and status before scoring | Complete | status 8/8; events 8/8; R11 gate 10/10; commit R12 fix 4 |
 | 5. Reuse same-call facts | Not started | Pending |
 | 6. Shared roles path | Not started | Pending |
 
@@ -319,3 +319,11 @@ Validation: TypeScript clean; fix2-final 18/18 (eight new adversarial/positive e
 Added optional time_window to the four approved tools, explicitly instructing the caller to fill it whenever the seller states a period. A shared parser accepts all requested word forms, rolling year/quarter/month windows, since-month dates, year to date and half-years. Explicit input wins over other text; default 90 days is used only without a parsed period. Every existing trigger header now prints the boundaries and source. Calendar-month subtraction clamps leap/end-of-month dates.
 
 Validation: clean TypeScript; fix3-first passed 14/14 (four new boundary/precedence/schema/output tests and ten existing gate tests). Next: Fix 4 filings and company-status gates.
+
+## Fix 4 ? filings and company status
+
+SEC submissions items now produce separate dated facts for material agreements, acquisitions/disposals, listing risk, auditor changes, accounting non-reliance and officer/director changes. Multi-item filings retain each item without URL deduplication hiding one. Items 5.02 and 2.01 score from submissions metadata; 3.01 and 4.02 are zero-point risks shown before other facts. Forms 15 and 25 remain dated deregistration/delisting facts with zero points.
+
+GLEIF entity/registration status, Wikidata P576/P1366 and first-party closure statements now block scoring and triggers. Tied inactive GLEIF records are retained; a newer active record can supersede an obsolete duplicate in name searches. The status, source and date are printed first with do-not-pursue/successor qualification advice. Full handler lookup now precedes template scoring, and closed-account responses suppress the legacy buying plan.
+
+Validation: clean TypeScript; fix4-final gate 10/10 and events 8/8; fix4-confirm status 8/8 including real reader fixtures and full-handler template suppression. The initial handler fixture used reserved .test and was correctly rejected by the domain guard; the final synthetic .com fixture is entirely stubbed. Next: Fix 5 same-call evidence and identity.
