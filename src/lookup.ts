@@ -466,11 +466,15 @@ export function hostOf(u: string): string { try { return new URL(u).hostname.rep
 
 // The Wikidata entities whose official website (P856) is this domain, in its usual spellings; at most 3 seconds, none on error.
 export async function officialSiteIds(domain: string): Promise<string[]> {
-  const hosts = [domain, `www.${domain}`];
-  const urls = hosts.flatMap(h => ['https', 'http'].flatMap(p => [`<${p}://${h}/>`, `<${p}://${h}>`]));
-  const q = `SELECT DISTINCT ?item WHERE { VALUES ?u { ${urls.join(' ')} } ?item wdt:P856 ?u. } LIMIT 5`;
-  const r = await getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 3000, headers: { Accept: 'application/sparql-results+json' } });
-  return ((r.data?.results?.bindings || []) as any[]).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id));
+  const urls = [domain, `www.${domain}`].flatMap(h => ['https', 'http'].flatMap(p => [`${p}://${h}/`, `${p}://${h}`]));
+  const propertySearch = urls.map(u => `haswbstatement:P856="${u}"`).join(' OR ');
+  const api = getJson(`${WD}?action=query&list=search&srsearch=${encodeURIComponent(propertySearch)}&srnamespace=0&srlimit=12&format=json&origin=*`, { timeoutMs: 1600 }).then(r =>
+    ((r.data?.query?.search || []) as any[]).map(x => String(x.title || '')).filter(id => /^Q\d+$/.test(id)));
+  const q = `SELECT DISTINCT ?item WHERE { VALUES ?u { ${urls.map(u => `<${u}>`).join(' ')} } ?item wdt:P856 ?u. } LIMIT 12`;
+  const sparql = getJson(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { timeoutMs: 1600, headers: { Accept: 'application/sparql-results+json' } }).then(r =>
+    ((r.data?.results?.bindings || []) as any[]).map(b => String(b.item?.value || '').split('/').pop() || '').filter(id => /^Q\d+$/.test(id)));
+  // Either official endpoint can resolve the site; a stalled SPARQL query must not hold the API result.
+  return Promise.any([api, sparql].map(p => p.then(ids => ids.length ? ids : Promise.reject(new Error('no website candidates'))))).catch(() => []);
 }
 // A domain-only lookup searches the company title, never an unrelated domain stem.
 export function homepageName(c: Company): string | undefined {
@@ -478,7 +482,7 @@ export function homepageName(c: Company): string | undefined {
   const parts = title.split(/\s*[|:\u2013\u2014]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
   const stem = (c.domain || '').split('.')[0].replace(/[^a-z0-9]/gi, '').toLowerCase();
   const candidate = parts.find(x => stem.length >= 3 && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(stem)) || parts[0];
-  return candidate && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
+  return candidate && !/^(home|welcome|access denied|forbidden|error|just a moment|please wait)(?:\s*[|:!-]|$)/i.test(candidate) && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
 }
 export async function wikidata(c: Company, name: string | undefined, domain: string | undefined, identity?: Promise<void>): Promise<void> {
   await runWithinLookupBudget(3000, () => wikidataWork(c, name, domain, identity), () => {
@@ -562,7 +566,7 @@ async function wikidataWork(c: Company, name: string | undefined, domain: string
   c.ties.wikidata = id;
   if (w.lei) c.ties.lei = w.lei;
   if (w.cik) c.ties.cik = w.cik;
-  c.name = c.name || pick.labels?.en?.value;
+  c.name = name ? c.name || pick.labels?.en?.value : pick.labels?.en?.value || c.name;
   const add = (field: string, value: string | undefined) => { if (value) c.facts.push({ field, value, source: 'Wikidata', url, fetched_at: at }); };
   add('name', pick.labels?.en?.value); add('description', pick.descriptions?.en?.value);
   add('industry', w.industries.join(', ')); add('country', w.countries.join(', ')); add('headquarters', lab('P159', 2).join(', '));
@@ -931,6 +935,7 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     // Identity waits only for the first page, not its linked pages or another registry.
     const identity = domain ? runWithinLookupBudget(1800, () => home, () => undefined) : Promise.resolve();
     const wdP = plan.wikidata !== false ? source('Wikidata', () => wikidata(c, name, domain, identity)) : Promise.resolve();
+    const companyIdentity = (async () => { await identity; if (!name && !c.name) await wdP; })();
     const wikiP = plan.wikidata !== false ? source('Wikipedia', async () => {
       if (!name) await identity;
       const title = name || c.name || homepageName(c);
@@ -939,14 +944,14 @@ export async function companyLookup(nameIn: unknown, domainIn: unknown, plan: Lo
     const tickerP = plan.edgar !== false ? secTickers() : Promise.resolve(undefined);
     const secP = plan.edgar !== false ? source('SEC EDGAR', async () => {
       await tickerP;
-      if (!name) await identity;
+      if (!name) await companyIdentity;
       await edgar(c, name || c.name || homepageName(c), plan.datedEvidence);
     }) : Promise.resolve();
     const gleifP = plan.gleif !== false ? source('GLEIF', async () => {
-      await gleif(c, name || c.name || homepageName(c), identity);
+      await gleif(c, name || c.name || homepageName(c), companyIdentity);
     }) : Promise.resolve();
     const signals = (d: string) => plan.signals === false ? [] : [
-      source('Job boards', () => jobBoards(c, d, c.name || name)),
+      source('Job boards', async () => { if (!name) await companyIdentity; await jobBoards(c, d, c.name || name); }),
       source('Company feed', () => siteActivity(c, d)),
       source('GitHub', () => githubOrg(c, d)),
       source('National registers', () => registers(c, d, c.name || name)),
