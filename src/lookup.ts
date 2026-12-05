@@ -161,7 +161,7 @@ async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < 600_000) return hit.value as T;
   const value = await fn();
-  cache.set(key, { at: Date.now(), value });
+  if (value !== undefined) cache.set(key, { at: Date.now(), value });
   if (cache.size > 200) cache.delete(cache.keys().next().value as string);
   return value;
 }
@@ -663,6 +663,8 @@ export async function gdelt(c: Company, name: string | undefined): Promise<void>
 type SecRow = { cik_str: number; ticker: string; title: string; exchange: string };
 async function secTickers(): Promise<Record<string, SecRow> | undefined> {
   return cached('sec:tickers', async () => {
+    const primary = (await getJson('https://www.sec.gov/files/company_tickers.json', { timeoutMs: 2500, maxBytes: 6_000_000 })).data;
+    if (primary && Object.values(primary).some((r: any) => r?.cik_str && r?.title)) return Object.fromEntries(Object.entries(primary).filter(([, r]: [string, any]) => r?.cik_str && r?.title).map(([k, r]: [string, any]) => [k, { cik_str: Number(r.cik_str), title: String(r.title), ticker: String(r.ticker || ''), exchange: '' }]));
     const d = (await getJson('https://www.sec.gov/files/company_tickers_exchange.json', { timeoutMs: 4000, maxBytes: 4_000_000, headers: { 'User-Agent': SEC_UA } })).data;
     if (!Array.isArray(d?.data)) return undefined;
     const out: Record<string, SecRow> = {};
@@ -731,11 +733,23 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
       const uniq = (rs: typeof rows) => [...new Map(rs.map(r => [r.cik_str, r])).values()];
       const exact = uniq(rows.filter(r => names.includes(norm(r.title))));
       const prefix = uniq(rows.filter(r => !exact.includes(r) && names.some(n => norm(r.title).startsWith(n + ' '))));
-      const cands = exact.length ? exact : prefix;
+      const tickerMatches = uniq(rows.filter(r => name && r.ticker.toUpperCase() === name.trim().toUpperCase()));
+      const cands = exact.length ? exact : tickerMatches.length ? tickerMatches : prefix;
+      // The submissions record can establish identity independently of Wikidata.
+      if (cands.length === 1) {
+        const sb = await submissions(String(cands[0].cik_str));
+        const website = cleanDomain(sb?.website);
+        const siteMatch = !!website && !!c.domain && sameSite(website, c.domain);
+        const exactName = !!sb?.name && names.includes(norm(String(sb.name)));
+        if (sb && (siteMatch || exactName)) {
+          cik = String(cands[0].cik_str); sub = sb;
+          how = siteMatch ? `tied by the website in SEC submissions (${website})` : `tied by exact registrant name (${sb.name})`;
+        }
+      }
       const viaDomain = !!w && c.ties.how.some(h => h.startsWith('Wikidata official website'));
       // The registrant's exact name shown on the company's own homepage (a copyright line or footer) confirms it through the domain.
       const onSite = uniq(rows.filter(r => names.some(n => norm(r.title) === n || norm(r.title).startsWith(n + ' ')) && nameOnSite(c, r.title)));
-      if (onSite.length === 1) {
+      if (!cik && onSite.length === 1) {
         const sb = await submissions(String(onSite[0].cik_str));
         if (sb && reports(sb).some((x: any) => PERIODIC.test(x.form) || DEREG.test(x.form))) { cik = String(onSite[0].cik_str); sub = sb; how = `tied by its registrant name, ${sb.name}, shown on its own homepage (${c.domain})`; }
       }
@@ -752,7 +766,7 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
         }
       }
       if (!cik) {
-        const detail = !w ? 'no Wikidata entity to tie an SEC record to (a name alone is not enough)'
+        const detail = !w && !cands.length ? 'no SEC registrant matched the company name or ticker'
           : cands.length > 1 ? `${cands.length} SEC registrants match the name: cannot tell which`
           : cands.length === 1 ? `an SEC registrant named ${cands[0].title} exists, but its address or filings do not tie it to this company: not used`
           : 'no SEC record tied to this company';
@@ -785,8 +799,8 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
     c.facts = c.facts.filter(f => !f.field.startsWith('stock exchange'));
     if (w) w.listed = [];
     c.otc = true;
-  } else if (tickers.length) {
-    add('listing (SEC EDGAR)', `${tickers.join(', ')}${periodic ? `; latest report ${periodic.form} filed ${periodic.date}` : ''}`);
+  } else if (onExchange && rs.some((x: any) => /^(10-K|10-Q|20-F|40-F)(\/A)?$/.test(x.form) && x.date <= now().slice(0, 10) && Date.now() - Date.parse(x.date) <= 548 * DAY)) {
+    add('listing (SEC EDGAR)', `${tickers.length ? tickers.join(', ') : sub.exchanges.join(', ')}${periodic ? `; latest report ${periodic.form} filed ${periodic.date}` : ''}`);
     if (w) w.listed = (sub.tickers || []).map((tk: string, i: number) => `${sub.exchanges?.[i] || 'US exchange'} (${tk})`).filter((x: string) => !/^otc/i.test(x));
     c.secListed = true;
   } else if (w?.usTicker && (!periodic || Date.now() - Date.parse(periodic.date) > 548 * DAY)) {
