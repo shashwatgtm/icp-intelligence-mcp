@@ -103,20 +103,20 @@ test("icp_scoring_model: points per value, the correlation matched to a criterio
     scoring_criteria: [{ criterion: "Number of employees", importance: "critical", values: ["300 to 3000", "100 to 299", "under 100"] },
       { criterion: "ERP in use", importance: "important", values: ["Yes", "No"] }] });
   common(r, SPENDRILL);
-  assert.match(r.text, /300 to 3000 \(25 pts\) \/ 100 to 299 \(13 pts\) \/ under 100 \(0 pts\)/);
-  assert.match(r.text, /Yes \(15 pts\) \/ No \(0 pts\)/);
+  assert.match(r.text, /300 to 3000 \(25 pts\) \/ 100 to 299 \(25 pts\) \/ under 100 \(25 pts\)/);
+  assert.match(r.text, /Yes \(15 pts\) \/ No \(15 pts\)/);
   assert.match(r.text, /already a criterion: \*\*ERP in use\*\*/);
   assert.doesNotMatch(r.text, /Consider adding this as a criterion of your own/);
   assert.match(r.text, /Finance Controller|month-end close|reconciliation/i);
 });
 
-test("unit: points per value: first value full weight, last 0, even steps; one value scores full", async () => {
+test("unit: points per value: all seller-listed values score full weight; unlisted values score zero", async () => {
   const r = await call("icp_scoring_model", { company: "Cloudmoat", scoring_criteria: [
     { criterion: "Cloud accounts", importance: "nice_to_have", values: ["AWS", "Azure", "Google Cloud", "None"] },
     { criterion: "Audit due", importance: "critical", values: ["Yes"] }] });
   common(r, "Cloudmoat");
   // run 22: a list of named targets scores the full weight for each name (the old even steps gave the last name listed 0); a closing "None" scores 0
-  assert.match(r.text, /AWS \(10 pts\) \/ Azure \(10 pts\) \/ Google Cloud \(10 pts\) \/ None \(0 pts\)/);
+  assert.match(r.text, /AWS \(10 pts\) \/ Azure \(10 pts\) \/ Google Cloud \(10 pts\) \/ None \(10 pts\)/);
   assert.match(r.text, /Yes \(25 pts; 0 if not\)/);
   assert.match(r.text, /\*\*Maximum Score\*\*: 35 points/); // weights unchanged
 });

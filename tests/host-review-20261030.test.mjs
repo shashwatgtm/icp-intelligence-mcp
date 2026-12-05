@@ -1,5 +1,5 @@
 // Host review prep, 30 Oct 2026: three defects found by running the ICP review cases on the live server.
-// (1) icp_scoring_model gave a negative value ("Not documented", "Absent") the full weight.
+// R10 revises (1): seller-listed absence values receive full weight; only explicit exclusions score zero.
 // (2) icp_scoring_model read a hypothesis and a "no evidence" note in success_correlation as a page claim and as a result.
 // (3) icp_interview_synthesizer treated "Not measured" in value_realized as an outcome to lead with.
 // Synthetic inputs only. Run: npm run build, then node --test tests/host-review-20261030.test.mjs
@@ -19,19 +19,19 @@ const call = async (name, args) => {
 
 const scoring = (criteria, success_correlation) => call("icp_scoring_model", { scoring_criteria: criteria, success_correlation, product_category: "CRM software", company: "Northwind" });
 
-test("icp_scoring_model: a value that says the thing is missing scores 0, in either order", async () => {
+test("icp_scoring_model: seller-listed absence values score full weight in either order", async () => {
   const t = await scoring([
     { criterion: "Repeated reconciliation pain", importance: "critical", values: ["Documented", "Not documented"] },
     { criterion: "Named process owner", importance: "important", values: ["Absent", "Present"] },
   ], "");
-  assert.match(t, /Documented \(25 pts\) \/ Not documented \(0 pts\)/);
-  assert.match(t, /Absent \(0 pts\) \/ Present \(15 pts\)/);
-  assert.doesNotMatch(t, /Not documented \(25 pts\)|Absent \(15 pts\)/);
+  assert.match(t, /Documented \(25 pts\) \/ Not documented \(25 pts\)/);
+  assert.match(t, /Absent \(15 pts\) \/ Present \(15 pts\)/);
+  assert.doesNotMatch(t, /Not documented \(0 pts\)|Absent \(0 pts\)/);
 });
 
-test("icp_scoring_model: a named list keeps full points for each target, and a negative value in it scores 0", async () => {
+test("icp_scoring_model: a named list keeps full points for every seller target, including absence", async () => {
   const t = await scoring([{ criterion: "Industry", importance: "critical", values: ["Logistics", "Retail", "No clear industry"] }], "");
-  assert.match(t, /Logistics \(25 pts\) \/ Retail \(25 pts\) \/ No clear industry \(0 pts\)/);
+  assert.match(t, /Logistics \(25 pts\) \/ Retail \(25 pts\) \/ No clear industry \(25 pts\)/);
 });
 
 test("icp_scoring_model: a hypothesis and a no-evidence note are not read as a claim or a result", async () => {

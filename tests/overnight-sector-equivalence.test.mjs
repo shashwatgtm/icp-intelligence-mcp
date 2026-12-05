@@ -17,7 +17,7 @@ test('Generic software sector recognizes equivalent affirmative billing and reje
  assert.equal(explainSector('Customers pay us a recurring monthly fee.').vertical,null);
  assert.equal(explainSector('Managed IT services. Customers pay us a recurring monthly fee.').vertical?.id,'ites');
 });
-const sector=t=>(t.split('\n').find(x=>/^\*Sector(?: notes)?:/.test(x))?.split('Business model:')[0]||'').replace(/ \(you sell “[^”]*”\)/g,'').replace(/ \(“[^”]*”\)/g,'').trim();
+const sector=t=>(t.split('\n').find(x=>/^\*(?:Sector(?: notes)?|What you sell):/.test(x))?.split('Business model:')[0]||'').replace(/ \(you sell “[^”]*”\)/g,'').replace(/ \(“[^”]*”\)/g,'').trim();
 async function call(tool,args){const r=await handler(new Request('https://example.com/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:tool,arguments:args}})}));const data=(await r.json()).result;assert.ok(data&&!data.isError);return data.content.filter(x=>x.type==='text').map(x=>x.text).join('\n');}
 for(const c of cases)test('Billing equivalence preserves the sector for '+c.tool,async()=>{
  const a={...c.args,product_category:prefix+exact},b={...c.args,product_category:prefix+same};delete a.business_model;delete b.business_model;

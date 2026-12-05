@@ -1,15 +1,15 @@
 // Run 15 D39 (owner decision, 30 September 2026; run 14 audit C1): the ICP forms work with JavaScript off. A "one per line" rows box
-// sent as plain form text is turned into the list exactly as the browser's rows() in public/assets/app.js (work/hosted/app-icp.js) does, and the
+// sent as plain form text is turned into the list exactly as the browser's rows() in public/tools/icp-intelligence/assets/app.js (work/hosted/app-icp.js) does, and the
 // weight boxes named "prioritization_weights.fit" and so on fill that object as the browser's collect() does. So the same box
 // text gives the same answer with JavaScript off (a form post) and on (the JSON the browser builds). A JSON value still works.
-// The browser side is the real rows() source, read from public/assets/app.js. Tested in-process: netlify/functions/api.mjs.
+// The browser side is the real rows() source, read from public/tools/icp-intelligence/assets/app.js. Tested in-process: netlify/functions/api.mjs.
 // Run: node --test tests/form-js-off.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const { default: api } = await import(new URL("../netlify/functions/api.mjs", import.meta.url));
-const src = readFileSync(new URL("../public/assets/app.js", import.meta.url), "utf8");
+const src = readFileSync(new URL("../public/tools/icp-intelligence/assets/app.js", import.meta.url), "utf8");
 const grab = (name) => { const i = src.indexOf(`function ${name}(`); let d = 0, j = src.indexOf("{", i); for (; j < src.length; j++) { if (src[j] === "{") d++; else if (src[j] === "}" && --d === 0) break; } return src.slice(i, j + 1); };
 const browserRows = new Function(`${grab("words")}\n${grab("rows")}\nreturn rows;`)();
 const specOf = (page, name) => {
