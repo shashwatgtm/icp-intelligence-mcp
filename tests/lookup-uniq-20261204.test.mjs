@@ -161,7 +161,7 @@ test('round 3: SEC filings become dated triggers (6-K, late filing notices, 8-K 
   assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02,9.01' }).value, 'SEC 8-K filed 2026-11-19: Item 5.02 (departure or election of directors or certain officers), Item 9.01 (financial statements and exhibits)');
   assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '', desc: '6-K' }).value, 'SEC 6-K filed 2026-11-19');
   assert.equal(L.filingTrigger({ form: '6-K', date: '2026-11-19', items: '' }).field, 'foreign issuer report');
-  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02' }).field, 'leadership change');
+  assert.equal(L.filingTrigger({ form: '8-K', date: '2026-11-19', items: '5.02' }).field, 'governance');
   assert.equal(L.filingTrigger({ form: '15-12G', date: '2022-12-02', items: '' }).field, 'deregistration');
   assert.equal(L.filingTrigger({ form: '4', date: '2026-11-19', items: '' }), null);
 });

@@ -134,7 +134,7 @@ async function buyerGroup(a: Record<string, unknown>): Promise<LookupResult> {
   for (const t of [...trs.filter(x => x.points > 0).slice(0, 4), ...trs.filter(x => x.points === 0).slice(0, trs.some(x => x.points > 0) ? 0 : 2)]) {
     const sec = t.source === 'SEC EDGAR';
     // What to do with it, from its stated item, form or its own words only (no reading of what a filing means).
-    const lens = t.kind === 'leadership change' ? (sec ? 'Item 5.02 reports a director or officer departure or election: check who changed before you map the economic buyer (HEART E)' : 'a leadership announcement: check who changed before you map the economic buyer (HEART E)')
+    const lens = t.kind === 'leadership change' ? (sec ? 'the Item 5.02 filing names a chief officer or president role: verify the change and budget authority (HEART E)' : 'a leadership announcement: check who changed before you map the economic buyer (HEART E)')
       : t.kind === 'acquisition' ? 'an acquisition, disposal or merger: check which business it covers before the first call (HEART E)'
       : t.kind === 'funding' ? 'a new funding round: ask the economic buyer how the plan for the new money is set, and get into it (HEART E)'
       : t.kind === 'product launch' ? 'a launch: tie your first message to what it launched (HEART H, champion)'
@@ -718,7 +718,7 @@ async function accounts(a: Record<string, unknown>): Promise<LookupResult> {
   const rows = sorted.map(r => `| ${rankable.includes(r) ? rankable.indexOf(r) + 1 : 'not ranked'} | ${r.label} | ${r.fit !== undefined ? r.fit : 'not typed'} | ${r.cells} | ${r.prio >= 0 && rankable.includes(r) ? (r.fit !== undefined ? `${r.fit} + ${r.pts} = **${r.prio}**` : `**${r.pts}** (triggers only)`) : 'none'} | ${r.routine} | ${r.older} |`);
   const lead = rankable[0];
   const why = !rankable.length ? `\n**No ranking:** no account has a scored trigger from ${from} to ${to}, and no fit_score was typed, so the public facts cannot order these accounts.\n`
-    : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Points by trigger kind: funding 20; acquisition, merger, offering or deregistration 15; leadership change (8-K Item 5.02), material agreement (Item 1.01), exit costs (Item 2.05), late filing notice, expansion or breach 10; 10 or more roles opened in 30 days 15, 3 to 9 roles 8; partnership or launch 5; a news or press page counts only with a publication date on the page itself; a sitemap change date alone scores 0. Routine filings (10-Q, 10-K, 20-F, undescribed 6-K, 8-K with only Items 2.02, 7.01, 8.01 or 9.01) score 0. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
+    : `\n**How this is ranked:** priority = your fit_score + trigger points (capped at 40). Points by trigger kind: funding 20; acquisition, merger, offering or deregistration 15; leadership change (8-K Item 5.02 with a chief officer or president role in the filing text), material agreement (Item 1.01), exit costs (Item 2.05), late filing notice, expansion or breach 10; 10 or more roles opened in 30 days 15, 3 to 9 roles 8; partnership or launch 5; a news or press page counts only with a publication date on the page itself; a sitemap change date alone scores 0. Governance-only Item 5.02 scores 0; Item 2.02 takes results precedence. Routine filings (10-Q, 10-K, 20-F, undescribed 6-K, 8-K with only Items 2.02, 7.01, 8.01 or 9.01) score 0. Accounts without a typed fit_score come after the typed ones.\n\n**Start with ${lead.label}**: ${lead.fit !== undefined ? `fit ${lead.fit} + ` : ''}${lead.pts} trigger points.${lead.top ? ` ${nextStep(lead.top)}` : ''}\n`;
   const text = `${head('Accounts ranked from public signals', cs)}\n| Rank | Account | Your fit_score | Scored triggers from ${from} to ${to} | Priority | Other dated items (0 points) | Older dated facts |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n${why}${rowsData.some(r => /\+10 late filing notice/.test(r.cells)) ? `\n**What a late filing notice means:** ${LATE_NOTE}. It scores 10 because it marks a busy finance calendar, not because the account is in trouble.\n` : ''}`;
   return result(T, text, cs);
 }
@@ -747,7 +747,7 @@ export function triggersOf(c: Company): Trig[] {
 function nextStep(t: Trig): string {
   if (t.kind === 'hiring') return `Its job board shows ${e(t.text.replace(/, newest \d{4}-\d{2}-\d{2}/, ''))}: reach the leader of the team that is hiring while the new roles are being filled.`;
   if (t.kind === 'funding') return `Its own post reads "${e(t.text.replace(/^"|" \(.*$/g, ''))}": contact the budget owner while the plans for the new money are set.`;
-  if (t.kind === 'leadership change') return 'An officer or director changed (8-K Item 5.02): check who changed before you map the economic buyer.';
+  if (t.kind === 'leadership change') return 'The Item 5.02 filing names a chief officer or president role: verify the change before you map budget authority.';
   if (t.kind === 'acquisition') return 'Check which business the acquisition or merger filing covers before the first call.';
   return `Read it first: ${e(t.text)}.`;
 }

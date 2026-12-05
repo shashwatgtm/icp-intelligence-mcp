@@ -777,13 +777,25 @@ const DEREG = /^(15-12G|15-12B|15-15D|25-NSE|25)$/;
 // SEC's own item titles, and the document description the filer gave (for a 6-K). The field is a category used to place the
 // filing in the HEART read, never printed as a claim. Insider and holder forms (3, 4, 144, 13G) are about people or funds, not
 // the company, and are not read.
-export function filingTrigger(x: { form: string; date: string; items: string; desc?: string }): { field: string; value: string } | null {
+function chiefRole(text: string): string | undefined {
+  // Inspect the filing privately; only a role label, never its holder's name, may be printed.
+  const plain = strip(text.replace(/<(script|style|noscript)\b[^]*?<\/\1>/gi, ' '));
+  const roles = /\b(?:chief\s+executive(?:\s+officer)?|chief(?:\s+[a-z]+){1,4}\s+officer|CEO|CFO|COO|CTO|CISO|CMO|CRO|CPO|CHRO|president)\b/gi;
+  for (const m of plain.matchAll(roles)) {
+    if (/president/i.test(m[0]) && /\b(?:vice|assistant|deputy)[-\s]+$/i.test(plain.slice(Math.max(0, m.index! - 25), m.index))) continue;
+    return m[0].replace(/\s+/g, ' ');
+  }
+  return undefined;
+}
+export function filingTrigger(x: { form: string; date: string; items: string; desc?: string; text?: string }): { field: string; value: string } | null {
   const f = x.form.replace(/\/A$/, '');
   if (f === '8-K') {
     const items = x.items.split(',').map(i => i.trim()).filter(Boolean);
     const has = (i: string) => items.includes(i);
-    const field = has('5.02') ? 'leadership change' : has('2.01') ? 'acquisition' : has('2.02') ? 'results' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
-    return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}` };
+    const role = has('5.02') && !has('2.02') ? chiefRole(x.text || '') : undefined;
+    const field = has('2.02') ? 'results' : has('5.02') ? role ? 'leadership change' : 'governance' : has('2.01') ? 'acquisition' : has('2.05') ? 'layoffs' : has('1.01') ? 'material agreement' : 'filing';
+    if (has('2.02')) items.sort((a, b) => Number(b === '2.02') - Number(a === '2.02'));
+    return { field, value: `SEC 8-K filed ${x.date}: ${items.length ? items.map(i => `Item ${i}${ITEM[i] ? ` (${ITEM[i]})` : ''}`).join(', ') : 'items not listed'}${role ? `; filing text names the ${role} role` : ''}` };
   }
   const desc = x.desc && !/^(form )?6-K$/i.test(x.desc.trim()) ? `: "${x.desc.trim().slice(0, 80)}" (the filer's own description)` : '';
   if (f === '6-K') return { field: 'foreign issuer report', value: `SEC 6-K filed ${x.date}${desc}` };
@@ -901,14 +913,16 @@ export async function edgar(c: Company, name: string | undefined, datedEvidence 
   const from = windowStart();
   let documentsRead = 0;
   for (const x of rs.filter((x: any) => x.date >= from)) {
-    const tr = filingTrigger(x); if (!tr) continue;
+    let tr = filingTrigger(x); if (!tr) continue;
     const documentUrl = /^[\d-]+$/.test(x.acc || '') && /^[a-z0-9_.-]+\.(?:htm|html|txt)$/i.test(x.doc)
       ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${x.acc.replace(/-/g, '')}/${x.doc}` : url;
-    if (datedEvidence && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)$/.test(x.form)) {
+    const needsRole = tr.field === 'governance';
+    if ((datedEvidence || needsRole) && documentsRead < 2 && documentUrl !== url && /^(8-K|6-K)(\/A)?$/.test(x.form)) {
       documentsRead++;
       const document = await getText(documentUrl, { timeoutMs: 1000, maxBytes: 400_000, headers: { 'User-Agent': SEC_UA } });
       if (document.ok) {
-        const body = readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2);
+        if (needsRole) tr = filingTrigger({ ...x, text: document.text })!;
+        const body = datedEvidence ? readPage(document.text).blocks.filter(t => /\b(ai|artificial intelligence|machine learning|cloud|security)\b/i.test(t)).slice(0, 2) : [];
         if (body.length) tr.value += `: ${body.join('; ')}`;
       }
     }
