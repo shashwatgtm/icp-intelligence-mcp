@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: ICP pinned source metric parity 1
+ok 1 - ICP pinned source metric parity 1
+  ---
+  duration_ms: 104.5941
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 2
+ok 2 - ICP pinned source metric parity 2
+  ---
+  duration_ms: 2.0939
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 3
+ok 3 - ICP pinned source metric parity 3
+  ---
+  duration_ms: 1.552
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 4
+ok 4 - ICP pinned source metric parity 4
+  ---
+  duration_ms: 1.0017
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 5
+ok 5 - ICP pinned source metric parity 5
+  ---
+  duration_ms: 1.5555
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 6
+ok 6 - ICP pinned source metric parity 6
+  ---
+  duration_ms: 1.4475
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 7
+ok 7 - ICP pinned source metric parity 7
+  ---
+  duration_ms: 2.4756
+  type: 'test'
+  ...
+# Subtest: ICP pinned source metric parity 8
+ok 8 - ICP pinned source metric parity 8
+  ---
+  duration_ms: 1.4322
+  type: 'test'
+  ...
+# Subtest: marginal counts give a range, never an invented exact overlap
+ok 9 - marginal counts give a range, never an invented exact overlap
+  ---
+  duration_ms: 22.007
+  type: 'test'
+  ...
+# Subtest: hypotheses retain original ICP and require test, disproof and distinct evidence
+ok 10 - hypotheses retain original ICP and require test, disproof and distinct evidence
+  ---
+  duration_ms: 10.2036
+  type: 'test'
+  ...
+# Subtest: no ICP refuses; no comparison evidence stays explicitly open
+ok 11 - no ICP refuses; no comparison evidence stays explicitly open
+  ---
+  duration_ms: 15.1969
+  type: 'test'
+  ...
+# Subtest: missing bases retain four supplied comparisons; explicit conflicts cannot influence ranking
+ok 12 - missing bases retain four supplied comparisons; explicit conflicts cannot influence ranking
+  ---
+  duration_ms: 89.1659
+  type: 'test'
+  ...
+# Subtest: invented quotes, unknown evidence, duplicate evidence and future dates refuse
+ok 13 - invented quotes, unknown evidence, duplicate evidence and future dates refuse
+  ---
+  duration_ms: 72.1326
+  type: 'test'
+  ...
+# Subtest: hostile user wording stays inert and does not change evidence arithmetic
+ok 14 - hostile user wording stays inert and does not change evidence arithmetic
+  ---
+  duration_ms: 119.8197
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 732.7616

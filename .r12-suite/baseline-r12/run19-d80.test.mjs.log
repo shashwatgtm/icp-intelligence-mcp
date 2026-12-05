@@ -1,0 +1,900 @@
+TAP version 13
+# (node:1012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: problem 1: no clinic or dummy-company word in src/ or in tools/list
+ok 1 - problem 1: no clinic or dummy-company word in src/ or in tools/list
+  ---
+  duration_ms: 127.3117
+  type: 'test'
+  ...
+# Subtest: every tool takes an optional company input and names it; business_model where advice depends on the model
+ok 2 - every tool takes an optional company input and names it; business_model where advice depends on the model
+  ---
+  duration_ms: 9.4256
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive (text): names the company, reads sizes and sector from the text, quotes it once, adds sector words
+ok 3 - icp_deep_dive (text): names the company, reads sizes and sector from the text, quotes it once, adds sector words
+  ---
+  duration_ms: 1717.5081
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive (data): a tie is not called primary, budget is the range seen, no empty gaps heading
+ok 4 - icp_deep_dive (data): a tie is not called primary, budget is the range seen, no empty gaps heading
+  ---
+  duration_ms: 70.1974
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive: a services business gets no PLG or SaaS advice; a long text is cut once (B15-L1)
+ok 5 - icp_deep_dive: a services business gets no PLG or SaaS advice; a long text is cut once (B15-L1)
+  ---
+  duration_ms: 57.8306
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: points per value, the correlation matched to a criterion, sector signals
+ok 6 - icp_scoring_model: points per value, the correlation matched to a criterion, sector signals
+  ---
+  duration_ms: 60.5103
+  type: 'test'
+  ...
+# Subtest: unit: points per value: all seller-listed values score full weight; unlisted values score zero
+ok 7 - unit: points per value: all seller-listed values score full weight; unlisted values score zero
+  ---
+  duration_ms: 36.2486
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee
+not ok 8 - buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee
+  ---
+  duration_ms: 44.9789
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run19-d80.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /### Champion[^\n]*\n\*\*Role\*\*: Finance Controller/. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: Spendrill\n' +
+      '- **Product**: spend management software\n' +
+      '- **Deal Size**: $24,000 ACV\n' +
+      '- **Target Company**: 300-3000 employees\n' +
+      '- **Known Stakeholders**: Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT\n' +
+      '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+      '\n' +
+      '*What you sell: fintech, spend and expense (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: Finance Operations Lead\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask Finance Operations Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: Chief Financial Officer\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask Chief Financial Officer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: Head of IT\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask Head of IT to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Provide sandbox/POC access\n' +
+      '- Share integration documentation\n' +
+      '- Offer technical deep-dive call\n' +
+      '- Address security questionnaire proactively\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: Head of Accounts Payable\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask Head of Accounts Payable to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Demo through their lens\n' +
+      '- Show quick wins possible\n' +
+      '- Minimize learning curve fear\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: Internal Audit Lead\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask Internal Audit Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                        ┌──────────────────────────┐                        \n' +
+      '                        │      ECONOMIC BUYER      │                        \n' +
+      '                        │ Chief Financial Officer  │                        \n' +
+      '                        └─────────────┬────────────┘                        \n' +
+      '                                      │ approves                            \n' +
+      '                        ┌─────────────▼────────────┐                        \n' +
+      '             influences │         CHAMPION         │ influences             \n' +
+      '              ┌─────────│ Finance Operations Lead  │──────────┐             \n' +
+      '              │         └─────────────┬────────────┘          │             \n' +
+      '              ▼                       │                       ▼             \n' +
+      '┌──────────────────────────┐   advocates for    ┌──────────────────────────┐\n' +
+      '│        TECHNICAL         │◄───────────────────│           USER           │\n' +
+      '│ Head of IT               │    validates       │ Head of Accounts Payable │\n' +
+      '└──────────────────────────┘                    └──────────────────────────┘\n' +
+      '              │                                               │             \n' +
+      '              │         ┌──────────────────────────┐          │             \n' +
+      '              └────────►│         BLOCKER          │◄─────────┘             \n' +
+      '               reviews  │ Internal Audit Lead      │  reviews               \n' +
+      '                        └──────────────────────────┘                        \n' +
+      '```\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (Chief Financial Officer)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (Head of IT)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (Head of Accounts Payable)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (Internal Audit Lead)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Spendrill: This is a contact and approval hypothesis for spend management software. A title in Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Spendrill, ask Finance Controller to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For Spendrill, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For Spendrill, collect one stated acceptance concern from Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For Spendrill, ask Finance Controller to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For Spendrill, distinguish Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: Spendrill
+    - **Product**: spend management software
+    - **Deal Size**: $24,000 ACV
+    - **Target Company**: 300-3000 employees
+    - **Known Stakeholders**: Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT
+    - **Champion candidate you supplied**: not given (add typical champion)
+    
+    *What you sell: fintech, spend and expense (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: Finance Operations Lead
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask Finance Operations Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: Chief Financial Officer
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask Chief Financial Officer to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: Head of IT
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask Head of IT to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Provide sandbox/POC access
+    - Share integration documentation
+    - Offer technical deep-dive call
+    - Address security questionnaire proactively
+    
+    ### End User (Day-to-Day User)
+    **Role**: Head of Accounts Payable
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask Head of Accounts Payable to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Demo through their lens
+    - Show quick wins possible
+    - Minimize learning curve fear
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: Internal Audit Lead
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask Internal Audit Lead to name the acceptance condition for spend management software before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                            ┌──────────────────────────┐                        
+                            │      ECONOMIC BUYER      │                        
+                            │ Chief Financial Officer  │                        
+                            └─────────────┬────────────┘                        
+                                          │ approves                            
+                            ┌─────────────▼────────────┐                        
+                 influences │         CHAMPION         │ influences             
+                  ┌─────────│ Finance Operations Lead  │──────────┐             
+                  │         └─────────────┬────────────┘          │             
+                  ▼                       │                       ▼             
+    ┌──────────────────────────┐   advocates for    ┌──────────────────────────┐
+    │        TECHNICAL         │◄───────────────────│           USER           │
+    │ Head of IT               │    validates       │ Head of Accounts Payable │
+    └──────────────────────────┘                    └──────────────────────────┘
+                  │                                               │             
+                  │         ┌──────────────────────────┐          │             
+                  └────────►│         BLOCKER          │◄─────────┘             
+                   reviews  │ Internal Audit Lead      │  reviews               
+                            └──────────────────────────┘                        
+    ```
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (Chief Financial Officer)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (Head of IT)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (Head of Accounts Payable)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (Internal Audit Lead)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For Spendrill: This is a contact and approval hypothesis for spend management software. A title in Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for $24,000 ACV.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Spendrill, ask Finance Controller to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For Spendrill, confirm who can approve $24,000 ACV and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For Spendrill, collect one stated acceptance concern from Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For Spendrill, ask Finance Controller to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For Spendrill, distinguish Chief Financial Officer, Head of Accounts Payable, Internal Audit Lead, Head of IT from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run19-d80.test.mjs:130:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)
+not ok 9 - buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)
+  ---
+  duration_ms: 28.8215
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run19-d80.test.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /### Champion[^\n]*\n\*\*Role\*\*: Cloud Security Lead/. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: Cloudmoat\n' +
+      '- **Product**: cloud security monitoring\n' +
+      '- **Deal Size**: not given (add deal size)\n' +
+      '- **Target Company**: not given (add target company size)\n' +
+      '- **Known Stakeholders**: CISO, Head of DevOps, CTO\n' +
+      '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+      '\n' +
+      '*What you sell: cybersecurity, cloud security (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: Security Lead\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask Security Lead to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: Security budget owner\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask Security budget owner to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: Head of DevOps\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask Head of DevOps to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Offer a pilot on their own data or sites\n' +
+      '- Share integration or setup documentation\n' +
+      '- Offer a technical session\n' +
+      '- Answer the security questionnaire before it is asked\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: Security Operations team\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask Security Operations team to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Demo through their lens\n' +
+      '- Show quick wins possible\n' +
+      '- Minimize learning curve fear\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: CISO\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask CISO to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                        ┌──────────────────────────┐                        \n' +
+      '                        │      ECONOMIC BUYER      │                        \n' +
+      '                        │ Security budget owner    │                        \n' +
+      '                        └─────────────┬────────────┘                        \n' +
+      '                                      │ approves                            \n' +
+      '                        ┌─────────────▼────────────┐                        \n' +
+      '             influences │         CHAMPION         │ influences             \n' +
+      '              ┌─────────│ Security Lead            │──────────┐             \n' +
+      '              │         └─────────────┬────────────┘          │             \n' +
+      '              ▼                       │                       ▼             \n' +
+      '┌──────────────────────────┐   advocates for    ┌──────────────────────────┐\n' +
+      '│        TECHNICAL         │◄───────────────────│           USER           │\n' +
+      '│ Head of DevOps           │    validates       │ Security Operations team │\n' +
+      '└──────────────────────────┘                    └──────────────────────────┘\n' +
+      '              │                                               │             \n' +
+      '              │         ┌──────────────────────────┐          │             \n' +
+      '              └────────►│         BLOCKER          │◄─────────┘             \n' +
+      '               reviews  │ CISO                     │  reviews               \n' +
+      '                        └──────────────────────────┘                        \n' +
+      '```\n' +
+      '\n' +
+      '**Also in the group (your input)**: CTO (technical evaluation).\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (Security budget owner)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (Head of DevOps)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (Security Operations team)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (CISO)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Cloudmoat: This is a contact and approval hypothesis for cloud security monitoring. A title in CISO, Head of DevOps, CTO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Cloudmoat, ask Cloud Security Lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For Cloudmoat, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For Cloudmoat, collect one stated acceptance concern from CISO, Head of DevOps, CTO before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For Cloudmoat, ask Cloud Security Lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For Cloudmoat, distinguish CISO, Head of DevOps, CTO from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: Cloudmoat
+    - **Product**: cloud security monitoring
+    - **Deal Size**: not given (add deal size)
+    - **Target Company**: not given (add target company size)
+    - **Known Stakeholders**: CISO, Head of DevOps, CTO
+    - **Champion candidate you supplied**: not given (add typical champion)
+    
+    *What you sell: cybersecurity, cloud security (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: Security Lead
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask Security Lead to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: Security budget owner
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask Security budget owner to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: Head of DevOps
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask Head of DevOps to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Offer a pilot on their own data or sites
+    - Share integration or setup documentation
+    - Offer a technical session
+    - Answer the security questionnaire before it is asked
+    
+    ### End User (Day-to-Day User)
+    **Role**: Security Operations team
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask Security Operations team to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Demo through their lens
+    - Show quick wins possible
+    - Minimize learning curve fear
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: CISO
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask CISO to name the acceptance condition for cloud security monitoring before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                            ┌──────────────────────────┐                        
+                            │      ECONOMIC BUYER      │                        
+                            │ Security budget owner    │                        
+                            └─────────────┬────────────┘                        
+                                          │ approves                            
+                            ┌─────────────▼────────────┐                        
+                 influences │         CHAMPION         │ influences             
+                  ┌─────────│ Security Lead            │──────────┐             
+                  │         └─────────────┬────────────┘          │             
+                  ▼                       │                       ▼             
+    ┌──────────────────────────┐   advocates for    ┌──────────────────────────┐
+    │        TECHNICAL         │◄───────────────────│           USER           │
+    │ Head of DevOps           │    validates       │ Security Operations team │
+    └──────────────────────────┘                    └──────────────────────────┘
+                  │                                               │             
+                  │         ┌──────────────────────────┐          │             
+                  └────────►│         BLOCKER          │◄─────────┘             
+                   reviews  │ CISO                     │  reviews               
+                            └──────────────────────────┘                        
+    ```
+    
+    **Also in the group (your input)**: CTO (technical evaluation).
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (Security budget owner)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (Head of DevOps)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (Security Operations team)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (CISO)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For Cloudmoat: This is a contact and approval hypothesis for cloud security monitoring. A title in CISO, Head of DevOps, CTO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Cloudmoat, ask Cloud Security Lead to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For Cloudmoat, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For Cloudmoat, collect one stated acceptance concern from CISO, Head of DevOps, CTO before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For Cloudmoat, ask Cloud Security Lead to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For Cloudmoat, distinguish CISO, Head of DevOps, CTO from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run19-d80.test.mjs:143:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: buyer_group_analyzer: a connectivity business gets no sandbox or trial advice
+ok 10 - buyer_group_analyzer: a connectivity business gets no sandbox or trial advice
+  ---
+  duration_ms: 28.6629
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: Spendrill figures, no unsupported 'conservative', pipeline label matches x3, sector notes
+ok 11 - tam_sam_som_calculator: Spendrill figures, no unsupported 'conservative', pipeline label matches x3, sector notes
+  ---
+  duration_ms: 25.7145
+  type: 'test'
+  ...
+# Subtest: unit B16-17: $999,950 prints as $1.0M, not $1000K; an amount under 1,000 that is not whole prints 2 decimals
+ok 12 - unit B16-17: $999,950 prints as $1.0M, not $1000K; an amount under 1,000 that is not whole prints 2 decimals
+  ---
+  duration_ms: 53.8399
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: no invented ad category (B15-L4), triggers each mapped, stages respected
+ok 13 - lookalike_signal_generator: no invented ad category (B15-L4), triggers each mapped, stages respected
+  ---
+  duration_ms: 149.0535
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: minimal input never prints 'Software > Software'; platforms selects the sections
+ok 14 - lookalike_signal_generator: minimal input never prints 'Software > Software'; platforms selects the sections
+  ---
+  duration_ms: 31.1336
+  type: 'test'
+  ...
+# Subtest: account_prioritization: reasons give the points, timing points shown, scores unchanged
+ok 15 - account_prioritization: reasons give the points, timing points shown, scores unchanged
+  ---
+  duration_ms: 35.2276
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: compares the two profiles, pricing advice fits the model, gaps unchanged
+ok 16 - icp_gap_analysis: compares the two profiles, pricing advice fits the model, gaps unchanged
+  ---
+  duration_ms: 87.4315
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: states a candidate change for each win, loss and market change; no [Your marker
+ok 17 - icp_evolution_tracker: states a candidate change for each win, loss and market change; no [Your marker
+  ---
+  duration_ms: 23.6203
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer: objections are not pains, questions quote the pain, plurals (B15-L5h), ties named
+ok 18 - icp_interview_synthesizer: objections are not pains, questions quote the pain, plurals (B15-L5h), ties named
+  ---
+  duration_ms: 19.1155
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 16
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6068.1455

@@ -1,0 +1,866 @@
+TAP version 13
+# (node:17228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RTM39 shared source has its pinned SHA256 and matches available sibling repositories
+ok 1 - RTM39 shared source has its pinned SHA256 and matches available sibling repositories
+  ---
+  duration_ms: 13.5105
+  type: 'test'
+  ...
+# Subtest: RTM39 punctuation, brackets, casing and invisible characters never make a placeholder factual
+ok 2 - RTM39 punctuation, brackets, casing and invisible characters never make a placeholder factual
+  ---
+  duration_ms: 19.0887
+  type: 'test'
+  ...
+# Subtest: RTM39 denials do not become authority, names or advocacy
+ok 3 - RTM39 denials do not become authority, names or advocacy
+  ---
+  duration_ms: 12.6986
+  type: 'test'
+  ...
+# Subtest: RTM39 supplied object keys cannot introduce an inherited budget owner
+ok 4 - RTM39 supplied object keys cannot introduce an inherited budget owner
+  ---
+  duration_ms: 0.9403
+  type: 'test'
+  ...
+# Subtest: RTM04 all absolute claim forms hold copy and specify the evidence needed
+ok 5 - RTM04 all absolute claim forms hold copy and specify the evidence needed
+  ---
+  duration_ms: 8.625
+  type: 'test'
+  ...
+# Subtest: RTM04 customer names require affirmative permission for this endorsement
+ok 6 - RTM04 customer names require affirmative permission for this endorsement
+  ---
+  duration_ms: 16.4367
+  type: 'test'
+  ...
+# Subtest: RTM04 customer names match complete words and technology is not a named customer
+ok 7 - RTM04 customer names match complete words and technology is not a named customer
+  ---
+  duration_ms: 11.8511
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.name placeholders
+ok 8 - RTM12 icp_deep_dive.customers.0.name placeholders
+  ---
+  duration_ms: 4430.2004
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.name denials
+ok 9 - RTM12 icp_deep_dive.customers.0.name denials
+  ---
+  duration_ms: 366.7694
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.industry placeholders
+ok 10 - RTM12 icp_deep_dive.customers.0.industry placeholders
+  ---
+  duration_ms: 2942.573
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.industry denials
+ok 11 - RTM12 icp_deep_dive.customers.0.industry denials
+  ---
+  duration_ms: 376.8198
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.size placeholders
+ok 12 - RTM12 icp_deep_dive.customers.0.size placeholders
+  ---
+  duration_ms: 4076.509
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.size denials
+ok 13 - RTM12 icp_deep_dive.customers.0.size denials
+  ---
+  duration_ms: 5266.9044
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.tech_stack.0 placeholders
+ok 14 - RTM12 icp_deep_dive.customers.0.tech_stack.0 placeholders
+  ---
+  duration_ms: 6487.7057
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.tech_stack.0 denials
+ok 15 - RTM12 icp_deep_dive.customers.0.tech_stack.0 denials
+  ---
+  duration_ms: 336.2306
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.buying_trigger placeholders
+ok 16 - RTM12 icp_deep_dive.customers.0.buying_trigger placeholders
+  ---
+  duration_ms: 2866.2808
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.buying_trigger denials
+ok 17 - RTM12 icp_deep_dive.customers.0.buying_trigger denials
+  ---
+  duration_ms: 345.8619
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.champion_title placeholders
+ok 18 - RTM12 icp_deep_dive.customers.0.champion_title placeholders
+  ---
+  duration_ms: 3278.1891
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customers.0.champion_title denials
+ok 19 - RTM12 icp_deep_dive.customers.0.champion_title denials
+  ---
+  duration_ms: 400.6316
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customer_descriptions placeholders
+ok 20 - RTM12 icp_deep_dive.customer_descriptions placeholders
+  ---
+  duration_ms: 4134.8882
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.customer_descriptions denials
+ok 21 - RTM12 icp_deep_dive.customer_descriptions denials
+  ---
+  duration_ms: 467.4375
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.product_category placeholders
+ok 22 - RTM12 icp_deep_dive.product_category placeholders
+  ---
+  duration_ms: 3199.6977
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.product_category denials
+ok 23 - RTM12 icp_deep_dive.product_category denials
+  ---
+  duration_ms: 382.4475
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.company placeholders
+ok 24 - RTM12 icp_deep_dive.company placeholders
+  ---
+  duration_ms: 4331.1111
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.company denials
+ok 25 - RTM12 icp_deep_dive.company denials
+  ---
+  duration_ms: 569.7322
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.seller_domain placeholders
+ok 26 - RTM12 icp_deep_dive.seller_domain placeholders
+  ---
+  duration_ms: 6203.1907
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_deep_dive.seller_domain denials
+ok 27 - RTM12 icp_deep_dive.seller_domain denials
+  ---
+  duration_ms: 786.8294
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.scoring_criteria.0.criterion placeholders
+ok 28 - RTM12 icp_scoring_model.scoring_criteria.0.criterion placeholders
+  ---
+  duration_ms: 13481.5802
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.scoring_criteria.0.criterion denials
+ok 29 - RTM12 icp_scoring_model.scoring_criteria.0.criterion denials
+  ---
+  duration_ms: 2824.0139
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.scoring_criteria.0.values.0 placeholders
+ok 30 - RTM12 icp_scoring_model.scoring_criteria.0.values.0 placeholders
+  ---
+  duration_ms: 9594.4324
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.scoring_criteria.0.values.0 denials
+ok 31 - RTM12 icp_scoring_model.scoring_criteria.0.values.0 denials
+  ---
+  duration_ms: 824.412
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.success_correlation placeholders
+ok 32 - RTM12 icp_scoring_model.success_correlation placeholders
+  ---
+  duration_ms: 7533.0593
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.success_correlation denials
+ok 33 - RTM12 icp_scoring_model.success_correlation denials
+  ---
+  duration_ms: 1461.5604
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.product_category placeholders
+ok 34 - RTM12 icp_scoring_model.product_category placeholders
+  ---
+  duration_ms: 11934.0355
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.product_category denials
+ok 35 - RTM12 icp_scoring_model.product_category denials
+  ---
+  duration_ms: 1117.9158
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.company placeholders
+ok 36 - RTM12 icp_scoring_model.company placeholders
+  ---
+  duration_ms: 8099.4109
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.company denials
+ok 37 - RTM12 icp_scoring_model.company denials
+  ---
+  duration_ms: 2303.332
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.seller_domain placeholders
+ok 38 - RTM12 icp_scoring_model.seller_domain placeholders
+  ---
+  duration_ms: 26010.0579
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.seller_domain denials
+ok 39 - RTM12 icp_scoring_model.seller_domain denials
+  ---
+  duration_ms: 5713.108
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.test_accounts.0 placeholders
+ok 40 - RTM12 icp_scoring_model.test_accounts.0 placeholders
+  ---
+  duration_ms: 23025.3782
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_scoring_model.test_accounts.0 denials
+ok 41 - RTM12 icp_scoring_model.test_accounts.0 denials
+  ---
+  duration_ms: 350.4114
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.deal_size placeholders
+ok 42 - RTM12 buyer_group_analyzer.deal_size placeholders
+  ---
+  duration_ms: 1726.2558
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.deal_size denials
+ok 43 - RTM12 buyer_group_analyzer.deal_size denials
+  ---
+  duration_ms: 254.0624
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_company_size placeholders
+ok 44 - RTM12 buyer_group_analyzer.target_company_size placeholders
+  ---
+  duration_ms: 1432.4292
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_company_size denials
+ok 45 - RTM12 buyer_group_analyzer.target_company_size denials
+  ---
+  duration_ms: 223.5037
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.product_category placeholders
+ok 46 - RTM12 buyer_group_analyzer.product_category placeholders
+  ---
+  duration_ms: 135.9389
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.product_category denials
+ok 47 - RTM12 buyer_group_analyzer.product_category denials
+  ---
+  duration_ms: 49.1326
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.known_stakeholders.0 placeholders
+ok 48 - RTM12 buyer_group_analyzer.known_stakeholders.0 placeholders
+  ---
+  duration_ms: 2143.4381
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.known_stakeholders.0 denials
+ok 49 - RTM12 buyer_group_analyzer.known_stakeholders.0 denials
+  ---
+  duration_ms: 315.2557
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.confirmed_budget_owner placeholders
+ok 50 - RTM12 buyer_group_analyzer.confirmed_budget_owner placeholders
+  ---
+  duration_ms: 6563.007
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.confirmed_budget_owner denials
+ok 51 - RTM12 buyer_group_analyzer.confirmed_budget_owner denials
+  ---
+  duration_ms: 682.9402
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.typical_champion placeholders
+ok 52 - RTM12 buyer_group_analyzer.typical_champion placeholders
+  ---
+  duration_ms: 21260.1998
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.typical_champion denials
+ok 53 - RTM12 buyer_group_analyzer.typical_champion denials
+  ---
+  duration_ms: 243.2178
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.company placeholders
+ok 54 - RTM12 buyer_group_analyzer.company placeholders
+  ---
+  duration_ms: 5906.5425
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.company denials
+ok 55 - RTM12 buyer_group_analyzer.company denials
+  ---
+  duration_ms: 4227.8304
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_company placeholders
+ok 56 - RTM12 buyer_group_analyzer.target_company placeholders
+  ---
+  duration_ms: 12171.5746
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_company denials
+ok 57 - RTM12 buyer_group_analyzer.target_company denials
+  ---
+  duration_ms: 230.5535
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_domain placeholders
+ok 58 - RTM12 buyer_group_analyzer.target_domain placeholders
+  ---
+  duration_ms: 2203.7021
+  type: 'test'
+  ...
+# Subtest: RTM12 buyer_group_analyzer.target_domain denials
+ok 59 - RTM12 buyer_group_analyzer.target_domain denials
+  ---
+  duration_ms: 225.2217
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.data_sources placeholders
+ok 60 - RTM12 tam_sam_som_calculator.data_sources placeholders
+  ---
+  duration_ms: 2868.861
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.data_sources denials
+ok 61 - RTM12 tam_sam_som_calculator.data_sources denials
+  ---
+  duration_ms: 203.9374
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.segment_name placeholders
+ok 62 - RTM12 tam_sam_som_calculator.segment_name placeholders
+  ---
+  duration_ms: 1173.3467
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.segment_name denials
+ok 63 - RTM12 tam_sam_som_calculator.segment_name denials
+  ---
+  duration_ms: 161.2122
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.product_category placeholders
+ok 64 - RTM12 tam_sam_som_calculator.product_category placeholders
+  ---
+  duration_ms: 1086.8759
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.product_category denials
+ok 65 - RTM12 tam_sam_som_calculator.product_category denials
+  ---
+  duration_ms: 216.3518
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.company placeholders
+ok 66 - RTM12 tam_sam_som_calculator.company placeholders
+  ---
+  duration_ms: 4029.7839
+  type: 'test'
+  ...
+# Subtest: RTM12 tam_sam_som_calculator.company denials
+ok 67 - RTM12 tam_sam_som_calculator.company denials
+  ---
+  duration_ms: 171.6057
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.industries.0 placeholders
+ok 68 - RTM12 lookalike_signal_generator.icp_firmographics.industries.0 placeholders
+  ---
+  duration_ms: 8538.5819
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.industries.0 denials
+ok 69 - RTM12 lookalike_signal_generator.icp_firmographics.industries.0 denials
+  ---
+  duration_ms: 413.7801
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.company_sizes.0 placeholders
+ok 70 - RTM12 lookalike_signal_generator.icp_firmographics.company_sizes.0 placeholders
+  ---
+  duration_ms: 10941.9889
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.company_sizes.0 denials
+ok 71 - RTM12 lookalike_signal_generator.icp_firmographics.company_sizes.0 denials
+  ---
+  duration_ms: 436.1127
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.locations.0 placeholders
+ok 72 - RTM12 lookalike_signal_generator.icp_firmographics.locations.0 placeholders
+  ---
+  duration_ms: 7263.3234
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.locations.0 denials
+ok 73 - RTM12 lookalike_signal_generator.icp_firmographics.locations.0 denials
+  ---
+  duration_ms: 267.5028
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.funding_stages.0 placeholders
+ok 74 - RTM12 lookalike_signal_generator.icp_firmographics.funding_stages.0 placeholders
+  ---
+  duration_ms: 6701.7226
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_firmographics.funding_stages.0 denials
+ok 75 - RTM12 lookalike_signal_generator.icp_firmographics.funding_stages.0 denials
+  ---
+  duration_ms: 2023.8514
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_technographics.0 placeholders
+ok 76 - RTM12 lookalike_signal_generator.icp_technographics.0 placeholders
+  ---
+  duration_ms: 3945.2315
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.icp_technographics.0 denials
+ok 77 - RTM12 lookalike_signal_generator.icp_technographics.0 denials
+  ---
+  duration_ms: 992.7759
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.champion_titles.0 placeholders
+ok 78 - RTM12 lookalike_signal_generator.champion_titles.0 placeholders
+  ---
+  duration_ms: 3454.8098
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.champion_titles.0 denials
+ok 79 - RTM12 lookalike_signal_generator.champion_titles.0 denials
+  ---
+  duration_ms: 238.5435
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.buying_triggers.0 placeholders
+ok 80 - RTM12 lookalike_signal_generator.buying_triggers.0 placeholders
+  ---
+  duration_ms: 1812.4268
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.buying_triggers.0 denials
+ok 81 - RTM12 lookalike_signal_generator.buying_triggers.0 denials
+  ---
+  duration_ms: 407.8811
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.platforms.0 placeholders
+ok 82 - RTM12 lookalike_signal_generator.platforms.0 placeholders
+  ---
+  duration_ms: 3175.2639
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.platforms.0 denials
+ok 83 - RTM12 lookalike_signal_generator.platforms.0 denials
+  ---
+  duration_ms: 410.7776
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.product_category placeholders
+ok 84 - RTM12 lookalike_signal_generator.product_category placeholders
+  ---
+  duration_ms: 7017.2786
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.product_category denials
+ok 85 - RTM12 lookalike_signal_generator.product_category denials
+  ---
+  duration_ms: 899.4818
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.company placeholders
+ok 86 - RTM12 lookalike_signal_generator.company placeholders
+  ---
+  duration_ms: 2317.7349
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.company denials
+ok 87 - RTM12 lookalike_signal_generator.company denials
+  ---
+  duration_ms: 253.4606
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.best_customer_domain placeholders
+ok 88 - RTM12 lookalike_signal_generator.best_customer_domain placeholders
+  ---
+  duration_ms: 3581.1124
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.best_customer_domain denials
+ok 89 - RTM12 lookalike_signal_generator.best_customer_domain denials
+  ---
+  duration_ms: 172.7419
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.best_customer_name placeholders
+ok 90 - RTM12 lookalike_signal_generator.best_customer_name placeholders
+  ---
+  duration_ms: 1400.1691
+  type: 'test'
+  ...
+# Subtest: RTM12 lookalike_signal_generator.best_customer_name denials
+ok 91 - RTM12 lookalike_signal_generator.best_customer_name denials
+  ---
+  duration_ms: 239.5976
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.name placeholders
+ok 92 - RTM12 account_prioritization.accounts.0.name placeholders
+  ---
+  duration_ms: 5780.6355
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.name denials
+ok 93 - RTM12 account_prioritization.accounts.0.name denials
+  ---
+  duration_ms: 219.5215
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.timing placeholders
+ok 94 - RTM12 account_prioritization.accounts.0.timing placeholders
+  ---
+  duration_ms: 2039.9136
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.timing denials
+ok 95 - RTM12 account_prioritization.accounts.0.timing denials
+  ---
+  duration_ms: 179.0879
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.domain placeholders
+ok 96 - RTM12 account_prioritization.accounts.0.domain placeholders
+  ---
+  duration_ms: 8875.9626
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.accounts.0.domain denials
+ok 97 - RTM12 account_prioritization.accounts.0.domain denials
+  ---
+  duration_ms: 996.9286
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.product_category placeholders
+ok 98 - RTM12 account_prioritization.product_category placeholders
+  ---
+  duration_ms: 2940.7845
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.product_category denials
+ok 99 - RTM12 account_prioritization.product_category denials
+  ---
+  duration_ms: 456.3676
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.company placeholders
+ok 100 - RTM12 account_prioritization.company placeholders
+  ---
+  duration_ms: 2496.2595
+  type: 'test'
+  ...
+# Subtest: RTM12 account_prioritization.company denials
+ok 101 - RTM12 account_prioritization.company denials
+  ---
+  duration_ms: 232.1482
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.current_customers placeholders
+ok 102 - RTM12 icp_gap_analysis.current_customers placeholders
+  ---
+  duration_ms: 95.0299
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.current_customers denials
+ok 103 - RTM12 icp_gap_analysis.current_customers denials
+  ---
+  duration_ms: 14.1465
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.ideal_icp placeholders
+ok 104 - RTM12 icp_gap_analysis.ideal_icp placeholders
+  ---
+  duration_ms: 114.3927
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.ideal_icp denials
+ok 105 - RTM12 icp_gap_analysis.ideal_icp denials
+  ---
+  duration_ms: 12.0243
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.product_category placeholders
+ok 106 - RTM12 icp_gap_analysis.product_category placeholders
+  ---
+  duration_ms: 728.137
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.product_category denials
+ok 107 - RTM12 icp_gap_analysis.product_category denials
+  ---
+  duration_ms: 86.5776
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.company placeholders
+ok 108 - RTM12 icp_gap_analysis.company placeholders
+  ---
+  duration_ms: 925.4306
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.company denials
+ok 109 - RTM12 icp_gap_analysis.company denials
+  ---
+  duration_ms: 159.7776
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.seller_domain placeholders
+ok 110 - RTM12 icp_gap_analysis.seller_domain placeholders
+  ---
+  duration_ms: 1404.9012
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_gap_analysis.seller_domain denials
+ok 111 - RTM12 icp_gap_analysis.seller_domain denials
+  ---
+  duration_ms: 101.95
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.current_icp placeholders
+ok 112 - RTM12 icp_evolution_tracker.current_icp placeholders
+  ---
+  duration_ms: 96.125
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.current_icp denials
+ok 113 - RTM12 icp_evolution_tracker.current_icp denials
+  ---
+  duration_ms: 19.6123
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.recent_wins placeholders
+ok 114 - RTM12 icp_evolution_tracker.recent_wins placeholders
+  ---
+  duration_ms: 2045.3189
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.recent_wins denials
+ok 115 - RTM12 icp_evolution_tracker.recent_wins denials
+  ---
+  duration_ms: 430.6169
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.recent_losses placeholders
+ok 116 - RTM12 icp_evolution_tracker.recent_losses placeholders
+  ---
+  duration_ms: 5502.2724
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.recent_losses denials
+ok 117 - RTM12 icp_evolution_tracker.recent_losses denials
+  ---
+  duration_ms: 1773.8975
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.market_changes placeholders
+ok 118 - RTM12 icp_evolution_tracker.market_changes placeholders
+  ---
+  duration_ms: 5104.238
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.market_changes denials
+ok 119 - RTM12 icp_evolution_tracker.market_changes denials
+  ---
+  duration_ms: 2283.0554
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.time_period placeholders
+ok 120 - RTM12 icp_evolution_tracker.time_period placeholders
+  ---
+  duration_ms: 4377.6057
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.time_period denials
+ok 121 - RTM12 icp_evolution_tracker.time_period denials
+  ---
+  duration_ms: 949.9482
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.product_category placeholders
+ok 122 - RTM12 icp_evolution_tracker.product_category placeholders
+  ---
+  duration_ms: 3444.0499
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.product_category denials
+ok 123 - RTM12 icp_evolution_tracker.product_category denials
+  ---
+  duration_ms: 330.6401
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.company placeholders
+ok 124 - RTM12 icp_evolution_tracker.company placeholders
+  ---
+  duration_ms: 5762.5751
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_evolution_tracker.company denials
+ok 125 - RTM12 icp_evolution_tracker.company denials
+  ---
+  duration_ms: 1034.8529
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.customer placeholders
+ok 126 - RTM12 icp_interview_synthesizer.interview_notes.0.customer placeholders
+  ---
+  duration_ms: 1000.948
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.customer denials
+ok 127 - RTM12 icp_interview_synthesizer.interview_notes.0.customer denials
+  ---
+  duration_ms: 620.1589
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.role placeholders
+ok 128 - RTM12 icp_interview_synthesizer.interview_notes.0.role placeholders
+  ---
+  duration_ms: 1302.9453
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.role denials
+ok 129 - RTM12 icp_interview_synthesizer.interview_notes.0.role denials
+  ---
+  duration_ms: 126.1042
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.key_quotes.0 placeholders
+ok 130 - RTM12 icp_interview_synthesizer.interview_notes.0.key_quotes.0 placeholders
+  ---
+  duration_ms: 1152.1616
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.key_quotes.0 denials
+ok 131 - RTM12 icp_interview_synthesizer.interview_notes.0.key_quotes.0 denials
+  ---
+  duration_ms: 116.2144
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.pain_points.0 placeholders
+ok 132 - RTM12 icp_interview_synthesizer.interview_notes.0.pain_points.0 placeholders
+  ---
+  duration_ms: 765.4493
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.pain_points.0 denials
+ok 133 - RTM12 icp_interview_synthesizer.interview_notes.0.pain_points.0 denials
+  ---
+  duration_ms: 126.3372
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.buying_triggers.0 placeholders
+ok 134 - RTM12 icp_interview_synthesizer.interview_notes.0.buying_triggers.0 placeholders
+  ---
+  duration_ms: 623.9316
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.buying_triggers.0 denials
+ok 135 - RTM12 icp_interview_synthesizer.interview_notes.0.buying_triggers.0 denials
+  ---
+  duration_ms: 96.303
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.value_realized.0 placeholders
+ok 136 - RTM12 icp_interview_synthesizer.interview_notes.0.value_realized.0 placeholders
+  ---
+  duration_ms: 749.6467
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.interview_notes.0.value_realized.0 denials
+ok 137 - RTM12 icp_interview_synthesizer.interview_notes.0.value_realized.0 denials
+  ---
+  duration_ms: 103.9189
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.product_category placeholders
+ok 138 - RTM12 icp_interview_synthesizer.product_category placeholders
+  ---
+  duration_ms: 446.7133
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.product_category denials
+ok 139 - RTM12 icp_interview_synthesizer.product_category denials
+  ---
+  duration_ms: 59.5012
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.company placeholders
+ok 140 - RTM12 icp_interview_synthesizer.company placeholders
+  ---
+  duration_ms: 835.5478
+  type: 'test'
+  ...
+# Subtest: RTM12 icp_interview_synthesizer.company denials
+ok 141 - RTM12 icp_interview_synthesizer.company denials
+  ---
+  duration_ms: 132.3689
+  type: 'test'
+  ...
+# Subtest: RTM12 every listed tool with free text has a fixture and field coverage
+ok 142 - RTM12 every listed tool with free text has a fixture and field coverage
+  ---
+  duration_ms: 0.5691
+  type: 'test'
+  ...
+1..142
+# tests 142
+# suites 0
+# pass 142
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 373988.3493

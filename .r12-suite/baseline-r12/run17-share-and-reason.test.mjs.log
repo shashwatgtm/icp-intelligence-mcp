@@ -1,0 +1,38 @@
+TAP version 13
+# (node:19968) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a share of 0.03% prints as 0.03%, not 0.0%
+ok 1 - a share of 0.03% prints as 0.03%, not 0.0%
+  ---
+  duration_ms: 305.5022
+  type: 'test'
+  ...
+# Subtest: a share of 3% prints exactly as before
+ok 2 - a share of 3% prints exactly as before
+  ---
+  duration_ms: 20.1011
+  type: 'test'
+  ...
+# Subtest: fit weight 0: the reason is not 'Strong ICP fit'
+ok 3 - fit weight 0: the reason is not 'Strong ICP fit'
+  ---
+  duration_ms: 1486.6209
+  type: 'test'
+  ...
+# Subtest: default weights: the reasons are unchanged
+ok 4 - default weights: the reasons are unchanged
+  ---
+  duration_ms: 26.1601
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4217.8314

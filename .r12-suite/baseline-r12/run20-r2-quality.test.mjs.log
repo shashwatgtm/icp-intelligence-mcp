@@ -1,0 +1,1515 @@
+TAP version 13
+# (node:4040) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: gap analysis: 500,000 and 1,000 are never split; 'in particular' and 'including' are not segments; the company's own segments are not disqualified
+ok 1 - gap analysis: 500,000 and 1,000 are never split; 'in particular' and 'including' are not segments; the company's own segments are not disqualified
+  ---
+  duration_ms: 2143.136
+  type: 'test'
+  ...
+# Subtest: gap analysis: 'in particular' is an elaboration of the size, 'more than 1,000' stays whole
+ok 2 - gap analysis: 'in particular' is an elaboration of the size, 'more than 1,000' stays whole
+  ---
+  duration_ms: 40.1298
+  type: 'test'
+  ...
+# Subtest: gap analysis: FMCG/CPG is FMCG and CPG; GM-IT is one role; a profile with no shared segment is not compared for disqualifiers
+ok 3 - gap analysis: FMCG/CPG is FMCG and CPG; GM-IT is one role; a profile with no shared segment is not compared for disqualifiers
+  ---
+  duration_ms: 50.3683
+  type: 'test'
+  ...
+# Subtest: gap analysis: the whole problem is kept, no invented 'first two calls', a page statement is not a qualifier
+ok 4 - gap analysis: the whole problem is kept, no invented 'first two calls', a page statement is not a qualifier
+  ---
+  duration_ms: 47.4879
+  type: 'test'
+  ...
+# Subtest: evolution tracker: Sr. is not a role, GM-IT is one role, 500,000 and 'in particular' are not segments, FMCG/CPG is not a second segment
+ok 5 - evolution tracker: Sr. is not a role, GM-IT is one role, 500,000 and 'in particular' are not segments, FMCG/CPG is not a second segment
+  ---
+  duration_ms: 125.515
+  type: 'test'
+  ...
+# Subtest: scoring model: 'Sr.' does not cut a statement in two; a value is 'named in' a statement only by whole words and phrases
+ok 6 - scoring model: 'Sr.' does not cut a statement in two; a value is 'named in' a statement only by whole words and phrases
+  ---
+  duration_ms: 283.1968
+  type: 'test'
+  ...
+# Subtest: buyer group: no '(add the title to known_stakeholders)', and the review question is built from the objection as a quoted phrase
+not ok 7 - buyer group: no '(add the title to known_stakeholders)', and the review question is built from the objection as a quoted phrase
+  ---
+  duration_ms: 102.9103
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run20-r2-quality.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /"Has '[^']+' come up on similar purchases, and how was it settled\?"/. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: not given (add the company input to name your company or product in this answer)\n' +
+      '- **Product**: managed SD-WAN for branch offices\n' +
+      '- **Deal Size**: not given (add deal size)\n' +
+      '- **Target Company**: not given (add target company size)\n' +
+      '- **Known Stakeholders**: CIO\n' +
+      '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+      '\n' +
+      '*What you sell: telecom, operators and enterprise connectivity (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: CIO\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask CIO to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Offer a site survey and a small set of pilot sites\n' +
+      '- Share the network design and the cut-over plan\n' +
+      '- Offer a technical session with your network team\n' +
+      '- Answer the security questionnaire before it is asked\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Walk through their working day with the new way in it\n' +
+      '- Show the first week, not the full rollout\n' +
+      '- Agree who trains the users and how adoption is measured\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: no evidence: missing seller buyer function\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                          ┌──────────────────────────────┐                          \n' +
+      '                          │        ECONOMIC BUYER        │                          \n' +
+      '                          │ no evidence: missing seller  │                          \n' +
+      '                          └───────────────┬──────────────┘                          \n' +
+      '                                          │ approves                                \n' +
+      '                          ┌───────────────▼──────────────┐                          \n' +
+      '               influences │           CHAMPION           │ influences               \n' +
+      '                ┌─────────│ no evidence: missing seller  │──────────┐               \n' +
+      '                │         └───────────────┬──────────────┘          │               \n' +
+      '                ▼                         │                         ▼               \n' +
+      '┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐\n' +
+      '│          TECHNICAL           │◄───────────────────│             USER             │\n' +
+      '│ CIO                          │    validates       │ no evidence: missing seller  │\n' +
+      '└──────────────────────────────┘                    └──────────────────────────────┘\n' +
+      '                │                                                   │               \n' +
+      '                │         ┌──────────────────────────────┐          │               \n' +
+      '                └────────►│           BLOCKER            │◄─────────┘               \n' +
+      '                 reviews  │ no evidence: missing seller  │  reviews                 \n' +
+      '                          └──────────────────────────────┘                          \n' +
+      '```\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (no evidence: missing seller)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (CIO)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (no evidence: missing seller)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (no evidence: missing seller)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For telecom, operators and enterprise connectivity case: This is a contact and approval hypothesis for managed SD-WAN for branch offices. A title in CIO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For telecom, operators and enterprise connectivity case, ask the proposed champion to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For telecom, operators and enterprise connectivity case, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For telecom, operators and enterprise connectivity case, collect one stated acceptance concern from CIO before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For telecom, operators and enterprise connectivity case, ask the proposed champion to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For telecom, operators and enterprise connectivity case, distinguish CIO from confirmed buying roles before adding similar titles to a target list; valida'... 195 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: not given (add the company input to name your company or product in this answer)
+    - **Product**: managed SD-WAN for branch offices
+    - **Deal Size**: not given (add deal size)
+    - **Target Company**: not given (add target company size)
+    - **Known Stakeholders**: CIO
+    - **Champion candidate you supplied**: not given (add typical champion)
+    
+    *What you sell: telecom, operators and enterprise connectivity (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: no evidence: missing seller buyer function
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: no evidence: missing seller buyer function
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: CIO
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask CIO to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Offer a site survey and a small set of pilot sites
+    - Share the network design and the cut-over plan
+    - Offer a technical session with your network team
+    - Answer the security questionnaire before it is asked
+    
+    ### End User (Day-to-Day User)
+    **Role**: no evidence: missing seller buyer function
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Walk through their working day with the new way in it
+    - Show the first week, not the full rollout
+    - Agree who trains the users and how adoption is measured
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: no evidence: missing seller buyer function
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask no evidence: missing seller buyer function to name the acceptance condition for managed SD-WAN for branch offices before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                              ┌──────────────────────────────┐                          
+                              │        ECONOMIC BUYER        │                          
+                              │ no evidence: missing seller  │                          
+                              └───────────────┬──────────────┘                          
+                                              │ approves                                
+                              ┌───────────────▼──────────────┐                          
+                   influences │           CHAMPION           │ influences               
+                    ┌─────────│ no evidence: missing seller  │──────────┐               
+                    │         └───────────────┬──────────────┘          │               
+                    ▼                         │                         ▼               
+    ┌──────────────────────────────┐   advocates for    ┌──────────────────────────────┐
+    │          TECHNICAL           │◄───────────────────│             USER             │
+    │ CIO                          │    validates       │ no evidence: missing seller  │
+    └──────────────────────────────┘                    └──────────────────────────────┘
+                    │                                                   │               
+                    │         ┌──────────────────────────────┐          │               
+                    └────────►│           BLOCKER            │◄─────────┘               
+                     reviews  │ no evidence: missing seller  │  reviews                 
+                              └──────────────────────────────┘                          
+    ```
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (no evidence: missing seller)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (CIO)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (no evidence: missing seller)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (no evidence: missing seller)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For telecom, operators and enterprise connectivity case: This is a contact and approval hypothesis for managed SD-WAN for branch offices. A title in CIO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For telecom, operators and enterprise connectivity case, ask the proposed champion to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For telecom, operators and enterprise connectivity case, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For telecom, operators and enterprise connectivity case, collect one stated acceptance concern from CIO before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For telecom, operators and enterprise connectivity case, ask the proposed champion to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For telecom, operators and enterprise connectivity case, distinguish CIO from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run20-r2-quality.test.mjs:95:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: buyer group: a billing platform sold to a CFO gets finance measures, not activation or time to value; an objection about price goes to the budget owner
+ok 8 - buyer group: a billing platform sold to a CFO gets finance measures, not activation or time to value; an objection about price goes to the budget owner
+  ---
+  duration_ms: 50.4476
+  type: 'test'
+  ...
+# Subtest: deep dive: the hypothetical label is never cut from the description and the ACV carries it
+ok 9 - deep dive: the hypothetical label is never cut from the description and the ACV carries it
+  ---
+  duration_ms: 113.6135
+  type: 'test'
+  ...
+# Subtest: deep dive: a billing platform sold to a CFO is not shown product-led SaaS measures; Finance Controller is not the CFO
+ok 10 - deep dive: a billing platform sold to a CFO is not shown product-led SaaS measures; Finance Controller is not the CFO
+  ---
+  duration_ms: 58.3619
+  type: 'test'
+  ...
+# Subtest: lookalike: the company name stripped from the product leaves no empty brackets; a, an; Developer Advocate is a title; no 'managed service services'
+ok 11 - lookalike: the company name stripped from the product leaves no empty brackets; a, an; Developer Advocate is a title; no 'managed service services'
+  ---
+  duration_ms: 65.7339
+  type: 'test'
+  ...
+# Subtest: lookalike: a billing seller gets the billing profile's words as keywords, never SaaS measures or expense words
+ok 12 - lookalike: a billing seller gets the billing profile's words as keywords, never SaaS measures or expense words
+  ---
+  duration_ms: 31.9765
+  type: 'test'
+  ...
+# Subtest: a billing platform sold to a CFO and a Head of Product gets billing roles, measures and questions in every tool
+ok 13 - a billing platform sold to a CFO and a Head of Product gets billing roles, measures and questions in every tool
+  ---
+  duration_ms: 211.2856
+  type: 'test'
+  ...
+# Subtest: the shared file's neutral objections: no 'national operator' or 'offshore-only' wording is printed
+ok 14 - the shared file's neutral objections: no 'national operator' or 'offshore-only' wording is printed
+  ---
+  duration_ms: 74.5478
+  type: 'test'
+  ...
+# Subtest: interview: a partner quote is a quote, not the outcome buyers seek; the source in front of a quote becomes its attribution; the question is not built from the product
+ok 15 - interview: a partner quote is a quote, not the outcome buyers seek; the source in front of a quote becomes its attribution; the question is not built from the product
+  ---
+  duration_ms: 30.7413
+  type: 'test'
+  ...
+# Subtest: interview: a billing product sold to a CFO is not given SaaS measures
+ok 16 - interview: a billing product sold to a CFO is not given SaaS measures
+  ---
+  duration_ms: 21.9409
+  type: 'test'
+  ...
+# Subtest: account prioritization: the 'Gap to address' agrees with the weakest factor in the next step
+ok 17 - account prioritization: the 'Gap to address' agrees with the weakest factor in the next step
+  ---
+  duration_ms: 70.1523
+  type: 'test'
+  ...
+# Subtest: an investment strategies seller gets investment roles and measures in every tool, never support automation
+not ok 18 - an investment strategies seller gets investment roles and measures in every tool, never support automation
+  ---
+  duration_ms: 514.5627
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run20-r2-quality.test.mjs:206:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /### Champion[^\n]*\n\*\*Role\*\*: Head of Manager Research/. Input:
+    
+    '# Buyer Group Analysis\n' +
+      '\n' +
+      '## First unconfirmed decision role\n' +
+      'Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '\n' +
+      'Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.\n' +
+      '\n' +
+      '\n' +
+      '\n' +
+      '## Deal Context\n' +
+      '- **Company**: Quantara AI\n' +
+      '- **Product**: AI platform and investment strategies (Quantara Edge from Quantara AI)\n' +
+      '- **Deal Size**: not given (add deal size)\n' +
+      '- **Target Company**: not given (add target company size)\n' +
+      '- **Known Stakeholders**: CIO\n' +
+      '- **Champion candidate you supplied**: not given (add typical champion)\n' +
+      '\n' +
+      '*What you sell: AI native, investment management (read from your product category).*\n' +
+      '\n' +
+      'The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Buying Group Map\n' +
+      '\n' +
+      '### Champion (hypothesis; internal advocacy unconfirmed)\n' +
+      '**Role**: Engineering or Data Lead\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.\n' +
+      '**Check to own**: The account owner should ask Engineering or Data Lead to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with their specific pain points\n' +
+      '- Provide ammo to sell internally\n' +
+      '- Make them look good to leadership\n' +
+      '- Give them early wins to share\n' +
+      '\n' +
+      '### Economic Buyer hypothesis (budget authority unconfirmed)\n' +
+      '**Role**: Engineering or data budget owner\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?\n' +
+      '**Check to own**: The account owner should ask Engineering or data budget owner to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Lead with business outcomes, not features\n' +
+      '- Provide clear ROI documentation\n' +
+      '- Connect to strategic priorities\n' +
+      '- Reference similar company results\n' +
+      '\n' +
+      '### Technical Evaluator (Implementation Voice)\n' +
+      '**Role**: CIO\n' +
+      '**Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.\n' +
+      '**Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?\n' +
+      '**Check to own**: The account owner should ask CIO to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Name the systems involved and who on each side owns the integration.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Offer a pilot on their own data or sites\n' +
+      '- Share integration or setup documentation\n' +
+      '- Offer a technical session\n' +
+      '- Answer the security questionnaire before it is asked\n' +
+      '\n' +
+      '### End User (Day-to-Day User)\n' +
+      '**Role**: Engineering or data team\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who will use this in daily work, and which observed task confirms their involvement?\n' +
+      '**Check to own**: The account owner should ask Engineering or data team to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Walk through their working day with the new way in it\n' +
+      '- Show the first week, not the full rollout\n' +
+      '- Agree who trains the users and how adoption is measured\n' +
+      '- Get pilot users as advocates\n' +
+      '\n' +
+      '### Potential Blocker (Reviewer)\n' +
+      '**Role**: Procurement and legal reviewer\n' +
+      '**Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.\n' +
+      '**Validation question**: Who must review this purchase, and which policy or decision confirms their role?\n' +
+      '**Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.\n' +
+      '**How to answer**: Prepare your standard terms and compliance answers and share them early.\n' +
+      '\n' +
+      '**Strategy**:\n' +
+      '- Engage early, not late\n' +
+      '- Proactively share compliance info\n' +
+      '- Provide comparison to status quo risk\n' +
+      '- Have champion introduce you\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Influence Map\n' +
+      '\n' +
+      '```\n' +
+      '                           ┌────────────────────────────────┐                           \n' +
+      '                           │         ECONOMIC BUYER         │                           \n' +
+      '                           │ Engineering or data budget     │                           \n' +
+      '                           └────────────────┬───────────────┘                           \n' +
+      '                                            │ approves                                  \n' +
+      '                           ┌────────────────▼───────────────┐                           \n' +
+      '                influences │            CHAMPION            │ influences                \n' +
+      '                 ┌─────────│ Engineering or Data Lead       │──────────┐                \n' +
+      '                 │         └────────────────┬───────────────┘          │                \n' +
+      '                 ▼                          │                          ▼                \n' +
+      '┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐\n' +
+      '│           TECHNICAL            │◄───────────────────│              USER              │\n' +
+      '│ CIO                            │    validates       │ Engineering or data team       │\n' +
+      '└────────────────────────────────┘                    └────────────────────────────────┘\n' +
+      '                 │                                                     │                \n' +
+      '                 │         ┌────────────────────────────────┐          │                \n' +
+      '                 └────────►│            BLOCKER             │◄─────────┘                \n' +
+      '                  reviews  │ Procurement and legal reviewer │  reviews                  \n' +
+      '                           └────────────────────────────────┘                           \n' +
+      '```\n' +
+      '\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Multi-Threading Checklist\n' +
+      '\n' +
+      'Track your coverage of the buying group:\n' +
+      '\n' +
+      '| Role | Identified | Contacted | Meeting Held | Aligned |\n' +
+      '|------|-----------|-----------|--------------|---------|\n' +
+      '| Champion | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Economic Buyer | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Technical | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| End User | ☐ | ☐ | ☐ | ☐ |\n' +
+      '| Blocker | ☐ | ☐ | ☐ | ☐ |\n' +
+      '\n' +
+      '**Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Role-Specific Discovery Questions\n' +
+      '\n' +
+      '### For Champions\n' +
+      '1. "What would success look like for you personally?"\n' +
+      '2. "Who else needs to be convinced for this to move forward?"\n' +
+      `3. "What's blocked similar initiatives in the past?"\n` +
+      '\n' +
+      '### For Economic Buyers (Engineering or data budget)\n' +
+      '1. "How does this connect to your top 3 priorities this year?"\n' +
+      '2. "What ROI would make this a clear yes?"\n' +
+      '3. "What other investments are you weighing this against?"\n' +
+      '\n' +
+      '### For Technical Evaluators (CIO)\n' +
+      '1. "What would make implementation painful for your team?"\n' +
+      '2. "What does your current stack look like in this area?"\n' +
+      `3. "What's your timeline for the technical evaluation?"\n` +
+      '\n' +
+      '### For End Users (Engineering or data team)\n' +
+      '1. "Walk me through your current workflow for this"\n' +
+      `2. "What's the most frustrating part of your day?"\n` +
+      '3. "What would make you actually use a new tool?"\n' +
+      '\n' +
+      '### For the Reviewer (Procurement and legal reviewer)\n' +
+      '1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"\n' +
+      '2. "What has stopped similar purchases at the review stage before?"\n' +
+      '\n' +
+      '**Next Step**: Use `TAM SAM SOM Calculator` to size your market\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Quantara AI: This is a contact and approval hypothesis for AI platform and investment strategies (Quantara Edge from Quantara AI). A title in CIO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Quantara AI, ask the proposed champion to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.\n' +
+      '\n' +
+      'CEO: For Quantara AI, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.\n' +
+      '\n' +
+      'CMO: For Quantara AI, collect one stated acceptance concern from CIO before preparing committee material; mark any missing concern as unconfirmed.\n' +
+      '\n' +
+      'CRO: For Quantara AI, ask the proposed champion to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.\n' +
+      '\n' +
+      'Demand generation head: For Quantara AI, distinguish CIO from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or N'... 51 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Buyer Group Analysis
+    
+    ## First unconfirmed decision role
+    Budget authority: Who can approve the spend for this purchase, and what source confirms that authority?
+    
+    Role titles are hypotheses until contact and role evidence are supplied. A typical role alone does not confirm a champion.
+    
+    
+    
+    ## Deal Context
+    - **Company**: Quantara AI
+    - **Product**: AI platform and investment strategies (Quantara Edge from Quantara AI)
+    - **Deal Size**: not given (add deal size)
+    - **Target Company**: not given (add target company size)
+    - **Known Stakeholders**: CIO
+    - **Champion candidate you supplied**: not given (add typical champion)
+    
+    *What you sell: AI native, investment management (read from your product category).*
+    
+    The deal size and company size are shown for context: the roles below come from your champion, your stakeholders, not from the deal size.
+    
+    ---
+    
+    ## Buying Group Map
+    
+    ### Champion (hypothesis; internal advocacy unconfirmed)
+    **Role**: Engineering or Data Lead
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who is the named person, and what did they do to advocate internally? Record the observed action and date.
+    **Check to own**: The account owner should ask Engineering or Data Lead to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Say how your product changes what they are measured on, using a result you can prove. Add product category or typical champion and this answer is built from your sector.
+    
+    **Strategy**:
+    - Lead with their specific pain points
+    - Provide ammo to sell internally
+    - Make them look good to leadership
+    - Give them early wins to share
+    
+    ### Economic Buyer hypothesis (budget authority unconfirmed)
+    **Role**: Engineering or data budget owner
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who can approve the spend for this purchase, and what source confirms that authority?
+    **Check to own**: The account owner should ask Engineering or data budget owner to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **Message angle**: Tie the spend to one business result and to the cost of staying as they are, with proof from a similar buyer.
+    
+    **Strategy**:
+    - Lead with business outcomes, not features
+    - Provide clear ROI documentation
+    - Connect to strategic priorities
+    - Reference similar company results
+    
+    ### Technical Evaluator (Implementation Voice)
+    **Role**: CIO
+    **Evidence**: Role hypothesis only. Title supplied; contact and decision evidence unconfirmed.
+    **Validation question**: Who owns technical acceptance, and where are their agreed criteria recorded?
+    **Check to own**: The account owner should ask CIO to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Name the systems involved and who on each side owns the integration.
+    
+    **Strategy**:
+    - Offer a pilot on their own data or sites
+    - Share integration or setup documentation
+    - Offer a technical session
+    - Answer the security questionnaire before it is asked
+    
+    ### End User (Day-to-Day User)
+    **Role**: Engineering or data team
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who will use this in daily work, and which observed task confirms their involvement?
+    **Check to own**: The account owner should ask Engineering or data team to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Show the daily workflow through their eyes and agree a small pilot with them.
+    
+    **Strategy**:
+    - Walk through their working day with the new way in it
+    - Show the first week, not the full rollout
+    - Agree who trains the users and how adoption is measured
+    - Get pilot users as advocates
+    
+    ### Potential Blocker (Reviewer)
+    **Role**: Procurement and legal reviewer
+    **Evidence**: Role hypothesis only. Suggested from sector or role context; no contact evidence supplied.
+    **Validation question**: Who must review this purchase, and which policy or decision confirms their role?
+    **Check to own**: The account owner should ask Procurement and legal reviewer to name the acceptance condition for AI platform and investment strategies (Quantara Edge from Quantara AI) before the next buyer meeting, then record the supporting evidence and who can approve it.
+    **How to answer**: Prepare your standard terms and compliance answers and share them early.
+    
+    **Strategy**:
+    - Engage early, not late
+    - Proactively share compliance info
+    - Provide comparison to status quo risk
+    - Have champion introduce you
+    
+    ---
+    
+    ## Influence Map
+    
+    ```
+                               ┌────────────────────────────────┐                           
+                               │         ECONOMIC BUYER         │                           
+                               │ Engineering or data budget     │                           
+                               └────────────────┬───────────────┘                           
+                                                │ approves                                  
+                               ┌────────────────▼───────────────┐                           
+                    influences │            CHAMPION            │ influences                
+                     ┌─────────│ Engineering or Data Lead       │──────────┐                
+                     │         └────────────────┬───────────────┘          │                
+                     ▼                          │                          ▼                
+    ┌────────────────────────────────┐   advocates for    ┌────────────────────────────────┐
+    │           TECHNICAL            │◄───────────────────│              USER              │
+    │ CIO                            │    validates       │ Engineering or data team       │
+    └────────────────────────────────┘                    └────────────────────────────────┘
+                     │                                                     │                
+                     │         ┌────────────────────────────────┐          │                
+                     └────────►│            BLOCKER             │◄─────────┘                
+                      reviews  │ Procurement and legal reviewer │  reviews                  
+                               └────────────────────────────────┘                           
+    ```
+    
+    
+    ---
+    
+    ## Multi-Threading Checklist
+    
+    Track your coverage of the buying group:
+    
+    | Role | Identified | Contacted | Meeting Held | Aligned |
+    |------|-----------|-----------|--------------|---------|
+    | Champion | ☐ | ☐ | ☐ | ☐ |
+    | Economic Buyer | ☐ | ☐ | ☐ | ☐ |
+    | Technical | ☐ | ☐ | ☐ | ☐ |
+    | End User | ☐ | ☐ | ☐ | ☐ |
+    | Blocker | ☐ | ☐ | ☐ | ☐ |
+    
+    **Goal**: Minimum 3 of 5 roles engaged before proposal (Example figure: replace with your own)
+    
+    ---
+    
+    ## Role-Specific Discovery Questions
+    
+    ### For Champions
+    1. "What would success look like for you personally?"
+    2. "Who else needs to be convinced for this to move forward?"
+    3. "What's blocked similar initiatives in the past?"
+    
+    ### For Economic Buyers (Engineering or data budget)
+    1. "How does this connect to your top 3 priorities this year?"
+    2. "What ROI would make this a clear yes?"
+    3. "What other investments are you weighing this against?"
+    
+    ### For Technical Evaluators (CIO)
+    1. "What would make implementation painful for your team?"
+    2. "What does your current stack look like in this area?"
+    3. "What's your timeline for the technical evaluation?"
+    
+    ### For End Users (Engineering or data team)
+    1. "Walk me through your current workflow for this"
+    2. "What's the most frustrating part of your day?"
+    3. "What would make you actually use a new tool?"
+    
+    ### For the Reviewer (Procurement and legal reviewer)
+    1. "Which reviews must this pass, how long do they take, and what do you need from us before they start?"
+    2. "What has stopped similar purchases at the review stage before?"
+    
+    **Next Step**: Use `TAM SAM SOM Calculator` to size your market
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For Quantara AI: This is a contact and approval hypothesis for AI platform and investment strategies (Quantara Edge from Quantara AI). A title in CIO does not establish authority, advocacy or access. Evidence that could change this conclusion: direct confirmation of approval authority, the buying steps and the acceptance condition for the unstated deal amount.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Quantara AI, ask the proposed champion to describe the problem in their own words before endorsing the purchase story; keep their observation separate from a role inferred from a title.
+    
+    CEO: For Quantara AI, confirm who can approve the unstated deal amount and what approval they require before committing delivery resources; do not assign that power from a job title.
+    
+    CMO: For Quantara AI, collect one stated acceptance concern from CIO before preparing committee material; mark any missing concern as unconfirmed.
+    
+    CRO: For Quantara AI, ask the proposed champion to arrange contact with the actual approver before the next deal review; record whether the introduction and approval path are confirmed.
+    
+    Demand generation head: For Quantara AI, distinguish CIO from confirmed buying roles before adding similar titles to a target list; validate the proposed role with the account owner.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run20-r2-quality.test.mjs:227:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: a support automation seller still gets the support notes (the neutral AI native entry is for the other sellers)
+ok 19 - a support automation seller still gets the support notes (the neutral AI native entry is for the other sellers)
+  ---
+  duration_ms: 14.6188
+  type: 'test'
+  ...
+# Subtest: tools/list: tam_sam_som_calculator and account_prioritization declare an optional product_category (and company); README and docs say so
+ok 20 - tools/list: tam_sam_som_calculator and account_prioritization declare an optional product_category (and company); README and docs say so
+  ---
+  duration_ms: 45.4038
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it
+not ok 21 - tam_sam_som_calculator with product_category: sector notes from what you sell; every number identical to the call without it
+  ---
+  duration_ms: 30.2647
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run20-r2-quality.test.mjs:254:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Sector: read from your inputs as telecom/. Input:
+    
+    '# TAM/SAM/SOM Analysis\n' +
+      '\n' +
+      '## Market: Banks\n' +
+      '\n' +
+      '- **Company**: Branchwire\n' +
+      '\n' +
+      '*What you sell: telecom, operators and enterprise connectivity (read from your product category).*\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Input Data\n' +
+      '\n' +
+      '| Input | Value | Source |\n' +
+      '|-------|-------|--------|\n' +
+      '| Total Potential Companies | 800 | Your input |\n' +
+      '| Average Contract Value | $90,000 | Your input |\n' +
+      '| ICP Match Rate | 25% | Your input |\n' +
+      '| Year 1 Market Share Target | 2.0% | Your input |\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Market Sizing Results\n' +
+      '\n' +
+      '### TAM (Total Addressable Market)\n' +
+      '```\n' +
+      'TAM = Total Potential Companies × ACV\n' +
+      'TAM = 800 × $90,000\n' +
+      '```\n' +
+      '### **TAM = $72.0M**\n' +
+      '\n' +
+      '*Everyone who could theoretically buy your product*\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '### SAM (Serviceable Addressable Market)\n' +
+      '```\n' +
+      'SAM = TAM × ICP Match Rate\n' +
+      'SAM = $72.0M × 25%\n' +
+      '```\n' +
+      '### **SAM = $18.0M**\n' +
+      '\n' +
+      '*Companies that match your ICP and you can actually serve*\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '### SOM (Serviceable Obtainable Market)\n' +
+      '```\n' +
+      'SOM = SAM × Year 1 Market Share\n' +
+      'SOM = $18.0M × 2.0%\n' +
+      '```\n' +
+      '### **SOM = $360K**\n' +
+      '\n' +
+      '*This is the Year 1 share you assumed (2.0% of SAM). The calculation does not establish that this revenue or share is attainable.*\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Visualization\n' +
+      '\n' +
+      '```\n' +
+      '┌─────────────────────────────────────────────────────────┐\n' +
+      '│                         TAM                             │\n' +
+      '│                    $72.0M                               │\n' +
+      '│    ┌───────────────────────────────────────────┐        │\n' +
+      '│    │                  SAM                      │        │\n' +
+      '│    │             $18.0M                        │        │\n' +
+      '│    │    ┌─────────────────────────┐            │        │\n' +
+      '│    │    │          SOM            │            │        │\n' +
+      '│    │    │       $360K             │            │        │\n' +
+      '│    │    └─────────────────────────┘            │        │\n' +
+      '│    └───────────────────────────────────────────┘        │\n' +
+      '└─────────────────────────────────────────────────────────┘\n' +
+      '```\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## What This Means for Your Business\n' +
+      '\n' +
+      '### Year 1 assumed share scenario\n' +
+      '- **Revenue at the assumed share**: $360K\n' +
+      '- **Deals Needed**: ~4 closed customers\n' +
+      '- **Monthly Target**: ~1 deal/month\n' +
+      '- **Pipeline Required**: $1.1M (SOM × 3, a 1 in 3 win rate) (Example figure: replace with your own)\n' +
+      '\n' +
+      '### Growth Path\n' +
+      'Later years assume your market share doubles each year.\n' +
+      '| Year | Market Share | Revenue Target | Customers |\n' +
+      '|------|--------------|----------------|-----------|\n' +
+      '| Year 1 | 2.0% | $360K | 4 |\n' +
+      '| Year 2 | 4.0% (Example figure: replace with your own) | $720K | 8 |\n' +
+      '| Year 3 | 8.0% (Example figure: replace with your own) | $1.4M | 16 |\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Assumptions & Validation\n' +
+      '\n' +
+      '### Key Assumptions\n' +
+      '1. **Company count accuracy**: Validate against dated company records and industry reports you can inspect. Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min\n' +
+      '2. **ACV**: $90,000, your input, read as annual value per customer contract (all sites and links); check it against your last closed deals in this segment\n' +
+      '3. **ICP match rate**: Your estimate; refine with actual data\n' +
+      '4. **Market share**: 2.0% of SAM in Year 1 means ~4 new customers; check that number against the deals your team closed last year\n' +
+      '\n' +
+      '### Data Validation Checklist\n' +
+      '- [ ] Cross-reference company count with 2+ sources\n' +
+      '- [ ] Validate ACV with recent closed deals\n' +
+      '- [ ] Confirm ICP percentage with customer analysis\n' +
+      '- [ ] Review market share against competitor data\n' +
+      '\n' +
+      '### How to Get Better Data\n' +
+      '1. **Company records already available to you**: Apply the ICP filters and record the count, source and date. Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min\n' +
+      '2. **Industry Reports**: Market sizing from industry analyst reports\n' +
+      '3. **Competitor Analysis**: Estimate competitor customer counts\n' +
+      '4. **Customer Interviews**: Ask about market perception\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Investor-Ready Summary\n' +
+      '\n' +
+      '> The **banks** segment represents a **$72.0M TAM** with **$18.0M SAM** of companies matching our ICP. \n' +
+      '> At our assumed Year 1 share of 2.0%, the calculation gives **$360K SOM**, requiring **4 customers** at **$90K ACV**.\n' +
+      '> \n' +
+      '> *This scenario does not establish attainable market share. Figures calculated from your inputs.*\n' +
+      '\n' +
+      '### Notes for selling a telecom, operators and enterprise connectivity product\n' +
+      '- **Who usually decides:** The CIO signs; the network or infrastructure head champions; the CISO reviews the security overlay; procurement compares rate cards; finance checks the cost per site.\n' +
+      '- **Roles that usually buy and use it:** Chief Information Officer, Head of IT Infrastructure, Network Manager, CISO, Head of Procurement, Chief Financial Officer.\n' +
+      '- **What this sector measures:** uptime per site, mean time to repair, latency, sites live per wave, cost per site, incidents per month, service credits paid.\n' +
+      "- **Words this sector's buyers use:** SD-WAN, MPLS, internet leased line, uptime, SLA, latency, branch sites, last mile link, network operations centre, site survey.\n" +
+      "- **A proof point that lands:** Uptime and repair time across the pilot sites, compared with the incumbent's record for the same sites.\n" +
+      '- **Counting companies in this sector:** count only companies where the roles above exist and the problem is measured (uptime per site and mean time to repair).\n' +
+      '\n' +
+      '**Next Step**: Use `Lookalike Signal Generator` to create targeting criteria\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Branchwire: The revenue scenario for Banks uses 800 accounts and an annual price of USD 90,000, then applies the displayed fit and share assumptions. It is not evidence that those accounts will buy. Evidence that could change this conclusion: a dated and deduplicated account count, observed annual prices, a checked fit sample and capacity to win and serve the assumed share.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Branchwire, verify the source and date behind the 800 accounts in Banks before accepting the market boundary; remove duplicate or ineligible accounts.\n' +
+      '\n' +
+      'CEO: For Branchwire, ask sales and delivery to compare the customer requirement at 2.0% share with their actual capacity before funding the scenario; record the shortfall or support.\n' +
+      '\n' +
+      'CMO: For Branchwire, label the 25% fit and 2.0% share as assumptions in any market claim before publishing it; retain the account source and limits beside the revenue figure.\n' +
+      '\n' +
+      'CRO: For Branchwire, compare the USD 90,000 annual price with closed deals in Banks before adopting a revenue target; confirm the period and scope match.\n' +
+      '\n' +
+      'Demand generation head: For Branchwire, review a separate sample from the 800 listed accounts against the criteria behind 25% fit before building outreach; record exclusions and the resulting fit rate.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # TAM/SAM/SOM Analysis
+    
+    ## Market: Banks
+    
+    - **Company**: Branchwire
+    
+    *What you sell: telecom, operators and enterprise connectivity (read from your product category).*
+    
+    ---
+    
+    ## Input Data
+    
+    | Input | Value | Source |
+    |-------|-------|--------|
+    | Total Potential Companies | 800 | Your input |
+    | Average Contract Value | $90,000 | Your input |
+    | ICP Match Rate | 25% | Your input |
+    | Year 1 Market Share Target | 2.0% | Your input |
+    
+    ---
+    
+    ## Market Sizing Results
+    
+    ### TAM (Total Addressable Market)
+    ```
+    TAM = Total Potential Companies × ACV
+    TAM = 800 × $90,000
+    ```
+    ### **TAM = $72.0M**
+    
+    *Everyone who could theoretically buy your product*
+    
+    ---
+    
+    ### SAM (Serviceable Addressable Market)
+    ```
+    SAM = TAM × ICP Match Rate
+    SAM = $72.0M × 25%
+    ```
+    ### **SAM = $18.0M**
+    
+    *Companies that match your ICP and you can actually serve*
+    
+    ---
+    
+    ### SOM (Serviceable Obtainable Market)
+    ```
+    SOM = SAM × Year 1 Market Share
+    SOM = $18.0M × 2.0%
+    ```
+    ### **SOM = $360K**
+    
+    *This is the Year 1 share you assumed (2.0% of SAM). The calculation does not establish that this revenue or share is attainable.*
+    
+    ---
+    
+    ## Visualization
+    
+    ```
+    ┌─────────────────────────────────────────────────────────┐
+    │                         TAM                             │
+    │                    $72.0M                               │
+    │    ┌───────────────────────────────────────────┐        │
+    │    │                  SAM                      │        │
+    │    │             $18.0M                        │        │
+    │    │    ┌─────────────────────────┐            │        │
+    │    │    │          SOM            │            │        │
+    │    │    │       $360K             │            │        │
+    │    │    └─────────────────────────┘            │        │
+    │    └───────────────────────────────────────────┘        │
+    └─────────────────────────────────────────────────────────┘
+    ```
+    
+    ---
+    
+    ## What This Means for Your Business
+    
+    ### Year 1 assumed share scenario
+    - **Revenue at the assumed share**: $360K
+    - **Deals Needed**: ~4 closed customers
+    - **Monthly Target**: ~1 deal/month
+    - **Pipeline Required**: $1.1M (SOM × 3, a 1 in 3 win rate) (Example figure: replace with your own)
+    
+    ### Growth Path
+    Later years assume your market share doubles each year.
+    | Year | Market Share | Revenue Target | Customers |
+    |------|--------------|----------------|-----------|
+    | Year 1 | 2.0% | $360K | 4 |
+    | Year 2 | 4.0% (Example figure: replace with your own) | $720K | 8 |
+    | Year 3 | 8.0% (Example figure: replace with your own) | $1.4M | 16 |
+    
+    ---
+    
+    ## Assumptions & Validation
+    
+    ### Key Assumptions
+    1. **Company count accuracy**: Validate against dated company records and industry reports you can inspect. Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min
+    2. **ACV**: $90,000, your input, read as annual value per customer contract (all sites and links); check it against your last closed deals in this segment
+    3. **ICP match rate**: Your estimate; refine with actual data
+    4. **Market share**: 2.0% of SAM in Year 1 means ~4 new customers; check that number against the deals your team closed last year
+    
+    ### Data Validation Checklist
+    - [ ] Cross-reference company count with 2+ sources
+    - [ ] Validate ACV with recent closed deals
+    - [ ] Confirm ICP percentage with customer analysis
+    - [ ] Review market share against competitor data
+    
+    ### How to Get Better Data
+    1. **Company records already available to you**: Apply the ICP filters and record the count, source and date. Which software fits your case is a judgement call. Ask Shashwat: book 45 minutes at https://calendly.com/shashwat-gtmhelix/45min
+    2. **Industry Reports**: Market sizing from industry analyst reports
+    3. **Competitor Analysis**: Estimate competitor customer counts
+    4. **Customer Interviews**: Ask about market perception
+    
+    ---
+    
+    ## Investor-Ready Summary
+    
+    > The **banks** segment represents a **$72.0M TAM** with **$18.0M SAM** of companies matching our ICP. 
+    > At our assumed Year 1 share of 2.0%, the calculation gives **$360K SOM**, requiring **4 customers** at **$90K ACV**.
+    > 
+    > *This scenario does not establish attainable market share. Figures calculated from your inputs.*
+    
+    ### Notes for selling a telecom, operators and enterprise connectivity product
+    - **Who usually decides:** The CIO signs; the network or infrastructure head champions; the CISO reviews the security overlay; procurement compares rate cards; finance checks the cost per site.
+    - **Roles that usually buy and use it:** Chief Information Officer, Head of IT Infrastructure, Network Manager, CISO, Head of Procurement, Chief Financial Officer.
+    - **What this sector measures:** uptime per site, mean time to repair, latency, sites live per wave, cost per site, incidents per month, service credits paid.
+    - **Words this sector's buyers use:** SD-WAN, MPLS, internet leased line, uptime, SLA, latency, branch sites, last mile link, network operations centre, site survey.
+    - **A proof point that lands:** Uptime and repair time across the pilot sites, compared with the incumbent's record for the same sites.
+    - **Counting companies in this sector:** count only companies where the roles above exist and the problem is measured (uptime per site and mean time to repair).
+    
+    **Next Step**: Use `Lookalike Signal Generator` to create targeting criteria
+    
+    
+    ## Reading the answer
+    
+    For Branchwire: The revenue scenario for Banks uses 800 accounts and an annual price of USD 90,000, then applies the displayed fit and share assumptions. It is not evidence that those accounts will buy. Evidence that could change this conclusion: a dated and deduplicated account count, observed annual prices, a checked fit sample and capacity to win and serve the assumed share.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Branchwire, verify the source and date behind the 800 accounts in Banks before accepting the market boundary; remove duplicate or ineligible accounts.
+    
+    CEO: For Branchwire, ask sales and delivery to compare the customer requirement at 2.0% share with their actual capacity before funding the scenario; record the shortfall or support.
+    
+    CMO: For Branchwire, label the 25% fit and 2.0% share as assumptions in any market claim before publishing it; retain the account source and limits beside the revenue figure.
+    
+    CRO: For Branchwire, compare the USD 90,000 annual price with closed deals in Banks before adopting a revenue target; confirm the period and scope match.
+    
+    Demand generation head: For Branchwire, review a separate sample from the 800 listed accounts against the criteria behind 25% fit before building outreach; record exclusions and the resulting fit rate.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run20-r2-quality.test.mjs:259:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it
+not ok 22 - account_prioritization with product_category: sector content added; scores, ranks and tiers identical to the call without it
+  ---
+  duration_ms: 55.8791
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run20-r2-quality.test.mjs:270:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Sector: read from your inputs as ITeS/. Input:
+    
+    '# Account Prioritization Results\n' +
+      '\n' +
+      '- **Company**: Pathwise\n' +
+      '\n' +
+      '*What you sell: ITeS, IT services and application services (read from your product category).*\n' +
+      '\n' +
+      '## Scoring Weights\n' +
+      'Example figures: replace with your own. You supplied no weights, so these are the default weights.\n' +
+      '| Factor | Weight | Rationale |\n' +
+      '|--------|--------|-----------|\n' +
+      '| **Fit** | 40% | How well they match ICP |\n' +
+      '| **Intent** | 30% | Buying signals detected |\n' +
+      '| **Relationship** | 15% | Existing connections |\n' +
+      '| **Timing** | 15% | Urgency/readiness |\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Prioritized Account List\n' +
+      '\n' +
+      'Your scores are shown as given (to one decimal at most); the weights and timing points are the defaults (now 100, soon 70, later 40, unknown 50 points). (default) marks a value your input did not supply, so the tool used its default.\n' +
+      '| Rank | Account | Fit | Intent | Relationship | Timing | **Score** | Tier |\n' +
+      '|------|---------|-----|--------|--------------|--------|-----------|------|\n' +
+      '| 1 | **A** | 85 | 40 | 60 | now (100 pts) | **70** | B |\n' +
+      '| 2 | **B** | 70 | 75 | 30 | soon (70 pts) | **66** | B |\n' +
+      '| 3 | **C** | 60 | 20 | 10 | later (40 pts) | **38** | D |\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Tier Breakdown\n' +
+      '\n' +
+      'The tiers are 80%, 60% and 40% of the highest possible score, 100 points, the sum of your weights.\n' +
+      '\n' +
+      'Example figures: replace with your own.\n' +
+      '### Tier A (Score 80+): Immediate Action\n' +
+      '- None in this tier\n' +
+      '\n' +
+      '**Action**: Personal outreach from the account owner this week, with executive involvement\n' +
+      '\n' +
+      'Example figures: replace with your own.\n' +
+      '### Tier B (Score 60-79): High Priority\n' +
+      '- **A** (70)\n' +
+      '- **B** (66)\n' +
+      '\n' +
+      '**Action**: Targeted outreach this week, multi-touch sequence\n' +
+      '\n' +
+      'Example figures: replace with your own.\n' +
+      '### Tier C (Score 40-59): Nurture\n' +
+      '- None in this tier\n' +
+      '\n' +
+      '**Action**: Add to nurture campaign, monitor for signal changes\n' +
+      '\n' +
+      'Example figures: replace with your own.\n' +
+      '### Tier D (Score <40): Monitor\n' +
+      '- **C** (38)\n' +
+      '\n' +
+      '**Action**: Marketing nurture only, check quarterly\n' +
+      '\n' +
+      '---\n' +
+      '\n' +
+      '## Next Actions by Account\n' +
+      '\n' +
+      'How deals run in ITeS, IT services and application services: RFP led or relationship led; proposals carry a transition plan, a governance model and references from similar clients.\n' +
+      'Roles to reach in these accounts: Chief Information Officer, VP IT Operations, Head of Applications, Head of Infrastructure, Head of Procurement, Vendor Management Lead and Chief Financial Officer.\n' +
+      'Words their buyers use: SLA, statement of work, transition, steady state, service credits, governance, ticket backlog, knowledge transfer, managed service, application portfolio.\n' +
+      'A proof point that lands: SLA and cost outcomes at a similar client, with the transition timeline that was actually met.\n' +
+      '\n' +
+      '### 1. A (Tier B)\n' +
+      '- **Why prioritized**: Strong ICP fit (the most points come from fit 85 × 40% = 34 points of 70)\n' +
+      '- **Gap to address**: Generate engagement\n' +
+      '- **Recommended action**: A targeted sequence of personal messages this week, through a warm introduction where you have one; intent is 40, so share something relevant to their situation and watch who responds\n' +
+      '\n' +
+      '### 2. B (Tier B)\n' +
+      '- **Why prioritized**: The most points come from fit 70 × 40% = 28 points of 66\n' +
+      '- **Gap to address**: Build relationships\n' +
+      '- **Recommended action**: A targeted sequence of personal messages this week, through a warm introduction where you have one; relationship is 30, so ask your champion or a mutual contact for an introduction to the budget owner\n' +
+      '\n' +
+      '### 3. C (Tier D)\n' +
+      '- **Why prioritized**: The most points come from fit 60 × 40% = 24 points of 38\n' +
+      '- **Gap to address**: Build relationships\n' +
+      '- **Recommended action**: Monitor and check again next quarter; the weakest factor is relationship (10), so spend sales time only when it changes\n' +
+      '\n' +
+      '\n' +
+      '**Next Step**: Use `ICP Gap Analysis` to compare current vs ideal customers\n' +
+      '\n' +
+      'Suggested timings, lengths and counts: adjust them to your own.\n' +
+      '\n' +
+      '\n' +
+      '## Reading the answer\n' +
+      '\n' +
+      'For Pathwise: The ranking orders 3 supplied accounts using the stated scores and timing rules. It does not confirm purchase intent or the evidence behind a score. Evidence that could change this conclusion: dated source records for fit, intent, relationships and timing, plus a comparison with the cost of pursuing each account.\n' +
+      '\n' +
+      '## Decisions by role\n' +
+      '\n' +
+      'Proposed owners. Confirm the named person before acting.\n' +
+      '\n' +
+      'Founder: For Pathwise, challenge the strongest unsupported assumption in the scores for A, B, C before endorsing the ranking; retain the source for each contested score.\n' +
+      '\n' +
+      'CEO: For Pathwise, compare expected pursuit effort and delivery constraints for A, B, C before allocating staff; the numeric rank alone does not establish return.\n' +
+      '\n' +
+      'CMO: For Pathwise, verify the source and age of intent signals for A, B, C before using the ranking to allocate campaign spend.\n' +
+      '\n' +
+      'CRO: For Pathwise, check the timing you gave for A ("now") and the buyer action behind it before moving it into the next sales priority list.\n' +
+      '\n' +
+      'Demand generation head: For Pathwise, check duplicates, missing scores and the fit evidence for A, B, C before exporting the ordered list; flag records whose scores cannot be traced.\n' +
+      '\n' +
+      '\n' +
+      'Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account Prioritization Results
+    
+    - **Company**: Pathwise
+    
+    *What you sell: ITeS, IT services and application services (read from your product category).*
+    
+    ## Scoring Weights
+    Example figures: replace with your own. You supplied no weights, so these are the default weights.
+    | Factor | Weight | Rationale |
+    |--------|--------|-----------|
+    | **Fit** | 40% | How well they match ICP |
+    | **Intent** | 30% | Buying signals detected |
+    | **Relationship** | 15% | Existing connections |
+    | **Timing** | 15% | Urgency/readiness |
+    
+    ---
+    
+    ## Prioritized Account List
+    
+    Your scores are shown as given (to one decimal at most); the weights and timing points are the defaults (now 100, soon 70, later 40, unknown 50 points). (default) marks a value your input did not supply, so the tool used its default.
+    | Rank | Account | Fit | Intent | Relationship | Timing | **Score** | Tier |
+    |------|---------|-----|--------|--------------|--------|-----------|------|
+    | 1 | **A** | 85 | 40 | 60 | now (100 pts) | **70** | B |
+    | 2 | **B** | 70 | 75 | 30 | soon (70 pts) | **66** | B |
+    | 3 | **C** | 60 | 20 | 10 | later (40 pts) | **38** | D |
+    
+    ---
+    
+    ## Tier Breakdown
+    
+    The tiers are 80%, 60% and 40% of the highest possible score, 100 points, the sum of your weights.
+    
+    Example figures: replace with your own.
+    ### Tier A (Score 80+): Immediate Action
+    - None in this tier
+    
+    **Action**: Personal outreach from the account owner this week, with executive involvement
+    
+    Example figures: replace with your own.
+    ### Tier B (Score 60-79): High Priority
+    - **A** (70)
+    - **B** (66)
+    
+    **Action**: Targeted outreach this week, multi-touch sequence
+    
+    Example figures: replace with your own.
+    ### Tier C (Score 40-59): Nurture
+    - None in this tier
+    
+    **Action**: Add to nurture campaign, monitor for signal changes
+    
+    Example figures: replace with your own.
+    ### Tier D (Score <40): Monitor
+    - **C** (38)
+    
+    **Action**: Marketing nurture only, check quarterly
+    
+    ---
+    
+    ## Next Actions by Account
+    
+    How deals run in ITeS, IT services and application services: RFP led or relationship led; proposals carry a transition plan, a governance model and references from similar clients.
+    Roles to reach in these accounts: Chief Information Officer, VP IT Operations, Head of Applications, Head of Infrastructure, Head of Procurement, Vendor Management Lead and Chief Financial Officer.
+    Words their buyers use: SLA, statement of work, transition, steady state, service credits, governance, ticket backlog, knowledge transfer, managed service, application portfolio.
+    A proof point that lands: SLA and cost outcomes at a similar client, with the transition timeline that was actually met.
+    
+    ### 1. A (Tier B)
+    - **Why prioritized**: Strong ICP fit (the most points come from fit 85 × 40% = 34 points of 70)
+    - **Gap to address**: Generate engagement
+    - **Recommended action**: A targeted sequence of personal messages this week, through a warm introduction where you have one; intent is 40, so share something relevant to their situation and watch who responds
+    
+    ### 2. B (Tier B)
+    - **Why prioritized**: The most points come from fit 70 × 40% = 28 points of 66
+    - **Gap to address**: Build relationships
+    - **Recommended action**: A targeted sequence of personal messages this week, through a warm introduction where you have one; relationship is 30, so ask your champion or a mutual contact for an introduction to the budget owner
+    
+    ### 3. C (Tier D)
+    - **Why prioritized**: The most points come from fit 60 × 40% = 24 points of 38
+    - **Gap to address**: Build relationships
+    - **Recommended action**: Monitor and check again next quarter; the weakest factor is relationship (10), so spend sales time only when it changes
+    
+    
+    **Next Step**: Use `ICP Gap Analysis` to compare current vs ideal customers
+    
+    Suggested timings, lengths and counts: adjust them to your own.
+    
+    
+    ## Reading the answer
+    
+    For Pathwise: The ranking orders 3 supplied accounts using the stated scores and timing rules. It does not confirm purchase intent or the evidence behind a score. Evidence that could change this conclusion: dated source records for fit, intent, relationships and timing, plus a comparison with the cost of pursuing each account.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: For Pathwise, challenge the strongest unsupported assumption in the scores for A, B, C before endorsing the ranking; retain the source for each contested score.
+    
+    CEO: For Pathwise, compare expected pursuit effort and delivery constraints for A, B, C before allocating staff; the numeric rank alone does not establish return.
+    
+    CMO: For Pathwise, verify the source and age of intent signals for A, B, C before using the ranking to allocate campaign spend.
+    
+    CRO: For Pathwise, check the timing you gave for A ("now") and the buyer action behind it before moving it into the next sales priority list.
+    
+    Demand generation head: For Pathwise, check duplicates, missing scores and the fit evidence for A, B, C before exporting the ordered list; flag records whose scores cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run20-r2-quality.test.mjs:277:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: software sellers: keywords come from the nouns of the product text (API platform, API lifecycle management), not CI or testing words
+ok 23 - software sellers: keywords come from the nouns of the product text (API platform, API lifecycle management), not CI or testing words
+  ---
+  duration_ms: 23.9381
+  type: 'test'
+  ...
+# Subtest: gap analysis: in investment management CIO is the Chief Investment Officer; a bracketed list stays whole; asset managers are related to investment managers, not outside
+ok 24 - gap analysis: in investment management CIO is the Chief Investment Officer; a bracketed list stays whole; asset managers are related to investment managers, not outside
+  ---
+  duration_ms: 25.6058
+  type: 'test'
+  ...
+# Subtest: gap analysis: 'B2B SaaS and software' is related to 'SaaS'; a page claim is not a size qualifier; 'platform leader' is the Platform Engineering Lead
+ok 25 - gap analysis: 'B2B SaaS and software' is related to 'SaaS'; a page claim is not a size qualifier; 'platform leader' is the Platform Engineering Lead
+  ---
+  duration_ms: 60.7518
+  type: 'test'
+  ...
+# Subtest: roles: a person is in one place in the buyer group; F19 known fault: an unfamiliar chief title does not establish budget authority
+ok 26 - roles: a person is in one place in the buyer group; F19 known fault: an unfamiliar chief title does not establish budget authority
+  ---
+  duration_ms: 39.4941
+  type: 'test'
+  ...
+# Subtest: evolution tracker: CIO is not listed as missing when the ICP names the CIO in investment management; every segment line has its own words
+ok 27 - evolution tracker: CIO is not listed as missing when the ICP names the CIO in investment management; every segment line has its own words
+  ---
+  duration_ms: 26.9484
+  type: 'test'
+  ...
+# Subtest: interview: a partner quote is attributed to a partner by the input's own label; a quote with its source in front keeps the source as attribution
+ok 28 - interview: a partner quote is attributed to a partner by the input's own label; a quote with its source in front keeps the source as attribution
+  ---
+  duration_ms: 16.2497
+  type: 'test'
+  ...
+# Subtest: lookalike: filters are built from clean industry terms; the Google keywords come from the product text; a long product is never cut with an ellipsis; no empty heading
+ok 29 - lookalike: filters are built from clean industry terms; the Google keywords come from the product text; a long product is never cut with an ellipsis; no empty heading
+  ---
+  duration_ms: 60.6249
+  type: 'test'
+  ...
+# Subtest: scoring evidence: CFO is found in a statement that names a CFO; a group word is never found inside one title; F10 known fault: a customer quote is not a directional closed-deal correlation
+ok 30 - scoring evidence: CFO is found in a statement that names a CFO; a group word is never found inside one title; F10 known fault: a customer quote is not a directional closed-deal correlation
+  ---
+  duration_ms: 51.4027
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 26
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10425.7185

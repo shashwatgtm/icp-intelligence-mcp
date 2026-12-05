@@ -1,0 +1,530 @@
+[
+  {
+    "index": 0,
+    "file": "tests/fix-26oct-buyer-group-lookalike.test.mjs",
+    "test": "buyer group: a different role in another seat does not hide a sector role (VP Engineering is not the Engineering Manager)",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 1,
+    "file": "tests/fix-26oct-buyer-group-lookalike.test.mjs",
+    "test": "buyer group: a sector role the user did not name is still listed",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 2,
+    "file": "tests/fix-26oct-buyer-group-lookalike.test.mjs",
+    "test": "buyer group: an operations manager does not hide the Chief Operating Officer",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 3,
+    "file": "tests/lookup-r10-fix09.test.mjs",
+    "test": "R10 fix 09: matching explicit absence or need scores full; missing technology is not absence",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 4,
+    "file": "tests/lookup-r10-fix09.test.mjs",
+    "test": "R10 fix 09: observed technology cannot prove its stated absence",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 5,
+    "file": "tests/lookup-r10-live02.test.mjs",
+    "test": "R10 live 02: otherwise the richest duplicate wins, including same-name searches",
+    "decision": "Intended contract change",
+    "reason": "Same-name candidates require identity corroboration; record richness or a partial name cannot establish identity. Preserve ambiguity and no-facts assertions.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 6,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 (I01 I04 I08 I10): scoring uses facts the lookup already holds",
+    "decision": "Intended contract change",
+    "reason": "The R11 industry contract accepts a cited industry field, not a generic Wikidata description. Use an industry-field fixture and retain source-specific citation and supported-value checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 7,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 (I02): lookalikes search every typed location and drop a candidate whose own description names another country",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 8,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 (I04 critical): a guessed board that carries the name but whose roles are in another country is not tied, and no count is printed",
+    "decision": "Intended contract change",
+    "reason": "R11 requires a second board tie and reports dated-posting coverage. Keep wrong-country exclusion; a matching posting country plus company name can tie the board.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 9,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 (R10): \"hires mostly in Europe\" is scored from the share of open roles in Europe",
+    "decision": "Real regression",
+    "reason": "The gate routes a hiring-location criterion to registered-country evidence, rejecting its own job-board facts. Route the claim to dated postings; headquarters must still reject hiring locations.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 10,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 (S17 I08 Chainguard): advice stays consistent with the facts",
+    "decision": "Intended contract change",
+    "reason": "Old source-string assertions describe superseded implementation wording. Preserve seller-role advice, single-candidate ambiguity, direct identity and bounded lookup behavior with the current contract.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 11,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7 on the draft (I08): where it hires is MISSING with no job board, never read from the SEC address",
+    "decision": "Intended contract change",
+    "reason": "The region gate reports the precise missing fact class. Preserve the rule that an SEC address cannot establish where the account hires.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 12,
+    "file": "tests/lookup-r7-20261204.test.mjs",
+    "test": "round 7: one candidate is never called \"several companies\"",
+    "decision": "Intended contract change",
+    "reason": "Old source-string assertions describe superseded implementation wording. Preserve seller-role advice, single-candidate ambiguity, direct identity and bounded lookup behavior with the current contract.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 13,
+    "file": "tests/lookup-r8-20261204.test.mjs",
+    "test": "round 8 (I08 R14): an industry fact answers a criterion with industry values, whatever it is called",
+    "decision": "Real regression",
+    "reason": "A vague criterion with explicit industry values reaches the industry reader but is rejected as an other claim. Align claim routing with the selected evidence reader.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 14,
+    "file": "tests/lookup-r8-20261204.test.mjs",
+    "test": "round 8 (R13): a domain resolves through its exact Wikidata official website even when the name search misses it",
+    "decision": "Real regression",
+    "reason": "An exact official-domain tie is rejected solely because the entity lacks P31. Accept a direct website tie before name rules, while rejecting known person/product entities.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 15,
+    "file": "tests/lookup-r8-20261204.test.mjs",
+    "test": "round 8 (R21 Endava): each industry fact is shown with its own source, and the supporting fact is cited",
+    "decision": "Intended contract change",
+    "reason": "The R11 industry contract accepts a cited industry field, not a generic Wikidata description. Use an industry-field fixture and retain source-specific citation and supported-value checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 16,
+    "file": "tests/lookup-r8-20261204.test.mjs",
+    "test": "round 8 (R21 Figma): a value scores only when the fetched text supports it",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 17,
+    "file": "tests/lookup-r8-20261204.test.mjs",
+    "test": "round 8 (R21 Mistral, S9 Endava, R12): partial scores rank by coverage; homepage words must agree; many accounts get a shorter budget",
+    "decision": "Intended contract change",
+    "reason": "Old source-string assertions describe superseded implementation wording. Preserve seller-role advice, single-candidate ambiguity, direct identity and bounded lookup behavior with the current contract.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 18,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 budget: whole tool returns could not check before eight seconds",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 19,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 10: every displayed industry fact cites its own source URL",
+    "decision": "Intended contract change",
+    "reason": "The R11 industry contract accepts a cited industry field, not a generic Wikidata description. Use an industry-field fixture and retain source-specific citation and supported-value checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 20,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 1: no evidence contributes neither points nor weight nor tier",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 21,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 1: opaque funding, hiring, listing and technology values remain no evidence",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 22,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 1: overlapping employee bands are unknown; disjoint bands contradict",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 23,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 1: unsupported industry is no evidence; explicit contradiction is zero",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 24,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 2: name and values route credit and usage based pricing to pricing evidence",
+    "decision": "Real regression",
+    "reason": "Business-model credit/usage pricing is routed through industry matching and can cite credit services. Route explicit pricing values to pricing evidence.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 25,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 3: perfect critical partial fit ranks above a fully covered tier D account",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 26,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 6: timeout means could not check, never website not live",
+    "decision": "Real regression",
+    "reason": "Candidate website failures lose the could-not-check reason. Keep the timeout distinction after adding the R11 identity and industry prerequisites to the fixture.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 27,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 7: a tied job board preserves a dated AI hiring burst",
+    "decision": "Real regression",
+    "reason": "The initiative gate rejects dated job-posting facts already selected by the reader. Accept relevant dated postings without allowing undated or unrelated facts.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 28,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 7: dated newsroom, filing, hiring and cloud partner facts score AI investment",
+    "decision": "Real regression",
+    "reason": "The initiative gate rejects dated job-posting facts already selected by the reader. Accept relevant dated postings without allowing undated or unrelated facts.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 29,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 8: customer overlap, job stack and filing sector explain a strong peer; stack alone is weak",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 30,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 8: same-sector discovery returns a corroborated peer without industry tags",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 31,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 8: two shared named customers discover a peer from recent public lookups",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 32,
+    "file": "tests/lookup-r9.test.mjs",
+    "test": "R9 fix 9: shared region expansion covers requested countries in scoring and search",
+    "decision": "Intended contract change",
+    "reason": "A registered-country claim needs a register source. Correct the synthetic country fact source and retain every requested region expansion assertion.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 33,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "Vanta regression: a same name GLEIF record is never printed; the legal name on the homepage ties the right record",
+    "decision": "Intended contract change",
+    "reason": "Identity diagnostics now name the direct legal-name/country tie differently. Retain accepted legal-name proof, foreign-record rejection and citation assertions.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 34,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "a bare name shared by several companies lists the candidates and prints no facts",
+    "decision": "Intended contract change",
+    "reason": "Same-name candidates require identity corroboration; record richness or a partial name cannot establish identity. Preserve ambiguity and no-facts assertions.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 35,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "buyer_group_analyzer cites Wikidata facts, prints no GLEIF record matched on name alone, and never invents a missing source",
+    "decision": "Intended contract change",
+    "reason": "Identity diagnostics now name the direct legal-name/country tie differently. Retain accepted legal-name proof, foreign-record rejection and citation assertions.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 36,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 3: a score is computed from facts; MISSING criteria are left out; listed values all score; an unexcluded competing product scores full",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 37,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 3: the lookalike query has no company type filter and can run worldwide",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 38,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 4: a job board linked from the company site gives open roles by team and a dated hiring trigger",
+    "decision": "Intended contract change",
+    "reason": "R11 requires a second board tie and reports dated-posting coverage. Keep wrong-country exclusion; a matching posting country plus company name can tie the board.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 39,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 4: lookalikes read the schema field icp_firmographics.industries and list only live sites",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 40,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 4: triggers are weighted by kind; a routine 10-Q or earnings 8-K scores 0; a sitemap change date alone scores 0 (round 5)",
+    "decision": "Intended contract change",
+    "reason": "R11 zeroes unsupported/compliance items for unrelated sellers and scopes hiring to the buyer function. Preserve routine filing and sitemap zero-point checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 41,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 5 and 6 (R1): where a company hires counts only for a hiring location criterion, and only for the place with most roles",
+    "decision": "Real regression",
+    "reason": "The gate routes a hiring-location criterion to registered-country evidence, rejecting its own job-board facts. Route the claim to dated postings; headquarters must still reject hiring locations.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 42,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 5, changed in round 6 (C0): a 403 site is left out with the reason, never listed",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 43,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 6 (I02 I09): a broad typed industry alone gives no lookalikes, and says why",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 44,
+    "file": "tests/lookup-uniq-20261204.test.mjs",
+    "test": "round 6 on the draft: a typed industry with no punctuation is found by full text search, articles are skipped",
+    "decision": "Intended contract change",
+    "reason": "R11 peers require a verified seed industry class, company identity, official website and the asked region. Typed industries, shared logos or a job-board vendor alone do not establish peers. Retain positive and negative coverage with corroborated synthetic fixtures.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 45,
+    "file": "tests/overnight-guide13-buyer-matching.test.mjs",
+    "test": "investment CIO keeps its distinct investment meaning",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 46,
+    "file": "tests/overnight-guide13-buyer-matching.test.mjs",
+    "test": "telecom and IT services retain the sector budget hypothesis without confirming authority",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 47,
+    "file": "tests/ph3-local.mjs",
+    "test": "PH3 3B C-buyer_group_analyzer",
+    "decision": "Intended contract change",
+    "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 48,
+    "file": "tests/ph3-local.mjs",
+    "test": "PH3 3C C-cust fallback buyer_group_analyzer",
+    "decision": "Intended contract change",
+    "reason": "These supplied names belong to ph3-local.mjs, a harness explicitly excluded by the owner. Do not execute it as a test; validate the buyer-group behavior through actual .test.mjs files and record this exception.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 49,
+    "file": "tests/run19-d80.test.mjs",
+    "test": "buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 50,
+    "file": "tests/run19-d80.test.mjs",
+    "test": "buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 51,
+    "file": "tests/run20-r1b-quality.test.mjs",
+    "test": "buyer_group_analyzer: a champion you did not name is shown as the sector's usual one, and says so",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 52,
+    "file": "tests/run20-r1b-quality.test.mjs",
+    "test": "buyer_group_analyzer: a seat none of the stakeholders fills shows the sector's usual role and says so",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 53,
+    "file": "tests/run20-r1b-quality.test.mjs",
+    "test": "buyer_group_analyzer: an unclear product says what input would fill each seat, with no bracket",
+    "decision": "Intended contract change",
+    "reason": "R11 uses claim-specific missing evidence, zero points for unverified criteria, the full denominator, and not scored when coverage is too thin. Update expectations while retaining missing-evidence and contradiction checks.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 54,
+    "file": "tests/run20-r1b-quality.test.mjs",
+    "test": "buyer_group_analyzer: every sector fills the group from the sector's roles; stakeholders typed are placed; no placeholder",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 55,
+    "file": "tests/run20-r1b-quality.test.mjs",
+    "test": "buyer_group_analyzer: the champion and stakeholders typed are used, the sector's usual roles you did not name are listed",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 56,
+    "file": "tests/run20-r2-quality.test.mjs",
+    "test": "an investment strategies seller gets investment roles and measures in every tool, never support automation",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 57,
+    "file": "tests/run20-r2-quality.test.mjs",
+    "test": "buyer group: no '(add the title to known_stakeholders)', and the review question is built from the objection as a quoted phrase",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 58,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "cybersecurity: cloud security keeps its roles, an email security company gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 59,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "fintech: spend and expense keeps its roles, a payments API company gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 60,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "logistics: last mile keeps its roles, a freight visibility company gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 61,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "software: a developer platform keeps its roles, a testing tool gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 62,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 63,
+    "file": "tests/run21-tables-icp.test.mjs",
+    "test": "vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 64,
+    "file": "tests/wave4-sector-icp-intelligence-mcp.test.mjs",
+    "test": "F4 buyer_group_analyzer reads plain Software",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  },
+  {
+    "index": 65,
+    "file": "tests/wave4-sector-icp-intelligence-mcp.test.mjs",
+    "test": "F4 buyer_group_analyzer vendor trade survives buyer wording",
+    "decision": "Real regression",
+    "reason": "The typed champion or supported seller-product role context is lost. Restore legitimate titles and product-derived role hypotheses through the shared roles path, preserving authority uncertainty and excluding buyer-industry inference.",
+    "status": "Pending validation"
+  }
+]
