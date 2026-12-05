@@ -1,0 +1,131 @@
+TAP version 13
+# (node:3464) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: N2: sub-dollar money prints 2 decimals (run15-review.md N2 fixture)
+ok 1 - N2: sub-dollar money prints 2 decimals (run15-review.md N2 fixture)
+  ---
+  duration_ms: 258.3417
+  type: 'test'
+  ...
+# Subtest: N2: a positive amount that rounds to $0.00 prints under $0.01
+ok 2 - N2: a positive amount that rounds to $0.00 prints under $0.01
+  ---
+  duration_ms: 8.724
+  type: 'test'
+  ...
+# Subtest: N2: the run 15 D38 fixture keeps $0.03 and whole-dollar figures stay as they are
+ok 3 - N2: the run 15 D38 fixture keeps $0.03 and whole-dollar figures stay as they are
+  ---
+  duration_ms: 7.6911
+  type: 'test'
+  ...
+# Subtest: D47: a figure in thousands shows one decimal when it is not a whole thousand
+ok 4 - D47: a figure in thousands shows one decimal when it is not a whole thousand
+  ---
+  duration_ms: 13.1507
+  type: 'test'
+  ...
+# Subtest: D45: icp_percentage 0 is used as 0 (SAM $0), omitted and null keep the 30% preset
+ok 5 - D45: icp_percentage 0 is used as 0 (SAM $0), omitted and null keep the 30% preset
+  ---
+  duration_ms: 23.1921
+  type: 'test'
+  ...
+# Subtest: D45: year1_market_share_target 0 is used as 0 (SOM $0, 0 customers), omitted and null keep the 3% preset
+ok 6 - D45: year1_market_share_target 0 is used as 0 (SOM $0, 0 customers), omitted and null keep the 3% preset
+  ---
+  duration_ms: 18.4792
+  type: 'test'
+  ...
+# Subtest: D45: account scores given as 0 are used as 0, not 50 (default); omitted and null remain unknown
+not ok 7 - D45: account scores given as 0 are used as 0, not 50 (default); omitted and null remain unknown
+  ---
+  duration_ms: 627.0378
+  type: 'test'
+  location: 'F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\tests\\run16-zero-and-money.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'undefined'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # Account prioritization: some scores are missing, so no order yet
+    
+    
+    
+    No weights supplied. These are illustrative defaults.
+    | Factor | Weight | Source |
+    | --- | --- | --- |
+    | fit | 40 | Default |
+    | intent | 30 | Default |
+    | relationship | 15 | Default |
+    | timing | 15 | Default |
+    
+    ## Possible scores
+    A score you did not give is left open: it could be anywhere from 0 to 100, so each account shows its lowest and highest possible total instead of one number. Timing earns now 100, soon 70 and later 40 points (default model choices); a timing of "unknown", or none, is left open the same way. Accounts are listed in the order you gave them, not in rank order.
+    
+    | Account | Fit | Intent | Relationship | Timing | Possible score | Rank |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Example Manufacturing Co | Not given | 60 | 40 | soon (70 pts) | 35 to 75 of 100 | 1 |
+    
+    ## Next evidence to collect
+    Get fit for Example Manufacturing Co first: it is worth up to 40 points, the most of any missing score, so it can change the order the most. Keep its source and date.
+    
+    Accounts whose possible scores overlap get no rank or tier yet, because the missing scores could put either one first. Fill the missing scores and run it again before you share out sales time. The tier lines stay at 80, 60 and 40 of 100 (model choices, not measured buying likelihood).
+    
+    
+    ## Reading the answer
+    
+    No order is given yet for these 1 accounts: some scores are missing, and the possible totals overlap. The table shows what each account could score once the missing scores are known. Evidence that could change this conclusion: the missing scores named in the table, each with its source and date.
+    
+    ## Decisions by role
+    
+    Proposed owners. Confirm the named person before acting.
+    
+    Founder: decide which missing score you can get fastest for Example Manufacturing Co, and get it before anyone is asked to choose between these accounts.
+    
+    CEO: hold sales time on Example Manufacturing Co until the missing scores are in; the possible totals alone do not show which account pays back first.
+    
+    CMO: check whether intent signals exist for Example Manufacturing Co before campaign spend is split between them.
+    
+    CRO: check the timing you gave for Example Manufacturing Co ("soon") and the buyer action behind it, then run the ranking again.
+    
+    Demand generation head: fill the missing fit, intent, relationship or timing fields for Example Manufacturing Co, and flag any score whose source cannot be traced.
+    
+    
+    Region context: Which region applies: India, Southeast Asia, Middle East, UK, Western Europe or North America? Add it to your description and rerun.
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/tests/run16-zero-and-money.test.mjs:82:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: D45: a weight given as 0 is used as 0 and the D41 tiers follow the new sum W
+ok 8 - D45: a weight given as 0 is used as 0 and the D41 tiers follow the new sum W
+  ---
+  duration_ms: 21.47
+  type: 'test'
+  ...
+# Subtest: D45: all four weights 0 are refused in plain words
+ok 9 - D45: all four weights 0 are refused in plain words
+  ---
+  duration_ms: 2.3689
+  type: 'test'
+  ...
+# Subtest: D45: icp_gap_analysis rates given as 0 are used as 0 (standing check; already true in run 15)
+ok 10 - D45: icp_gap_analysis rates given as 0 are used as 0 (standing check; already true in run 15)
+  ---
+  duration_ms: 46.46
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2440.6274

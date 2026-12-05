@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a localisation platform for product and marketing teams is SaaS
+ok 1 - a localisation platform for product and marketing teams is SaaS
+  ---
+  duration_ms: 121.3518
+  type: 'test'
+  ...
+# Subtest: translation management software is SaaS
+ok 2 - translation management software is SaaS
+  ---
+  duration_ms: 2.473
+  type: 'test'
+  ...
+# Subtest: software localization wording is SaaS
+ok 3 - software localization wording is SaaS
+  ---
+  duration_ms: 1.2362
+  type: 'test'
+  ...
+# Subtest: indoor localization hardware is not read as SaaS
+ok 4 - indoor localization hardware is not read as SaaS
+  ---
+  duration_ms: 2.1025
+  type: 'test'
+  ...
+# Subtest: a company that translates documents for people (a services firm) is not read as SaaS by this rule
+ok 5 - a company that translates documents for people (a services firm) is not read as SaaS by this rule
+  ---
+  duration_ms: 0.9708
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273.2858

@@ -1,0 +1,74 @@
+TAP version 13
+# (node:4484) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Generic software sector recognizes equivalent affirmative billing and rejects denied signals
+ok 1 - Generic software sector recognizes equivalent affirmative billing and rejects denied signals
+  ---
+  duration_ms: 190.4853
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for icp_deep_dive
+ok 2 - Billing equivalence preserves the sector for icp_deep_dive
+  ---
+  duration_ms: 1406.9909
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for icp_scoring_model
+ok 3 - Billing equivalence preserves the sector for icp_scoring_model
+  ---
+  duration_ms: 188.8845
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for buyer_group_analyzer
+ok 4 - Billing equivalence preserves the sector for buyer_group_analyzer
+  ---
+  duration_ms: 96.9976
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for tam_sam_som_calculator
+ok 5 - Billing equivalence preserves the sector for tam_sam_som_calculator
+  ---
+  duration_ms: 60.828
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for lookalike_signal_generator
+ok 6 - Billing equivalence preserves the sector for lookalike_signal_generator
+  ---
+  duration_ms: 87.711
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for account_prioritization
+ok 7 - Billing equivalence preserves the sector for account_prioritization
+  ---
+  duration_ms: 96.2357
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for icp_gap_analysis
+ok 8 - Billing equivalence preserves the sector for icp_gap_analysis
+  ---
+  duration_ms: 126.844
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for icp_evolution_tracker
+ok 9 - Billing equivalence preserves the sector for icp_evolution_tracker
+  ---
+  duration_ms: 114.5428
+  type: 'test'
+  ...
+# Subtest: Billing equivalence preserves the sector for icp_interview_synthesizer
+ok 10 - Billing equivalence preserves the sector for icp_interview_synthesizer
+  ---
+  duration_ms: 49.0742
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5029.2868

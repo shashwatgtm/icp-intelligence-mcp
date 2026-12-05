@@ -1,0 +1,170 @@
+TAP version 13
+# (node:6288) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Lanehop: segments the ideal profile names are not called missing, India is a place, Founder matches the sector role
+ok 1 - Lanehop: segments the ideal profile names are not called missing, India is a place, Founder matches the sector role
+  ---
+  duration_ms: 818.279
+  type: 'test'
+  ...
+# Subtest: Lanehop: every input is used where it matters, none is pasted as a block
+ok 2 - Lanehop: every input is used where it matters, none is pasted as a block
+  ---
+  duration_ms: 23.3008
+  type: 'test'
+  ...
+# Subtest: Lanehop: metric arithmetic is unchanged (ACV +50%, churn needs a 33% reduction) and a per-transaction seller gets no seats or trial wording
+ok 3 - Lanehop: metric arithmetic is unchanged (ACV +50%, churn needs a 33% reduction) and a per-transaction seller gets no seats or trial wording
+  ---
+  duration_ms: 13.963
+  type: 'test'
+  ...
+# Subtest: Branchwire: a profile that covers all sizes has no size disqualifier, carries the current industries forward, keeps the page claim apart
+ok 4 - Branchwire: a profile that covers all sizes has no size disqualifier, carries the current industries forward, keeps the page claim apart
+  ---
+  duration_ms: 19.1445
+  type: 'test'
+  ...
+# Subtest: Corvane: a services firm gets services wording and a concrete size range to qualify on
+ok 5 - Corvane: a services firm gets services wording and a concrete size range to qualify on
+  ---
+  duration_ms: 14.0273
+  type: 'test'
+  ...
+# Subtest: Northline: a connectivity seller talks about sites and contracts
+ok 6 - Northline: a connectivity seller talks about sites and contracts
+  ---
+  duration_ms: 12.6176
+  type: 'test'
+  ...
+# Subtest: two sellers of one vertical with the same profile shape get different sector answers
+ok 7 - two sellers of one vertical with the same profile shape get different sector answers
+  ---
+  duration_ms: 23.2694
+  type: 'test'
+  ...
+# Subtest: missing inputs are named once, at the end, with what each would change
+ok 8 - missing inputs are named once, at the end, with what each would change
+  ---
+  duration_ms: 8.5414
+  type: 'test'
+  ...
+# Subtest: hostile text in a profile stays quoted and is not followed
+ok 9 - hostile text in a profile stays quoted and is not followed
+  ---
+  duration_ms: 21.8415
+  type: 'test'
+  ...
+# Subtest: a role the sector list holds is never called missing from it
+ok 10 - a role the sector list holds is never called missing from it
+  ---
+  duration_ms: 9.7599
+  type: 'test'
+  ...
+# Subtest: teams written as a list are people, not segments; a qualifier that starts with whether is kept in the user's words; a role with a remark keeps the remark
+ok 11 - teams written as a list are people, not segments; a qualifier that starts with whether is kept in the user's words; a role with a remark keeps the remark
+  ---
+  duration_ms: 28.8577
+  type: 'test'
+  ...
+# Subtest: an open ended ideal profile does not put the current segments outside it; a segment is not called missing when the other text names its kind
+ok 12 - an open ended ideal profile does not put the current segments outside it; a segment is not called missing when the other text names its kind
+  ---
+  duration_ms: 7.7925
+  type: 'test'
+  ...
+# Subtest: round 2: a list of teams before 'at <companies>' is people, never a segment; 'enterprise software' is not a company size
+ok 13 - round 2: a list of teams before 'at <companies>' is people, never a segment; 'enterprise software' is not a company size
+  ---
+  duration_ms: 11.6244
+  type: 'test'
+  ...
+# Subtest: round 2: an ideal profile that names no industry never says an industry is named in both
+ok 14 - round 2: an ideal profile that names no industry never says an industry is named in both
+  ---
+  duration_ms: 12.8448
+  type: 'test'
+  ...
+# Subtest: round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled
+ok 15 - round 2: a bare title is found inside a longer sector title; no role is called unusual while the list holds it; roles are not doubled
+  ---
+  duration_ms: 15.2311
+  type: 'test'
+  ...
+# Subtest: round 2: two page statements with different figures for the same thing are flagged
+ok 16 - round 2: two page statements with different figures for the same thing are flagged
+  ---
+  duration_ms: 8.1724
+  type: 'test'
+  ...
+# Subtest: round 2: awareness training is not given the email gateway notes; a phishing product keeps them
+ok 17 - round 2: awareness training is not given the email gateway notes; a phishing product keeps them
+  ---
+  duration_ms: 17.5091
+  type: 'test'
+  ...
+# Subtest: round 3: a size word inside one segment is not a company size for every segment
+ok 18 - round 3: a size word inside one segment is not a company size for every segment
+  ---
+  duration_ms: 16.0213
+  type: 'test'
+  ...
+# Subtest: round 3: the buyer disqualifier does not remove the companies the problem describes
+ok 19 - round 3: the buyer disqualifier does not remove the companies the problem describes
+  ---
+  duration_ms: 5.3888
+  type: 'test'
+  ...
+# Subtest: round 3: an industry is where the other segments work, not a segment beside them
+ok 20 - round 3: an industry is where the other segments work, not a segment beside them
+  ---
+  duration_ms: 8.571
+  type: 'test'
+  ...
+# Subtest: round 4: a kind matched only through an alias group is shown as covered by the user's words, on its own line, with those words
+ok 21 - round 4: a kind matched only through an alias group is shown as covered by the user's words, on its own line, with those words
+  ---
+  duration_ms: 9.5289
+  type: 'test'
+  ...
+# Subtest: round 4: plain word variants are still named outright; a kind named only in the problem text is neither named nor covered
+ok 22 - round 4: plain word variants are still named outright; a kind named only in the problem text is neither named nor covered
+  ---
+  duration_ms: 11.6066
+  type: 'test'
+  ...
+# Subtest: round 4: two different words that start alike are not the same kind (enterprises and entertainment, public and publishing)
+ok 23 - round 4: two different words that start alike are not the same kind (enterprises and entertainment, public and publishing)
+  ---
+  duration_ms: 9.0481
+  type: 'test'
+  ...
+# Subtest: round 5: words from two separate phrases do not make a named kind; a function word is matched as a whole word
+ok 24 - round 5: words from two separate phrases do not make a named kind; a function word is matched as a whole word
+  ---
+  duration_ms: 21.3523
+  type: 'test'
+  ...
+# Subtest: round 5: with no targets the figures are read on their own, the product text is used once, and the ACV against an enterprise ideal is stated without a benchmark
+ok 25 - round 5: with no targets the figures are read on their own, the product text is used once, and the ACV against an enterprise ideal is stated without a benchmark
+  ---
+  duration_ms: 60.2923
+  type: 'test'
+  ...
+# Subtest: pool scenarios through the real builders: every input used, no wrong claim of a missing segment
+ok 26 - pool scenarios through the real builders: every input used, no wrong claim of a missing segment # SKIP
+  ---
+  duration_ms: 0.1242
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 2244.3188

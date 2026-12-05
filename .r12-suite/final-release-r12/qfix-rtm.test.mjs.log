@@ -1,0 +1,44 @@
+TAP version 13
+# (node:19856) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: RTM original probe R1 icp_scoring_model
+ok 1 - RTM original probe R1 icp_scoring_model
+  ---
+  duration_ms: 625.1528
+  type: 'test'
+  ...
+# Subtest: RTM original probe R2 tam_sam_som_calculator
+ok 2 - RTM original probe R2 tam_sam_som_calculator
+  ---
+  duration_ms: 158.9477
+  type: 'test'
+  ...
+# Subtest: RTM original probe R3 buyer_group_analyzer
+ok 3 - RTM original probe R3 buyer_group_analyzer
+  ---
+  duration_ms: 34.9775
+  type: 'test'
+  ...
+# Subtest: RTM original probe R4 icp_deep_dive
+ok 4 - RTM original probe R4 icp_deep_dive
+  ---
+  duration_ms: 1.5327
+  type: 'test'
+  ...
+# Subtest: RTM R1 through R20 original fixture inventory is intact
+ok 5 - RTM R1 through R20 original fixture inventory is intact
+  ---
+  duration_ms: 1.2555
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1845.5042

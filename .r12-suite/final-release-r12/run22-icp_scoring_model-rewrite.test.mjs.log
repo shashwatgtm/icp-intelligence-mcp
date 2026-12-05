@@ -1,0 +1,128 @@
+TAP version 13
+# (node:5180) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Kestrel: segments and roles the user named as targets all score the full weight; only a prospect outside the list scores 0
+ok 1 - Kestrel: segments and roles the user named as targets all score the full weight; only a prospect outside the list scores 0
+  ---
+  duration_ms: 717.7596
+  type: 'test'
+  ...
+# Subtest: Kestrel: weights, maximum score and the tier bands are exactly as before (55 points, 44 / 33 / 22)
+ok 2 - Kestrel: weights, maximum score and the tier bands are exactly as before (55 points, 44 / 33 / 22)
+  ---
+  duration_ms: 39.9872
+  type: 'test'
+  ...
+# Subtest: Kestrel: the long criterion text is never cut, and is printed whole once
+ok 3 - Kestrel: the long criterion text is never cut, and is printed whole once
+  ---
+  duration_ms: 29.4955
+  type: 'test'
+  ...
+# Subtest: Kestrel: every input is used; no placeholder; no repeated sentence
+ok 4 - Kestrel: every input is used; no placeholder; no repeated sentence
+  ---
+  duration_ms: 36.9794
+  type: 'test'
+  ...
+# Subtest: R10: all seller-listed ranges, answers and timelines score flat
+ok 5 - R10: all seller-listed ranges, answers and timelines score flat
+  ---
+  duration_ms: 27.9097
+  type: 'test'
+  ...
+# Subtest: R10: a listed none option scores full along with the other targets
+ok 6 - R10: a listed none option scores full along with the other targets
+  ---
+  duration_ms: 16.6655
+  type: 'test'
+  ...
+# Subtest: a services seller and a connectivity seller get their own tier wording, and no seats or trial words
+ok 7 - a services seller and a connectivity seller get their own tier wording, and no seats or trial words
+  ---
+  duration_ms: 25.2605
+  type: 'test'
+  ...
+# Subtest: missing inputs are named once at the end with what they would change; nothing missing means no such list
+ok 8 - missing inputs are named once at the end with what they would change; nothing missing means no such list
+  ---
+  duration_ms: 32.8016
+  type: 'test'
+  ...
+# Subtest: hostile text in a criterion value stays quoted and is not followed
+ok 9 - hostile text in a criterion value stays quoted and is not followed
+  ---
+  duration_ms: 13.4052
+  type: 'test'
+  ...
+# Subtest: two sellers of one vertical get different sector answers
+ok 10 - two sellers of one vertical get different sector answers
+  ---
+  duration_ms: 23.7028
+  type: 'test'
+  ...
+# Subtest: a customer quote with a semicolon inside it is one statement, never cut in two
+ok 11 - a customer quote with a semicolon inside it is one statement, never cut in two
+  ---
+  duration_ms: 15.3355
+  type: 'test'
+  ...
+# Subtest: fit signals come only from the sector read from what the seller sells, not from a buyer word in a criterion value
+ok 12 - fit signals come only from the sector read from what the seller sells, not from a buyer word in a criterion value
+  ---
+  duration_ms: 11.5944
+  type: 'test'
+  ...
+# Subtest: round 2: a value is named in a statement by another word for the same kind of thing (spirits, growers for food and beverage)
+ok 13 - round 2: a value is named in a statement by another word for the same kind of thing (spirits, growers for food and beverage)
+  ---
+  duration_ms: 12.8193
+  type: 'test'
+  ...
+# Subtest: round 2: fit signals for a voice and messaging seller include a voice question; equal points are said plainly; an unrecognised sector is said plainly
+ok 14 - round 2: fit signals for a voice and messaging seller include a voice question; equal points are said plainly; an unrecognised sector is said plainly
+  ---
+  duration_ms: 23.6836
+  type: 'test'
+  ...
+# Subtest: round 2: awareness training is not given the email gateway notes in the scoring model
+ok 15 - round 2: awareness training is not given the email gateway notes in the scoring model
+  ---
+  duration_ms: 11.5911
+  type: 'test'
+  ...
+# Subtest: round 3: a value is attributed to a statement only by a word it shares or an alias; the matching words are shown; nothing is called absent
+ok 16 - round 3: a value is attributed to a statement only by a word it shares or an alias; the matching words are shown; nothing is called absent
+  ---
+  duration_ms: 13.2143
+  type: 'test'
+  ...
+# Subtest: round 3: 'already a criterion' needs a distinctive word or a matching value; a role value is not matched to an award
+ok 17 - round 3: 'already a criterion' needs a distinctive word or a matching value; a role value is not matched to an award
+  ---
+  duration_ms: 24.2313
+  type: 'test'
+  ...
+# Subtest: round 4: a value is not linked to a statement by a word that only starts like one of its words (transport and transparency, government and governance)
+ok 18 - round 4: a value is not linked to a statement by a word that only starts like one of its words (transport and transparency, government and governance)
+  ---
+  duration_ms: 12.0323
+  type: 'test'
+  ...
+# Subtest: pool scenarios through the real builders: named targets never score 0 by position, no cut text
+ok 19 - pool scenarios through the real builders: named targets never score 0 by position, no cut text # SKIP
+  ---
+  duration_ms: 0.1053
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 2125.8162

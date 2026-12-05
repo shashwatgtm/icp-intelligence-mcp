@@ -1,0 +1,62 @@
+TAP version 13
+# (node:12984) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: logistics: last mile keeps its roles, a freight visibility company gets neutral roles
+ok 1 - logistics: last mile keeps its roles, a freight visibility company gets neutral roles
+  ---
+  duration_ms: 996.3887
+  type: 'test'
+  ...
+# Subtest: fintech: spend and expense keeps its roles, a payments API company gets neutral roles
+ok 2 - fintech: spend and expense keeps its roles, a payments API company gets neutral roles
+  ---
+  duration_ms: 51.8284
+  type: 'test'
+  ...
+# Subtest: vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles
+ok 3 - vertical SaaS: retail execution keeps its roles, a construction platform gets neutral roles
+  ---
+  duration_ms: 33.3468
+  type: 'test'
+  ...
+# Subtest: telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles
+ok 4 - telecom: operators and enterprise connectivity keep their roles, a messaging company gets neutral roles
+  ---
+  duration_ms: 19.799
+  type: 'test'
+  ...
+# Subtest: cybersecurity: cloud security keeps its roles, an email security company gets neutral roles
+ok 5 - cybersecurity: cloud security keeps its roles, an email security company gets neutral roles
+  ---
+  duration_ms: 16.7367
+  type: 'test'
+  ...
+# Subtest: software: a developer platform keeps its roles, a testing tool gets neutral roles
+ok 6 - software: a developer platform keeps its roles, a testing tool gets neutral roles
+  ---
+  duration_ms: 14.848
+  type: 'test'
+  ...
+# Subtest: a company whose kind is not named gets the neutral roles, never the stock ones
+ok 7 - a company whose kind is not named gets the neutral roles, never the stock ones
+  ---
+  duration_ms: 7.0141
+  type: 'test'
+  ...
+# Subtest: the neutral roles carry no figure and no dash
+ok 8 - the neutral roles carry no figure and no dash
+  ---
+  duration_ms: 36.7825
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2565.0346

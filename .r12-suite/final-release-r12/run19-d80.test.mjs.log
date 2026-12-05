@@ -1,0 +1,122 @@
+TAP version 13
+# (node:14576) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: problem 1: no clinic or dummy-company word in src/ or in tools/list
+ok 1 - problem 1: no clinic or dummy-company word in src/ or in tools/list
+  ---
+  duration_ms: 115.8827
+  type: 'test'
+  ...
+# Subtest: every tool takes an optional company input and names it; business_model where advice depends on the model
+ok 2 - every tool takes an optional company input and names it; business_model where advice depends on the model
+  ---
+  duration_ms: 15.3552
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive (text): names the company, reads sizes and sector from the text, quotes it once, adds sector words
+ok 3 - icp_deep_dive (text): names the company, reads sizes and sector from the text, quotes it once, adds sector words
+  ---
+  duration_ms: 995.3952
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive (data): a tie is not called primary, budget is the range seen, no empty gaps heading
+ok 4 - icp_deep_dive (data): a tie is not called primary, budget is the range seen, no empty gaps heading
+  ---
+  duration_ms: 75.9925
+  type: 'test'
+  ...
+# Subtest: icp_deep_dive: a services business gets no PLG or SaaS advice; a long text is cut once (B15-L1)
+ok 5 - icp_deep_dive: a services business gets no PLG or SaaS advice; a long text is cut once (B15-L1)
+  ---
+  duration_ms: 40.9114
+  type: 'test'
+  ...
+# Subtest: icp_scoring_model: points per value, the correlation matched to a criterion, sector signals
+ok 6 - icp_scoring_model: points per value, the correlation matched to a criterion, sector signals
+  ---
+  duration_ms: 38.9198
+  type: 'test'
+  ...
+# Subtest: unit: points per value: all seller-listed values score full weight; unlisted values score zero
+ok 7 - unit: points per value: all seller-listed values score full weight; unlisted values score zero
+  ---
+  duration_ms: 22.4909
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee
+ok 8 - buyer_group_analyzer: no clinic prompt, typed champion kept, stakeholders mapped, sector committee
+  ---
+  duration_ms: 26.7891
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)
+ok 9 - buyer_group_analyzer: a security product keeps the typed champion; no breach-cost statistic (B82)
+  ---
+  duration_ms: 15.6549
+  type: 'test'
+  ...
+# Subtest: buyer_group_analyzer: a connectivity business gets no sandbox or trial advice
+ok 10 - buyer_group_analyzer: a connectivity business gets no sandbox or trial advice
+  ---
+  duration_ms: 10.7236
+  type: 'test'
+  ...
+# Subtest: tam_sam_som_calculator: Spendrill figures, no unsupported 'conservative', pipeline label matches x3, sector notes
+ok 11 - tam_sam_som_calculator: Spendrill figures, no unsupported 'conservative', pipeline label matches x3, sector notes
+  ---
+  duration_ms: 12.5637
+  type: 'test'
+  ...
+# Subtest: unit B16-17: $999,950 prints as $1.0M, not $1000K; an amount under 1,000 that is not whole prints 2 decimals
+ok 12 - unit B16-17: $999,950 prints as $1.0M, not $1000K; an amount under 1,000 that is not whole prints 2 decimals
+  ---
+  duration_ms: 18.6435
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: no invented ad category (B15-L4), triggers each mapped, stages respected
+ok 13 - lookalike_signal_generator: no invented ad category (B15-L4), triggers each mapped, stages respected
+  ---
+  duration_ms: 39.3664
+  type: 'test'
+  ...
+# Subtest: lookalike_signal_generator: minimal input never prints 'Software > Software'; platforms selects the sections
+ok 14 - lookalike_signal_generator: minimal input never prints 'Software > Software'; platforms selects the sections
+  ---
+  duration_ms: 15.9162
+  type: 'test'
+  ...
+# Subtest: account_prioritization: reasons give the points, timing points shown, scores unchanged
+ok 15 - account_prioritization: reasons give the points, timing points shown, scores unchanged
+  ---
+  duration_ms: 18.9728
+  type: 'test'
+  ...
+# Subtest: icp_gap_analysis: compares the two profiles, pricing advice fits the model, gaps unchanged
+ok 16 - icp_gap_analysis: compares the two profiles, pricing advice fits the model, gaps unchanged
+  ---
+  duration_ms: 60.9537
+  type: 'test'
+  ...
+# Subtest: icp_evolution_tracker: states a candidate change for each win, loss and market change; no [Your marker
+ok 17 - icp_evolution_tracker: states a candidate change for each win, loss and market change; no [Your marker
+  ---
+  duration_ms: 24.5651
+  type: 'test'
+  ...
+# Subtest: icp_interview_synthesizer: objections are not pains, questions quote the pain, plurals (B15-L5h), ties named
+ok 18 - icp_interview_synthesizer: objections are not pains, questions quote the pain, plurals (B15-L5h), ties named
+  ---
+  duration_ms: 18.9778
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3027.2373

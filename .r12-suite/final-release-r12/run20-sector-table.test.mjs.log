@@ -1,0 +1,974 @@
+TAP version 13
+# (node:2084) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/verticals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the table has at least 45 descriptions, 5 or more per vertical, every model, and the owner's ten rows
+ok 1 - the table has at least 45 descriptions, 5 or more per vertical, every model, and the owner's ten rows
+  ---
+  duration_ms: 4.426
+  type: 'test'
+  ...
+# Subtest: description cyber-1 (owner case 1): Cloud security platform that finds misconfigurations in AWS accounts for banks, insurers and payment companies
+ok 2 - description cyber-1 (owner case 1): Cloud security platform that finds misconfigurations in AWS accounts for banks, insurers and payment companies
+  ---
+  duration_ms: 105.3063
+  type: 'test'
+  ...
+# Subtest: description cyber-2 (owner case 2): Security operations platform for telecom operators
+ok 3 - description cyber-2 (owner case 2): Security operations platform for telecom operators
+  ---
+  duration_ms: 4.9536
+  type: 'test'
+  ...
+# Subtest: description cyber-3 (owner case 3): Cybersecurity company
+ok 4 - description cyber-3 (owner case 3): Cybersecurity company
+  ---
+  duration_ms: 1.663
+  type: 'test'
+  ...
+# Subtest: description cyber-4: Managed detection and response service where analysts run a round-the-clock security operations centre for manufacturers
+ok 5 - description cyber-4: Managed detection and response service where analysts run a round-the-clock security operations centre for manufacturers
+  ---
+  duration_ms: 1.6393
+  type: 'test'
+  ...
+# Subtest: description cyber-5: Email security that blocks phishing and ransomware for finance and insurance companies
+ok 6 - description cyber-5: Email security that blocks phishing and ransomware for finance and insurance companies
+  ---
+  duration_ms: 1.0913
+  type: 'test'
+  ...
+# Subtest: description software-1 (owner case 4): Cloud platform for developers to test websites and mobile apps on real devices and browsers
+ok 7 - description software-1 (owner case 4): Cloud platform for developers to test websites and mobile apps on real devices and browsers
+  ---
+  duration_ms: 4.6531
+  type: 'test'
+  ...
+# Subtest: description software-2: API testing and monitoring tool for backend developers
+ok 8 - description software-2: API testing and monitoring tool for backend developers
+  ---
+  duration_ms: 1.3753
+  type: 'test'
+  ...
+# Subtest: description software-3: Open-source observability and logging platform for DevOps and engineering teams
+ok 9 - description software-3: Open-source observability and logging platform for DevOps and engineering teams
+  ---
+  duration_ms: 1.5652
+  type: 'test'
+  ...
+# Subtest: description software-4: CI/CD pipeline service that builds, tests and deploys code for software teams
+ok 10 - description software-4: CI/CD pipeline service that builds, tests and deploys code for software teams
+  ---
+  duration_ms: 1.2446
+  type: 'test'
+  ...
+# Subtest: description software-5: Database and caching service with SDKs for application developers, billed on usage
+ok 11 - description software-5: Database and caching service with SDKs for application developers, billed on usage
+  ---
+  duration_ms: 1.6876
+  type: 'test'
+  ...
+# Subtest: description fintech-1 (owner case 5): Portfolio analytics software for asset managers and wealth firms
+ok 12 - description fintech-1 (owner case 5): Portfolio analytics software for asset managers and wealth firms
+  ---
+  duration_ms: 3.7449
+  type: 'test'
+  ...
+# Subtest: description fintech-2: Payments API for marketplaces and gig platforms to collect money and pay out sellers
+ok 13 - description fintech-2: Payments API for marketplaces and gig platforms to collect money and pay out sellers
+  ---
+  duration_ms: 2.9926
+  type: 'test'
+  ...
+# Subtest: description fintech-3: Spend management software with corporate cards and expense approvals for finance teams
+ok 14 - description fintech-3: Spend management software with corporate cards and expense approvals for finance teams
+  ---
+  duration_ms: 2.0107
+  type: 'test'
+  ...
+# Subtest: description fintech-4: Wealth management firm that manages client portfolios and charges a fee on assets under management
+ok 15 - description fintech-4: Wealth management firm that manages client portfolios and charges a fee on assets under management
+  ---
+  duration_ms: 1.655
+  type: 'test'
+  ...
+# Subtest: description fintech-5: Identity verification and KYC API billed per transaction, used by lenders and neobanks
+ok 16 - description fintech-5: Identity verification and KYC API billed per transaction, used by lenders and neobanks
+  ---
+  duration_ms: 0.9684
+  type: 'test'
+  ...
+# Subtest: description logistics-1 (owner case 6): Fleet management software for trucking operators across 50 sites
+ok 17 - description logistics-1 (owner case 6): Fleet management software for trucking operators across 50 sites
+  ---
+  duration_ms: 1.9044
+  type: 'test'
+  ...
+# Subtest: description logistics-2 (owner case 10): Route planning SaaS for 3PL fleets
+ok 18 - description logistics-2 (owner case 10): Route planning SaaS for 3PL fleets
+  ---
+  duration_ms: 1.3573
+  type: 'test'
+  ...
+# Subtest: description logistics-3: Last-mile delivery platform that assigns drivers and tracks proof of delivery for ecommerce brands
+ok 19 - description logistics-3: Last-mile delivery platform that assigns drivers and tracks proof of delivery for ecommerce brands
+  ---
+  duration_ms: 1.2237
+  type: 'test'
+  ...
+# Subtest: description logistics-4: Freight marketplace that matches shippers with truck owners and takes a commission on every load
+ok 20 - description logistics-4: Freight marketplace that matches shippers with truck owners and takes a commission on every load
+  ---
+  duration_ms: 0.5173
+  type: 'test'
+  ...
+# Subtest: description logistics-5: Smart GPS trackers and a fleet app that cut fuel theft for transport companies
+ok 21 - description logistics-5: Smart GPS trackers and a fleet app that cut fuel theft for transport companies
+  ---
+  duration_ms: 1.1616
+  type: 'test'
+  ...
+# Subtest: description ai-1 (owner case 7): AI agents that resolve customer support tickets for online retailers
+ok 22 - description ai-1 (owner case 7): AI agents that resolve customer support tickets for online retailers
+  ---
+  duration_ms: 1.8774
+  type: 'test'
+  ...
+# Subtest: description ai-2: Voice AI agents that answer inbound calls and book orders for restaurants
+ok 23 - description ai-2: Voice AI agents that answer inbound calls and book orders for restaurants
+  ---
+  duration_ms: 1.7208
+  type: 'test'
+  ...
+# Subtest: description ai-3: AI copilot that drafts replies and summarises long email threads for sales teams
+ok 24 - description ai-3: AI copilot that drafts replies and summarises long email threads for sales teams
+  ---
+  duration_ms: 1.0526
+  type: 'test'
+  ...
+# Subtest: description ai-4: Generative AI platform that builds and evaluates large language model applications for enterprises
+ok 25 - description ai-4: Generative AI platform that builds and evaluates large language model applications for enterprises
+  ---
+  duration_ms: 1.6669
+  type: 'test'
+  ...
+# Subtest: description ai-5: Agentic AI startup that uses LLMs to read contracts and flag risky clauses for legal teams
+ok 26 - description ai-5: Agentic AI startup that uses LLMs to read contracts and flag risky clauses for legal teams
+  ---
+  duration_ms: 1.073
+  type: 'test'
+  ...
+# Subtest: description ites-1 (owner case 9): Managed IT services and service desk outsourcing for mid-size banks
+ok 27 - description ites-1 (owner case 9): Managed IT services and service desk outsourcing for mid-size banks
+  ---
+  duration_ms: 2.4579
+  type: 'test'
+  ...
+# Subtest: description ites-2: Business process outsourcing and contact centre operations for telecom and insurance clients
+ok 28 - description ites-2: Business process outsourcing and contact centre operations for telecom and insurance clients
+  ---
+  duration_ms: 1.0594
+  type: 'test'
+  ...
+# Subtest: description ites-3: Dedicated offshore development teams billed per FTE for product companies
+ok 29 - description ites-3: Dedicated offshore development teams billed per FTE for product companies
+  ---
+  duration_ms: 0.6356
+  type: 'test'
+  ...
+# Subtest: description ites-4: Digital operations and customer experience outsourcing with voice and non-voice support, collections and back-office processing for banks and telcos
+ok 30 - description ites-4: Digital operations and customer experience outsourcing with voice and non-voice support, collections and back-office processing for banks and telcos
+  ---
+  duration_ms: 1.0537
+  type: 'test'
+  ...
+# Subtest: description ites-5: Systems integrator that runs application maintenance and infrastructure support under multi-year statements of work
+ok 31 - description ites-5: Systems integrator that runs application maintenance and infrastructure support under multi-year statements of work
+  ---
+  duration_ms: 0.5123
+  type: 'test'
+  ...
+# Subtest: description telecom-1 (owner case 8): Enterprise SD-WAN and managed connectivity for retail chains with 400 stores
+ok 32 - description telecom-1 (owner case 8): Enterprise SD-WAN and managed connectivity for retail chains with 400 stores
+  ---
+  duration_ms: 1.8579
+  type: 'test'
+  ...
+# Subtest: description telecom-2: SIP trunking and cloud voice calling for call centres
+ok 33 - description telecom-2: SIP trunking and cloud voice calling for call centres
+  ---
+  duration_ms: 1.4127
+  type: 'test'
+  ...
+# Subtest: description telecom-3: Internet leased lines and MPLS links for banks with branches in 200 towns
+ok 34 - description telecom-3: Internet leased lines and MPLS links for banks with branches in 200 towns
+  ---
+  duration_ms: 1.7824
+  type: 'test'
+  ...
+# Subtest: description telecom-4: Mobile network operator selling 5G data plans, roaming and business SIM cards to enterprises
+ok 35 - description telecom-4: Mobile network operator selling 5G data plans, roaming and business SIM cards to enterprises
+  ---
+  duration_ms: 1.1464
+  type: 'test'
+  ...
+# Subtest: description telecom-5: Broadband and managed WiFi provider for offices and co-working spaces
+ok 36 - description telecom-5: Broadband and managed WiFi provider for offices and co-working spaces
+  ---
+  duration_ms: 1.2744
+  type: 'test'
+  ...
+# Subtest: description saas-1: Customer success platform that tracks onboarding, renewals and churn for B2B subscription companies
+ok 37 - description saas-1: Customer success platform that tracks onboarding, renewals and churn for B2B subscription companies
+  ---
+  duration_ms: 0.818
+  type: 'test'
+  ...
+# Subtest: description saas-2: Product analytics SaaS that shows which features drive activation and retention
+ok 38 - description saas-2: Product analytics SaaS that shows which features drive activation and retention
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: description saas-3: CRM software for small sales teams, sold as a monthly subscription per seat
+ok 39 - description saas-3: CRM software for small sales teams, sold as a monthly subscription per seat
+  ---
+  duration_ms: 0.4832
+  type: 'test'
+  ...
+# Subtest: description saas-4: Sales enablement platform for revenue teams at B2B software companies
+ok 40 - description saas-4: Sales enablement platform for revenue teams at B2B software companies
+  ---
+  duration_ms: 1.7321
+  type: 'test'
+  ...
+# Subtest: description saas-5: Billing and subscription management software that handles plans, upgrades and renewals for SaaS companies
+ok 41 - description saas-5: Billing and subscription management software that handles plans, upgrades and renewals for SaaS companies
+  ---
+  duration_ms: 1.6944
+  type: 'test'
+  ...
+# Subtest: description vsaas-1: Sales force automation and distributor management app for FMCG companies
+ok 42 - description vsaas-1: Sales force automation and distributor management app for FMCG companies
+  ---
+  duration_ms: 2.7888
+  type: 'test'
+  ...
+# Subtest: description vsaas-2: Retail execution app that field reps use to capture orders in outlets for consumer goods brands
+ok 43 - description vsaas-2: Retail execution app that field reps use to capture orders in outlets for consumer goods brands
+  ---
+  duration_ms: 1.6395
+  type: 'test'
+  ...
+# Subtest: description vsaas-3: Secondary sales and beat planning software for consumer goods brands and their distributors
+ok 44 - description vsaas-3: Secondary sales and beat planning software for consumer goods brands and their distributors
+  ---
+  duration_ms: 1.28
+  type: 'test'
+  ...
+# Subtest: description vsaas-4: Route-to-market platform that connects brands with general trade retailers and kirana stores
+ok 45 - description vsaas-4: Route-to-market platform that connects brands with general trade retailers and kirana stores
+  ---
+  duration_ms: 1.7389
+  type: 'test'
+  ...
+# Subtest: description vsaas-5: Order capture app for kirana stores that places orders with distributors
+ok 46 - description vsaas-5: Order capture app for kirana stores that places orders with distributors
+  ---
+  duration_ms: 1.4002
+  type: 'test'
+  ...
+# Subtest: description hard-1: Billing and charging software for telecom operators
+ok 47 - description hard-1: Billing and charging software for telecom operators
+  ---
+  duration_ms: 1.2967
+  type: 'test'
+  ...
+# Subtest: description hard-2: AI agent for finance teams that chases overdue invoices and drafts payment reminders
+ok 48 - description hard-2: AI agent for finance teams that chases overdue invoices and drafts payment reminders
+  ---
+  duration_ms: 0.9943
+  type: 'test'
+  ...
+# Subtest: description hard-3: Payment gateway and checkout for online merchants, charged per transaction
+ok 49 - description hard-3: Payment gateway and checkout for online merchants, charged per transaction
+  ---
+  duration_ms: 0.5822
+  type: 'test'
+  ...
+# Subtest: description hard-4: Trade reconciliation software for asset managers and hedge funds
+ok 50 - description hard-4: Trade reconciliation software for asset managers and hedge funds
+  ---
+  duration_ms: 1.8914
+  type: 'test'
+  ...
+# Subtest: description hard-5: Email security gateway for regional banks and credit unions
+ok 51 - description hard-5: Email security gateway for regional banks and credit unions
+  ---
+  duration_ms: 0.9407
+  type: 'test'
+  ...
+# Subtest: description hard-6: Remote testing lab with real mobile devices in the cloud for QA teams
+ok 52 - description hard-6: Remote testing lab with real mobile devices in the cloud for QA teams
+  ---
+  duration_ms: 2.3274
+  type: 'test'
+  ...
+# Subtest: description hard-7: Handheld scanners and warehouse software sold together for fulfilment centres
+ok 53 - description hard-7: Handheld scanners and warehouse software sold together for fulfilment centres
+  ---
+  duration_ms: 1.2044
+  type: 'test'
+  ...
+# Subtest: description r2-ai-invest-1: AI-native investment strategies company for asset allocators, investment managers and banks
+ok 54 - description r2-ai-invest-1: AI-native investment strategies company for asset allocators, investment managers and banks
+  ---
+  duration_ms: 3.3887
+  type: 'test'
+  ...
+# Subtest: description r2-ai-invest-2: AI-driven investment strategies for asset allocators, investment managers and banks
+ok 55 - description r2-ai-invest-2: AI-driven investment strategies for asset allocators, investment managers and banks
+  ---
+  duration_ms: 1.404
+  type: 'test'
+  ...
+# Subtest: description r2-ai-other-1: AI agents that review contracts and flag risky clauses for legal teams
+ok 56 - description r2-ai-other-1: AI agents that review contracts and flag risky clauses for legal teams
+  ---
+  duration_ms: 1.425
+  type: 'test'
+  ...
+# Subtest: description r2-ai-other-2: AI platform that forecasts demand and suggests prices for retailers
+ok 57 - description r2-ai-other-2: AI platform that forecasts demand and suggests prices for retailers
+  ---
+  duration_ms: 2.567
+  type: 'test'
+  ...
+# Subtest: description r2-ai-other-3: AI platform that automates back-office reconciliation work for finance teams
+ok 58 - description r2-ai-other-3: AI platform that automates back-office reconciliation work for finance teams
+  ---
+  duration_ms: 7.9587
+  type: 'test'
+  ...
+# Subtest: description r2-net-sec-1: Global network, connectivity, managed network, cloud and security services sold together to enterprises
+ok 59 - description r2-net-sec-1: Global network, connectivity, managed network, cloud and security services sold together to enterprises
+  ---
+  duration_ms: 1.076
+  type: 'test'
+  ...
+# Subtest: description r2-net-sec-2: Network and security services: SD-WAN, managed firewall and secure connectivity for enterprises
+ok 60 - description r2-net-sec-2: Network and security services: SD-WAN, managed firewall and secure connectivity for enterprises
+  ---
+  duration_ms: 2.1744
+  type: 'test'
+  ...
+# Subtest: description r2-net-sec-3: Managed network, bandwidth and security services from one carrier for banks
+ok 61 - description r2-net-sec-3: Managed network, bandwidth and security services from one carrier for banks
+  ---
+  duration_ms: 1.0483
+  type: 'test'
+  ...
+# Subtest: description r2-net-sec-4: Security platform with SD-WAN and zero trust for distributed enterprises
+ok 62 - description r2-net-sec-4: Security platform with SD-WAN and zero trust for distributed enterprises
+  ---
+  duration_ms: 1.9715
+  type: 'test'
+  ...
+# Subtest: description r2-ites-ai-1: AI-native business services
+ok 63 - description r2-ites-ai-1: AI-native business services
+  ---
+  duration_ms: 1.2613
+  type: 'test'
+  ...
+# Subtest: description r2-ites-ai-2: AI-native business process and customer experience services that use AI
+ok 64 - description r2-ites-ai-2: AI-native business process and customer experience services that use AI
+  ---
+  duration_ms: 1.0763
+  type: 'test'
+  ...
+# Subtest: description r2-ites-ai-3: Business process outsourcing and customer experience services run by teams that use AI
+ok 65 - description r2-ites-ai-3: Business process outsourcing and customer experience services run by teams that use AI
+  ---
+  duration_ms: 1.0547
+  type: 'test'
+  ...
+# Subtest: description r2-bill-1: Subscription billing and revenue recognition platform for SaaS companies
+ok 66 - description r2-bill-1: Subscription billing and revenue recognition platform for SaaS companies
+  ---
+  duration_ms: 0.4305
+  type: 'test'
+  ...
+# Subtest: description r2-bill-2: Billing platform with dunning, proration and chargeback handling for subscription businesses
+ok 67 - description r2-bill-2: Billing platform with dunning, proration and chargeback handling for subscription businesses
+  ---
+  duration_ms: 0.3804
+  type: 'test'
+  ...
+# Subtest: description r2-pay-1: Payments gateway for online merchants
+ok 68 - description r2-pay-1: Payments gateway for online merchants
+  ---
+  duration_ms: 1.8056
+  type: 'test'
+  ...
+# Subtest: description r2-pay-2: Checkout and payouts for online marketplaces, with a fee on each payment
+ok 69 - description r2-pay-2: Checkout and payouts for online marketplaces, with a fee on each payment
+  ---
+  duration_ms: 1.55
+  type: 'test'
+  ...
+# Subtest: description r2-bill-3: Dunning and proration engine for subscription businesses
+ok 70 - description r2-bill-3: Dunning and proration engine for subscription businesses
+  ---
+  duration_ms: 0.4312
+  type: 'test'
+  ...
+# Subtest: description r2-bill-4: Revenue recognition software for finance teams at SaaS companies
+ok 71 - description r2-bill-4: Revenue recognition software for finance teams at SaaS companies
+  ---
+  duration_ms: 0.4811
+  type: 'test'
+  ...
+# Subtest: description r2b-bill-1: Subscription billing and invoicing platform for SaaS companies
+ok 72 - description r2b-bill-1: Subscription billing and invoicing platform for SaaS companies
+  ---
+  duration_ms: 0.4671
+  type: 'test'
+  ...
+# Subtest: description r2b-bill-2: Billing, invoicing and revenue recognition software for finance teams
+ok 73 - description r2b-bill-2: Billing, invoicing and revenue recognition software for finance teams
+  ---
+  duration_ms: 1.2399
+  type: 'test'
+  ...
+# Subtest: description r2b-bill-3: Usage-based pricing and monetization platform for software companies
+ok 74 - description r2b-bill-3: Usage-based pricing and monetization platform for software companies
+  ---
+  duration_ms: 0.983
+  type: 'test'
+  ...
+# Subtest: description r2b-bill-4: Dunning and invoicing for subscription businesses
+ok 75 - description r2b-bill-4: Dunning and invoicing for subscription businesses
+  ---
+  duration_ms: 0.3678
+  type: 'test'
+  ...
+# Subtest: description r2b-spend-1: Spend management platform with corporate cards, expense claims and invoice approvals for finance teams
+ok 76 - description r2b-spend-1: Spend management platform with corporate cards, expense claims and invoice approvals for finance teams
+  ---
+  duration_ms: 1.7648
+  type: 'test'
+  ...
+# Subtest: description r2b-spend-2: Accounts payable automation and invoice processing for mid-size companies
+ok 77 - description r2b-spend-2: Accounts payable automation and invoice processing for mid-size companies
+  ---
+  duration_ms: 1.1239
+  type: 'test'
+  ...
+# Subtest: description r2b-spend-3: Reimbursements and travel expense app for companies
+ok 78 - description r2b-spend-3: Reimbursements and travel expense app for companies
+  ---
+  duration_ms: 1.5309
+  type: 'test'
+  ...
+# Subtest: description r2b-it-1: SaaS management platform that tracks licences and renewals for IT leaders
+ok 79 - description r2b-it-1: SaaS management platform that tracks licences and renewals for IT leaders
+  ---
+  duration_ms: 0.8218
+  type: 'test'
+  ...
+# Subtest: description r2b-it-2: IT asset management software for IT leaders
+ok 80 - description r2b-it-2: IT asset management software for IT leaders
+  ---
+  duration_ms: 2.4102
+  type: 'test'
+  ...
+# Subtest: description r2c-label-1: GenAI business services delivered on a digital platform
+ok 81 - description r2c-label-1: GenAI business services delivered on a digital platform
+  ---
+  duration_ms: 1.7438
+  type: 'test'
+  ...
+# Subtest: description r2c-label-2: AI-native security platform that finds misconfigurations in cloud accounts
+ok 82 - description r2c-label-2: AI-native security platform that finds misconfigurations in cloud accounts
+  ---
+  duration_ms: 2.2297
+  type: 'test'
+  ...
+# Subtest: description r2c-label-3: GenAI testing cloud that runs web and mobile app tests on real devices and browsers
+ok 83 - description r2c-label-3: GenAI testing cloud that runs web and mobile app tests on real devices and browsers
+  ---
+  duration_ms: 1.6802
+  type: 'test'
+  ...
+# Subtest: description r2c-label-4: AI-native sales force automation for FMCG distributors
+ok 84 - description r2c-label-4: AI-native sales force automation for FMCG distributors
+  ---
+  duration_ms: 1.2566
+  type: 'test'
+  ...
+# Subtest: description r2c-label-5: AI-native payments platform for online merchants
+ok 85 - description r2c-label-5: AI-native payments platform for online merchants
+  ---
+  duration_ms: 1.3738
+  type: 'test'
+  ...
+# Subtest: description r2c-label-6: GenAI billing and revenue recognition platform for SaaS companies
+ok 86 - description r2c-label-6: GenAI billing and revenue recognition platform for SaaS companies
+  ---
+  duration_ms: 0.5528
+  type: 'test'
+  ...
+# Subtest: description r2c-label-7: AI agents that triage security alerts for SOC teams
+ok 87 - description r2c-label-7: AI agents that triage security alerts for SOC teams
+  ---
+  duration_ms: 1.3396
+  type: 'test'
+  ...
+# Subtest: description r2c-stay-1: AI agents that resolve customer support tickets
+ok 88 - description r2c-stay-1: AI agents that resolve customer support tickets
+  ---
+  duration_ms: 0.8735
+  type: 'test'
+  ...
+# Subtest: description r2c-stay-2: AI agents that handle contact centre calls
+ok 89 - description r2c-stay-2: AI agents that handle contact centre calls
+  ---
+  duration_ms: 1.545
+  type: 'test'
+  ...
+# Subtest: description r2c-stay-3: AI platform that scans cloud accounts for risk
+ok 90 - description r2c-stay-3: AI platform that scans cloud accounts for risk
+  ---
+  duration_ms: 2.1498
+  type: 'test'
+  ...
+# Subtest: description r2c-inv-1: Investment strategies for asset allocators powered by AI
+ok 91 - description r2c-inv-1: Investment strategies for asset allocators powered by AI
+  ---
+  duration_ms: 0.6884
+  type: 'test'
+  ...
+# Subtest: description r2c-inv-2: AI-native investment strategies and portfolio construction for asset allocators
+ok 92 - description r2c-inv-2: AI-native investment strategies and portfolio construction for asset allocators
+  ---
+  duration_ms: 0.7943
+  type: 'test'
+  ...
+# Subtest: description r2c-inv-3: Systematic investment strategies for pension funds and allocators
+ok 93 - description r2c-inv-3: Systematic investment strategies for pension funds and allocators
+  ---
+  duration_ms: 1.3928
+  type: 'test'
+  ...
+# Subtest: tool call tc-1: seller ["Cloud security platform that finds misconfigurations in AWS accounts"] / buyer ["Banks, insurers and payment companies","CISO"]
+ok 94 - tool call tc-1: seller ["Cloud security platform that finds misconfigurations in AWS accounts"] / buyer ["Banks, insurers and payment companies","CISO"]
+  ---
+  duration_ms: 2.4949
+  type: 'test'
+  ...
+# Subtest: tool call tc-2: seller ["Security operations platform"] / buyer ["Telecom operators"]
+ok 95 - tool call tc-2: seller ["Security operations platform"] / buyer ["Telecom operators"]
+  ---
+  duration_ms: 2.3243
+  type: 'test'
+  ...
+# Subtest: tool call tc-3: seller ["Payments API"] / buyer ["Marketplaces and gig platforms","Head of Payments"]
+ok 96 - tool call tc-3: seller ["Payments API"] / buyer ["Marketplaces and gig platforms","Head of Payments"]
+  ---
+  duration_ms: 1.0076
+  type: 'test'
+  ...
+# Subtest: tool call tc-4: seller ["Billing and charging software"] / buyer ["Telecom operators"]
+ok 97 - tool call tc-4: seller ["Billing and charging software"] / buyer ["Telecom operators"]
+  ---
+  duration_ms: 1.0622
+  type: 'test'
+  ...
+# Subtest: tool call tc-5: seller ["AI agents that chase overdue invoices","Cuts the days it takes to collect payment"] / buyer ["Finance teams","CFO"]
+ok 98 - tool call tc-5: seller ["AI agents that chase overdue invoices","Cuts the days it takes to collect payment"] / buyer ["Finance teams","CFO"]
+  ---
+  duration_ms: 2.5089
+  type: 'test'
+  ...
+# Subtest: tool call tc-6: seller ["Cloud platform","Tests websites and mobile apps on real devices and browsers"] / buyer ["Software developers and QA teams"]
+ok 99 - tool call tc-6: seller ["Cloud platform","Tests websites and mobile apps on real devices and browsers"] / buyer ["Software developers and QA teams"]
+  ---
+  duration_ms: 3.2324
+  type: 'test'
+  ...
+# Subtest: tool call tc-7: seller ["Route planning SaaS"] / buyer ["3PL fleets"]
+ok 100 - tool call tc-7: seller ["Route planning SaaS"] / buyer ["3PL fleets"]
+  ---
+  duration_ms: 0.8305
+  type: 'test'
+  ...
+# Subtest: tool call tc-8: seller ["Enterprise SD-WAN and managed connectivity"] / buyer ["Retail chains with 400 stores","CIO"]
+ok 101 - tool call tc-8: seller ["Enterprise SD-WAN and managed connectivity"] / buyer ["Retail chains with 400 stores","CIO"]
+  ---
+  duration_ms: 1.2359
+  type: 'test'
+  ...
+# Subtest: tool call tc-9: seller ["Managed IT services and service desk outsourcing"] / buyer ["Mid-size banks"]
+ok 102 - tool call tc-9: seller ["Managed IT services and service desk outsourcing"] / buyer ["Mid-size banks"]
+  ---
+  duration_ms: 1.3464
+  type: 'test'
+  ...
+# Subtest: tool call tc-10: seller ["Portfolio analytics software"] / buyer ["Asset managers","Wealth firms"]
+ok 103 - tool call tc-10: seller ["Portfolio analytics software"] / buyer ["Asset managers","Wealth firms"]
+  ---
+  duration_ms: 2.6004
+  type: 'test'
+  ...
+# Subtest: tool call tc-11: seller ["Fleet management software"] / buyer ["Trucking operators across 50 sites"]
+ok 104 - tool call tc-11: seller ["Fleet management software"] / buyer ["Trucking operators across 50 sites"]
+  ---
+  duration_ms: 1.4424
+  type: 'test'
+  ...
+# Subtest: tool call tc-12: seller ["Dedicated offshore development teams billed per FTE"] / buyer ["Banks","CIO"]
+ok 105 - tool call tc-12: seller ["Dedicated offshore development teams billed per FTE"] / buyer ["Banks","CIO"]
+  ---
+  duration_ms: 0.7371
+  type: 'test'
+  ...
+# Subtest: tool call tc-13: seller ["Core banking software"] / buyer ["Cybersecurity teams"]
+ok 106 - tool call tc-13: seller ["Core banking software"] / buyer ["Cybersecurity teams"]
+  ---
+  duration_ms: 1.6684
+  type: 'test'
+  ...
+# Subtest: tool call tc-14: seller ["Endpoint security agent"] / buyer ["Payments companies and lenders"]
+ok 107 - tool call tc-14: seller ["Endpoint security agent"] / buyer ["Payments companies and lenders"]
+  ---
+  duration_ms: 1.1064
+  type: 'test'
+  ...
+# Subtest: tool call tc-15: seller ["our solution"] / buyer ["Last-mile delivery companies"]
+ok 108 - tool call tc-15: seller ["our solution"] / buyer ["Last-mile delivery companies"]
+  ---
+  duration_ms: 2.0879
+  type: 'test'
+  ...
+# Subtest: tool call tc-16: seller ["our solution"] / buyer ["Telecom operators","Network manager"]
+ok 109 - tool call tc-16: seller ["our solution"] / buyer ["Telecom operators","Network manager"]
+  ---
+  duration_ms: 1.8991
+  type: 'test'
+  ...
+# Subtest: tool call tc-17: seller ["Lanehop"] / buyer [] / context ["Security review pending","Legal sign-off next week"]
+ok 110 - tool call tc-17: seller ["Lanehop"] / buyer [] / context ["Security review pending","Legal sign-off next week"]
+  ---
+  duration_ms: 1.43
+  type: 'test'
+  ...
+# Subtest: tool call tc-18: seller ["Spendrill"] / buyer [] / context ["our ERP already has an expense module"]
+ok 111 - tool call tc-18: seller ["Spendrill"] / buyer [] / context ["our ERP already has an expense module"]
+  ---
+  duration_ms: 2.1796
+  type: 'test'
+  ...
+# Subtest: tool call tc-19: seller ["our solution"] / buyer ["Technology"] / context ["delivery"]
+ok 112 - tool call tc-19: seller ["our solution"] / buyer ["Technology"] / context ["delivery"]
+  ---
+  duration_ms: 1.4107
+  type: 'test'
+  ...
+# Subtest: tool call tc-20: seller ["Cloud platform"] / buyer ["Banks"] / context ["Security questionnaire"]
+ok 113 - tool call tc-20: seller ["Cloud platform"] / buyer ["Banks"] / context ["Security questionnaire"]
+  ---
+  duration_ms: 2.9505
+  type: 'test'
+  ...
+# Subtest: tool call tc-21: seller ["our solution"] / buyer ["Logistics"] / context []
+ok 114 - tool call tc-21: seller ["our solution"] / buyer ["Logistics"] / context []
+  ---
+  duration_ms: 1.8346
+  type: 'test'
+  ...
+# Subtest: tool call tc-22: seller ["Cloud platform"] / buyer ["Banks"] / context ["Security questionnaire, SOC 2 report and SIEM integration"]
+ok 115 - tool call tc-22: seller ["Cloud platform"] / buyer ["Banks"] / context ["Security questionnaire, SOC 2 report and SIEM integration"]
+  ---
+  duration_ms: 2.6231
+  type: 'test'
+  ...
+# Subtest: tool call tc-23: seller ["Brand name only"] / buyer ["Fintech and lending"] / context ["thousands of cloud alerts with no clear order to fix them"]
+ok 116 - tool call tc-23: seller ["Brand name only"] / buyer ["Fintech and lending"] / context ["thousands of cloud alerts with no clear order to fix them"]
+  ---
+  duration_ms: 2.7617
+  type: 'test'
+  ...
+# Subtest: tool call tc-24: seller ["Brand name only"] / buyer ["Banks and insurers"]
+ok 117 - tool call tc-24: seller ["Brand name only"] / buyer ["Banks and insurers"]
+  ---
+  duration_ms: 2.96
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-1: seller ["An AI-native investment strategies company"] / buyer ["Asset allocators","Investment managers","Banks"]
+ok 118 - tool call r2-tc-1: seller ["An AI-native investment strategies company"] / buyer ["Asset allocators","Investment managers","Banks"]
+  ---
+  duration_ms: 2.3652
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-2: seller ["Global network, connectivity and managed network with cloud and security services"] / buyer ["Large enterprises"]
+ok 119 - tool call r2-tc-2: seller ["Global network, connectivity and managed network with cloud and security services"] / buyer ["Large enterprises"]
+  ---
+  duration_ms: 1.3854
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-3: seller ["Network and security services: SD-WAN, managed firewall, secure connectivity"] / buyer ["Retail chains"]
+ok 120 - tool call r2-tc-3: seller ["Network and security services: SD-WAN, managed firewall, secure connectivity"] / buyer ["Retail chains"]
+  ---
+  duration_ms: 1.2968
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-4: seller ["Security platform with SD-WAN and zero trust"] / buyer ["Distributed enterprises"]
+ok 121 - tool call r2-tc-4: seller ["Security platform with SD-WAN and zero trust"] / buyer ["Distributed enterprises"]
+  ---
+  duration_ms: 2.5066
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-5: seller ["AI-native business services"] / buyer ["Banks","Telecom operators"] / context ["Contact centre and back-office work done by teams with AI"]
+ok 122 - tool call r2-tc-5: seller ["AI-native business services"] / buyer ["Banks","Telecom operators"] / context ["Contact centre and back-office work done by teams with AI"]
+  ---
+  duration_ms: 2.0114
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-6: seller ["AI-native business process and customer experience services that use AI"] / buyer ["Insurance and retail companies"]
+ok 123 - tool call r2-tc-6: seller ["AI-native business process and customer experience services that use AI"] / buyer ["Insurance and retail companies"]
+  ---
+  duration_ms: 1.469
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-7: seller ["Subscription billing and revenue recognition platform"] / buyer ["SaaS companies"]
+ok 124 - tool call r2-tc-7: seller ["Subscription billing and revenue recognition platform"] / buyer ["SaaS companies"]
+  ---
+  duration_ms: 1.0524
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-8: seller ["Payments gateway"] / buyer ["Online merchants"]
+ok 125 - tool call r2-tc-8: seller ["Payments gateway"] / buyer ["Online merchants"]
+  ---
+  duration_ms: 1.8999
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-9: seller ["AI agents for underwriting decisions"] / buyer ["Insurers"]
+ok 126 - tool call r2-tc-9: seller ["AI agents for underwriting decisions"] / buyer ["Insurers"]
+  ---
+  duration_ms: 1.5538
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-10: seller ["AI agents that answer support tickets"] / buyer ["Online retailers"]
+ok 127 - tool call r2-tc-10: seller ["AI agents that answer support tickets"] / buyer ["Online retailers"]
+  ---
+  duration_ms: 1.2889
+  type: 'test'
+  ...
+# Subtest: tool call r2-tc-11: seller ["Dunning, proration and revenue recognition for subscription billing"] / buyer ["Banks and payment companies"]
+ok 128 - tool call r2-tc-11: seller ["Dunning, proration and revenue recognition for subscription billing"] / buyer ["Banks and payment companies"]
+  ---
+  duration_ms: 0.7733
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-1: seller ["Subscription billing and invoicing platform"] / buyer ["SaaS companies"]
+ok 129 - tool call r2b-tc-1: seller ["Subscription billing and invoicing platform"] / buyer ["SaaS companies"]
+  ---
+  duration_ms: 0.556
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-2: seller ["Usage-based pricing and monetization platform"] / buyer ["Software companies"]
+ok 130 - tool call r2b-tc-2: seller ["Usage-based pricing and monetization platform"] / buyer ["Software companies"]
+  ---
+  duration_ms: 1.2768
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-3: seller ["Spend management platform with corporate cards and expense claims"] / buyer ["Mid-size companies"]
+ok 131 - tool call r2b-tc-3: seller ["Spend management platform with corporate cards and expense claims"] / buyer ["Mid-size companies"]
+  ---
+  duration_ms: 2.2434
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-4: seller ["IT asset management software"] / buyer ["Enterprises"]
+ok 132 - tool call r2b-tc-4: seller ["IT asset management software"] / buyer ["Enterprises"]
+  ---
+  duration_ms: 2.3352
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-5: seller ["SaaS management platform that tracks licences and renewals"] / buyer ["IT leaders"]
+ok 133 - tool call r2b-tc-5: seller ["SaaS management platform that tracks licences and renewals"] / buyer ["IT leaders"]
+  ---
+  duration_ms: 1.1425
+  type: 'test'
+  ...
+# Subtest: tool call r2b-tc-6: seller ["Billing platform"] / buyer ["Companies"]
+ok 134 - tool call r2b-tc-6: seller ["Billing platform"] / buyer ["Companies"]
+  ---
+  duration_ms: 2.9537
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-1: seller ["AI-native security platform"] / buyer ["Banks"]
+ok 135 - tool call r2c-tc-1: seller ["AI-native security platform"] / buyer ["Banks"]
+  ---
+  duration_ms: 2.9178
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-2: seller ["GenAI business services"] / buyer ["Banks","Telecom operators"]
+ok 136 - tool call r2c-tc-2: seller ["GenAI business services"] / buyer ["Banks","Telecom operators"]
+  ---
+  duration_ms: 1.8431
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-3: seller ["GenAI testing cloud"] / buyer ["Developers"]
+ok 137 - tool call r2c-tc-3: seller ["GenAI testing cloud"] / buyer ["Developers"]
+  ---
+  duration_ms: 1.7521
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-4: seller ["AI-native sales force automation"] / buyer ["FMCG companies"]
+ok 138 - tool call r2c-tc-4: seller ["AI-native sales force automation"] / buyer ["FMCG companies"]
+  ---
+  duration_ms: 2.3676
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-5: seller ["Investment strategies powered by AI"] / buyer ["Asset allocators"]
+ok 139 - tool call r2c-tc-5: seller ["Investment strategies powered by AI"] / buyer ["Asset allocators"]
+  ---
+  duration_ms: 0.8611
+  type: 'test'
+  ...
+# Subtest: tool call r2c-tc-6: seller ["AI-native payments platform"] / buyer ["Merchants"]
+ok 140 - tool call r2c-tc-6: seller ["AI-native payments platform"] / buyer ["Merchants"]
+  ---
+  duration_ms: 1.5181
+  type: 'test'
+  ...
+# Subtest: the order rule: swapping seller and buyer words changes the sector; buyer words count only when the seller names none
+ok 141 - the order rule: swapping seller and buyer words changes the sector; buyer words count only when the seller names none
+  ---
+  duration_ms: 3.1592
+  type: 'test'
+  ...
+# Subtest: broad words never decide a sector alone
+ok 142 - broad words never decide a sector alone
+  ---
+  duration_ms: 5.3764
+  type: 'test'
+  ...
+# Subtest: one unmistakable sector word is enough
+ok 143 - one unmistakable sector word is enough
+  ---
+  duration_ms: 4.6559
+  type: 'test'
+  ...
+# Subtest: "AI agents that" counts both phrases (the second no longer swallowed by the first)
+ok 144 - "AI agents that" counts both phrases (the second no longer swallowed by the first)
+  ---
+  duration_ms: 0.6477
+  type: 'test'
+  ...
+# Subtest: devices make hardware only when the seller sells devices
+ok 145 - devices make hardware only when the seller sells devices
+  ---
+  duration_ms: 6.2202
+  type: 'test'
+  ...
+# Subtest: software sold to asset managers is a subscription; investment only when the seller manages money
+ok 146 - software sold to asset managers is a subscription; investment only when the seller manages money
+  ---
+  duration_ms: 2.0342
+  type: 'test'
+  ...
+# Subtest: an explicit business model still wins, and the sector's usual model is the last resort
+ok 147 - an explicit business model still wins, and the sector's usual model is the last resort
+  ---
+  duration_ms: 1.8501
+  type: 'test'
+  ...
+# Subtest: the AI native entry is neutral: no support-automation words, the neutral measures, roles and proof shape
+ok 148 - the AI native entry is neutral: no support-automation words, the neutral measures, roles and proof shape
+  ---
+  duration_ms: 1.3657
+  type: 'test'
+  ...
+# Subtest: aiUseCase: support only when the seller's own text names support, tickets, help desk, contact centre or service desk
+ok 149 - aiUseCase: support only when the seller's own text names support, tickets, help desk, contact centre or service desk
+  ---
+  duration_ms: 0.9396
+  type: 'test'
+  ...
+# Subtest: detectVertical gives the support notes only to an AI native seller that sells support automation
+ok 150 - detectVertical gives the support notes only to an AI native seller that sells support automation
+  ---
+  duration_ms: 3.7428
+  type: 'test'
+  ...
+# Subtest: an investment-management seller gets investment roles and measures, never the support or corporate-finance notes
+ok 151 - an investment-management seller gets investment roles and measures, never the support or corporate-finance notes
+  ---
+  duration_ms: 5.5469
+  type: 'test'
+  ...
+# Subtest: profileFor leaves every other sector and model alone
+ok 152 - profileFor leaves every other sector and model alone
+  ---
+  duration_ms: 3.4658
+  type: 'test'
+  ...
+# Subtest: services words beat the AI-native label, but AI agents or an AI platform stay AI native
+ok 153 - services words beat the AI-native label, but AI agents or an AI platform stay AI native
+  ---
+  duration_ms: 3.9329
+  type: 'test'
+  ...
+# Subtest: connectivity words beside security words read telecom unless the seller is a security vendor; security operations for telecom stays cybersecurity
+ok 154 - connectivity words beside security words read telecom unless the seller is a security vendor; security operations for telecom stays cybersecurity
+  ---
+  duration_ms: 5.1974
+  type: 'test'
+  ...
+# Subtest: every objection is worded as what the buyer says, never assuming the seller is a challenger or a large operator
+ok 155 - every objection is worded as what the buyer says, never assuming the seller is a challenger or a large operator
+  ---
+  duration_ms: 2.1859
+  type: 'test'
+  ...
+# Subtest: billing seller bought by finance: its own roles, measures, objections and proof shape, none of the spend-management block
+ok 156 - billing seller bought by finance: its own roles, measures, objections and proof shape, none of the spend-management block
+  ---
+  duration_ms: 1.867
+  type: 'test'
+  ...
+# Subtest: a spend-management seller keeps the finance block; a billing seller bought by engineering keeps the plain SaaS notes
+ok 157 - a spend-management seller keeps the finance block; a billing seller bought by engineering keeps the plain SaaS notes
+  ---
+  duration_ms: 2.519
+  type: 'test'
+  ...
+# Subtest: a SaaS product bought by IT leaders stays plain SaaS, and IT asset management is not money management
+ok 158 - a SaaS product bought by IT leaders stays plain SaaS, and IT asset management is not money management
+  ---
+  duration_ms: 4.9336
+  type: 'test'
+  ...
+# Subtest: a marketing AI label beside a trade word: the trade decides the sector, and the usual model follows the new sector
+ok 159 - a marketing AI label beside a trade word: the trade decides the sector, and the usual model follows the new sector
+  ---
+  duration_ms: 12.8901
+  type: 'test'
+  ...
+# Subtest: AI words that are not only a label, support automation, and AI native investment sellers stay AI native
+ok 160 - AI words that are not only a label, support automation, and AI native investment sellers stay AI native
+  ---
+  duration_ms: 6.99
+  type: 'test'
+  ...
+1..160
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 698.3741

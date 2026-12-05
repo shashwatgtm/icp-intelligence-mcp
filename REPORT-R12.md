@@ -436,4 +436,4 @@ A final audit reproduced a genuine regression: the company-page fallback accepte
 
 ### Final release receipt checkpoint
 
-The be52638 serial run has completed 59 files (413 tests, 412 passed, one baseline failure). All seven new R12 files passed. Source and dist are frozen. Resume only final-release-r12 after an interruption; never resume the superseded final-verified-r12 receipt.
+The be52638 serial run has completed 116 files (6773 tests, 6660 passed, 113 failed). The comparison still has exactly 20 documented intentional new failures and no supplied triage name failing. All seven new R12 files passed. Source and dist are frozen. Resume only final-release-r12 after an interruption; never resume the superseded final-verified-r12 receipt.

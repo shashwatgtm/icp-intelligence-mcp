@@ -1,0 +1,74 @@
+TAP version 13
+# (node:16488) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/evolution-membership.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a bank-facing vendor, platform or agency is not classified as a bank
+ok 1 - a bank-facing vendor, platform or agency is not classified as a bank
+  ---
+  duration_ms: 49.6419
+  type: 'test'
+  ...
+# Subtest: a mix of matching and other locations requires clarification
+ok 2 - a mix of matching and other locations requires clarification
+  ---
+  duration_ms: 5.5073
+  type: 'test'
+  ...
+# Subtest: a separate explicit location clause is recognised without borrowing a country from a role or trigger
+ok 3 - a separate explicit location clause is recognised without borrowing a country from a role or trigger
+  ---
+  duration_ms: 3.9158
+  type: 'test'
+  ...
+# Subtest: mixed recorded signers or champions do not automatically establish a changed requirement
+ok 4 - mixed recorded signers or champions do not automatically establish a changed requirement
+  ---
+  duration_ms: 4.2074
+  type: 'test'
+  ...
+# Subtest: an explicitly recorded signer is distinct from a champion, including a natural signing clause
+ok 5 - an explicitly recorded signer is distinct from a champion, including a natural signing clause
+  ---
+  duration_ms: 8.6077
+  type: 'test'
+  ...
+# Subtest: a known place beyond the short demonym table is retained as a requirement
+ok 6 - a known place beyond the short demonym table is retained as a requirement
+  ---
+  duration_ms: 3.8434
+  type: 'test'
+  ...
+# Subtest: unknown or denied geography and role notes never confirm a requirement
+ok 7 - unknown or denied geography and role notes never confirm a requirement
+  ---
+  duration_ms: 4.4687
+  type: 'test'
+  ...
+# Subtest: a role fragment, empty observation or unknown segment is held
+ok 8 - a role fragment, empty observation or unknown segment is held
+  ---
+  duration_ms: 6.854
+  type: 'test'
+  ...
+# Subtest: an unknown or denied criterion does not become a positive requirement
+ok 9 - an unknown or denied criterion does not become a positive requirement
+  ---
+  duration_ms: 4.2014
+  type: 'test'
+  ...
+# Subtest: semicolons between labelled fields retain one observation in the actual handler
+ok 10 - semicolons between labelled fields retain one observation in the actual handler
+  ---
+  duration_ms: 4314.2336
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6341.0908

@@ -1,0 +1,134 @@
+TAP version 13
+# (node:17016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/verticals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads as software, testing: a cloud platform for testing websites and mobile apps on rea
+ok 1 - reads as software, testing: a cloud platform for testing websites and mobile apps on rea
+  ---
+  duration_ms: 83.4131
+  type: 'test'
+  ...
+# Subtest: reads as software, developer-platform: a platform for DevSecOps: planning, source code management, 
+ok 2 - reads as software, developer-platform: a platform for DevSecOps: planning, source code management, 
+  ---
+  duration_ms: 12.3871
+  type: 'test'
+  ...
+# Subtest: reads as vertical-saas, fmcg-retail-execution: a retail intelligence platform for route to market: sales fo
+ok 3 - reads as vertical-saas, fmcg-retail-execution: a retail intelligence platform for route to market: sales fo
+  ---
+  duration_ms: 2.2575
+  type: 'test'
+  ...
+# Subtest: reads as saas, customer-service: AI agents, a copilot that guides human agents, ticketing wit
+ok 4 - reads as saas, customer-service: AI agents, a copilot that guides human agents, ticketing wit
+  ---
+  duration_ms: 3.4581
+  type: 'test'
+  ...
+# Subtest: reads as fintech, payments-banking: a payments and banking platform: accept online payments, mak
+ok 5 - reads as fintech, payments-banking: a payments and banking platform: accept online payments, mak
+  ---
+  duration_ms: 12.8188
+  type: 'test'
+  ...
+# Subtest: reads as ites, digital-engineering: enterprise architecture, development, modernization and mana
+ok 6 - reads as ites, digital-engineering: enterprise architecture, development, modernization and mana
+  ---
+  duration_ms: 0.9344
+  type: 'test'
+  ...
+# Subtest: reads as vertical-saas, construction: mobile and web project management that connects field and of
+ok 7 - reads as vertical-saas, construction: mobile and web project management that connects field and of
+  ---
+  duration_ms: 0.5444
+  type: 'test'
+  ...
+# Subtest: reads as telecom, cpaas-messaging: phishing and scam messages travel over SMS; unify messages o
+ok 8 - reads as telecom, cpaas-messaging: phishing and scam messages travel over SMS; unify messages o
+  ---
+  duration_ms: 0.9509
+  type: 'test'
+  ...
+# Subtest: reads as saas, crm-marketing: Acme is CRM for sales, marketing and service teams: leads, p
+ok 9 - reads as saas, crm-marketing: Acme is CRM for sales, marketing and service teams: leads, p
+  ---
+  duration_ms: 0.7907
+  type: 'test'
+  ...
+# Subtest: reads as saas, no kind: Payroll and compliance platform for small businesses in Indi
+ok 10 - reads as saas, no kind: Payroll and compliance platform for small businesses in Indi
+  ---
+  duration_ms: 2.3011
+  type: 'test'
+  ...
+# Subtest: reads as vertical-saas, industry-hr-payroll: Payroll and shift scheduling software for restaurants
+ok 11 - reads as vertical-saas, industry-hr-payroll: Payroll and shift scheduling software for restaurants
+  ---
+  duration_ms: 3.0097
+  type: 'test'
+  ...
+# Subtest: reads as vertical-saas, industry-hr-payroll: HR and payroll software for construction crews
+ok 12 - reads as vertical-saas, industry-hr-payroll: HR and payroll software for construction crews
+  ---
+  duration_ms: 0.6691
+  type: 'test'
+  ...
+# Subtest: reads as telecom, operators-connectivity: enterprise connectivity with SD-WAN and business internet so
+ok 13 - reads as telecom, operators-connectivity: enterprise connectivity with SD-WAN and business internet so
+  ---
+  duration_ms: 0.9134
+  type: 'test'
+  ...
+# Subtest: reads as logistics-tech, no kind: a decision platform that joins transportation management, sh
+ok 14 - reads as logistics-tech, no kind: a decision platform that joins transportation management, sh
+  ---
+  duration_ms: 0.6345
+  type: 'test'
+  ...
+# Subtest: AI agents named as the product still read as AI native
+ok 15 - AI agents named as the product still read as AI native
+  ---
+  duration_ms: 7.7348
+  type: 'test'
+  ...
+# Subtest: a messaging platform sold per message gets the per-transaction model, not connectivity
+ok 16 - a messaging platform sold per message gets the per-transaction model, not connectivity
+  ---
+  duration_ms: 2.6731
+  type: 'test'
+  ...
+# Subtest: a seller that names a testing platform is not read as a developer platform because DevOps is in the problem text
+ok 17 - a seller that names a testing platform is not read as a developer platform because DevOps is in the problem text
+  ---
+  duration_ms: 0.7137
+  type: 'test'
+  ...
+# Subtest: the telecom vocabulary spells SD-WAN with a hyphen
+ok 18 - the telecom vocabulary spells SD-WAN with a hyphen
+  ---
+  duration_ms: 0.2539
+  type: 'test'
+  ...
+# Subtest: an enterprise network, cloud and security provider is a connectivity business, not a software subscription
+ok 19 - an enterprise network, cloud and security provider is a connectivity business, not a software subscription
+  ---
+  duration_ms: 2.4538
+  type: 'test'
+  ...
+# Subtest: a retail intelligence platform for route to market reads as vertical SaaS even though the text is cut at 'for'
+ok 20 - a retail intelligence platform for route to market reads as vertical SaaS even though the text is cut at 'for'
+  ---
+  duration_ms: 0.7428
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 362.7375

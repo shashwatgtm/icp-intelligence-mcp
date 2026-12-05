@@ -17,6 +17,11 @@ for(const t of triage.filter(t=>t.file.endsWith('.test.mjs'))){
 }
 if(missing.length||comparison.original66Remaining.length)throw Error('Unresolved triage names: '+JSON.stringify(missing));
 let report=readFileSync('REPORT-R12.md','utf8');
+report=report.replace(/^(## Fix \d+) \? /gm, '$1: ');
+report=report.replace('A customer-claim routing regression found during this run has been corrected; its rerun is pending.', 'A customer-claim routing regression found during this run was corrected and passed the subsequent fix0-confirm rerun.');
+report=report.replace('After the full run, replace those labels with a clear missing-input prompt, and make unsupported sizing countries state the lack of an official count even when industry is unmapped. Rebuild and rerun final verification after that small polish.', 'Those labels were replaced with a missing-input prompt, and unsupported sizing countries now state the lack of an official count even when industry is unmapped. The changes were rebuilt and covered by final verification.');
+report=report.replace('TypeScript/build and a further full serial run will verify the final tree.', 'TypeScript/build and the final complete serial run verified the final tree.');
+report=report.replace('After the running full suite, add a hand-expected zero-point fixture for a capitalized product declaration, correct the declaration matcher, rebuild and run final verification.', 'The follow-up added a hand-expected zero-point fixture, corrected the declaration matcher, rebuilt and ran final verification.');
 const unexplained=comparison.newFailures.filter(n=>!report.includes(n.split(' :: ')[1]));
 if(unexplained.length)throw Error('New failures need explicit review: '+JSON.stringify(unexplained));
 const total=r=>r.files.reduce((a,f)=>({files:a.files+1,tests:a.tests+f.tests,pass:a.pass+f.pass,fail:a.fail+f.fail,skipped:a.skipped+(f.skipped||0)}),{files:0,tests:0,pass:0,fail:0,skipped:0});

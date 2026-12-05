@@ -1,0 +1,2822 @@
+TAP version 13
+# (node:16780) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/region-reader.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Market role and tense: M062 exclusion list
+ok 1 - Market role and tense: M062 exclusion list
+  ---
+  duration_ms: 918.9017
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M063 stopped market
+ok 2 - Market role and tense: M063 stopped market
+  ---
+  duration_ms: 40.1063
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M064 historical contrast
+ok 3 - Market role and tense: M064 historical contrast
+  ---
+  duration_ms: 24.988
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M065 conditional market
+ok 4 - Market role and tense: M065 conditional market
+  ---
+  duration_ms: 37.6786
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M066 named company
+ok 5 - Market role and tense: M066 named company
+  ---
+  duration_ms: 32.2055
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M067 company suffix
+ok 6 - Market role and tense: M067 company suffix
+  ---
+  duration_ms: 31.2354
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M068 reference customer
+ok 7 - Market role and tense: M068 reference customer
+  ---
+  duration_ms: 10.3688
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M069 cloud vendor
+ok 8 - Market role and tense: M069 cloud vendor
+  ---
+  duration_ms: 10.4784
+  type: 'test'
+  ...
+# Subtest: Market role and tense: M070 billing currency
+ok 9 - Market role and tense: M070 billing currency
+  ---
+  duration_ms: 32.4099
+  type: 'test'
+  ...
+# Subtest: Market role and tense: ceased equivalent
+ok 10 - Market role and tense: ceased equivalent
+  ---
+  duration_ms: 30.4896
+  type: 'test'
+  ...
+# Subtest: Market role and tense: past opposite
+ok 11 - Market role and tense: past opposite
+  ---
+  duration_ms: 18.5619
+  type: 'test'
+  ...
+# Subtest: Market role and tense: conditional opposite
+ok 12 - Market role and tense: conditional opposite
+  ---
+  duration_ms: 31.989
+  type: 'test'
+  ...
+# Subtest: Market role and tense: excluded opposite
+ok 13 - Market role and tense: excluded opposite
+  ---
+  duration_ms: 25.1389
+  type: 'test'
+  ...
+# Subtest: Market role and tense: active selling
+ok 14 - Market role and tense: active selling
+  ---
+  duration_ms: 43.4017
+  type: 'test'
+  ...
+# Subtest: Market role and tense: reference opposite
+ok 15 - Market role and tense: reference opposite
+  ---
+  duration_ms: 17.7047
+  type: 'test'
+  ...
+# Subtest: Market role and tense: vendor opposite
+ok 16 - Market role and tense: vendor opposite
+  ---
+  duration_ms: 17.5722
+  type: 'test'
+  ...
+# Subtest: Market role and tense: market currency retained
+ok 17 - Market role and tense: market currency retained
+  ---
+  duration_ms: 18.0438
+  type: 'test'
+  ...
+# Subtest: Market role and tense: billing preceding market
+ok 18 - Market role and tense: billing preceding market
+  ---
+  duration_ms: 22.0402
+  type: 'test'
+  ...
+# Subtest: Market role and tense: billing followed by second market
+ok 19 - Market role and tense: billing followed by second market
+  ---
+  duration_ms: 47.5443
+  type: 'test'
+  ...
+# Subtest: Market role and tense: billing only
+ok 20 - Market role and tense: billing only
+  ---
+  duration_ms: 6.112
+  type: 'test'
+  ...
+# Subtest: India: affirmative and opposite
+ok 21 - India: affirmative and opposite
+  ---
+  duration_ms: 13.4616
+  type: 'test'
+  ...
+# Subtest: Southeast Asia: affirmative and opposite
+ok 22 - Southeast Asia: affirmative and opposite
+  ---
+  duration_ms: 12.5437
+  type: 'test'
+  ...
+# Subtest: Middle East: affirmative and opposite
+ok 23 - Middle East: affirmative and opposite
+  ---
+  duration_ms: 11.9735
+  type: 'test'
+  ...
+# Subtest: UK: affirmative and opposite
+ok 24 - UK: affirmative and opposite
+  ---
+  duration_ms: 12.2797
+  type: 'test'
+  ...
+# Subtest: Western Europe: affirmative and opposite
+ok 25 - Western Europe: affirmative and opposite
+  ---
+  duration_ms: 12.0212
+  type: 'test'
+  ...
+# Subtest: North America: affirmative and opposite
+ok 26 - North America: affirmative and opposite
+  ---
+  duration_ms: 13.6991
+  type: 'test'
+  ...
+# Subtest: equivalent clue India
+ok 27 - equivalent clue India
+  ---
+  duration_ms: 5.7738
+  type: 'test'
+  ...
+# Subtest: equivalent clue Bengaluru
+ok 28 - equivalent clue Bengaluru
+  ---
+  duration_ms: 5.7979
+  type: 'test'
+  ...
+# Subtest: equivalent clue INR
+ok 29 - equivalent clue INR
+  ---
+  duration_ms: 4.4589
+  type: 'test'
+  ...
+# Subtest: equivalent clue Reserve Bank of India
+ok 30 - equivalent clue Reserve Bank of India
+  ---
+  duration_ms: 4.9712
+  type: 'test'
+  ...
+# Subtest: equivalent clue Singapore
+ok 31 - equivalent clue Singapore
+  ---
+  duration_ms: 5.1128
+  type: 'test'
+  ...
+# Subtest: equivalent clue Jakarta
+ok 32 - equivalent clue Jakarta
+  ---
+  duration_ms: 4.4979
+  type: 'test'
+  ...
+# Subtest: equivalent clue SGD
+ok 33 - equivalent clue SGD
+  ---
+  duration_ms: 4.4402
+  type: 'test'
+  ...
+# Subtest: equivalent clue Monetary Authority of Singapore
+ok 34 - equivalent clue Monetary Authority of Singapore
+  ---
+  duration_ms: 6.3254
+  type: 'test'
+  ...
+# Subtest: equivalent clue Saudi Arabia
+ok 35 - equivalent clue Saudi Arabia
+  ---
+  duration_ms: 4.7099
+  type: 'test'
+  ...
+# Subtest: equivalent clue Dubai
+ok 36 - equivalent clue Dubai
+  ---
+  duration_ms: 4.2562
+  type: 'test'
+  ...
+# Subtest: equivalent clue AED
+ok 37 - equivalent clue AED
+  ---
+  duration_ms: 4.3306
+  type: 'test'
+  ...
+# Subtest: equivalent clue Saudi Central Bank
+ok 38 - equivalent clue Saudi Central Bank
+  ---
+  duration_ms: 4.6013
+  type: 'test'
+  ...
+# Subtest: equivalent clue United Kingdom
+ok 39 - equivalent clue United Kingdom
+  ---
+  duration_ms: 4.4179
+  type: 'test'
+  ...
+# Subtest: equivalent clue U.K.
+ok 40 - equivalent clue U.K.
+  ---
+  duration_ms: 4.6375
+  type: 'test'
+  ...
+# Subtest: equivalent clue GBP
+ok 41 - equivalent clue GBP
+  ---
+  duration_ms: 5.1969
+  type: 'test'
+  ...
+# Subtest: equivalent clue Financial Conduct Authority
+ok 42 - equivalent clue Financial Conduct Authority
+  ---
+  duration_ms: 4.7822
+  type: 'test'
+  ...
+# Subtest: equivalent clue Germany
+ok 43 - equivalent clue Germany
+  ---
+  duration_ms: 4.6117
+  type: 'test'
+  ...
+# Subtest: equivalent clue Munich
+ok 44 - equivalent clue Munich
+  ---
+  duration_ms: 4.4193
+  type: 'test'
+  ...
+# Subtest: equivalent clue BaFin
+ok 45 - equivalent clue BaFin
+  ---
+  duration_ms: 4.3996
+  type: 'test'
+  ...
+# Subtest: equivalent clue United States
+ok 46 - equivalent clue United States
+  ---
+  duration_ms: 4.7007
+  type: 'test'
+  ...
+# Subtest: equivalent clue U.S.
+ok 47 - equivalent clue U.S.
+  ---
+  duration_ms: 4.6431
+  type: 'test'
+  ...
+# Subtest: equivalent clue US
+ok 48 - equivalent clue US
+  ---
+  duration_ms: 5.9678
+  type: 'test'
+  ...
+# Subtest: equivalent clue Toronto
+ok 49 - equivalent clue Toronto
+  ---
+  duration_ms: 4.7778
+  type: 'test'
+  ...
+# Subtest: equivalent clue CAD
+ok 50 - equivalent clue CAD
+  ---
+  duration_ms: 4.6297
+  type: 'test'
+  ...
+# Subtest: no geography is exactly the shared question suffix
+ok 51 - no geography is exactly the shared question suffix
+  ---
+  duration_ms: 5.3504
+  type: 'test'
+  ...
+# Subtest: seller market wins over buyer geography
+ok 52 - seller market wins over buyer geography
+  ---
+  duration_ms: 5.0409
+  type: 'test'
+  ...
+# Subtest: explicit negative seller market prevents buyer fallback
+ok 53 - explicit negative seller market prevents buyer fallback
+  ---
+  duration_ms: 1.6483
+  type: 'test'
+  ...
+# Subtest: uncertain seller market prevents buyer fallback
+ok 54 - uncertain seller market prevents buyer fallback
+  ---
+  duration_ms: 1.6895
+  type: 'test'
+  ...
+# Subtest: buyer geography alone does not establish seller market
+ok 55 - buyer geography alone does not establish seller market
+  ---
+  duration_ms: 1.3497
+  type: 'test'
+  ...
+# Subtest: two real markets are retained
+ok 56 - two real markets are retained
+  ---
+  duration_ms: 11.0788
+  type: 'test'
+  ...
+# Subtest: group negation excludes both markets
+ok 57 - group negation excludes both markets
+  ---
+  duration_ms: 1.5581
+  type: 'test'
+  ...
+# Subtest: positive contrast does not resurrect a negative market
+ok 58 - positive contrast does not resurrect a negative market
+  ---
+  duration_ms: 5.1077
+  type: 'test'
+  ...
+# Subtest: seller sector wins over buyer sector
+ok 59 - seller sector wins over buyer sector
+  ---
+  duration_ms: 4.0184
+  type: 'test'
+  ...
+# Subtest: buyer sector does not silently become seller sector
+ok 60 - buyer sector does not silently become seller sector
+  ---
+  duration_ms: 2.6945
+  type: 'test'
+  ...
+# Subtest: names, quotes and rival claims cannot become region evidence
+ok 61 - names, quotes and rival claims cannot become region evidence
+  ---
+  duration_ms: 0.6652
+  type: 'test'
+  ...
+# Subtest: ambiguous USD requires clarification
+ok 62 - ambiguous USD requires clarification
+  ---
+  duration_ms: 1.6208
+  type: 'test'
+  ...
+# Subtest: ambiguous EUR requires clarification
+ok 63 - ambiguous EUR requires clarification
+  ---
+  duration_ms: 1.4527
+  type: 'test'
+  ...
+# Subtest: ambiguous Paris requires clarification
+ok 64 - ambiguous Paris requires clarification
+  ---
+  duration_ms: 1.5358
+  type: 'test'
+  ...
+# Subtest: ambiguous Birmingham requires clarification
+ok 65 - ambiguous Birmingham requires clarification
+  ---
+  duration_ms: 1.3435
+  type: 'test'
+  ...
+# Subtest: ambiguous Cambridge requires clarification
+ok 66 - ambiguous Cambridge requires clarification
+  ---
+  duration_ms: 1.2779
+  type: 'test'
+  ...
+# Subtest: ambiguous Georgia requires clarification
+ok 67 - ambiguous Georgia requires clarification
+  ---
+  duration_ms: 1.3017
+  type: 'test'
+  ...
+# Subtest: ambiguous SEC requires clarification
+ok 68 - ambiguous SEC requires clarification
+  ---
+  duration_ms: 1.2982
+  type: 'test'
+  ...
+# Subtest: ambiguous APAC requires clarification
+ok 69 - ambiguous APAC requires clarification
+  ---
+  duration_ms: 1.3114
+  type: 'test'
+  ...
+# Subtest: ambiguous EMEA requires clarification
+ok 70 - ambiguous EMEA requires clarification
+  ---
+  duration_ms: 2.1017
+  type: 'test'
+  ...
+# Subtest: ambiguous Europe requires clarification
+ok 71 - ambiguous Europe requires clarification
+  ---
+  duration_ms: 1.7231
+  type: 'test'
+  ...
+# Subtest: pronoun us is not a country
+ok 72 - pronoun us is not a country
+  ---
+  duration_ms: 1.2143
+  type: 'test'
+  ...
+# Subtest: structured JSON strings keep the same reading
+ok 73 - structured JSON strings keep the same reading
+  ---
+  duration_ms: 3.8141
+  type: 'test'
+  ...
+# Subtest: subtype st-1 remains freight-visibility
+ok 74 - subtype st-1 remains freight-visibility
+  ---
+  duration_ms: 3.4895
+  type: 'test'
+  ...
+# Subtest: subtype st-2 remains freight-visibility
+ok 75 - subtype st-2 remains freight-visibility
+  ---
+  duration_ms: 3.4902
+  type: 'test'
+  ...
+# Subtest: subtype st-3 remains freight-marketplace
+ok 76 - subtype st-3 remains freight-marketplace
+  ---
+  duration_ms: 3.4608
+  type: 'test'
+  ...
+# Subtest: subtype st-4 remains freight-marketplace
+ok 77 - subtype st-4 remains freight-marketplace
+  ---
+  duration_ms: 3.4072
+  type: 'test'
+  ...
+# Subtest: subtype st-5 remains last-mile
+ok 78 - subtype st-5 remains last-mile
+  ---
+  duration_ms: 3.5139
+  type: 'test'
+  ...
+# Subtest: subtype st-6 remains last-mile
+ok 79 - subtype st-6 remains last-mile
+  ---
+  duration_ms: 4.1018
+  type: 'test'
+  ...
+# Subtest: subtype st-7 remains warehousing
+ok 80 - subtype st-7 remains warehousing
+  ---
+  duration_ms: 4.6919
+  type: 'test'
+  ...
+# Subtest: subtype st-8 remains warehousing
+ok 81 - subtype st-8 remains warehousing
+  ---
+  duration_ms: 3.7459
+  type: 'test'
+  ...
+# Subtest: subtype st-9 remains transport-management
+ok 82 - subtype st-9 remains transport-management
+  ---
+  duration_ms: 3.4292
+  type: 'test'
+  ...
+# Subtest: subtype st-10 remains transport-management
+ok 83 - subtype st-10 remains transport-management
+  ---
+  duration_ms: 3.5494
+  type: 'test'
+  ...
+# Subtest: subtype st-11 remains payments-banking
+ok 84 - subtype st-11 remains payments-banking
+  ---
+  duration_ms: 4.3878
+  type: 'test'
+  ...
+# Subtest: subtype st-12 remains payments-banking
+ok 85 - subtype st-12 remains payments-banking
+  ---
+  duration_ms: 3.6446
+  type: 'test'
+  ...
+# Subtest: subtype st-13 remains lending
+ok 86 - subtype st-13 remains lending
+  ---
+  duration_ms: 3.723
+  type: 'test'
+  ...
+# Subtest: subtype st-14 remains lending
+ok 87 - subtype st-14 remains lending
+  ---
+  duration_ms: 3.6484
+  type: 'test'
+  ...
+# Subtest: subtype st-15 remains wealth-investment
+ok 88 - subtype st-15 remains wealth-investment
+  ---
+  duration_ms: 4.2783
+  type: 'test'
+  ...
+# Subtest: subtype st-16 remains wealth-investment
+ok 89 - subtype st-16 remains wealth-investment
+  ---
+  duration_ms: 5.0367
+  type: 'test'
+  ...
+# Subtest: subtype st-17 remains spend-expense
+ok 90 - subtype st-17 remains spend-expense
+  ---
+  duration_ms: 3.8862
+  type: 'test'
+  ...
+# Subtest: subtype st-18 remains spend-expense
+ok 91 - subtype st-18 remains spend-expense
+  ---
+  duration_ms: 3.9638
+  type: 'test'
+  ...
+# Subtest: subtype st-19 remains insurance
+ok 92 - subtype st-19 remains insurance
+  ---
+  duration_ms: 5.391
+  type: 'test'
+  ...
+# Subtest: subtype st-20 remains insurance
+ok 93 - subtype st-20 remains insurance
+  ---
+  duration_ms: 5.2853
+  type: 'test'
+  ...
+# Subtest: subtype st-21 remains customer-service
+ok 94 - subtype st-21 remains customer-service
+  ---
+  duration_ms: 6.6255
+  type: 'test'
+  ...
+# Subtest: subtype st-22 remains customer-service
+ok 95 - subtype st-22 remains customer-service
+  ---
+  duration_ms: 4.0589
+  type: 'test'
+  ...
+# Subtest: subtype st-23 remains crm-marketing
+ok 96 - subtype st-23 remains crm-marketing
+  ---
+  duration_ms: 3.6934
+  type: 'test'
+  ...
+# Subtest: subtype st-24 remains crm-marketing
+ok 97 - subtype st-24 remains crm-marketing
+  ---
+  duration_ms: 3.774
+  type: 'test'
+  ...
+# Subtest: subtype st-25 remains collaboration
+ok 98 - subtype st-25 remains collaboration
+  ---
+  duration_ms: 4.2505
+  type: 'test'
+  ...
+# Subtest: subtype st-26 remains collaboration
+ok 99 - subtype st-26 remains collaboration
+  ---
+  duration_ms: 3.4546
+  type: 'test'
+  ...
+# Subtest: subtype st-29 remains product-growth
+ok 100 - subtype st-29 remains product-growth
+  ---
+  duration_ms: 3.3776
+  type: 'test'
+  ...
+# Subtest: subtype st-30 remains product-growth
+ok 101 - subtype st-30 remains product-growth
+  ---
+  duration_ms: 3.3619
+  type: 'test'
+  ...
+# Subtest: subtype st-31 remains construction
+ok 102 - subtype st-31 remains construction
+  ---
+  duration_ms: 4.3576
+  type: 'test'
+  ...
+# Subtest: subtype st-32 remains construction
+ok 103 - subtype st-32 remains construction
+  ---
+  duration_ms: 4.6305
+  type: 'test'
+  ...
+# Subtest: subtype st-33 remains property-management
+ok 104 - subtype st-33 remains property-management
+  ---
+  duration_ms: 5.3482
+  type: 'test'
+  ...
+# Subtest: subtype st-34 remains property-management
+ok 105 - subtype st-34 remains property-management
+  ---
+  duration_ms: 5.5754
+  type: 'test'
+  ...
+# Subtest: subtype st-35 remains field-services
+ok 106 - subtype st-35 remains field-services
+  ---
+  duration_ms: 4.1829
+  type: 'test'
+  ...
+# Subtest: subtype st-36 remains field-services
+ok 107 - subtype st-36 remains field-services
+  ---
+  duration_ms: 5.1279
+  type: 'test'
+  ...
+# Subtest: subtype st-37 remains fmcg-retail-execution
+ok 108 - subtype st-37 remains fmcg-retail-execution
+  ---
+  duration_ms: 6.232
+  type: 'test'
+  ...
+# Subtest: subtype st-38 remains fmcg-retail-execution
+ok 109 - subtype st-38 remains fmcg-retail-execution
+  ---
+  duration_ms: 3.8999
+  type: 'test'
+  ...
+# Subtest: subtype st-39 remains industry-hr-payroll
+ok 110 - subtype st-39 remains industry-hr-payroll
+  ---
+  duration_ms: 7.5117
+  type: 'test'
+  ...
+# Subtest: subtype st-40 remains industry-hr-payroll
+ok 111 - subtype st-40 remains industry-hr-payroll
+  ---
+  duration_ms: 6.3309
+  type: 'test'
+  ...
+# Subtest: subtype st-41 remains agents-copilots
+ok 112 - subtype st-41 remains agents-copilots
+  ---
+  duration_ms: 10.3785
+  type: 'test'
+  ...
+# Subtest: subtype st-42 remains agents-copilots
+ok 113 - subtype st-42 remains agents-copilots
+  ---
+  duration_ms: 6.6685
+  type: 'test'
+  ...
+# Subtest: subtype st-43 remains voice-language-models
+ok 114 - subtype st-43 remains voice-language-models
+  ---
+  duration_ms: 4.076
+  type: 'test'
+  ...
+# Subtest: subtype st-44 remains voice-language-models
+ok 115 - subtype st-44 remains voice-language-models
+  ---
+  duration_ms: 4.2881
+  type: 'test'
+  ...
+# Subtest: subtype st-45 remains enterprise-search
+ok 116 - subtype st-45 remains enterprise-search
+  ---
+  duration_ms: 3.973
+  type: 'test'
+  ...
+# Subtest: subtype st-46 remains enterprise-search
+ok 117 - subtype st-46 remains enterprise-search
+  ---
+  duration_ms: 4.0007
+  type: 'test'
+  ...
+# Subtest: subtype st-47 remains it-services
+ok 118 - subtype st-47 remains it-services
+  ---
+  duration_ms: 4.8375
+  type: 'test'
+  ...
+# Subtest: subtype st-48 remains it-services
+ok 119 - subtype st-48 remains it-services
+  ---
+  duration_ms: 4.1499
+  type: 'test'
+  ...
+# Subtest: subtype st-49 remains bpo-cx
+ok 120 - subtype st-49 remains bpo-cx
+  ---
+  duration_ms: 6.4123
+  type: 'test'
+  ...
+# Subtest: subtype st-50 remains bpo-cx
+ok 121 - subtype st-50 remains bpo-cx
+  ---
+  duration_ms: 6.4994
+  type: 'test'
+  ...
+# Subtest: subtype st-51 remains digital-engineering
+ok 122 - subtype st-51 remains digital-engineering
+  ---
+  duration_ms: 6.2641
+  type: 'test'
+  ...
+# Subtest: subtype st-52 remains digital-engineering
+ok 123 - subtype st-52 remains digital-engineering
+  ---
+  duration_ms: 4.0146
+  type: 'test'
+  ...
+# Subtest: subtype st-53 remains data-services
+ok 124 - subtype st-53 remains data-services
+  ---
+  duration_ms: 4.6724
+  type: 'test'
+  ...
+# Subtest: subtype st-54 remains data-services
+ok 125 - subtype st-54 remains data-services
+  ---
+  duration_ms: 4.6016
+  type: 'test'
+  ...
+# Subtest: subtype st-55 remains operators-connectivity
+ok 126 - subtype st-55 remains operators-connectivity
+  ---
+  duration_ms: 4.7373
+  type: 'test'
+  ...
+# Subtest: subtype st-56 remains operators-connectivity
+ok 127 - subtype st-56 remains operators-connectivity
+  ---
+  duration_ms: 3.7842
+  type: 'test'
+  ...
+# Subtest: subtype st-57 remains cpaas-messaging
+ok 128 - subtype st-57 remains cpaas-messaging
+  ---
+  duration_ms: 3.4263
+  type: 'test'
+  ...
+# Subtest: subtype st-58 remains cpaas-messaging
+ok 129 - subtype st-58 remains cpaas-messaging
+  ---
+  duration_ms: 3.9441
+  type: 'test'
+  ...
+# Subtest: subtype st-59 remains telecom-software
+ok 130 - subtype st-59 remains telecom-software
+  ---
+  duration_ms: 3.8807
+  type: 'test'
+  ...
+# Subtest: subtype st-60 remains telecom-software
+ok 131 - subtype st-60 remains telecom-software
+  ---
+  duration_ms: 6.0884
+  type: 'test'
+  ...
+# Subtest: subtype st-61 remains business-voice-ucaas
+ok 132 - subtype st-61 remains business-voice-ucaas
+  ---
+  duration_ms: 4.0791
+  type: 'test'
+  ...
+# Subtest: subtype st-62 remains business-voice-ucaas
+ok 133 - subtype st-62 remains business-voice-ucaas
+  ---
+  duration_ms: 4.0885
+  type: 'test'
+  ...
+# Subtest: subtype st-63 remains developer-platform
+ok 134 - subtype st-63 remains developer-platform
+  ---
+  duration_ms: 3.8245
+  type: 'test'
+  ...
+# Subtest: subtype st-64 remains developer-platform
+ok 135 - subtype st-64 remains developer-platform
+  ---
+  duration_ms: 4.1068
+  type: 'test'
+  ...
+# Subtest: subtype st-65 remains observability
+ok 136 - subtype st-65 remains observability
+  ---
+  duration_ms: 4.3061
+  type: 'test'
+  ...
+# Subtest: subtype st-66 remains observability
+ok 137 - subtype st-66 remains observability
+  ---
+  duration_ms: 6.0443
+  type: 'test'
+  ...
+# Subtest: subtype st-67 remains testing
+ok 138 - subtype st-67 remains testing
+  ---
+  duration_ms: 4.7261
+  type: 'test'
+  ...
+# Subtest: subtype st-68 remains testing
+ok 139 - subtype st-68 remains testing
+  ---
+  duration_ms: 4.2487
+  type: 'test'
+  ...
+# Subtest: subtype st-69 remains dev-tools
+ok 140 - subtype st-69 remains dev-tools
+  ---
+  duration_ms: 4.8965
+  type: 'test'
+  ...
+# Subtest: subtype st-70 remains dev-tools
+ok 141 - subtype st-70 remains dev-tools
+  ---
+  duration_ms: 4.1793
+  type: 'test'
+  ...
+# Subtest: subtype st-71 remains cloud-security
+ok 142 - subtype st-71 remains cloud-security
+  ---
+  duration_ms: 6.6441
+  type: 'test'
+  ...
+# Subtest: subtype st-72 remains cloud-security
+ok 143 - subtype st-72 remains cloud-security
+  ---
+  duration_ms: 4.4491
+  type: 'test'
+  ...
+# Subtest: subtype st-73 remains identity-security
+ok 144 - subtype st-73 remains identity-security
+  ---
+  duration_ms: 4.591
+  type: 'test'
+  ...
+# Subtest: subtype st-74 remains identity-security
+ok 145 - subtype st-74 remains identity-security
+  ---
+  duration_ms: 4.2841
+  type: 'test'
+  ...
+# Subtest: subtype st-75 remains email-security
+ok 146 - subtype st-75 remains email-security
+  ---
+  duration_ms: 4.2203
+  type: 'test'
+  ...
+# Subtest: subtype st-76 remains email-security
+ok 147 - subtype st-76 remains email-security
+  ---
+  duration_ms: 5.5194
+  type: 'test'
+  ...
+# Subtest: subtype st-77 remains appsec
+ok 148 - subtype st-77 remains appsec
+  ---
+  duration_ms: 7.756
+  type: 'test'
+  ...
+# Subtest: subtype st-78 remains appsec
+ok 149 - subtype st-78 remains appsec
+  ---
+  duration_ms: 4.3135
+  type: 'test'
+  ...
+# Subtest: subtype st-79 remains soc-services
+ok 150 - subtype st-79 remains soc-services
+  ---
+  duration_ms: 5.296
+  type: 'test'
+  ...
+# Subtest: subtype st-80 remains soc-services
+ok 151 - subtype st-80 remains soc-services
+  ---
+  duration_ms: 4.4071
+  type: 'test'
+  ...
+# Subtest: subtype st-81 remains endpoint-network
+ok 152 - subtype st-81 remains endpoint-network
+  ---
+  duration_ms: 4.4002
+  type: 'test'
+  ...
+# Subtest: subtype st-82 remains endpoint-network
+ok 153 - subtype st-82 remains endpoint-network
+  ---
+  duration_ms: 4.884
+  type: 'test'
+  ...
+# Subtest: subtype m21a-tanla remains cpaas-messaging
+ok 154 - subtype m21a-tanla remains cpaas-messaging
+  ---
+  duration_ms: 6.6305
+  type: 'test'
+  ...
+# Subtest: subtype m21a-zendesk remains customer-service
+ok 155 - subtype m21a-zendesk remains customer-service
+  ---
+  duration_ms: 6.1955
+  type: 'test'
+  ...
+# Subtest: subtype m21a-plaid remains payments-banking
+ok 156 - subtype m21a-plaid remains payments-banking
+  ---
+  duration_ms: 6.3811
+  type: 'test'
+  ...
+# Subtest: subtype m21a-freight-visibility remains freight-visibility
+ok 157 - subtype m21a-freight-visibility remains freight-visibility
+  ---
+  duration_ms: 6.3395
+  type: 'test'
+  ...
+# Subtest: subtype m21a-freight-market remains freight-marketplace
+ok 158 - subtype m21a-freight-market remains freight-marketplace
+  ---
+  duration_ms: 5.9651
+  type: 'test'
+  ...
+# Subtest: subtype m21a-procore remains construction
+ok 159 - subtype m21a-procore remains construction
+  ---
+  duration_ms: 4.0524
+  type: 'test'
+  ...
+# Subtest: subtype m21a-property remains property-management
+ok 160 - subtype m21a-property remains property-management
+  ---
+  duration_ms: 4.6057
+  type: 'test'
+  ...
+# Subtest: subtype m21a-field remains field-services
+ok 161 - subtype m21a-field remains field-services
+  ---
+  duration_ms: 3.535
+  type: 'test'
+  ...
+# Subtest: subtype m21a-hexaware remains it-services
+ok 162 - subtype m21a-hexaware remains it-services
+  ---
+  duration_ms: 3.53
+  type: 'test'
+  ...
+# Subtest: subtype m21a-gitlab remains developer-platform
+ok 163 - subtype m21a-gitlab remains developer-platform
+  ---
+  duration_ms: 3.745
+  type: 'test'
+  ...
+# Subtest: subtype m21a-glean remains enterprise-search
+ok 164 - subtype m21a-glean remains enterprise-search
+  ---
+  duration_ms: 3.5214
+  type: 'test'
+  ...
+# Subtest: subtype m21a-okta remains identity-security
+ok 165 - subtype m21a-okta remains identity-security
+  ---
+  duration_ms: 4.3101
+  type: 'test'
+  ...
+# Subtest: subtype m21a-card remains payments-banking
+ok 166 - subtype m21a-card remains payments-banking
+  ---
+  duration_ms: 4.2067
+  type: 'test'
+  ...
+# Subtest: subtype m21a-email remains email-security
+ok 167 - subtype m21a-email remains email-security
+  ---
+  duration_ms: 4.0388
+  type: 'test'
+  ...
+# Subtest: subtype m21a-observ remains observability
+ok 168 - subtype m21a-observ remains observability
+  ---
+  duration_ms: 3.4368
+  type: 'test'
+  ...
+# Subtest: subtype st-ss1 remains seller-shipping
+ok 169 - subtype st-ss1 remains seller-shipping
+  ---
+  duration_ms: 3.5595
+  type: 'test'
+  ...
+# Subtest: subtype st-ss2 remains seller-shipping
+ok 170 - subtype st-ss2 remains seller-shipping
+  ---
+  duration_ms: 3.7226
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-1 remains hotel-lodging
+ok 171 - subtype st-r22-1 remains hotel-lodging
+  ---
+  duration_ms: 5.6669
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-2 remains retail-restaurant-ops
+ok 172 - subtype st-r22-2 remains retail-restaurant-ops
+  ---
+  duration_ms: 4.1016
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-3 remains retail-restaurant-ops
+ok 173 - subtype st-r22-3 remains retail-restaurant-ops
+  ---
+  duration_ms: 3.8638
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-4 remains hotel-lodging
+ok 174 - subtype st-r22-4 remains hotel-lodging
+  ---
+  duration_ms: 5.9423
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-aw1 remains awareness-training
+ok 175 - subtype st-r22-aw1 remains awareness-training
+  ---
+  duration_ms: 6.6291
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-aw2 remains awareness-training
+ok 176 - subtype st-r22-aw2 remains awareness-training
+  ---
+  duration_ms: 6.1805
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-ma1 remains mobile-appsec
+ok 177 - subtype st-r22-ma1 remains mobile-appsec
+  ---
+  duration_ms: 6.1488
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-ma2 remains mobile-appsec
+ok 178 - subtype st-r22-ma2 remains mobile-appsec
+  ---
+  duration_ms: 4.7208
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-cb1 remains core-banking
+ok 179 - subtype st-r22-cb1 remains core-banking
+  ---
+  duration_ms: 4.3485
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-cb2 remains core-banking
+ok 180 - subtype st-r22-cb2 remains core-banking
+  ---
+  duration_ms: 4.1293
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-di1 remains data-infrastructure
+ok 181 - subtype st-r22-di1 remains data-infrastructure
+  ---
+  duration_ms: 4.3642
+  type: 'test'
+  ...
+# Subtest: subtype st-r22-di2 remains data-infrastructure
+ok 182 - subtype st-r22-di2 remains data-infrastructure
+  ---
+  duration_ms: 3.982
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-1 remains document-ai
+ok 183 - subtype st-r26b-1 remains document-ai
+  ---
+  duration_ms: 4.3154
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-2 remains document-ai
+ok 184 - subtype st-r26b-2 remains document-ai
+  ---
+  duration_ms: 5.5364
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-3 remains ai-video
+ok 185 - subtype st-r26b-3 remains ai-video
+  ---
+  duration_ms: 4.7689
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-4 remains ai-video
+ok 186 - subtype st-r26b-4 remains ai-video
+  ---
+  duration_ms: 4.5341
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-5 remains engineering-talent
+ok 187 - subtype st-r26b-5 remains engineering-talent
+  ---
+  duration_ms: 3.966
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-6 remains engineering-talent
+ok 188 - subtype st-r26b-6 remains engineering-talent
+  ---
+  duration_ms: 4.9998
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-7 remains product-management
+ok 189 - subtype st-r26b-7 remains product-management
+  ---
+  duration_ms: 4.1285
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-8 remains product-management
+ok 190 - subtype st-r26b-8 remains product-management
+  ---
+  duration_ms: 4.1035
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-9 remains digital-adoption
+ok 191 - subtype st-r26b-9 remains digital-adoption
+  ---
+  duration_ms: 4.1375
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-10 remains digital-adoption
+ok 192 - subtype st-r26b-10 remains digital-adoption
+  ---
+  duration_ms: 4.4124
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-11 remains pentest
+ok 193 - subtype st-r26b-11 remains pentest
+  ---
+  duration_ms: 4.0801
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-12 remains pentest
+ok 194 - subtype st-r26b-12 remains pentest
+  ---
+  duration_ms: 4.126
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-13 remains attack-surface-dast
+ok 195 - subtype st-r26b-13 remains attack-surface-dast
+  ---
+  duration_ms: 4.701
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-14 remains attack-surface-dast
+ok 196 - subtype st-r26b-14 remains attack-surface-dast
+  ---
+  duration_ms: 6.5722
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-15 remains process-orchestration
+ok 197 - subtype st-r26b-15 remains process-orchestration
+  ---
+  duration_ms: 4.1642
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-16 remains process-orchestration
+ok 198 - subtype st-r26b-16 remains process-orchestration
+  ---
+  duration_ms: 3.9353
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-17 remains open-source-support
+ok 199 - subtype st-r26b-17 remains open-source-support
+  ---
+  duration_ms: 4.5976
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-18 remains open-source-support
+ok 200 - subtype st-r26b-18 remains open-source-support
+  ---
+  duration_ms: 4.3576
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-19 remains iot-connectivity
+ok 201 - subtype st-r26b-19 remains iot-connectivity
+  ---
+  duration_ms: 3.9359
+  type: 'test'
+  ...
+# Subtest: subtype st-r26b-20 remains iot-connectivity
+ok 202 - subtype st-r26b-20 remains iot-connectivity
+  ---
+  duration_ms: 4.0654
+  type: 'test'
+  ...
+# Subtest: taxonomy covers the exported source subtype list exactly
+ok 203 - taxonomy covers the exported source subtype list exactly
+  ---
+  duration_ms: 0.32
+  type: 'test'
+  ...
+# Subtest: billing keeps SaaS context without inventing a subtype ID
+ok 204 - billing keeps SaaS context without inventing a subtype ID
+  ---
+  duration_ms: 4.9574
+  type: 'test'
+  ...
+# Subtest: destination wins over seller headquarters
+ok 205 - destination wins over seller headquarters
+  ---
+  duration_ms: 4.9006
+  type: 'test'
+  ...
+# Subtest: market field wins over product location
+ok 206 - market field wins over product location
+  ---
+  duration_ms: 4.4651
+  type: 'test'
+  ...
+# Subtest: London market reads as UK
+ok 207 - London market reads as UK
+  ---
+  duration_ms: 5.8565
+  type: 'test'
+  ...
+# Subtest: two countries in one region remain separate
+ok 208 - two countries in one region remain separate
+  ---
+  duration_ms: 11.8871
+  type: 'test'
+  ...
+# Subtest: broad region omits country claims and asks for country
+ok 209 - broad region omits country claims and asks for country
+  ---
+  duration_ms: 23.8584
+  type: 'test'
+  ...
+# Subtest: Singapore cannot inherit Indonesia context
+ok 210 - Singapore cannot inherit Indonesia context
+  ---
+  duration_ms: 5.0681
+  type: 'test'
+  ...
+# Subtest: same region markets render in separate labelled sections
+ok 211 - same region markets render in separate labelled sections
+  ---
+  duration_ms: 9.2813
+  type: 'test'
+  ...
+# Subtest: Switzerland gets neither EU nor German rules
+ok 212 - Switzerland gets neither EU nor German rules
+  ---
+  duration_ms: 7.0305
+  type: 'test'
+  ...
+# Subtest: US national input does not receive a California rule
+ok 213 - US national input does not receive a California rule
+  ---
+  duration_ms: 8.2683
+  type: 'test'
+  ...
+# Subtest: California input gets applicable state and national notes only
+ok 214 - California input gets applicable state and national notes only
+  ---
+  duration_ms: 10.1475
+  type: 'test'
+  ...
+# Subtest: Independent finding M001
+ok 215 - Independent finding M001
+  ---
+  duration_ms: 15.778
+  type: 'test'
+  ...
+# Subtest: Independent finding M002
+ok 216 - Independent finding M002
+  ---
+  duration_ms: 11.4729
+  type: 'test'
+  ...
+# Subtest: Independent finding M003
+ok 217 - Independent finding M003
+  ---
+  duration_ms: 13.2429
+  type: 'test'
+  ...
+# Subtest: Independent finding M004
+ok 218 - Independent finding M004
+  ---
+  duration_ms: 11.1077
+  type: 'test'
+  ...
+# Subtest: Independent finding M006
+ok 219 - Independent finding M006
+  ---
+  duration_ms: 10.0079
+  type: 'test'
+  ...
+# Subtest: Independent finding M007
+ok 220 - Independent finding M007
+  ---
+  duration_ms: 7.8386
+  type: 'test'
+  ...
+# Subtest: Independent finding M009
+ok 221 - Independent finding M009
+  ---
+  duration_ms: 10.2254
+  type: 'test'
+  ...
+# Subtest: Independent finding M010
+ok 222 - Independent finding M010
+  ---
+  duration_ms: 10.1576
+  type: 'test'
+  ...
+# Subtest: Independent finding M011
+ok 223 - Independent finding M011
+  ---
+  duration_ms: 8.4326
+  type: 'test'
+  ...
+# Subtest: Independent finding J001
+ok 224 - Independent finding J001
+  ---
+  duration_ms: 9.2614
+  type: 'test'
+  ...
+# Subtest: Independent finding J002
+ok 225 - Independent finding J002
+  ---
+  duration_ms: 7.4537
+  type: 'test'
+  ...
+# Subtest: Independent finding M005: state exclusions
+ok 226 - Independent finding M005: state exclusions
+  ---
+  duration_ms: 6.1273
+  type: 'test'
+  ...
+# Subtest: Independent finding M008: state exclusions
+ok 227 - Independent finding M008: state exclusions
+  ---
+  duration_ms: 8.9941
+  type: 'test'
+  ...
+# Subtest: M006: New York exclusion preserves affirmative California
+ok 228 - M006: New York exclusion preserves affirmative California
+  ---
+  duration_ms: 7.0905
+  type: 'test'
+  ...
+# Subtest: A Singapore vendor serves banks in the UK.
+ok 229 - A Singapore vendor serves banks in the UK.
+  ---
+  duration_ms: 7.9299
+  type: 'test'
+  ...
+# Subtest: Singapore based lending software serving London banks.
+ok 230 - Singapore based lending software serving London banks.
+  ---
+  duration_ms: 5.7488
+  type: 'test'
+  ...
+# Subtest: A Singapore vendor targets banks in the UK.
+ok 231 - A Singapore vendor targets banks in the UK.
+  ---
+  duration_ms: 9.4564
+  type: 'test'
+  ...
+# Subtest: A Singapore vendor is targeting London banks.
+ok 232 - A Singapore vendor is targeting London banks.
+  ---
+  duration_ms: 9.4825
+  type: 'test'
+  ...
+# Subtest: We are based in India and sell a complete lending operations platform with application review and decision records and repayment tracking into the UK.
+ok 233 - We are based in India and sell a complete lending operations platform with application review and decision records and repayment tracking into the UK.
+  ---
+  duration_ms: 7.6192
+  type: 'test'
+  ...
+# Subtest: Our Singapore office does not serve UK banks.
+ok 234 - Our Singapore office does not serve UK banks.
+  ---
+  duration_ms: 1.6474
+  type: 'test'
+  ...
+# Subtest: Our Singapore competitor serves banks in the UK.
+ok 235 - Our Singapore competitor serves banks in the UK.
+  ---
+  duration_ms: 1.6207
+  type: 'test'
+  ...
+# Subtest: Our Singapore vendor may target banks in the UK.
+ok 236 - Our Singapore vendor may target banks in the UK.
+  ---
+  duration_ms: 1.489
+  type: 'test'
+  ...
+# Subtest: explicit sector logistics-tech wins
+ok 237 - explicit sector logistics-tech wins
+  ---
+  duration_ms: 8.0988
+  type: 'test'
+  ...
+# Subtest: explicit sector fintech wins
+ok 238 - explicit sector fintech wins
+  ---
+  duration_ms: 6.6235
+  type: 'test'
+  ...
+# Subtest: explicit sector vertical-saas wins
+ok 239 - explicit sector vertical-saas wins
+  ---
+  duration_ms: 7.21
+  type: 'test'
+  ...
+# Subtest: explicit sector ai-native wins
+ok 240 - explicit sector ai-native wins
+  ---
+  duration_ms: 6.3721
+  type: 'test'
+  ...
+# Subtest: explicit sector ites wins
+ok 241 - explicit sector ites wins
+  ---
+  duration_ms: 6.2129
+  type: 'test'
+  ...
+# Subtest: explicit sector telecom wins
+ok 242 - explicit sector telecom wins
+  ---
+  duration_ms: 8.6723
+  type: 'test'
+  ...
+# Subtest: explicit sector cybersecurity wins
+ok 243 - explicit sector cybersecurity wins
+  ---
+  duration_ms: 6.4304
+  type: 'test'
+  ...
+# Subtest: explicit sector software wins
+ok 244 - explicit sector software wins
+  ---
+  duration_ms: 11.3233
+  type: 'test'
+  ...
+# Subtest: explicit sector saas wins
+ok 245 - explicit sector saas wins
+  ---
+  duration_ms: 6.6835
+  type: 'test'
+  ...
+# Subtest: explicit other keeps regional industry neutral
+ok 246 - explicit other keeps regional industry neutral
+  ---
+  duration_ms: 17.8416
+  type: 'test'
+  ...
+# Subtest: invalid selector undefined preserves inference
+ok 247 - invalid selector undefined preserves inference
+  ---
+  duration_ms: 6.6438
+  type: 'test'
+  ...
+# Subtest: invalid selector null preserves inference
+ok 248 - invalid selector null preserves inference
+  ---
+  duration_ms: 5.1273
+  type: 'test'
+  ...
+# Subtest: invalid selector 42 preserves inference
+ok 249 - invalid selector 42 preserves inference
+  ---
+  duration_ms: 5.1708
+  type: 'test'
+  ...
+# Subtest: invalid selector "unknown" preserves inference
+ok 250 - invalid selector "unknown" preserves inference
+  ---
+  duration_ms: 8.1089
+  type: 'test'
+  ...
+# Subtest: invalid selector {} preserves inference
+ok 251 - invalid selector {} preserves inference
+  ---
+  duration_ms: 5.1281
+  type: 'test'
+  ...
+# Subtest: invalid selector ["fintech"] preserves inference
+ok 252 - invalid selector ["fintech"] preserves inference
+  ---
+  duration_ms: 8.2484
+  type: 'test'
+  ...
+# Subtest: buyer nested selector cannot override seller choice
+ok 253 - buyer nested selector cannot override seller choice
+  ---
+  duration_ms: 5.25
+  type: 'test'
+  ...
+# Subtest: matching choice preserves evidenced subtype
+ok 254 - matching choice preserves evidenced subtype
+  ---
+  duration_ms: 11.9832
+  type: 'test'
+  ...
+# Subtest: We do not sell banking, lending or payments software in India. We sell lending software in Singapore.
+ok 255 - We do not sell banking, lending or payments software in India. We sell lending software in Singapore.
+  ---
+  duration_ms: 7.1127
+  type: 'test'
+  ...
+# Subtest: We do not sell core banking software in Singapore, Indonesia or Malaysia. We sell in India.
+ok 256 - We do not sell core banking software in Singapore, Indonesia or Malaysia. We sell in India.
+  ---
+  duration_ms: 8.2158
+  type: 'test'
+  ...
+# Subtest: We sell lending software in India. A competitor sells banking, lending and payments software in Singapore.
+ok 257 - We sell lending software in India. A competitor sells banking, lending and payments software in Singapore.
+  ---
+  duration_ms: 7.0193
+  type: 'test'
+  ...
+# Subtest: We sell lending software in Singapore. India, Thailand and Malaysia were our previous markets.
+ok 258 - We sell lending software in Singapore. India, Thailand and Malaysia were our previous markets.
+  ---
+  duration_ms: 10.0588
+  type: 'test'
+  ...
+# Subtest: We serve India from Singapore with payment software.
+ok 259 - We serve India from Singapore with payment software.
+  ---
+  duration_ms: 52.1881
+  type: 'test'
+  ...
+# Subtest: We sell payment software into the United Kingdom from India.
+ok 260 - We sell payment software into the United Kingdom from India.
+  ---
+  duration_ms: 7.6556
+  type: 'test'
+  ...
+# Subtest: We sell payment software from India into the United Kingdom.
+ok 261 - We sell payment software from India into the United Kingdom.
+  ---
+  duration_ms: 9.3021
+  type: 'test'
+  ...
+# Subtest: We may sell banking, lending and payments software in India. We sell in Singapore.
+ok 262 - We may sell banking, lending and payments software in India. We sell in Singapore.
+  ---
+  duration_ms: 10.2075
+  type: 'test'
+  ...
+# Subtest: We formerly sold banking, lending and payments software in India. We sell in Singapore.
+ok 263 - We formerly sold banking, lending and payments software in India. We sell in Singapore.
+  ---
+  duration_ms: 16.1553
+  type: 'test'
+  ...
+# Subtest: We sell in India, Singapore and Malaysia.
+ok 264 - We sell in India, Singapore and Malaysia.
+  ---
+  duration_ms: 39.0056
+  type: 'test'
+  ...
+# Subtest: We do not sell in India, but we sell in Singapore.
+ok 265 - We do not sell in India, but we sell in Singapore.
+  ---
+  duration_ms: 19.9564
+  type: 'test'
+  ...
+# Subtest: We do not sell in India, we sell in Singapore.
+ok 266 - We do not sell in India, we sell in Singapore.
+  ---
+  duration_ms: 21.3796
+  type: 'test'
+  ...
+# Subtest: We do not sell in India and we sell in Singapore.
+ok 267 - We do not sell in India and we sell in Singapore.
+  ---
+  duration_ms: 64.136
+  type: 'test'
+  ...
+# Subtest: India, Thailand and Malaysia could be next year. We sell in Singapore.
+ok 268 - India, Thailand and Malaysia could be next year. We sell in Singapore.
+  ---
+  duration_ms: 132.1812
+  type: 'test'
+  ...
+# Subtest: India, Thailand and Malaysia are competitor markets. We sell in Singapore.
+ok 269 - India, Thailand and Malaysia are competitor markets. We sell in Singapore.
+  ---
+  duration_ms: 87.4011
+  type: 'test'
+  ...
+# Subtest: We sell in Singapore and India, not Malaysia.
+ok 270 - We sell in Singapore and India, not Malaysia.
+  ---
+  duration_ms: 30.9302
+  type: 'test'
+  ...
+# Subtest: We sell in Singapore, not India or Malaysia.
+ok 271 - We sell in Singapore, not India or Malaysia.
+  ---
+  duration_ms: 10.2251
+  type: 'test'
+  ...
+# Subtest: We sell An intelligent document processing platform that extracts data from invoices and forms in India.
+ok 272 - We sell An intelligent document processing platform that extracts data from invoices and forms in India.
+  ---
+  duration_ms: 10.7474
+  type: 'test'
+  ...
+# Subtest: We sell Open source database support and consulting with no license fees in India.
+ok 273 - We sell Open source database support and consulting with no license fees in India.
+  ---
+  duration_ms: 10.3735
+  type: 'test'
+  ...
+# Subtest: We sell software with no downtime in India.
+ok 274 - We sell software with no downtime in India.
+  ---
+  duration_ms: 6.9696
+  type: 'test'
+  ...
+# Subtest: We sell software without manual setup in India.
+ok 275 - We sell software without manual setup in India.
+  ---
+  duration_ms: 6.1887
+  type: 'test'
+  ...
+# Subtest: We sell software that does not require a server in India.
+ok 276 - We sell software that does not require a server in India.
+  ---
+  duration_ms: 5.9893
+  type: 'test'
+  ...
+# Subtest: We sell no software in India. We sell in Singapore.
+ok 277 - We sell no software in India. We sell in Singapore.
+  ---
+  duration_ms: 7.9112
+  type: 'test'
+  ...
+# Subtest: We have no customers in India. We sell in Singapore.
+ok 278 - We have no customers in India. We sell in Singapore.
+  ---
+  duration_ms: 6.9178
+  type: 'test'
+  ...
+# Subtest: We do not sell banking, lending or payments software in India. We sell in Singapore.
+ok 279 - We do not sell banking, lending or payments software in India. We sell in Singapore.
+  ---
+  duration_ms: 6.4744
+  type: 'test'
+  ...
+# Subtest: We sell software from Singapore suppliers in India.
+ok 280 - We sell software from Singapore suppliers in India.
+  ---
+  duration_ms: 5.2208
+  type: 'test'
+  ...
+# Subtest: We sell software from our office in Singapore into India.
+ok 281 - We sell software from our office in Singapore into India.
+  ---
+  duration_ms: 5.2786
+  type: 'test'
+  ...
+# Subtest: We sell software from India and Singapore into the UK.
+ok 282 - We sell software from India and Singapore into the UK.
+  ---
+  duration_ms: 4.8354
+  type: 'test'
+  ...
+# Subtest: We sell software from invoices and forms into the UK.
+ok 283 - We sell software from invoices and forms into the UK.
+  ---
+  duration_ms: 5.9398
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-1
+ok 284 - inline market preserves subtype st-1
+  ---
+  duration_ms: 81.7447
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-2
+ok 285 - inline market preserves subtype st-2
+  ---
+  duration_ms: 77.8071
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-3
+ok 286 - inline market preserves subtype st-3
+  ---
+  duration_ms: 107.3482
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-4
+ok 287 - inline market preserves subtype st-4
+  ---
+  duration_ms: 133.3226
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-5
+ok 288 - inline market preserves subtype st-5
+  ---
+  duration_ms: 89.3866
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-6
+ok 289 - inline market preserves subtype st-6
+  ---
+  duration_ms: 83.0514
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-7
+ok 290 - inline market preserves subtype st-7
+  ---
+  duration_ms: 114.2469
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-8
+ok 291 - inline market preserves subtype st-8
+  ---
+  duration_ms: 101.0398
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-9
+ok 292 - inline market preserves subtype st-9
+  ---
+  duration_ms: 100.6706
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-10
+ok 293 - inline market preserves subtype st-10
+  ---
+  duration_ms: 480.0428
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-11
+ok 294 - inline market preserves subtype st-11
+  ---
+  duration_ms: 129.0503
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-12
+ok 295 - inline market preserves subtype st-12
+  ---
+  duration_ms: 74.0452
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-13
+ok 296 - inline market preserves subtype st-13
+  ---
+  duration_ms: 71.4771
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-14
+ok 297 - inline market preserves subtype st-14
+  ---
+  duration_ms: 86.9247
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-15
+ok 298 - inline market preserves subtype st-15
+  ---
+  duration_ms: 88.9521
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-16
+ok 299 - inline market preserves subtype st-16
+  ---
+  duration_ms: 99.1954
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-17
+ok 300 - inline market preserves subtype st-17
+  ---
+  duration_ms: 83.1408
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-18
+ok 301 - inline market preserves subtype st-18
+  ---
+  duration_ms: 91.7847
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-19
+ok 302 - inline market preserves subtype st-19
+  ---
+  duration_ms: 89.266
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-20
+ok 303 - inline market preserves subtype st-20
+  ---
+  duration_ms: 87.803
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-21
+ok 304 - inline market preserves subtype st-21
+  ---
+  duration_ms: 112.9922
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-22
+ok 305 - inline market preserves subtype st-22
+  ---
+  duration_ms: 94.9823
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-23
+ok 306 - inline market preserves subtype st-23
+  ---
+  duration_ms: 80.6038
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-24
+ok 307 - inline market preserves subtype st-24
+  ---
+  duration_ms: 74.1189
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-25
+ok 308 - inline market preserves subtype st-25
+  ---
+  duration_ms: 83.2921
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-26
+ok 309 - inline market preserves subtype st-26
+  ---
+  duration_ms: 102.909
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-29
+ok 310 - inline market preserves subtype st-29
+  ---
+  duration_ms: 91.3475
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-30
+ok 311 - inline market preserves subtype st-30
+  ---
+  duration_ms: 86.0429
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-31
+ok 312 - inline market preserves subtype st-31
+  ---
+  duration_ms: 79.8173
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-32
+ok 313 - inline market preserves subtype st-32
+  ---
+  duration_ms: 83.0007
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-33
+ok 314 - inline market preserves subtype st-33
+  ---
+  duration_ms: 81.8089
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-34
+ok 315 - inline market preserves subtype st-34
+  ---
+  duration_ms: 81.4516
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-35
+ok 316 - inline market preserves subtype st-35
+  ---
+  duration_ms: 93.8168
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-36
+ok 317 - inline market preserves subtype st-36
+  ---
+  duration_ms: 99.727
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-37
+ok 318 - inline market preserves subtype st-37
+  ---
+  duration_ms: 96.4555
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-38
+ok 319 - inline market preserves subtype st-38
+  ---
+  duration_ms: 98.927
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-39
+ok 320 - inline market preserves subtype st-39
+  ---
+  duration_ms: 111.4498
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-40
+ok 321 - inline market preserves subtype st-40
+  ---
+  duration_ms: 92.7458
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-41
+ok 322 - inline market preserves subtype st-41
+  ---
+  duration_ms: 85.6373
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-42
+ok 323 - inline market preserves subtype st-42
+  ---
+  duration_ms: 95.9924
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-43
+ok 324 - inline market preserves subtype st-43
+  ---
+  duration_ms: 104.7017
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-44
+ok 325 - inline market preserves subtype st-44
+  ---
+  duration_ms: 93.3103
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-45
+ok 326 - inline market preserves subtype st-45
+  ---
+  duration_ms: 84.1162
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-46
+ok 327 - inline market preserves subtype st-46
+  ---
+  duration_ms: 79.6751
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-47
+ok 328 - inline market preserves subtype st-47
+  ---
+  duration_ms: 113.6548
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-48
+ok 329 - inline market preserves subtype st-48
+  ---
+  duration_ms: 95.598
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-49
+ok 330 - inline market preserves subtype st-49
+  ---
+  duration_ms: 82.1347
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-50
+ok 331 - inline market preserves subtype st-50
+  ---
+  duration_ms: 85.0446
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-51
+ok 332 - inline market preserves subtype st-51
+  ---
+  duration_ms: 89.107
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-52
+ok 333 - inline market preserves subtype st-52
+  ---
+  duration_ms: 81.1571
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-53
+ok 334 - inline market preserves subtype st-53
+  ---
+  duration_ms: 85.8606
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-54
+ok 335 - inline market preserves subtype st-54
+  ---
+  duration_ms: 86.3918
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-55
+ok 336 - inline market preserves subtype st-55
+  ---
+  duration_ms: 91.5141
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-56
+ok 337 - inline market preserves subtype st-56
+  ---
+  duration_ms: 90.0692
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-57
+ok 338 - inline market preserves subtype st-57
+  ---
+  duration_ms: 86.0956
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-58
+ok 339 - inline market preserves subtype st-58
+  ---
+  duration_ms: 83.9147
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-59
+ok 340 - inline market preserves subtype st-59
+  ---
+  duration_ms: 84.974
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-60
+ok 341 - inline market preserves subtype st-60
+  ---
+  duration_ms: 90.801
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-61
+ok 342 - inline market preserves subtype st-61
+  ---
+  duration_ms: 97.9789
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-62
+ok 343 - inline market preserves subtype st-62
+  ---
+  duration_ms: 114.7564
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-63
+ok 344 - inline market preserves subtype st-63
+  ---
+  duration_ms: 139.4545
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-64
+ok 345 - inline market preserves subtype st-64
+  ---
+  duration_ms: 112.4606
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-65
+ok 346 - inline market preserves subtype st-65
+  ---
+  duration_ms: 107.3758
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-66
+ok 347 - inline market preserves subtype st-66
+  ---
+  duration_ms: 127.4317
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-67
+ok 348 - inline market preserves subtype st-67
+  ---
+  duration_ms: 107.4513
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-68
+ok 349 - inline market preserves subtype st-68
+  ---
+  duration_ms: 112.7461
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-69
+ok 350 - inline market preserves subtype st-69
+  ---
+  duration_ms: 119.8613
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-70
+ok 351 - inline market preserves subtype st-70
+  ---
+  duration_ms: 92.8678
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-71
+ok 352 - inline market preserves subtype st-71
+  ---
+  duration_ms: 92.3485
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-72
+ok 353 - inline market preserves subtype st-72
+  ---
+  duration_ms: 91.0183
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-73
+ok 354 - inline market preserves subtype st-73
+  ---
+  duration_ms: 118.7333
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-74
+ok 355 - inline market preserves subtype st-74
+  ---
+  duration_ms: 94.9452
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-75
+ok 356 - inline market preserves subtype st-75
+  ---
+  duration_ms: 84.937
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-76
+ok 357 - inline market preserves subtype st-76
+  ---
+  duration_ms: 86.6522
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-77
+ok 358 - inline market preserves subtype st-77
+  ---
+  duration_ms: 93.9223
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-78
+ok 359 - inline market preserves subtype st-78
+  ---
+  duration_ms: 86.1909
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-79
+ok 360 - inline market preserves subtype st-79
+  ---
+  duration_ms: 79.5389
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-80
+ok 361 - inline market preserves subtype st-80
+  ---
+  duration_ms: 108.5355
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-81
+ok 362 - inline market preserves subtype st-81
+  ---
+  duration_ms: 94.0986
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-82
+ok 363 - inline market preserves subtype st-82
+  ---
+  duration_ms: 92.447
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-tanla
+ok 364 - inline market preserves subtype m21a-tanla
+  ---
+  duration_ms: 104.7048
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-zendesk
+ok 365 - inline market preserves subtype m21a-zendesk
+  ---
+  duration_ms: 111.6077
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-plaid
+ok 366 - inline market preserves subtype m21a-plaid
+  ---
+  duration_ms: 135.941
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-freight-visibility
+ok 367 - inline market preserves subtype m21a-freight-visibility
+  ---
+  duration_ms: 100.4646
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-freight-market
+ok 368 - inline market preserves subtype m21a-freight-market
+  ---
+  duration_ms: 90.6965
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-procore
+ok 369 - inline market preserves subtype m21a-procore
+  ---
+  duration_ms: 79.0312
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-property
+ok 370 - inline market preserves subtype m21a-property
+  ---
+  duration_ms: 88.1696
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-field
+ok 371 - inline market preserves subtype m21a-field
+  ---
+  duration_ms: 86.1966
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-hexaware
+ok 372 - inline market preserves subtype m21a-hexaware
+  ---
+  duration_ms: 89.7321
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-gitlab
+ok 373 - inline market preserves subtype m21a-gitlab
+  ---
+  duration_ms: 76.1427
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-glean
+ok 374 - inline market preserves subtype m21a-glean
+  ---
+  duration_ms: 82.8016
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-okta
+ok 375 - inline market preserves subtype m21a-okta
+  ---
+  duration_ms: 97.5483
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-card
+ok 376 - inline market preserves subtype m21a-card
+  ---
+  duration_ms: 117.0468
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-email
+ok 377 - inline market preserves subtype m21a-email
+  ---
+  duration_ms: 165.699
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype m21a-observ
+ok 378 - inline market preserves subtype m21a-observ
+  ---
+  duration_ms: 130.9908
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-ss1
+ok 379 - inline market preserves subtype st-ss1
+  ---
+  duration_ms: 82.6337
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-ss2
+ok 380 - inline market preserves subtype st-ss2
+  ---
+  duration_ms: 71.34
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-1
+ok 381 - inline market preserves subtype st-r22-1
+  ---
+  duration_ms: 78.5309
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-2
+ok 382 - inline market preserves subtype st-r22-2
+  ---
+  duration_ms: 78.7937
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-3
+ok 383 - inline market preserves subtype st-r22-3
+  ---
+  duration_ms: 108.0644
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-4
+ok 384 - inline market preserves subtype st-r22-4
+  ---
+  duration_ms: 89.7893
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-aw1
+ok 385 - inline market preserves subtype st-r22-aw1
+  ---
+  duration_ms: 87.1176
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-aw2
+ok 386 - inline market preserves subtype st-r22-aw2
+  ---
+  duration_ms: 87.7601
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-ma1
+ok 387 - inline market preserves subtype st-r22-ma1
+  ---
+  duration_ms: 87.0138
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-ma2
+ok 388 - inline market preserves subtype st-r22-ma2
+  ---
+  duration_ms: 75.1919
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-cb1
+ok 389 - inline market preserves subtype st-r22-cb1
+  ---
+  duration_ms: 79.001
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-cb2
+ok 390 - inline market preserves subtype st-r22-cb2
+  ---
+  duration_ms: 78.0161
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-di1
+ok 391 - inline market preserves subtype st-r22-di1
+  ---
+  duration_ms: 86.1739
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r22-di2
+ok 392 - inline market preserves subtype st-r22-di2
+  ---
+  duration_ms: 86.7129
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-1
+ok 393 - inline market preserves subtype st-r26b-1
+  ---
+  duration_ms: 88.8324
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-2
+ok 394 - inline market preserves subtype st-r26b-2
+  ---
+  duration_ms: 98.637
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-3
+ok 395 - inline market preserves subtype st-r26b-3
+  ---
+  duration_ms: 106.9067
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-4
+ok 396 - inline market preserves subtype st-r26b-4
+  ---
+  duration_ms: 77.9706
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-5
+ok 397 - inline market preserves subtype st-r26b-5
+  ---
+  duration_ms: 77.4574
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-6
+ok 398 - inline market preserves subtype st-r26b-6
+  ---
+  duration_ms: 94.6355
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-7
+ok 399 - inline market preserves subtype st-r26b-7
+  ---
+  duration_ms: 98.1597
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-8
+ok 400 - inline market preserves subtype st-r26b-8
+  ---
+  duration_ms: 87.5127
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-9
+ok 401 - inline market preserves subtype st-r26b-9
+  ---
+  duration_ms: 83.5797
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-10
+ok 402 - inline market preserves subtype st-r26b-10
+  ---
+  duration_ms: 92.2677
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-11
+ok 403 - inline market preserves subtype st-r26b-11
+  ---
+  duration_ms: 81.3186
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-12
+ok 404 - inline market preserves subtype st-r26b-12
+  ---
+  duration_ms: 84.1997
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-13
+ok 405 - inline market preserves subtype st-r26b-13
+  ---
+  duration_ms: 81.6691
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-14
+ok 406 - inline market preserves subtype st-r26b-14
+  ---
+  duration_ms: 80.4753
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-15
+ok 407 - inline market preserves subtype st-r26b-15
+  ---
+  duration_ms: 94.2553
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-16
+ok 408 - inline market preserves subtype st-r26b-16
+  ---
+  duration_ms: 91.603
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-17
+ok 409 - inline market preserves subtype st-r26b-17
+  ---
+  duration_ms: 80.8175
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-18
+ok 410 - inline market preserves subtype st-r26b-18
+  ---
+  duration_ms: 84.9447
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-19
+ok 411 - inline market preserves subtype st-r26b-19
+  ---
+  duration_ms: 81.7907
+  type: 'test'
+  ...
+# Subtest: inline market preserves subtype st-r26b-20
+ok 412 - inline market preserves subtype st-r26b-20
+  ---
+  duration_ms: 90.0699
+  type: 'test'
+  ...
+# Subtest: We sell software from London, Ontario, Canada into India.
+ok 413 - We sell software from London, Ontario, Canada into India.
+  ---
+  duration_ms: 5.1615
+  type: 'test'
+  ...
+# Subtest: We sell software in India from our London, Ontario, Canada office.
+ok 414 - We sell software in India from our London, Ontario, Canada office.
+  ---
+  duration_ms: 4.8343
+  type: 'test'
+  ...
+# Subtest: We sell software from a vendor in London, Ontario, Canada to India.
+ok 415 - We sell software from a vendor in London, Ontario, Canada to India.
+  ---
+  duration_ms: 4.4366
+  type: 'test'
+  ...
+# Subtest: We sell software in India. A customer said 'Singapore is next'.
+ok 416 - We sell software in India. A customer said 'Singapore is next'.
+  ---
+  duration_ms: 7.4826
+  type: 'test'
+  ...
+# Subtest: We sell software in India. A customer said ‘Singapore is next’.
+ok 417 - We sell software in India. A customer said ‘Singapore is next’.
+  ---
+  duration_ms: 385.2565
+  type: 'test'
+  ...
+# Subtest: We don't sell software in India. We sell in Singapore.
+ok 418 - We don't sell software in India. We sell in Singapore.
+  ---
+  duration_ms: 7.2293
+  type: 'test'
+  ...
+# Subtest: We sell software for customers' accounts in India.
+ok 419 - We sell software for customers' accounts in India.
+  ---
+  duration_ms: 3.9293
+  type: 'test'
+  ...
+# Subtest: We sell software from invoices and forms in India.
+ok 420 - We sell software from invoices and forms in India.
+  ---
+  duration_ms: 4.2859
+  type: 'test'
+  ...
+# Subtest: We sell software from Singapore suppliers in India.
+ok 421 - We sell software from Singapore suppliers in India.
+  ---
+  duration_ms: 4.0921
+  type: 'test'
+  ...
+# Subtest: Lane P M077 denied first
+ok 422 - Lane P M077 denied first
+  ---
+  duration_ms: 14.2293
+  type: 'test'
+  ...
+# Subtest: Lane P M077 denied last
+ok 423 - Lane P M077 denied last
+  ---
+  duration_ms: 14.2331
+  type: 'test'
+  ...
+# Subtest: Lane P M078 two offerings
+ok 424 - Lane P M078 two offerings
+  ---
+  duration_ms: 30.2554
+  type: 'test'
+  ...
+# Subtest: Lane P M078 opposite order
+ok 425 - Lane P M078 opposite order
+  ---
+  duration_ms: 36.471
+  type: 'test'
+  ...
+# Subtest: Lane P M087 denied wealth
+ok 426 - Lane P M087 denied wealth
+  ---
+  duration_ms: 18.5842
+  type: 'test'
+  ...
+# Subtest: Lane P M087 two fintech products
+ok 427 - Lane P M087 two fintech products
+  ---
+  duration_ms: 39.6422
+  type: 'test'
+  ...
+# Subtest: Lane P M097 inability
+ok 428 - Lane P M097 inability
+  ---
+  duration_ms: 16.7974
+  type: 'test'
+  ...
+# Subtest: Lane P M098 denomination
+ok 429 - Lane P M098 denomination
+  ---
+  duration_ms: 14.5374
+  type: 'test'
+  ...
+# Subtest: Lane P M098 receipt account
+ok 430 - Lane P M098 receipt account
+  ---
+  duration_ms: 27.9122
+  type: 'test'
+  ...
+# Subtest: Lane P M099 membership
+ok 431 - Lane P M099 membership
+  ---
+  duration_ms: 15.9641
+  type: 'test'
+  ...
+# Subtest: M086 frozen crisis industry fixes regional vertical
+ok 432 - M086 frozen crisis industry fixes regional vertical
+  ---
+  duration_ms: 7.4669
+  type: 'test'
+  ...
+# Subtest: Transaction geography preserves later affirmative sales: We sell lending software in Singapore under contracts denominated in INR and we sell managed SOC services in India.
+ok 433 - Transaction geography preserves later affirmative sales: We sell lending software in Singapore under contracts denominated in INR and we sell managed SOC services in India.
+  ---
+  duration_ms: 10.8519
+  type: 'test'
+  ...
+# Subtest: Transaction geography preserves later affirmative sales: We sell lending software in Singapore and receive payments into our India bank account but we sell managed SOC services in the UK.
+ok 434 - Transaction geography preserves later affirmative sales: We sell lending software in Singapore and receive payments into our India bank account but we sell managed SOC services in the UK.
+  ---
+  duration_ms: 9.9471
+  type: 'test'
+  ...
+# Subtest: M078 one sentence keeps country offerings separate: We sell lending software in India and managed SOC services in Singapore.
+ok 435 - M078 one sentence keeps country offerings separate: We sell lending software in India and managed SOC services in Singapore.
+  ---
+  duration_ms: 13.0417
+  type: 'test'
+  ...
+# Subtest: M078 one sentence keeps country offerings separate: We sell managed SOC services in Singapore and lending software in India.
+ok 436 - M078 one sentence keeps country offerings separate: We sell managed SOC services in Singapore and lending software in India.
+  ---
+  duration_ms: 12.8579
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We receive payments into our India bank account and sell lending software in Singapore.
+ok 437 - M106/M107 offering and transaction boundary: We receive payments into our India bank account and sell lending software in Singapore.
+  ---
+  duration_ms: 16.2817
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We receive payments into our India bank account and we sell lending software in Singapore.
+ok 438 - M106/M107 offering and transaction boundary: We receive payments into our India bank account and we sell lending software in Singapore.
+  ---
+  duration_ms: 17.2865
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell payment gateway software in India.
+ok 439 - M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell payment gateway software in India.
+  ---
+  duration_ms: 23.1083
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We do not sell payment gateway software in India. We sell lending software in India.
+ok 440 - M106/M107 offering and transaction boundary: We do not sell payment gateway software in India. We sell lending software in India.
+  ---
+  duration_ms: 24.4256
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We sell lending software in India and we do not sell payment gateway software in India.
+ok 441 - M106/M107 offering and transaction boundary: We sell lending software in India and we do not sell payment gateway software in India.
+  ---
+  duration_ms: 25.9699
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell lending software in India.
+ok 442 - M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell lending software in India.
+  ---
+  duration_ms: 7.1501
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell in India.
+ok 443 - M106/M107 offering and transaction boundary: We sell lending software in India. We do not sell in India.
+  ---
+  duration_ms: 6.2967
+  type: 'test'
+  ...
+# Subtest: M106/M107 offering and transaction boundary: We sell lending software in India. Excluded markets: India.
+ok 444 - M106/M107 offering and transaction boundary: We sell lending software in India. Excluded markets: India.
+  ---
+  duration_ms: 5.3017
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Mexico.
+ok 445 - Out of scope country: We sell lending software in Mexico.
+  ---
+  duration_ms: 2.7079
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Mexico City.
+ok 446 - Out of scope country: We sell lending software in Mexico City.
+  ---
+  duration_ms: 4.9985
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Thailand and Singapore.
+ok 447 - Out of scope country: We sell lending software in Thailand and Singapore.
+  ---
+  duration_ms: 17.7067
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Vietnam.
+ok 448 - Out of scope country: We sell lending software in Vietnam.
+  ---
+  duration_ms: 4.5764
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Monaco and France.
+ok 449 - Out of scope country: We sell lending software in Monaco and France.
+  ---
+  duration_ms: 18.8565
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Liechtenstein.
+ok 450 - Out of scope country: We sell lending software in Liechtenstein.
+  ---
+  duration_ms: 4.7529
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in Myanmar, Cambodia and Malaysia.
+ok 451 - Out of scope country: We sell lending software in Myanmar, Cambodia and Malaysia.
+  ---
+  duration_ms: 13.5815
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We sell lending software in New Mexico, United States.
+ok 452 - Out of scope country: We sell lending software in New Mexico, United States.
+  ---
+  duration_ms: 10.6877
+  type: 'test'
+  ...
+# Subtest: Out of scope country: We do not sell lending software in Mexico. We sell lending software in Canada.
+ok 453 - Out of scope country: We do not sell lending software in Mexico. We sell lending software in Canada.
+  ---
+  duration_ms: 12.5216
+  type: 'test'
+  ...
+# Subtest: Added Western Europe country: We sell lending software in Spain.
+ok 454 - Added Western Europe country: We sell lending software in Spain.
+  ---
+  duration_ms: 9.7456
+  type: 'test'
+  ...
+# Subtest: Added Western Europe country: We sell lending software to banks in Milan.
+ok 455 - Added Western Europe country: We sell lending software to banks in Milan.
+  ---
+  duration_ms: 9.3107
+  type: 'test'
+  ...
+# Subtest: Added Western Europe country: We sell lending software in Portugal and Greece.
+ok 456 - Added Western Europe country: We sell lending software in Portugal and Greece.
+  ---
+  duration_ms: 20.429
+  type: 'test'
+  ...
+# Subtest: Added Western Europe country: We sell lending software in Finland. We do not sell lending software in Sweden.
+ok 457 - Added Western Europe country: We sell lending software in Finland. We do not sell lending software in Sweden.
+  ---
+  duration_ms: 13.1115
+  type: 'test'
+  ...
+# Subtest: Added Western Europe country: We sell lending software in Norway and invoice in SEK.
+ok 458 - Added Western Europe country: We sell lending software in Norway and invoice in SEK.
+  ---
+  duration_ms: 10.532
+  type: 'test'
+  ...
+# Subtest: Norway is EEA, not EU: EU only notes are not attached to Norway
+ok 459 - Norway is EEA, not EU: EU only notes are not attached to Norway
+  ---
+  duration_ms: 6.4945
+  type: 'test'
+  ...
+# Subtest: Sweden is outside the euro area banking union: no SSM licence note
+ok 460 - Sweden is outside the euro area banking union: no SSM licence note
+  ---
+  duration_ms: 6.5406
+  type: 'test'
+  ...
+# Subtest: Outside the covered regions: We sell lending software in Mexico.
+ok 461 - Outside the covered regions: We sell lending software in Mexico.
+  ---
+  duration_ms: 5.637
+  type: 'test'
+  ...
+# Subtest: Outside the covered regions: We sell lending software in Japan.
+ok 462 - Outside the covered regions: We sell lending software in Japan.
+  ---
+  duration_ms: 5.0467
+  type: 'test'
+  ...
+# Subtest: Outside the covered regions: We sell lending software in Monaco.
+ok 463 - Outside the covered regions: We sell lending software in Monaco.
+  ---
+  duration_ms: 5.5076
+  type: 'test'
+  ...
+# Subtest: Outside the covered regions: We sell lending software in Thailand and Singapore.
+ok 464 - Outside the covered regions: We sell lending software in Thailand and Singapore.
+  ---
+  duration_ms: 15.2599
+  type: 'test'
+  ...
+# Subtest: Outside the covered regions: We sell lending software in Vietnam.
+ok 465 - Outside the covered regions: We sell lending software in Vietnam.
+  ---
+  duration_ms: 6.2972
+  type: 'test'
+  ...
+# Subtest: Outside country not affirmed keeps the fixed region question: We do not sell lending software in Mexico.
+ok 466 - Outside country not affirmed keeps the fixed region question: We do not sell lending software in Mexico.
+  ---
+  duration_ms: 5.6579
+  type: 'test'
+  ...
+# Subtest: Outside country not affirmed keeps the fixed region question: We used to sell lending software in Japan.
+ok 467 - Outside country not affirmed keeps the fixed region question: We used to sell lending software in Japan.
+  ---
+  duration_ms: 3.9169
+  type: 'test'
+  ...
+# Subtest: Outside country not affirmed keeps the fixed region question: Payment reconciliation software. Our competitor is based in Australia.
+ok 468 - Outside country not affirmed keeps the fixed region question: Payment reconciliation software. Our competitor is based in Australia.
+  ---
+  duration_ms: 3.2558
+  type: 'test'
+  ...
+1..468
+# tests 468
+# suites 0
+# pass 468
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17444.0118

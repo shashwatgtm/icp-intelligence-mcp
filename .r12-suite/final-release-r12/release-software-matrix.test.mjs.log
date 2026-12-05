@@ -1,0 +1,2918 @@
+TAP version 13
+# (node:17560) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/Helix-Work/jobs/live-sync-20261204/icp-r12-codex/src/index.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\F:\\Helix-Work\\jobs\\live-sync-20261204\\icp-r12-codex\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: software scope saas/CRM: selection 1
+ok 1 - software scope saas/CRM: selection 1
+  ---
+  duration_ms: 27.8217
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 2
+ok 2 - software scope saas/CRM: selection 2
+  ---
+  duration_ms: 3.1621
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 3
+ok 3 - software scope saas/CRM: selection 3
+  ---
+  duration_ms: 0.8316
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 4
+ok 4 - software scope saas/CRM: selection 4
+  ---
+  duration_ms: 1.0573
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 5
+ok 5 - software scope saas/CRM: selection 5
+  ---
+  duration_ms: 0.3677
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 6
+ok 6 - software scope saas/CRM: selection 6
+  ---
+  duration_ms: 1.7566
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 7
+ok 7 - software scope saas/CRM: selection 7
+  ---
+  duration_ms: 0.7613
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 8
+ok 8 - software scope saas/CRM: selection 8
+  ---
+  duration_ms: 0.2575
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 9
+ok 9 - software scope saas/CRM: selection 9
+  ---
+  duration_ms: 0.2923
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 10
+ok 10 - software scope saas/CRM: selection 10
+  ---
+  duration_ms: 0.5131
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 11
+ok 11 - software scope saas/CRM: selection 11
+  ---
+  duration_ms: 0.2008
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 12
+ok 12 - software scope saas/CRM: selection 12
+  ---
+  duration_ms: 0.141
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 13
+ok 13 - software scope saas/CRM: selection 13
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 14
+ok 14 - software scope saas/CRM: selection 14
+  ---
+  duration_ms: 0.1182
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: selection 15
+ok 15 - software scope saas/CRM: selection 15
+  ---
+  duration_ms: 0.1662
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 1
+ok 16 - software scope saas/CRM: evidence 1
+  ---
+  duration_ms: 0.2248
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 2
+ok 17 - software scope saas/CRM: evidence 2
+  ---
+  duration_ms: 0.0933
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 3
+ok 18 - software scope saas/CRM: evidence 3
+  ---
+  duration_ms: 0.0805
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 4
+ok 19 - software scope saas/CRM: evidence 4
+  ---
+  duration_ms: 0.0868
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 5
+ok 20 - software scope saas/CRM: evidence 5
+  ---
+  duration_ms: 0.0844
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 6
+ok 21 - software scope saas/CRM: evidence 6
+  ---
+  duration_ms: 0.0846
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 7
+ok 22 - software scope saas/CRM: evidence 7
+  ---
+  duration_ms: 0.0968
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 8
+ok 23 - software scope saas/CRM: evidence 8
+  ---
+  duration_ms: 0.0843
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 9
+ok 24 - software scope saas/CRM: evidence 9
+  ---
+  duration_ms: 0.0783
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 10
+ok 25 - software scope saas/CRM: evidence 10
+  ---
+  duration_ms: 0.0893
+  type: 'test'
+  ...
+# Subtest: software scope saas/CRM: evidence 11
+ok 26 - software scope saas/CRM: evidence 11
+  ---
+  duration_ms: 0.0795
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 1
+ok 27 - software scope saas/data warehouse: selection 1
+  ---
+  duration_ms: 0.0856
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 2
+ok 28 - software scope saas/data warehouse: selection 2
+  ---
+  duration_ms: 0.0856
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 3
+ok 29 - software scope saas/data warehouse: selection 3
+  ---
+  duration_ms: 0.0817
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 4
+ok 30 - software scope saas/data warehouse: selection 4
+  ---
+  duration_ms: 0.9828
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 5
+ok 31 - software scope saas/data warehouse: selection 5
+  ---
+  duration_ms: 0.6821
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 6
+ok 32 - software scope saas/data warehouse: selection 6
+  ---
+  duration_ms: 0.133
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 7
+ok 33 - software scope saas/data warehouse: selection 7
+  ---
+  duration_ms: 0.0925
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 8
+ok 34 - software scope saas/data warehouse: selection 8
+  ---
+  duration_ms: 0.0846
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 9
+ok 35 - software scope saas/data warehouse: selection 9
+  ---
+  duration_ms: 0.1119
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 10
+ok 36 - software scope saas/data warehouse: selection 10
+  ---
+  duration_ms: 0.1032
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 11
+ok 37 - software scope saas/data warehouse: selection 11
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 12
+ok 38 - software scope saas/data warehouse: selection 12
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 13
+ok 39 - software scope saas/data warehouse: selection 13
+  ---
+  duration_ms: 0.0863
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 14
+ok 40 - software scope saas/data warehouse: selection 14
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: selection 15
+ok 41 - software scope saas/data warehouse: selection 15
+  ---
+  duration_ms: 0.0866
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 1
+ok 42 - software scope saas/data warehouse: evidence 1
+  ---
+  duration_ms: 0.0828
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 2
+ok 43 - software scope saas/data warehouse: evidence 2
+  ---
+  duration_ms: 0.0967
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 3
+ok 44 - software scope saas/data warehouse: evidence 3
+  ---
+  duration_ms: 0.0858
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 4
+ok 45 - software scope saas/data warehouse: evidence 4
+  ---
+  duration_ms: 0.0751
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 5
+ok 46 - software scope saas/data warehouse: evidence 5
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 6
+ok 47 - software scope saas/data warehouse: evidence 6
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 7
+ok 48 - software scope saas/data warehouse: evidence 7
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 8
+ok 49 - software scope saas/data warehouse: evidence 8
+  ---
+  duration_ms: 0.0784
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 9
+ok 50 - software scope saas/data warehouse: evidence 9
+  ---
+  duration_ms: 0.0787
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 10
+ok 51 - software scope saas/data warehouse: evidence 10
+  ---
+  duration_ms: 0.0769
+  type: 'test'
+  ...
+# Subtest: software scope saas/data warehouse: evidence 11
+ok 52 - software scope saas/data warehouse: evidence 11
+  ---
+  duration_ms: 0.0767
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 1
+ok 53 - software scope vertical-saas/marketing automation: selection 1
+  ---
+  duration_ms: 0.0819
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 2
+ok 54 - software scope vertical-saas/marketing automation: selection 2
+  ---
+  duration_ms: 0.0837
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 3
+ok 55 - software scope vertical-saas/marketing automation: selection 3
+  ---
+  duration_ms: 0.0812
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 4
+ok 56 - software scope vertical-saas/marketing automation: selection 4
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 5
+ok 57 - software scope vertical-saas/marketing automation: selection 5
+  ---
+  duration_ms: 0.0942
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 6
+ok 58 - software scope vertical-saas/marketing automation: selection 6
+  ---
+  duration_ms: 0.1147
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 7
+ok 59 - software scope vertical-saas/marketing automation: selection 7
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 8
+ok 60 - software scope vertical-saas/marketing automation: selection 8
+  ---
+  duration_ms: 0.2877
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 9
+ok 61 - software scope vertical-saas/marketing automation: selection 9
+  ---
+  duration_ms: 0.0829
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 10
+ok 62 - software scope vertical-saas/marketing automation: selection 10
+  ---
+  duration_ms: 0.0767
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 11
+ok 63 - software scope vertical-saas/marketing automation: selection 11
+  ---
+  duration_ms: 0.0931
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 12
+ok 64 - software scope vertical-saas/marketing automation: selection 12
+  ---
+  duration_ms: 0.0803
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 13
+ok 65 - software scope vertical-saas/marketing automation: selection 13
+  ---
+  duration_ms: 0.0795
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 14
+ok 66 - software scope vertical-saas/marketing automation: selection 14
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: selection 15
+ok 67 - software scope vertical-saas/marketing automation: selection 15
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 1
+ok 68 - software scope vertical-saas/marketing automation: evidence 1
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 2
+ok 69 - software scope vertical-saas/marketing automation: evidence 2
+  ---
+  duration_ms: 0.1101
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 3
+ok 70 - software scope vertical-saas/marketing automation: evidence 3
+  ---
+  duration_ms: 0.0831
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 4
+ok 71 - software scope vertical-saas/marketing automation: evidence 4
+  ---
+  duration_ms: 0.1047
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 5
+ok 72 - software scope vertical-saas/marketing automation: evidence 5
+  ---
+  duration_ms: 0.0779
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 6
+ok 73 - software scope vertical-saas/marketing automation: evidence 6
+  ---
+  duration_ms: 0.0754
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 7
+ok 74 - software scope vertical-saas/marketing automation: evidence 7
+  ---
+  duration_ms: 0.0907
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 8
+ok 75 - software scope vertical-saas/marketing automation: evidence 8
+  ---
+  duration_ms: 0.0748
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 9
+ok 76 - software scope vertical-saas/marketing automation: evidence 9
+  ---
+  duration_ms: 0.0842
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 10
+ok 77 - software scope vertical-saas/marketing automation: evidence 10
+  ---
+  duration_ms: 0.083
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/marketing automation: evidence 11
+ok 78 - software scope vertical-saas/marketing automation: evidence 11
+  ---
+  duration_ms: 0.074
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 1
+ok 79 - software scope vertical-saas/ERP: selection 1
+  ---
+  duration_ms: 0.0796
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 2
+ok 80 - software scope vertical-saas/ERP: selection 2
+  ---
+  duration_ms: 0.0861
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 3
+ok 81 - software scope vertical-saas/ERP: selection 3
+  ---
+  duration_ms: 0.1132
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 4
+ok 82 - software scope vertical-saas/ERP: selection 4
+  ---
+  duration_ms: 0.0993
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 5
+ok 83 - software scope vertical-saas/ERP: selection 5
+  ---
+  duration_ms: 0.0993
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 6
+ok 84 - software scope vertical-saas/ERP: selection 6
+  ---
+  duration_ms: 0.1346
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 7
+ok 85 - software scope vertical-saas/ERP: selection 7
+  ---
+  duration_ms: 0.0828
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 8
+ok 86 - software scope vertical-saas/ERP: selection 8
+  ---
+  duration_ms: 0.1003
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 9
+ok 87 - software scope vertical-saas/ERP: selection 9
+  ---
+  duration_ms: 0.078
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 10
+ok 88 - software scope vertical-saas/ERP: selection 10
+  ---
+  duration_ms: 0.0841
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 11
+ok 89 - software scope vertical-saas/ERP: selection 11
+  ---
+  duration_ms: 0.0888
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 12
+ok 90 - software scope vertical-saas/ERP: selection 12
+  ---
+  duration_ms: 0.0844
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 13
+ok 91 - software scope vertical-saas/ERP: selection 13
+  ---
+  duration_ms: 0.0853
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 14
+ok 92 - software scope vertical-saas/ERP: selection 14
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: selection 15
+ok 93 - software scope vertical-saas/ERP: selection 15
+  ---
+  duration_ms: 0.0959
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 1
+ok 94 - software scope vertical-saas/ERP: evidence 1
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 2
+ok 95 - software scope vertical-saas/ERP: evidence 2
+  ---
+  duration_ms: 0.1313
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 3
+ok 96 - software scope vertical-saas/ERP: evidence 3
+  ---
+  duration_ms: 0.0878
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 4
+ok 97 - software scope vertical-saas/ERP: evidence 4
+  ---
+  duration_ms: 0.073
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 5
+ok 98 - software scope vertical-saas/ERP: evidence 5
+  ---
+  duration_ms: 0.0712
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 6
+ok 99 - software scope vertical-saas/ERP: evidence 6
+  ---
+  duration_ms: 0.0778
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 7
+ok 100 - software scope vertical-saas/ERP: evidence 7
+  ---
+  duration_ms: 0.0806
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 8
+ok 101 - software scope vertical-saas/ERP: evidence 8
+  ---
+  duration_ms: 0.0728
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 9
+ok 102 - software scope vertical-saas/ERP: evidence 9
+  ---
+  duration_ms: 0.0737
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 10
+ok 103 - software scope vertical-saas/ERP: evidence 10
+  ---
+  duration_ms: 0.0784
+  type: 'test'
+  ...
+# Subtest: software scope vertical-saas/ERP: evidence 11
+ok 104 - software scope vertical-saas/ERP: evidence 11
+  ---
+  duration_ms: 0.0762
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 1
+ok 105 - software scope ai-native/sales engagement: selection 1
+  ---
+  duration_ms: 0.0919
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 2
+ok 106 - software scope ai-native/sales engagement: selection 2
+  ---
+  duration_ms: 0.081
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 3
+ok 107 - software scope ai-native/sales engagement: selection 3
+  ---
+  duration_ms: 0.0788
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 4
+ok 108 - software scope ai-native/sales engagement: selection 4
+  ---
+  duration_ms: 0.0921
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 5
+ok 109 - software scope ai-native/sales engagement: selection 5
+  ---
+  duration_ms: 0.0938
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 6
+ok 110 - software scope ai-native/sales engagement: selection 6
+  ---
+  duration_ms: 0.0833
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 7
+ok 111 - software scope ai-native/sales engagement: selection 7
+  ---
+  duration_ms: 0.0885
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 8
+ok 112 - software scope ai-native/sales engagement: selection 8
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 9
+ok 113 - software scope ai-native/sales engagement: selection 9
+  ---
+  duration_ms: 0.0752
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 10
+ok 114 - software scope ai-native/sales engagement: selection 10
+  ---
+  duration_ms: 0.0816
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 11
+ok 115 - software scope ai-native/sales engagement: selection 11
+  ---
+  duration_ms: 0.0901
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 12
+ok 116 - software scope ai-native/sales engagement: selection 12
+  ---
+  duration_ms: 0.0896
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 13
+ok 117 - software scope ai-native/sales engagement: selection 13
+  ---
+  duration_ms: 0.0806
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 14
+ok 118 - software scope ai-native/sales engagement: selection 14
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: selection 15
+ok 119 - software scope ai-native/sales engagement: selection 15
+  ---
+  duration_ms: 0.0914
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 1
+ok 120 - software scope ai-native/sales engagement: evidence 1
+  ---
+  duration_ms: 0.0789
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 2
+ok 121 - software scope ai-native/sales engagement: evidence 2
+  ---
+  duration_ms: 0.0731
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 3
+ok 122 - software scope ai-native/sales engagement: evidence 3
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 4
+ok 123 - software scope ai-native/sales engagement: evidence 4
+  ---
+  duration_ms: 0.0716
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 5
+ok 124 - software scope ai-native/sales engagement: evidence 5
+  ---
+  duration_ms: 0.0714
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 6
+ok 125 - software scope ai-native/sales engagement: evidence 6
+  ---
+  duration_ms: 0.0812
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 7
+ok 126 - software scope ai-native/sales engagement: evidence 7
+  ---
+  duration_ms: 0.0891
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 8
+ok 127 - software scope ai-native/sales engagement: evidence 8
+  ---
+  duration_ms: 0.0901
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 9
+ok 128 - software scope ai-native/sales engagement: evidence 9
+  ---
+  duration_ms: 0.081
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 10
+ok 129 - software scope ai-native/sales engagement: evidence 10
+  ---
+  duration_ms: 0.0728
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/sales engagement: evidence 11
+ok 130 - software scope ai-native/sales engagement: evidence 11
+  ---
+  duration_ms: 0.0715
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 1
+ok 131 - software scope ai-native/vector database: selection 1
+  ---
+  duration_ms: 0.0834
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 2
+ok 132 - software scope ai-native/vector database: selection 2
+  ---
+  duration_ms: 0.0781
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 3
+ok 133 - software scope ai-native/vector database: selection 3
+  ---
+  duration_ms: 0.0851
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 4
+ok 134 - software scope ai-native/vector database: selection 4
+  ---
+  duration_ms: 0.0903
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 5
+ok 135 - software scope ai-native/vector database: selection 5
+  ---
+  duration_ms: 0.0851
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 6
+ok 136 - software scope ai-native/vector database: selection 6
+  ---
+  duration_ms: 0.0876
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 7
+ok 137 - software scope ai-native/vector database: selection 7
+  ---
+  duration_ms: 0.0907
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 8
+ok 138 - software scope ai-native/vector database: selection 8
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 9
+ok 139 - software scope ai-native/vector database: selection 9
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 10
+ok 140 - software scope ai-native/vector database: selection 10
+  ---
+  duration_ms: 0.1563
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 11
+ok 141 - software scope ai-native/vector database: selection 11
+  ---
+  duration_ms: 0.2006
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 12
+ok 142 - software scope ai-native/vector database: selection 12
+  ---
+  duration_ms: 0.1654
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 13
+ok 143 - software scope ai-native/vector database: selection 13
+  ---
+  duration_ms: 0.0901
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 14
+ok 144 - software scope ai-native/vector database: selection 14
+  ---
+  duration_ms: 0.0784
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: selection 15
+ok 145 - software scope ai-native/vector database: selection 15
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 1
+ok 146 - software scope ai-native/vector database: evidence 1
+  ---
+  duration_ms: 0.0802
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 2
+ok 147 - software scope ai-native/vector database: evidence 2
+  ---
+  duration_ms: 0.0728
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 3
+ok 148 - software scope ai-native/vector database: evidence 3
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 4
+ok 149 - software scope ai-native/vector database: evidence 4
+  ---
+  duration_ms: 0.0768
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 5
+ok 150 - software scope ai-native/vector database: evidence 5
+  ---
+  duration_ms: 0.082
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 6
+ok 151 - software scope ai-native/vector database: evidence 6
+  ---
+  duration_ms: 0.0716
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 7
+ok 152 - software scope ai-native/vector database: evidence 7
+  ---
+  duration_ms: 0.0812
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 8
+ok 153 - software scope ai-native/vector database: evidence 8
+  ---
+  duration_ms: 0.0784
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 9
+ok 154 - software scope ai-native/vector database: evidence 9
+  ---
+  duration_ms: 0.1155
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 10
+ok 155 - software scope ai-native/vector database: evidence 10
+  ---
+  duration_ms: 0.0737
+  type: 'test'
+  ...
+# Subtest: software scope ai-native/vector database: evidence 11
+ok 156 - software scope ai-native/vector database: evidence 11
+  ---
+  duration_ms: 0.1075
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 1
+ok 157 - software scope ites/revenue intelligence: selection 1
+  ---
+  duration_ms: 0.0973
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 2
+ok 158 - software scope ites/revenue intelligence: selection 2
+  ---
+  duration_ms: 0.0843
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 3
+ok 159 - software scope ites/revenue intelligence: selection 3
+  ---
+  duration_ms: 0.0993
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 4
+ok 160 - software scope ites/revenue intelligence: selection 4
+  ---
+  duration_ms: 0.1039
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 5
+ok 161 - software scope ites/revenue intelligence: selection 5
+  ---
+  duration_ms: 0.1907
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 6
+ok 162 - software scope ites/revenue intelligence: selection 6
+  ---
+  duration_ms: 0.1053
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 7
+ok 163 - software scope ites/revenue intelligence: selection 7
+  ---
+  duration_ms: 0.1056
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 8
+ok 164 - software scope ites/revenue intelligence: selection 8
+  ---
+  duration_ms: 0.1077
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 9
+ok 165 - software scope ites/revenue intelligence: selection 9
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 10
+ok 166 - software scope ites/revenue intelligence: selection 10
+  ---
+  duration_ms: 0.1417
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 11
+ok 167 - software scope ites/revenue intelligence: selection 11
+  ---
+  duration_ms: 0.0942
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 12
+ok 168 - software scope ites/revenue intelligence: selection 12
+  ---
+  duration_ms: 0.0926
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 13
+ok 169 - software scope ites/revenue intelligence: selection 13
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 14
+ok 170 - software scope ites/revenue intelligence: selection 14
+  ---
+  duration_ms: 0.1438
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: selection 15
+ok 171 - software scope ites/revenue intelligence: selection 15
+  ---
+  duration_ms: 0.2646
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 1
+ok 172 - software scope ites/revenue intelligence: evidence 1
+  ---
+  duration_ms: 0.1995
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 2
+ok 173 - software scope ites/revenue intelligence: evidence 2
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 3
+ok 174 - software scope ites/revenue intelligence: evidence 3
+  ---
+  duration_ms: 0.0715
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 4
+ok 175 - software scope ites/revenue intelligence: evidence 4
+  ---
+  duration_ms: 0.0733
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 5
+ok 176 - software scope ites/revenue intelligence: evidence 5
+  ---
+  duration_ms: 0.0806
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 6
+ok 177 - software scope ites/revenue intelligence: evidence 6
+  ---
+  duration_ms: 0.0726
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 7
+ok 178 - software scope ites/revenue intelligence: evidence 7
+  ---
+  duration_ms: 0.1507
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 8
+ok 179 - software scope ites/revenue intelligence: evidence 8
+  ---
+  duration_ms: 0.0834
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 9
+ok 180 - software scope ites/revenue intelligence: evidence 9
+  ---
+  duration_ms: 0.0721
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 10
+ok 181 - software scope ites/revenue intelligence: evidence 10
+  ---
+  duration_ms: 0.0988
+  type: 'test'
+  ...
+# Subtest: software scope ites/revenue intelligence: evidence 11
+ok 182 - software scope ites/revenue intelligence: evidence 11
+  ---
+  duration_ms: 0.0837
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 1
+ok 183 - software scope ites/ITSM: selection 1
+  ---
+  duration_ms: 0.0848
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 2
+ok 184 - software scope ites/ITSM: selection 2
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 3
+ok 185 - software scope ites/ITSM: selection 3
+  ---
+  duration_ms: 0.0866
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 4
+ok 186 - software scope ites/ITSM: selection 4
+  ---
+  duration_ms: 0.0894
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 5
+ok 187 - software scope ites/ITSM: selection 5
+  ---
+  duration_ms: 0.175
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 6
+ok 188 - software scope ites/ITSM: selection 6
+  ---
+  duration_ms: 0.1451
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 7
+ok 189 - software scope ites/ITSM: selection 7
+  ---
+  duration_ms: 0.1359
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 8
+ok 190 - software scope ites/ITSM: selection 8
+  ---
+  duration_ms: 0.138
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 9
+ok 191 - software scope ites/ITSM: selection 9
+  ---
+  duration_ms: 0.0818
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 10
+ok 192 - software scope ites/ITSM: selection 10
+  ---
+  duration_ms: 0.0794
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 11
+ok 193 - software scope ites/ITSM: selection 11
+  ---
+  duration_ms: 0.1188
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 12
+ok 194 - software scope ites/ITSM: selection 12
+  ---
+  duration_ms: 0.1367
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 13
+ok 195 - software scope ites/ITSM: selection 13
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 14
+ok 196 - software scope ites/ITSM: selection 14
+  ---
+  duration_ms: 0.0946
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: selection 15
+ok 197 - software scope ites/ITSM: selection 15
+  ---
+  duration_ms: 0.1205
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 1
+ok 198 - software scope ites/ITSM: evidence 1
+  ---
+  duration_ms: 0.0922
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 2
+ok 199 - software scope ites/ITSM: evidence 2
+  ---
+  duration_ms: 0.1265
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 3
+ok 200 - software scope ites/ITSM: evidence 3
+  ---
+  duration_ms: 0.0788
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 4
+ok 201 - software scope ites/ITSM: evidence 4
+  ---
+  duration_ms: 0.084
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 5
+ok 202 - software scope ites/ITSM: evidence 5
+  ---
+  duration_ms: 0.1046
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 6
+ok 203 - software scope ites/ITSM: evidence 6
+  ---
+  duration_ms: 0.1009
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 7
+ok 204 - software scope ites/ITSM: evidence 7
+  ---
+  duration_ms: 0.2397
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 8
+ok 205 - software scope ites/ITSM: evidence 8
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 9
+ok 206 - software scope ites/ITSM: evidence 9
+  ---
+  duration_ms: 0.1402
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 10
+ok 207 - software scope ites/ITSM: evidence 10
+  ---
+  duration_ms: 0.089
+  type: 'test'
+  ...
+# Subtest: software scope ites/ITSM: evidence 11
+ok 208 - software scope ites/ITSM: evidence 11
+  ---
+  duration_ms: 0.0816
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 1
+ok 209 - software scope telecom/CPQ: selection 1
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 2
+ok 210 - software scope telecom/CPQ: selection 2
+  ---
+  duration_ms: 0.091
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 3
+ok 211 - software scope telecom/CPQ: selection 3
+  ---
+  duration_ms: 0.0816
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 4
+ok 212 - software scope telecom/CPQ: selection 4
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 5
+ok 213 - software scope telecom/CPQ: selection 5
+  ---
+  duration_ms: 0.1064
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 6
+ok 214 - software scope telecom/CPQ: selection 6
+  ---
+  duration_ms: 0.0855
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 7
+ok 215 - software scope telecom/CPQ: selection 7
+  ---
+  duration_ms: 0.0793
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 8
+ok 216 - software scope telecom/CPQ: selection 8
+  ---
+  duration_ms: 0.0817
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 9
+ok 217 - software scope telecom/CPQ: selection 9
+  ---
+  duration_ms: 0.0809
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 10
+ok 218 - software scope telecom/CPQ: selection 10
+  ---
+  duration_ms: 0.0811
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 11
+ok 219 - software scope telecom/CPQ: selection 11
+  ---
+  duration_ms: 0.0913
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 12
+ok 220 - software scope telecom/CPQ: selection 12
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 13
+ok 221 - software scope telecom/CPQ: selection 13
+  ---
+  duration_ms: 0.0801
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 14
+ok 222 - software scope telecom/CPQ: selection 14
+  ---
+  duration_ms: 0.0839
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: selection 15
+ok 223 - software scope telecom/CPQ: selection 15
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 1
+ok 224 - software scope telecom/CPQ: evidence 1
+  ---
+  duration_ms: 0.0771
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 2
+ok 225 - software scope telecom/CPQ: evidence 2
+  ---
+  duration_ms: 0.1229
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 3
+ok 226 - software scope telecom/CPQ: evidence 3
+  ---
+  duration_ms: 0.071
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 4
+ok 227 - software scope telecom/CPQ: evidence 4
+  ---
+  duration_ms: 0.0712
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 5
+ok 228 - software scope telecom/CPQ: evidence 5
+  ---
+  duration_ms: 0.0784
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 6
+ok 229 - software scope telecom/CPQ: evidence 6
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 7
+ok 230 - software scope telecom/CPQ: evidence 7
+  ---
+  duration_ms: 0.0868
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 8
+ok 231 - software scope telecom/CPQ: evidence 8
+  ---
+  duration_ms: 0.0966
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 9
+ok 232 - software scope telecom/CPQ: evidence 9
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 10
+ok 233 - software scope telecom/CPQ: evidence 10
+  ---
+  duration_ms: 0.0727
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPQ: evidence 11
+ok 234 - software scope telecom/CPQ: evidence 11
+  ---
+  duration_ms: 0.0793
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 1
+ok 235 - software scope telecom/CPaaS: selection 1
+  ---
+  duration_ms: 0.079
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 2
+ok 236 - software scope telecom/CPaaS: selection 2
+  ---
+  duration_ms: 0.0811
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 3
+ok 237 - software scope telecom/CPaaS: selection 3
+  ---
+  duration_ms: 0.0842
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 4
+ok 238 - software scope telecom/CPaaS: selection 4
+  ---
+  duration_ms: 0.0887
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 5
+ok 239 - software scope telecom/CPaaS: selection 5
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 6
+ok 240 - software scope telecom/CPaaS: selection 6
+  ---
+  duration_ms: 0.0878
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 7
+ok 241 - software scope telecom/CPaaS: selection 7
+  ---
+  duration_ms: 0.0845
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 8
+ok 242 - software scope telecom/CPaaS: selection 8
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 9
+ok 243 - software scope telecom/CPaaS: selection 9
+  ---
+  duration_ms: 0.0752
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 10
+ok 244 - software scope telecom/CPaaS: selection 10
+  ---
+  duration_ms: 0.0743
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 11
+ok 245 - software scope telecom/CPaaS: selection 11
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 12
+ok 246 - software scope telecom/CPaaS: selection 12
+  ---
+  duration_ms: 0.0814
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 13
+ok 247 - software scope telecom/CPaaS: selection 13
+  ---
+  duration_ms: 0.0785
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 14
+ok 248 - software scope telecom/CPaaS: selection 14
+  ---
+  duration_ms: 0.0832
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: selection 15
+ok 249 - software scope telecom/CPaaS: selection 15
+  ---
+  duration_ms: 0.0819
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 1
+ok 250 - software scope telecom/CPaaS: evidence 1
+  ---
+  duration_ms: 0.0813
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 2
+ok 251 - software scope telecom/CPaaS: evidence 2
+  ---
+  duration_ms: 0.1098
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 3
+ok 252 - software scope telecom/CPaaS: evidence 3
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 4
+ok 253 - software scope telecom/CPaaS: evidence 4
+  ---
+  duration_ms: 0.0805
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 5
+ok 254 - software scope telecom/CPaaS: evidence 5
+  ---
+  duration_ms: 0.1253
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 6
+ok 255 - software scope telecom/CPaaS: evidence 6
+  ---
+  duration_ms: 0.0983
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 7
+ok 256 - software scope telecom/CPaaS: evidence 7
+  ---
+  duration_ms: 0.1393
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 8
+ok 257 - software scope telecom/CPaaS: evidence 8
+  ---
+  duration_ms: 0.1046
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 9
+ok 258 - software scope telecom/CPaaS: evidence 9
+  ---
+  duration_ms: 0.0856
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 10
+ok 259 - software scope telecom/CPaaS: evidence 10
+  ---
+  duration_ms: 0.0989
+  type: 'test'
+  ...
+# Subtest: software scope telecom/CPaaS: evidence 11
+ok 260 - software scope telecom/CPaaS: evidence 11
+  ---
+  duration_ms: 0.1145
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 1
+ok 261 - software scope software/partner tools: selection 1
+  ---
+  duration_ms: 0.1237
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 2
+ok 262 - software scope software/partner tools: selection 2
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 3
+ok 263 - software scope software/partner tools: selection 3
+  ---
+  duration_ms: 0.0854
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 4
+ok 264 - software scope software/partner tools: selection 4
+  ---
+  duration_ms: 0.46
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 5
+ok 265 - software scope software/partner tools: selection 5
+  ---
+  duration_ms: 0.0999
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 6
+ok 266 - software scope software/partner tools: selection 6
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 7
+ok 267 - software scope software/partner tools: selection 7
+  ---
+  duration_ms: 0.0762
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 8
+ok 268 - software scope software/partner tools: selection 8
+  ---
+  duration_ms: 0.0736
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 9
+ok 269 - software scope software/partner tools: selection 9
+  ---
+  duration_ms: 0.0789
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 10
+ok 270 - software scope software/partner tools: selection 10
+  ---
+  duration_ms: 0.0712
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 11
+ok 271 - software scope software/partner tools: selection 11
+  ---
+  duration_ms: 0.0789
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 12
+ok 272 - software scope software/partner tools: selection 12
+  ---
+  duration_ms: 0.2826
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 13
+ok 273 - software scope software/partner tools: selection 13
+  ---
+  duration_ms: 0.1494
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 14
+ok 274 - software scope software/partner tools: selection 14
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: selection 15
+ok 275 - software scope software/partner tools: selection 15
+  ---
+  duration_ms: 0.1519
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 1
+ok 276 - software scope software/partner tools: evidence 1
+  ---
+  duration_ms: 0.1457
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 2
+ok 277 - software scope software/partner tools: evidence 2
+  ---
+  duration_ms: 0.1214
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 3
+ok 278 - software scope software/partner tools: evidence 3
+  ---
+  duration_ms: 0.1072
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 4
+ok 279 - software scope software/partner tools: evidence 4
+  ---
+  duration_ms: 0.1048
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 5
+ok 280 - software scope software/partner tools: evidence 5
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 6
+ok 281 - software scope software/partner tools: evidence 6
+  ---
+  duration_ms: 0.1213
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 7
+ok 282 - software scope software/partner tools: evidence 7
+  ---
+  duration_ms: 0.1023
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 8
+ok 283 - software scope software/partner tools: evidence 8
+  ---
+  duration_ms: 0.1061
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 9
+ok 284 - software scope software/partner tools: evidence 9
+  ---
+  duration_ms: 0.102
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 10
+ok 285 - software scope software/partner tools: evidence 10
+  ---
+  duration_ms: 0.1071
+  type: 'test'
+  ...
+# Subtest: software scope software/partner tools: evidence 11
+ok 286 - software scope software/partner tools: evidence 11
+  ---
+  duration_ms: 0.1089
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 1
+ok 287 - software scope software/observability: selection 1
+  ---
+  duration_ms: 0.1319
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 2
+ok 288 - software scope software/observability: selection 2
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 3
+ok 289 - software scope software/observability: selection 3
+  ---
+  duration_ms: 0.1356
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 4
+ok 290 - software scope software/observability: selection 4
+  ---
+  duration_ms: 0.1436
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 5
+ok 291 - software scope software/observability: selection 5
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 6
+ok 292 - software scope software/observability: selection 6
+  ---
+  duration_ms: 0.1373
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 7
+ok 293 - software scope software/observability: selection 7
+  ---
+  duration_ms: 0.1636
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 8
+ok 294 - software scope software/observability: selection 8
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 9
+ok 295 - software scope software/observability: selection 9
+  ---
+  duration_ms: 0.1293
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 10
+ok 296 - software scope software/observability: selection 10
+  ---
+  duration_ms: 0.1146
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 11
+ok 297 - software scope software/observability: selection 11
+  ---
+  duration_ms: 0.1287
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 12
+ok 298 - software scope software/observability: selection 12
+  ---
+  duration_ms: 0.1553
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 13
+ok 299 - software scope software/observability: selection 13
+  ---
+  duration_ms: 0.1273
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 14
+ok 300 - software scope software/observability: selection 14
+  ---
+  duration_ms: 0.1211
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: selection 15
+ok 301 - software scope software/observability: selection 15
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 1
+ok 302 - software scope software/observability: evidence 1
+  ---
+  duration_ms: 0.1094
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 2
+ok 303 - software scope software/observability: evidence 2
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 3
+ok 304 - software scope software/observability: evidence 3
+  ---
+  duration_ms: 0.1349
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 4
+ok 305 - software scope software/observability: evidence 4
+  ---
+  duration_ms: 0.1016
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 5
+ok 306 - software scope software/observability: evidence 5
+  ---
+  duration_ms: 0.0992
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 6
+ok 307 - software scope software/observability: evidence 6
+  ---
+  duration_ms: 0.1125
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 7
+ok 308 - software scope software/observability: evidence 7
+  ---
+  duration_ms: 0.1309
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 8
+ok 309 - software scope software/observability: evidence 8
+  ---
+  duration_ms: 0.1217
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 9
+ok 310 - software scope software/observability: evidence 9
+  ---
+  duration_ms: 0.111
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 10
+ok 311 - software scope software/observability: evidence 10
+  ---
+  duration_ms: 0.1116
+  type: 'test'
+  ...
+# Subtest: software scope software/observability: evidence 11
+ok 312 - software scope software/observability: evidence 11
+  ---
+  duration_ms: 0.1076
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 1
+ok 313 - software scope cybersecurity/ABM: selection 1
+  ---
+  duration_ms: 0.1291
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 2
+ok 314 - software scope cybersecurity/ABM: selection 2
+  ---
+  duration_ms: 0.1134
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 3
+ok 315 - software scope cybersecurity/ABM: selection 3
+  ---
+  duration_ms: 0.1058
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 4
+ok 316 - software scope cybersecurity/ABM: selection 4
+  ---
+  duration_ms: 0.1258
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 5
+ok 317 - software scope cybersecurity/ABM: selection 5
+  ---
+  duration_ms: 0.1159
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 6
+ok 318 - software scope cybersecurity/ABM: selection 6
+  ---
+  duration_ms: 0.1124
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 7
+ok 319 - software scope cybersecurity/ABM: selection 7
+  ---
+  duration_ms: 0.1075
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 8
+ok 320 - software scope cybersecurity/ABM: selection 8
+  ---
+  duration_ms: 0.1088
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 9
+ok 321 - software scope cybersecurity/ABM: selection 9
+  ---
+  duration_ms: 0.1053
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 10
+ok 322 - software scope cybersecurity/ABM: selection 10
+  ---
+  duration_ms: 0.1141
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 11
+ok 323 - software scope cybersecurity/ABM: selection 11
+  ---
+  duration_ms: 0.1224
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 12
+ok 324 - software scope cybersecurity/ABM: selection 12
+  ---
+  duration_ms: 0.1251
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 13
+ok 325 - software scope cybersecurity/ABM: selection 13
+  ---
+  duration_ms: 0.1246
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 14
+ok 326 - software scope cybersecurity/ABM: selection 14
+  ---
+  duration_ms: 0.1569
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: selection 15
+ok 327 - software scope cybersecurity/ABM: selection 15
+  ---
+  duration_ms: 0.136
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 1
+ok 328 - software scope cybersecurity/ABM: evidence 1
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 2
+ok 329 - software scope cybersecurity/ABM: evidence 2
+  ---
+  duration_ms: 0.1107
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 3
+ok 330 - software scope cybersecurity/ABM: evidence 3
+  ---
+  duration_ms: 0.1115
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 4
+ok 331 - software scope cybersecurity/ABM: evidence 4
+  ---
+  duration_ms: 0.1002
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 5
+ok 332 - software scope cybersecurity/ABM: evidence 5
+  ---
+  duration_ms: 0.0993
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 6
+ok 333 - software scope cybersecurity/ABM: evidence 6
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 7
+ok 334 - software scope cybersecurity/ABM: evidence 7
+  ---
+  duration_ms: 0.1502
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 8
+ok 335 - software scope cybersecurity/ABM: evidence 8
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 9
+ok 336 - software scope cybersecurity/ABM: evidence 9
+  ---
+  duration_ms: 0.1072
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 10
+ok 337 - software scope cybersecurity/ABM: evidence 10
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/ABM: evidence 11
+ok 338 - software scope cybersecurity/ABM: evidence 11
+  ---
+  duration_ms: 0.1007
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 1
+ok 339 - software scope cybersecurity/SIEM: selection 1
+  ---
+  duration_ms: 0.1217
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 2
+ok 340 - software scope cybersecurity/SIEM: selection 2
+  ---
+  duration_ms: 0.1102
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 3
+ok 341 - software scope cybersecurity/SIEM: selection 3
+  ---
+  duration_ms: 0.1035
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 4
+ok 342 - software scope cybersecurity/SIEM: selection 4
+  ---
+  duration_ms: 0.2353
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 5
+ok 343 - software scope cybersecurity/SIEM: selection 5
+  ---
+  duration_ms: 0.1704
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 6
+ok 344 - software scope cybersecurity/SIEM: selection 6
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 7
+ok 345 - software scope cybersecurity/SIEM: selection 7
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 8
+ok 346 - software scope cybersecurity/SIEM: selection 8
+  ---
+  duration_ms: 0.1161
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 9
+ok 347 - software scope cybersecurity/SIEM: selection 9
+  ---
+  duration_ms: 0.1629
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 10
+ok 348 - software scope cybersecurity/SIEM: selection 10
+  ---
+  duration_ms: 0.112
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 11
+ok 349 - software scope cybersecurity/SIEM: selection 11
+  ---
+  duration_ms: 0.1261
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 12
+ok 350 - software scope cybersecurity/SIEM: selection 12
+  ---
+  duration_ms: 0.1198
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 13
+ok 351 - software scope cybersecurity/SIEM: selection 13
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 14
+ok 352 - software scope cybersecurity/SIEM: selection 14
+  ---
+  duration_ms: 0.1158
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: selection 15
+ok 353 - software scope cybersecurity/SIEM: selection 15
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 1
+ok 354 - software scope cybersecurity/SIEM: evidence 1
+  ---
+  duration_ms: 0.1114
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 2
+ok 355 - software scope cybersecurity/SIEM: evidence 2
+  ---
+  duration_ms: 0.1092
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 3
+ok 356 - software scope cybersecurity/SIEM: evidence 3
+  ---
+  duration_ms: 0.1106
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 4
+ok 357 - software scope cybersecurity/SIEM: evidence 4
+  ---
+  duration_ms: 0.1153
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 5
+ok 358 - software scope cybersecurity/SIEM: evidence 5
+  ---
+  duration_ms: 0.105
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 6
+ok 359 - software scope cybersecurity/SIEM: evidence 6
+  ---
+  duration_ms: 0.1063
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 7
+ok 360 - software scope cybersecurity/SIEM: evidence 7
+  ---
+  duration_ms: 0.1519
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 8
+ok 361 - software scope cybersecurity/SIEM: evidence 8
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 9
+ok 362 - software scope cybersecurity/SIEM: evidence 9
+  ---
+  duration_ms: 0.1033
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 10
+ok 363 - software scope cybersecurity/SIEM: evidence 10
+  ---
+  duration_ms: 0.1182
+  type: 'test'
+  ...
+# Subtest: software scope cybersecurity/SIEM: evidence 11
+ok 364 - software scope cybersecurity/SIEM: evidence 11
+  ---
+  duration_ms: 0.1104
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 1
+ok 365 - software scope fintech/customer success platform: selection 1
+  ---
+  duration_ms: 0.1131
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 2
+ok 366 - software scope fintech/customer success platform: selection 2
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 3
+ok 367 - software scope fintech/customer success platform: selection 3
+  ---
+  duration_ms: 0.1177
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 4
+ok 368 - software scope fintech/customer success platform: selection 4
+  ---
+  duration_ms: 0.1176
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 5
+ok 369 - software scope fintech/customer success platform: selection 5
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 6
+ok 370 - software scope fintech/customer success platform: selection 6
+  ---
+  duration_ms: 0.216
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 7
+ok 371 - software scope fintech/customer success platform: selection 7
+  ---
+  duration_ms: 0.1437
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 8
+ok 372 - software scope fintech/customer success platform: selection 8
+  ---
+  duration_ms: 0.1137
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 9
+ok 373 - software scope fintech/customer success platform: selection 9
+  ---
+  duration_ms: 0.1054
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 10
+ok 374 - software scope fintech/customer success platform: selection 10
+  ---
+  duration_ms: 0.1099
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 11
+ok 375 - software scope fintech/customer success platform: selection 11
+  ---
+  duration_ms: 0.1261
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 12
+ok 376 - software scope fintech/customer success platform: selection 12
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 13
+ok 377 - software scope fintech/customer success platform: selection 13
+  ---
+  duration_ms: 0.1354
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 14
+ok 378 - software scope fintech/customer success platform: selection 14
+  ---
+  duration_ms: 0.1154
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: selection 15
+ok 379 - software scope fintech/customer success platform: selection 15
+  ---
+  duration_ms: 0.1257
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 1
+ok 380 - software scope fintech/customer success platform: evidence 1
+  ---
+  duration_ms: 0.1054
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 2
+ok 381 - software scope fintech/customer success platform: evidence 2
+  ---
+  duration_ms: 0.0947
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 3
+ok 382 - software scope fintech/customer success platform: evidence 3
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 4
+ok 383 - software scope fintech/customer success platform: evidence 4
+  ---
+  duration_ms: 0.1041
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 5
+ok 384 - software scope fintech/customer success platform: evidence 5
+  ---
+  duration_ms: 0.1074
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 6
+ok 385 - software scope fintech/customer success platform: evidence 6
+  ---
+  duration_ms: 0.1149
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 7
+ok 386 - software scope fintech/customer success platform: evidence 7
+  ---
+  duration_ms: 0.1144
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 8
+ok 387 - software scope fintech/customer success platform: evidence 8
+  ---
+  duration_ms: 0.1086
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 9
+ok 388 - software scope fintech/customer success platform: evidence 9
+  ---
+  duration_ms: 0.1097
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 10
+ok 389 - software scope fintech/customer success platform: evidence 10
+  ---
+  duration_ms: 0.1299
+  type: 'test'
+  ...
+# Subtest: software scope fintech/customer success platform: evidence 11
+ok 390 - software scope fintech/customer success platform: evidence 11
+  ---
+  duration_ms: 0.1193
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 1
+ok 391 - software scope fintech/payment gateway: selection 1
+  ---
+  duration_ms: 0.1388
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 2
+ok 392 - software scope fintech/payment gateway: selection 2
+  ---
+  duration_ms: 0.1216
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 3
+ok 393 - software scope fintech/payment gateway: selection 3
+  ---
+  duration_ms: 0.1463
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 4
+ok 394 - software scope fintech/payment gateway: selection 4
+  ---
+  duration_ms: 0.1741
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 5
+ok 395 - software scope fintech/payment gateway: selection 5
+  ---
+  duration_ms: 0.1266
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 6
+ok 396 - software scope fintech/payment gateway: selection 6
+  ---
+  duration_ms: 0.1214
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 7
+ok 397 - software scope fintech/payment gateway: selection 7
+  ---
+  duration_ms: 0.1302
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 8
+ok 398 - software scope fintech/payment gateway: selection 8
+  ---
+  duration_ms: 0.1551
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 9
+ok 399 - software scope fintech/payment gateway: selection 9
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 10
+ok 400 - software scope fintech/payment gateway: selection 10
+  ---
+  duration_ms: 7.7105
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 11
+ok 401 - software scope fintech/payment gateway: selection 11
+  ---
+  duration_ms: 0.1882
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 12
+ok 402 - software scope fintech/payment gateway: selection 12
+  ---
+  duration_ms: 0.0986
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 13
+ok 403 - software scope fintech/payment gateway: selection 13
+  ---
+  duration_ms: 0.0818
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 14
+ok 404 - software scope fintech/payment gateway: selection 14
+  ---
+  duration_ms: 0.0726
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: selection 15
+ok 405 - software scope fintech/payment gateway: selection 15
+  ---
+  duration_ms: 0.1186
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 1
+ok 406 - software scope fintech/payment gateway: evidence 1
+  ---
+  duration_ms: 0.1008
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 2
+ok 407 - software scope fintech/payment gateway: evidence 2
+  ---
+  duration_ms: 0.0666
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 3
+ok 408 - software scope fintech/payment gateway: evidence 3
+  ---
+  duration_ms: 0.0656
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 4
+ok 409 - software scope fintech/payment gateway: evidence 4
+  ---
+  duration_ms: 0.1009
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 5
+ok 410 - software scope fintech/payment gateway: evidence 5
+  ---
+  duration_ms: 0.0735
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 6
+ok 411 - software scope fintech/payment gateway: evidence 6
+  ---
+  duration_ms: 0.1686
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 7
+ok 412 - software scope fintech/payment gateway: evidence 7
+  ---
+  duration_ms: 0.0982
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 8
+ok 413 - software scope fintech/payment gateway: evidence 8
+  ---
+  duration_ms: 0.0873
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 9
+ok 414 - software scope fintech/payment gateway: evidence 9
+  ---
+  duration_ms: 0.0652
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 10
+ok 415 - software scope fintech/payment gateway: evidence 10
+  ---
+  duration_ms: 0.0684
+  type: 'test'
+  ...
+# Subtest: software scope fintech/payment gateway: evidence 11
+ok 416 - software scope fintech/payment gateway: evidence 11
+  ---
+  duration_ms: 0.064
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 1
+ok 417 - software scope logistics-tech/sales analytics: selection 1
+  ---
+  duration_ms: 0.0742
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 2
+ok 418 - software scope logistics-tech/sales analytics: selection 2
+  ---
+  duration_ms: 0.1372
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 3
+ok 419 - software scope logistics-tech/sales analytics: selection 3
+  ---
+  duration_ms: 0.0766
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 4
+ok 420 - software scope logistics-tech/sales analytics: selection 4
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 5
+ok 421 - software scope logistics-tech/sales analytics: selection 5
+  ---
+  duration_ms: 0.0747
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 6
+ok 422 - software scope logistics-tech/sales analytics: selection 6
+  ---
+  duration_ms: 0.0761
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 7
+ok 423 - software scope logistics-tech/sales analytics: selection 7
+  ---
+  duration_ms: 0.0909
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 8
+ok 424 - software scope logistics-tech/sales analytics: selection 8
+  ---
+  duration_ms: 0.097
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 9
+ok 425 - software scope logistics-tech/sales analytics: selection 9
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 10
+ok 426 - software scope logistics-tech/sales analytics: selection 10
+  ---
+  duration_ms: 0.0672
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 11
+ok 427 - software scope logistics-tech/sales analytics: selection 11
+  ---
+  duration_ms: 0.0852
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 12
+ok 428 - software scope logistics-tech/sales analytics: selection 12
+  ---
+  duration_ms: 0.0738
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 13
+ok 429 - software scope logistics-tech/sales analytics: selection 13
+  ---
+  duration_ms: 0.0721
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 14
+ok 430 - software scope logistics-tech/sales analytics: selection 14
+  ---
+  duration_ms: 0.068
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: selection 15
+ok 431 - software scope logistics-tech/sales analytics: selection 15
+  ---
+  duration_ms: 0.0715
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 1
+ok 432 - software scope logistics-tech/sales analytics: evidence 1
+  ---
+  duration_ms: 0.0709
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 2
+ok 433 - software scope logistics-tech/sales analytics: evidence 2
+  ---
+  duration_ms: 0.0684
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 3
+ok 434 - software scope logistics-tech/sales analytics: evidence 3
+  ---
+  duration_ms: 0.065
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 4
+ok 435 - software scope logistics-tech/sales analytics: evidence 4
+  ---
+  duration_ms: 0.0686
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 5
+ok 436 - software scope logistics-tech/sales analytics: evidence 5
+  ---
+  duration_ms: 0.0633
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 6
+ok 437 - software scope logistics-tech/sales analytics: evidence 6
+  ---
+  duration_ms: 0.0628
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 7
+ok 438 - software scope logistics-tech/sales analytics: evidence 7
+  ---
+  duration_ms: 0.0871
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 8
+ok 439 - software scope logistics-tech/sales analytics: evidence 8
+  ---
+  duration_ms: 0.0782
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 9
+ok 440 - software scope logistics-tech/sales analytics: evidence 9
+  ---
+  duration_ms: 0.0646
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 10
+ok 441 - software scope logistics-tech/sales analytics: evidence 10
+  ---
+  duration_ms: 0.0709
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/sales analytics: evidence 11
+ok 442 - software scope logistics-tech/sales analytics: evidence 11
+  ---
+  duration_ms: 0.0656
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 1
+ok 443 - software scope logistics-tech/TMS: selection 1
+  ---
+  duration_ms: 0.0698
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 2
+ok 444 - software scope logistics-tech/TMS: selection 2
+  ---
+  duration_ms: 0.0708
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 3
+ok 445 - software scope logistics-tech/TMS: selection 3
+  ---
+  duration_ms: 0.0741
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 4
+ok 446 - software scope logistics-tech/TMS: selection 4
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 5
+ok 447 - software scope logistics-tech/TMS: selection 5
+  ---
+  duration_ms: 0.078
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 6
+ok 448 - software scope logistics-tech/TMS: selection 6
+  ---
+  duration_ms: 0.285
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 7
+ok 449 - software scope logistics-tech/TMS: selection 7
+  ---
+  duration_ms: 0.1566
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 8
+ok 450 - software scope logistics-tech/TMS: selection 8
+  ---
+  duration_ms: 0.1314
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 9
+ok 451 - software scope logistics-tech/TMS: selection 9
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 10
+ok 452 - software scope logistics-tech/TMS: selection 10
+  ---
+  duration_ms: 0.1179
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 11
+ok 453 - software scope logistics-tech/TMS: selection 11
+  ---
+  duration_ms: 0.1229
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 12
+ok 454 - software scope logistics-tech/TMS: selection 12
+  ---
+  duration_ms: 0.0877
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 13
+ok 455 - software scope logistics-tech/TMS: selection 13
+  ---
+  duration_ms: 0.0759
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 14
+ok 456 - software scope logistics-tech/TMS: selection 14
+  ---
+  duration_ms: 0.0729
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: selection 15
+ok 457 - software scope logistics-tech/TMS: selection 15
+  ---
+  duration_ms: 0.0931
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 1
+ok 458 - software scope logistics-tech/TMS: evidence 1
+  ---
+  duration_ms: 0.0758
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 2
+ok 459 - software scope logistics-tech/TMS: evidence 2
+  ---
+  duration_ms: 0.0668
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 3
+ok 460 - software scope logistics-tech/TMS: evidence 3
+  ---
+  duration_ms: 0.0625
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 4
+ok 461 - software scope logistics-tech/TMS: evidence 4
+  ---
+  duration_ms: 0.0667
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 5
+ok 462 - software scope logistics-tech/TMS: evidence 5
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 6
+ok 463 - software scope logistics-tech/TMS: evidence 6
+  ---
+  duration_ms: 0.0657
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 7
+ok 464 - software scope logistics-tech/TMS: evidence 7
+  ---
+  duration_ms: 0.08
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 8
+ok 465 - software scope logistics-tech/TMS: evidence 8
+  ---
+  duration_ms: 0.0676
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 9
+ok 466 - software scope logistics-tech/TMS: evidence 9
+  ---
+  duration_ms: 0.0619
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 10
+ok 467 - software scope logistics-tech/TMS: evidence 10
+  ---
+  duration_ms: 0.0632
+  type: 'test'
+  ...
+# Subtest: software scope logistics-tech/TMS: evidence 11
+ok 468 - software scope logistics-tech/TMS: evidence 11
+  ---
+  duration_ms: 0.0887
+  type: 'test'
+  ...
+# Subtest: all owner GTM categories have booking scope across every vertical
+ok 469 - all owner GTM categories have booking scope across every vertical
+  ---
+  duration_ms: 3.9543
+  type: 'test'
+  ...
+# Subtest: all owner outside categories stay outside across every vertical
+ok 470 - all owner outside categories stay outside across every vertical
+  ---
+  duration_ms: 2.0063
+  type: 'test'
+  ...
+# Subtest: named tools and software categories used only as context do not request selection
+ok 471 - named tools and software categories used only as context do not request selection
+  ---
+  duration_ms: 0.4504
+  type: 'test'
+  ...
+# Subtest: selection category takes precedence over the field or use case
+ok 472 - selection category takes precedence over the field or use case
+  ---
+  duration_ms: 0.3013
+  type: 'test'
+  ...
+# Subtest: labelled plan risks and buyer objections are evidence; a separate direct request still routes
+ok 473 - labelled plan risks and buyer objections are evidence; a separate direct request still routes
+  ---
+  duration_ms: 0.3199
+  type: 'test'
+  ...
+# Subtest: reported paraphrases, sentence boundaries and opposite selection decisions
+ok 474 - reported paraphrases, sentence boundaries and opposite selection decisions
+  ---
+  duration_ms: 0.3826
+  type: 'test'
+  ...
+# Subtest: buyer objections about the user product remain evidence; a separate software request still routes
+ok 475 - buyer objections about the user product remain evidence; a separate software request still routes
+  ---
+  duration_ms: 0.8914
+  type: 'test'
+  ...
+# Subtest: software referral reaches icp_deep_dive through the public handler
+ok 476 - software referral reaches icp_deep_dive through the public handler
+  ---
+  duration_ms: 1034.8494
+  type: 'test'
+  ...
+# Subtest: software referral reaches icp_scoring_model through the public handler
+ok 477 - software referral reaches icp_scoring_model through the public handler
+  ---
+  duration_ms: 93.5634
+  type: 'test'
+  ...
+# Subtest: software referral reaches buyer_group_analyzer through the public handler
+ok 478 - software referral reaches buyer_group_analyzer through the public handler
+  ---
+  duration_ms: 61.529
+  type: 'test'
+  ...
+# Subtest: software referral reaches tam_sam_som_calculator through the public handler
+ok 479 - software referral reaches tam_sam_som_calculator through the public handler
+  ---
+  duration_ms: 34.9976
+  type: 'test'
+  ...
+# Subtest: software referral reaches lookalike_signal_generator through the public handler
+ok 480 - software referral reaches lookalike_signal_generator through the public handler
+  ---
+  duration_ms: 51.9986
+  type: 'test'
+  ...
+# Subtest: software referral reaches account_prioritization through the public handler
+ok 481 - software referral reaches account_prioritization through the public handler
+  ---
+  duration_ms: 55.7655
+  type: 'test'
+  ...
+# Subtest: software referral reaches icp_gap_analysis through the public handler
+ok 482 - software referral reaches icp_gap_analysis through the public handler
+  ---
+  duration_ms: 67.8975
+  type: 'test'
+  ...
+# Subtest: software referral reaches icp_evolution_tracker through the public handler
+ok 483 - software referral reaches icp_evolution_tracker through the public handler
+  ---
+  duration_ms: 65.6718
+  type: 'test'
+  ...
+# Subtest: software referral reaches icp_interview_synthesizer through the public handler
+ok 484 - software referral reaches icp_interview_synthesizer through the public handler
+  ---
+  duration_ms: 47.9164
+  type: 'test'
+  ...
+1..484
+# tests 484
+# suites 0
+# pass 484
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3127.1253
