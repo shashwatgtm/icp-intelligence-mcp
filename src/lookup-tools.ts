@@ -7,7 +7,7 @@ import { buyerRolesFor } from './buyer-roles.ts';
 import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews, listingFact, triggerOf, newsDate, olderNews } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
 import { pointsFor, EXPLICIT_DISQUALIFIER } from './rw-icp.ts';
-import { liveSite, placeCountry } from './signals.ts';
+import { liveSite, placeCountry, latestFunding, fundingIsOld } from './signals.ts';
 import { evidencePeers, withinBudget } from './lookalike-evidence.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
 export { compareLookalikeEvidence } from './lookalike-evidence.ts';
@@ -482,7 +482,7 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
   }
   if (/fund|series|stage|raised|investor|valuation|maturity|vc[- ]backed|venture/.test(n)) {
     // Round 4: a stage only from the company's own feed post title or page address that says it raised; never a database guess.
-    const fd = c.funding;
+    const fd = latestFunding(c);
     // Round 7 (red team round 4: scoring came back all MISSING): a company with a current stock listing is at the listed stage,
     // a fact the lookup already holds; it matches values that name a listed, public or IPO stage only.
     const lf = listingFact(c);
@@ -491,12 +491,12 @@ export function scoreCriterion(c: Company, k: { criterion?: string; importance?:
       pick(v => /\b(public|listed|ipo|post-ipo|late stage)\b/i.test(v) && !/\bnot\b|\bpre-?ipo\b|private|un ?listed/i.test(v));
       return cell;
     }
-    if (!fd) { cell.missing = `no funding announcement on its own feed or sitemap in the last 90 days (no free funding database)${lf ? `; it is listed (${lf.value}), but none of your values names a listed stage` : ''}`; return cell; }
+    if (!fd) { cell.missing = `no funding round with its own date was found (a page publication date alone does not date a round)${lf ? `; it is listed (${lf.value}), but none of your values names a listed stage` : ''}`; return cell; }
     cell.fact = { field: 'funding stage', value: fd.stage, source: fd.source, url: fd.url, fetched_at: fd.at };
-    cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})`;
+    cell.shown = `${fd.stage}, from "${fd.text.slice(0, 90)}" (${fd.date})${fundingIsOld(fd.date) ? "; may be out of date; latest dated round found, with no later round found" : ""}`;
     const rank = (t: string) => { const m = t.toLowerCase().match(/pre-?seed|seed|series ([a-h])/); return !m ? -1 : /pre/.test(m[0]) ? 0 : m[0] === 'seed' ? 1 : 2 + m[1].charCodeAt(0) - 97; };
     const r = rank(fd.stage);
-    pick(v => { const range = v.match(/series ([a-h])\s*(?:to|through|[-?])\s*(?:series )?([a-h])/i); if (range) return r >= rank(`Series ${range[1]}`) && r <= rank(`Series ${range[2]}`); const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
+    pick(v => { const range = v.match(/series ([a-h])\s*(?:to|through|[-\u2013])\s*(?:series )?([a-h])/i); if (range) return r >= rank(`Series ${range[1]}`) && r <= rank(`Series ${range[2]}`); const rs = [...v.toLowerCase().matchAll(/pre-?seed|seed|series [a-h]/g)].map(m => rank(m[0])); if (!rs.length) return false; if (/\+|or later|and above|onwards/.test(v)) return r >= rs[0]; if (rs.length >= 2 && /\bto\b|-|through/.test(v)) return r >= Math.min(...rs) && r <= Math.max(...rs); return rs.includes(r); }, r >= 0 && vals.every(v => /pre-?seed|seed|series [a-h]/i.test(v)));
     return cell;
   }
   if (/hiring|open roles|open positions|vacanc|job (?:openings|posts)|recruit|team growth|headcount growth|growing (?:team|headcount)|growth signal|momentum|scaling/.test(n) && !HIRE_WHERE.test(`${n} ${vals.join(' ').toLowerCase()}`)) {

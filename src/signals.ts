@@ -8,7 +8,7 @@
 // - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
-import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate } from './lookup.ts';
+import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl, statedEventDate, fullDate } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { runWithinLookupBudget } from './lookup-budget.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
@@ -211,6 +211,37 @@ export function parseFeed(xml: string): FeedItem[] {
 // A funding stage only from a post title on the company's own feed or a page address on its own site that says it raised.
 const FUNDING = /\b(?:raises?|raised|closes?|closed|secures?|secured|announces?|lands?|completes?)\b[^.]{0,60}?\b(pre-?seed|seed|series [a-h])\b|\b(pre-?seed|seed|series [a-h])\b[^.]{0,40}?\b(?:round|funding|raise|investment)\b/i;
 export const fundingStage = (t: string) => { const m = t.match(FUNDING); const s = (m?.[1] || m?.[2] || '').toLowerCase(); return s ? s.replace(/^pre-?seed$/, 'Pre-seed').replace(/^seed$/, 'Seed').replace(/^series ([a-h])$/, (_x, l) => `Series ${l.toUpperCase()}`) : undefined; };
+export function latestFunding(c: Company): Company['funding'] {
+  const rounds = [...(c.fundingRounds || []), ...(c.funding ? [c.funding] : [])]
+    .filter(r => (/^20\d{2}$/.test(r.date) || fullDate(r.date) === r.date) && r.date <= today());
+  const latest = rounds.sort((a, b) => b.date.localeCompare(a.date))[0];
+  const rank = (stage: string) => /series ([a-h])/i.exec(stage)?.[1]?.toUpperCase().charCodeAt(0) || (/pre/i.test(stage) ? 1 : 2);
+  if (latest && (c.undatedFunding || []).some(r => rank(r.stage) > rank(latest.stage))) return undefined;
+  return latest;
+}
+export function fundingIsOld(date: string): boolean {
+  const cutoff = new Date(); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+  return (date.length === 4 ? `${date}-12-31` : date) < cutoff.toISOString().slice(0, 10);
+}
+export function observeFunding(c: Company, text: string, url: string, source: string, at: string): void {
+  if (namesPerson(text) || namesPersonUrl(url)) return;
+  const stages = [...new Set((text.match(/\b(?:pre-?seed|seed|series [a-h])\b/gi) || []).map(x => x.toLowerCase()))];
+  const documentDate = stages.length === 1 ? statedEventDate(text) : undefined;
+  for (const statement of text.split(/(?<=[.;])\s+|\n/)) {
+    const stage = fundingStage(statement); if (!stage) continue;
+    const date = statedEventDate(statement) || documentDate;
+    if (!date) {
+      if (!(c.undatedFunding || []).some(r => r.stage === stage && r.url === url)) (c.undatedFunding ||= []).push({ stage, text: statement, url });
+      continue;
+    }
+    const round = { stage, text: statement, date, url, source, at };
+    if (!(c.fundingRounds || []).some(r => r.stage === stage && r.date === date)) {
+      (c.fundingRounds ||= []).push(round);
+      c.facts.push({ field: 'funding round', value: `${stage}, round date ${date}${fundingIsOld(date) ? '; may be out of date' : ''}`, source, url, fetched_at: at, event_date: date });
+    }
+  }
+  c.funding = latestFunding(c);
+}
 const sameSite = (host: string, domain: string) => { const h = host.replace(/^www\./, ''); return h === domain || h.endsWith('.' + domain); };
 // Round 8 on the uniq8 draft (N3 took 11.5 s): one pattern for a whole sitemap looked ahead for an optional lastmod past the end of
 // an entry, so a large sitemap with no lastmod on its entries took seconds of CPU (2.2 s on PostHog's), held the event loop past
@@ -244,11 +275,12 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
   if (fg) {
     const items = parseFeed(fg.text);
     const recent = items.filter(i => i.date >= from90);
-    for (const i of recent.filter(i => safeText(i.title) && !namesPersonUrl(i.link || fg.url)).slice(0, 5)) {
+    for (const i of items.filter(i => safeText(i.title))) observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
+    for (const i of items.filter(i => safeText(i.title) && !namesPersonUrl(i.link || fg.url)).slice(0, 5)) {
       seenLinks.add(canonicalNewsUrl(i.link));
       if (c.news.some(n => n.value.includes(`"${i.title}"`))) continue; // already read from its newsroom page
       c.news.push({ field: triggerOf(`${i.title}. ${i.summary || ''}`), event_date: statedEventDate(`${i.title}. ${i.summary || ''}`), value: `"${i.title}"${i.summary ? ` ? ${i.summary.slice(0, 220)}` : ''} (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
-      const st = fundingStage(i.title); if (st && !c.funding) c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
+      observeFunding(c, `${i.title}. ${i.summary || ''}`, i.link || fg.url, 'Company feed', at);
     }
     // Round 6 (red team I01): a feed that lists only its latest N posts, all inside the 90 days, is not "N posts in 90 days".
     const capped = items.length >= 10 && recent.length === items.length;
@@ -299,10 +331,10 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
       const title = read.title || read.description || read.blocks[0];
       if (!title || !safeText(title)) return;
       const pub = g?.ok ? pageDates(g.text).filter(d => d <= today()).sort().pop() : undefined;
-      if (pub && pub < from90) return;
+      observeFunding(c, [read.title, body].join('. '), g.url, 'Company page', at);
       if (pub) {
         c.news.push({ field: kind, event_date: statedEventDate(`${title}. ${body}`), value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
-        const st = fundingStage([read.title, body].join('. ')); if (st && !c.funding) c.funding = { stage: st, text: title, date: pub, url: g.url, source: 'Company page (publication date on the page)', at };
+
       } else c.news.push({ field: kind, value: `"${title}" last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: g.url, fetched_at: at });
     });
     c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });

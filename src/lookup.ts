@@ -3,7 +3,7 @@
 // no contact data, nothing behind a login. No disk or user data storage: a short in memory cache per instance only.
 import { escapeText, quoteIfInstruction } from './escape-inputs.ts';
 import { lookup as dnsLookup } from 'node:dns/promises';
-import { boardHints, jobBoards, siteActivity, githubOrg, registers } from './signals.ts';
+import { boardHints, jobBoards, siteActivity, githubOrg, registers, observeFunding } from './signals.ts';
 import { remainingLookupMs, runWithinLookupBudget } from './lookup-budget.ts';
 
 export type Fact = { field: string; value: string; source: string; url: string; fetched_at: string; listing?: boolean; event_date?: string };
@@ -29,6 +29,7 @@ export function uniqueNews(news: Fact[]): Fact[] {
 export type SourceStatus = { source: string; status: 'found' | 'not found' | 'unavailable' | 'skipped'; detail: string; url?: string; at: string };
 export type Page = { url: string; kind: string; title: string; description: string; blocks: string[]; dates: string[]; fetched_at: string; items?: number; customers?: string[] };
 export type Candidate = { label: string; description: string; source: string; url: string; website?: string };
+export type FundingRound = { stage: string; text: string; date: string; url: string; source: string; at: string };
 export type Company = {
   query: string; domain?: string; name?: string;
   facts: Fact[]; sources: SourceStatus[]; pages: Page[]; tech: Fact[]; news: Fact[];
@@ -39,7 +40,7 @@ export type Company = {
   // Round 4: links found on the company's own pages (job boards, feeds, GitHub, careers), and the signals read from them.
   hints?: { boards: { board: string; slug: string }[]; feeds: string[]; github?: string; careers?: string };
   hiring?: import('./signals.ts').Hiring;
-  funding?: { stage: string; text: string; date: string; url: string; source: string; at: string };
+  funding?: FundingRound; fundingRounds?: FundingRound[]; undatedFunding?: { stage: string; text: string; url: string }[];
   github?: { login: string; repos: number; pushed30: number; latest?: string; url: string; at: string };
   regEmployees?: { low: number; text: string; year: number }; regCountry?: string;
   // A name with no domain read as a guessed domain: said at the top of the answer, with the other companies of that name.
@@ -412,6 +413,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   // Plain homepage text, kept only to confirm a registry legal name through the domain (never printed).
   c.homeText = flat(decode(home.text.slice(0, 600_000).replace(/<(script|style)[^>]*>[^]*?<\/(script|style)>/gi, ' ').replace(/<[^>]+>/g, ' ')));
   c.pages.push({ url: home.url, kind: 'home', title: p.title, description: p.description, blocks: p.blocks.slice(0, 8), dates: p.dates, fetched_at: at });
+  observeFunding(c, [p.title, p.description, ...p.blocks].join('. '), home.url, 'Company website', at);
   c.name ||= homepageName(c);
   homeReady?.();
   for (const t of techHints(home.text)) c.tech.push({ field: 'technology seen on homepage', value: t, source: 'Company website', url: home.url, fetched_at: at });
@@ -432,6 +434,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   for (const { kind, got, at: pat } of pages) {
     if (!got.ok) { c.sources.push({ source: `Company website (${kind} page)`, status: 'unavailable', detail: why(got), url: picked.get(kind), at: pat }); continue; }
     const r = readPage(got.text);
+    observeFunding(c, [r.title, r.description, ...r.blocks].join('. '), got.url, 'Company website', pat);
     if (kind === 'careers' && c.hints) for (const h of boardHints(got.text)) if (!c.hints.boards.some(b => b.board === h.board && b.slug === h.slug)) c.hints.boards.push(h);
     let items: number | undefined;
     if (kind === 'news') {
@@ -472,7 +475,7 @@ export async function officialSiteIds(domain: string): Promise<string[]> {
 // A domain-only lookup searches the company title, never an unrelated domain stem.
 export function homepageName(c: Company): string | undefined {
   const title = c.pages.find(p => p.kind === 'home')?.title || '';
-  const parts = title.split(/\s*[|:??]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
+  const parts = title.split(/\s*[|:\u2013\u2014]\s*|\s+-\s+/).map(x => x.trim()).filter(Boolean);
   const stem = (c.domain || '').split('.')[0].replace(/[^a-z0-9]/gi, '').toLowerCase();
   const candidate = parts.find(x => stem.length >= 3 && x.toLowerCase().replace(/[^a-z0-9]/g, '').includes(stem)) || parts[0];
   return candidate && !namesPerson(candidate) ? cleanName(candidate).name : undefined;
@@ -688,6 +691,7 @@ export function statedEventDate(text: string): string | undefined {
   const pattern = new RegExp(`\\b(?:\\d{4}-\\d{2}-\\d{2}|${MON}\\.?\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+${MON}\\s+\\d{4}|(?:in|during|since)\\s+(?:20\\d{2}))\\b`, 'gi');
   for (const m of body.matchAll(pattern)) {
     const start = m.index || 0;
+    if (/(?:published|posted|updated|modified|filed|copyright)(?: on)?\s*$/i.test(body.slice(Math.max(0, start - 30), start))) continue;
     const context = body.slice(Math.max(0, start - 180), Math.min(body.length, start + m[0].length + 80));
     if (!event.test(context)) continue;
     const exact = fullDate(m[0]);
