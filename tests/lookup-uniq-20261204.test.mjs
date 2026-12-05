@@ -377,9 +377,9 @@ test('round 5: a sitemap news page scores only with a publication date on the pa
     const u = String(url);
     if (u.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\nSitemap: https://acme.io/sitemap.xml');
     if (u === 'https://acme.io/sitemap.xml') return new Response(`<urlset><url><loc>https://acme.io/news/acme-raises-series-b</loc><lastmod>${dayAgo(3)}</lastmod></url><url><loc>https://acme.io/news/acme-acquires-beta</loc><lastmod>${dayAgo(4)}</lastmod></url><url><loc>https://acme.io/news/acme-partners-with-gamma</loc><lastmod>${dayAgo(5)}</lastmod></url></urlset>`);
-    if (u.endsWith('/news/acme-raises-series-b')) return new Response(`<html><time datetime="${old}">old</time></html>`);
-    if (u.endsWith('/news/acme-acquires-beta')) return new Response(`<html><time datetime="${recent}">new</time></html>`);
-    if (u.endsWith('/news/acme-partners-with-gamma')) return new Response('<html>no date here</html>');
+    if (u.endsWith('/news/acme-raises-series-b')) return new Response(`<html><title>Amber raises Series B</title><time datetime="${old}">old</time></html>`);
+    if (u.endsWith('/news/acme-acquires-beta')) return new Response(`<html><title>Amber acquires Basalt</title><time datetime="${recent}">new</time></html>`);
+    if (u.endsWith('/news/acme-partners-with-gamma')) return new Response('<html><title>Amber partners with Citrine</title>no date here</html>');
     return new Response('no', { status: 404 });
   };
   try {

@@ -93,3 +93,35 @@ test('R9 fix 4: canonical URLs and normalized titles deduplicate across feed, li
   assert.equal(triggers.reduce((n, t) => n + t.points, 0), 25);
   assert.equal(L.canonicalNewsUrl('https://www.amber.test/news/round/?utm_campaign=x&item=2#top'), 'amber.test/news/round?item=2');
 });
+
+test('R9 fix 5: article title or body types a trigger, never its URL words', async () => {
+  const original = globalThis.fetch, dns = globalThis.__HELIX_DNS__;
+  globalThis.__HELIX_DNS__ = async () => [{ address: '93.184.216.34', family: 4 }];
+  globalThis.fetch = async url => {
+    const u = String(url);
+    if (u.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /');
+    if (u.endsWith('/sitemap.xml')) return new Response(`<urlset><url><loc>https://citrine.test/news/raises-series-b</loc><lastmod>${day}</lastmod></url><url><loc>https://citrine.test/news/update-24</loc><lastmod>${day}</lastmod></url></urlset>`);
+    if (u.endsWith('/raises-series-b')) return new Response(`<title>Citrine partners with Amber</title><time datetime="${day}"></time>`);
+    if (u.endsWith('/update-24')) return new Response(`<title>Company update</title><p>Citrine acquires Basalt Systems.</p><time datetime="${day}"></time>`);
+    return new Response('missing', { status: 404 });
+  };
+  try {
+    const c = co({ domain: 'citrine.test', name: 'Citrine Systems' });
+    await S.siteActivity(c, 'citrine.test');
+    assert.deepEqual(T.triggersOf(c).map(t => [t.kind, t.points]), [['partnership', 5], ['acquisition', 15]]);
+    assert.equal(c.funding, undefined);
+    assert.doesNotMatch(c.news.map(n => n.value).join('\n'), /address reads as|page \/news/);
+  } finally { globalThis.fetch = original; globalThis.__HELIX_DNS__ = dns; }
+});
+
+test('R9 fix 5: fictional personal names in titles or URL slugs are excluded', () => {
+  // Zorven Pellix is a made-up person used only to exercise filtering.
+  const c = co({ news: [
+    fact('funding', `"CEO Zorven Pellix announces funding" (posted ${day})`),
+    fact('partnership', `"New strategic partnership" (posted ${day})`, 'https://amber.test/news/meet-zorven-pellix'),
+    fact('partnership', `"New strategic partnership" (posted ${day})`, 'https://amber.test/authors/zorven-pellix'),
+  ] });
+  assert.deepEqual(T.triggersOf(c), []);
+  assert.equal(L.namesPersonUrl('https://amber.test/news/ceo-zorven-pellix'), true);
+  assert.equal(L.namesPersonUrl('https://amber.test/news/new-billing-console'), false);
+});

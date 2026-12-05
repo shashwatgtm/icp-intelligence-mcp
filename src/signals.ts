@@ -8,7 +8,7 @@
 // - Free keyless national registers (France: recherche-entreprises.api.gouv.fr; Norway: data.brreg.no), tied by the exact legal
 //   name in that country or the legal name shown on the company's own homepage.
 // Company facts only: job titles are counted by team, never tied to a person; text that names a person is dropped.
-import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates } from './lookup.ts';
+import { getText, getJson, robotsAllows, robotsSitemaps, namesPerson, namesPersonUrl, triggerOf, flat, nameOnSite, hostOf, DAY, pageDates, readPage, canonicalNewsUrl } from './lookup.ts';
 import type { Company } from './lookup.ts';
 import { quoteIfInstruction } from './escape-inputs.ts';
 
@@ -244,8 +244,8 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
   if (fg) {
     const items = parseFeed(fg.text);
     const recent = items.filter(i => i.date >= from90);
-    for (const i of recent.filter(i => safeText(i.title)).slice(0, 5)) {
-      seenLinks.add(i.link);
+    for (const i of recent.filter(i => safeText(i.title) && !namesPersonUrl(i.link || fg.url)).slice(0, 5)) {
+      seenLinks.add(canonicalNewsUrl(i.link));
       if (c.news.some(n => n.value.includes(`"${i.title}"`))) continue; // already read from its newsroom page
       c.news.push({ field: triggerOf(i.title), value: `"${i.title}" (posted ${i.date} on its own feed)`, source: 'Company feed', url: i.link && /^https?:/.test(i.link) ? i.link : fg.url, fetched_at: at });
       const st = fundingStage(i.title); if (st && !c.funding) c.funding = { stage: st, text: i.title, date: i.date, url: i.link || fg.url, source: 'Company feed', at };
@@ -274,29 +274,36 @@ export async function siteActivity(c: Company, domain: string): Promise<void> {
     const newest = dated.map(u => u.mod).sort().reverse()[0];
     if (dated.length) c.facts.push({ field: 'site activity (sitemap)', value: `${r30.length} of ${urls.length} listed pages last modified from ${from30} to ${today()}${newest ? `; newest ${newest}` : ''}`, source: 'Company sitemap', url: sg.url, fetched_at: at });
     // News, blog and press pages changed in the window whose address reads as a trigger (funding, launch, partnership, expansion...).
-    const posts = dated.filter(u => u.mod >= from90 && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(u.loc))
+    const posts = dated.filter(u => u.mod >= from90 && u.mod <= today() && /\/(blog|news|newsroom|press|press-releases|media|announcements?|updates?|stories)\//i.test(u.loc) && !seenLinks.has(canonicalNewsUrl(u.loc)) && !namesPersonUrl(u.loc))
       .sort((a, b) => b.mod.localeCompare(a.mod));
     // Round 5: a sitemap lastmod is when a page last changed, not when it was published (Mistral's older funding page scored
     // in round 4). Each candidate page is opened and its own full publication date read; only a date inside the 90 days makes it
     // a scored trigger (source "Company page"). With no date on the page it is listed at 0 points; an older date drops it.
-    const cands: { p: { loc: string; mod: string }; path: string; words: string; kind: string }[] = []; const slugs = new Set<string>();
+    const cands: { p: { loc: string; mod: string }; path: string }[] = []; const slugs = new Set<string>();
     for (const p of posts) {
       let path = ''; try { path = new URL(p.loc).pathname; } catch { continue; }
-      const words = path.split('/').filter(Boolean).pop()!.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ');
-      const kind = triggerOf(words);
-      if (kind === 'news' || kind === 'leadership change' || words.length > 140 || quoteIfInstruction(words) !== words || slugs.has(words)) continue;
-      slugs.add(words); cands.push({ p, path, words, kind });
+      const key = canonicalNewsUrl(p.loc);
+      if (slugs.has(key) || quoteIfInstruction(path) !== path) continue;
+      slugs.add(key); cands.push({ p, path });
       if (cands.length >= 3) break;
     }
     const pageGot = await Promise.all(cands.map(x => { let ok = false; try { const u = new URL(x.p.loc); ok = hostOf(u.hostname) === hostOf(domain) && allowed(u.pathname); } catch { /* none */ } return ok ? getText(x.p.loc, { timeoutMs: 1800, maxBytes: 400_000 }) : Promise.resolve(undefined); }));
     cands.forEach((x, i) => {
       const g = pageGot[i];
+      if (!g?.ok || namesPersonUrl(g.url)) return;
+      const rawTitle = clean(g.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+      if (namesPerson(rawTitle)) return;
+      const read = readPage(g.text);
+      const body = [read.description, ...read.blocks].filter(Boolean).join('. ');
+      const kind = triggerOf(read.title) !== 'news' ? triggerOf(read.title) : triggerOf(body);
+      const title = read.title || read.description || read.blocks[0];
+      if (!title || !safeText(title)) return;
       const pub = g?.ok ? pageDates(g.text).filter(d => d <= today()).sort().pop() : undefined;
       if (pub && pub < from90) return;
       if (pub) {
-        c.news.push({ field: x.kind, value: `page ${x.path} published ${pub} (date on the page itself; the address reads as ${x.kind})`, source: 'Company page', url: x.p.loc, fetched_at: at });
-        const st = fundingStage(x.words); if (st && !c.funding) c.funding = { stage: st, text: x.path, date: pub, url: x.p.loc, source: 'Company page (publication date on the page)', at };
-      } else c.news.push({ field: x.kind, value: `page ${x.path} last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: x.p.loc, fetched_at: at });
+        c.news.push({ field: kind, value: `"${title}"${body ? ` — ${body.slice(0, 220)}` : ''} (published ${pub}; date on the page itself)`, source: 'Company page', url: g.url, fetched_at: at });
+        const st = fundingStage([read.title, body].join('. ')); if (st && !c.funding) c.funding = { stage: st, text: title, date: pub, url: g.url, source: 'Company page (publication date on the page)', at };
+      } else c.news.push({ field: kind, value: `"${title}" last modified ${x.p.mod} (its own sitemap; no publication date on the page, so not scored)`, source: 'Company sitemap', url: g.url, fetched_at: at });
     });
     c.sources.push({ source: 'Company sitemap', status: dated.length ? 'found' : 'not found', detail: dated.length ? `${urls.length} pages, ${r30.length} changed in 30 days` : 'sitemap has no lastmod dates', url: sg.url, at });
   } else c.sources.push({ source: 'Company sitemap', status: 'not found', detail: 'no sitemap.xml answered', at });

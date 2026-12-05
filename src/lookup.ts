@@ -183,6 +183,15 @@ const PERSON: RegExp[] = [
   /\b(?:led by|founded by|co-?founded by|joined by|meet)\s+[A-Z][a-z]/i,
 ];
 export const namesPerson = (t: string) => PERSON.some(re => re.test(t));
+export function namesPersonUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw), path = decodeURIComponent(u.pathname);
+    if (/\/(?:authors?|people|team|leadership|speakers?|profiles?)\/[^/]+/i.test(path)) return true;
+    const words = path.replace(/[-_/.]+/g, ' ');
+    const titled = words.replace(/\b[a-z]+\b/gi, w => /^(ceo|cfo|cto|coo|cmo|cro|ciso|vp)$/i.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase());
+    return namesPerson(words) || namesPerson(titled);
+  } catch { return true; }
+}
 // Round 4 (ICP red team round 2: a Figma blog date printed as "September" with no day or year): page dates are read from
 // <time datetime>, JSON-LD datePublished and visible dates such as "3 December 2026" or "Dec 3, 2026", and kept only as a full
 // YYYY-MM-DD that is not in the future. A partial date (a month alone) is dropped, never printed.
@@ -371,7 +380,7 @@ export async function website(domain: string, want: string[], c: Company, maxPag
   for (const href of p.links) {
     let u: URL;
     try { u = new URL(href, home.url); } catch { continue; }
-    if (!/^https?:$/.test(u.protocol) || !sameSite(u.hostname, domain) || !allowed(u.pathname)) continue;
+    if (!/^https?:$/.test(u.protocol) || !sameSite(u.hostname, domain) || !allowed(u.pathname) || namesPersonUrl(u.href)) continue;
     for (const [kind, re] of PAGE_KINDS) {
       if (!want.includes(kind) || picked.has(kind) || !re.test(u.pathname)) continue;
       if (u.pathname.split('/').filter(Boolean).length > 2) continue;

@@ -3,7 +3,7 @@
 // printed; when facts are found, the typed input answer below is cut to its core (index.ts). HEART (the owner's framework:
 // Hero Making, Expert Authority, Anxiety Reduction, Relationship, Trust) labels which public signal supports which letter;
 // Relationship is never read from public data, it is asked from the seller.
-import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, TECH_NAMES, newsLabel, uniqueNews } from './lookup.ts';
+import { companyLookup, companyLookupOrGuess, website, sourcesBlock, factsTable, found, cite, e, safeUrl, getText, windowStart, namesPerson, namesPersonUrl, TECH_NAMES, newsLabel, uniqueNews } from './lookup.ts';
 import type { Company, Fact } from './lookup.ts';
 import { pointsFor } from './rw-icp.ts';
 import { liveSite, placeCountry } from './signals.ts';
@@ -201,6 +201,7 @@ export function heartRead(c: Company, product: string): string {
   const sig: Record<string, Sig[]> = { H: [], E: [], T: [], A: [] };
   const ref = (f: Fact) => ({ source: f.source, url: f.url, fetched_at: f.fetched_at });
   for (const n of uniqueNews(c.news)) {
+    if (namesPerson(n.value) || namesPersonUrl(n.url)) continue;
     if (['acquisition', 'results'].includes(n.field)) sig.H.push({ text: n.value, ref: ref(n) });
     if (['acquisition', 'layoffs'].includes(n.field)) sig.A.push({ text: n.value, ref: ref(n) });
     if (['leadership change', 'late filing notice', 'funding'].includes(n.field)) sig.E.push({ text: n.value, ref: ref(n) });
@@ -652,6 +653,7 @@ export function triggersOf(c: Company): Trig[] {
   const from = windowStart(), to = today();
   const out: Trig[] = [];
   for (const n of uniqueNews(c.news)) {
+    if (namesPerson(n.value) || namesPersonUrl(n.url)) continue;
     const date = n.value.match(/(?:filed|posted|modified|published|newest) (\d{4}-\d{2}-\d{2})/)?.[1] || '';
     if (date && (date < from || date > to)) continue;
     let points = KIND_POINTS[n.field] ?? 0;
